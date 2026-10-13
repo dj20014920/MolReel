@@ -51,6 +51,20 @@ class Classifier(templates: List<ReelTemplate>) {
     companion object {
         val SUPPORTED_LANGUAGES = setOf("ko", "en")
 
+        /** A registration suggestion, not a verified template until the user confirms it. */
+        fun registrationPattern(sender: String?, notification: NotificationContent): String? {
+            if (notification.packageName != INSTAGRAM_PACKAGE || !notification.personalProfile || notification.isGroupSummary) return null
+            val bodies = (if (notification.messages.isEmpty()) listOf(notification.bigText ?: notification.text ?: "") else notification.messages)
+                .map(::normalize)
+            val body = bodies.lastOrNull()?.takeIf { it.isNotEmpty() } ?: return null
+            if (bodies.any { it != body } || "{*}" in body) return null
+            // Observed Galaxy notification: the sender is only in EXTRA_TITLE, not the body.
+            // Keep this literal; a sender wildcard would require characters that are not present.
+            if (body == "회원님에게 릴스를 보냈습니다") return body
+            val name = sender?.let(::normalize)?.takeIf { it.isNotEmpty() } ?: return null
+            return if (name in body) body.replace(name, "{*}").takeIf { it != "{*}" } else null
+        }
+
         private val WHITESPACE: Set<Int> =
             setOf(0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x20, 0x85, 0xA0, 0x1680, 0x2028, 0x2029, 0x202F, 0x205F, 0x3000) +
                 (0x2000..0x200A)

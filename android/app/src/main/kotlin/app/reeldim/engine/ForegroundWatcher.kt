@@ -1,5 +1,6 @@
 package app.reeldim.engine
 
+import android.app.KeyguardManager
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
 import android.content.BroadcastReceiver
@@ -25,9 +26,11 @@ import app.reeldim.core.Tuning
 class ForegroundWatcher(private val context: Context, private val engine: Engine) {
     private val handler = Handler(Looper.getMainLooper())
     private val usage = context.getSystemService(UsageStatsManager::class.java)
+    private val keyguard = context.getSystemService(KeyguardManager::class.java)
     private val tuning = Tuning()
     private var running = false
     private var lastQuery = 0L
+    private var liveEventsFrom = 0L
     private var foreground: String? = null
     private var foregroundSince = 0L
     private var reported: String? = null
@@ -65,7 +68,8 @@ class ForegroundWatcher(private val context: Context, private val engine: Engine
         if (running) return
         running = true
         // One-shot look at the recent past establishes what is in front right now.
-        lastQuery = System.currentTimeMillis() - LOOKBACK_MS
+        liveEventsFrom = System.currentTimeMillis()
+        lastQuery = liveEventsFrom - LOOKBACK_MS
         foreground = null
         reported = null
         context.contentResolver.registerContentObserver(Settings.System.getUriFor(Settings.System.SCREEN_BRIGHTNESS), false, brightnessObserver)
@@ -83,6 +87,10 @@ class ForegroundWatcher(private val context: Context, private val engine: Engine
     }
 
     private fun poll() {
+        if (keyguard.isKeyguardLocked) {
+            engine.dispatch(EventKind.ScreenLockObserved)
+            return
+        }
         // Usage events are stamped with wall-clock time; never let a backward clock step invert the window.
         val now = maxOf(System.currentTimeMillis(), lastQuery)
         val events = usage.queryEvents(lastQuery, now)
@@ -95,7 +103,10 @@ class ForegroundWatcher(private val context: Context, private val engine: Engine
                     foreground = e.packageName
                     foregroundSince = e.timeStamp
                 }
-                UsageEvents.Event.KEYGUARD_SHOWN -> engine.dispatch(EventKind.ScreenLockObserved)
+                // Lookback is for foreground reconstruction, not replaying old locks into a new session.
+                UsageEvents.Event.KEYGUARD_SHOWN -> if (isLiveLockEvent(e.timeStamp, liveEventsFrom)) {
+                    engine.dispatch(EventKind.ScreenLockObserved)
+                }
             }
         }
         val front = foreground
@@ -122,3 +133,6 @@ class ForegroundWatcher(private val context: Context, private val engine: Engine
         const val LOOKBACK_MS = 10 * 60 * 1000L
     }
 }
+
+internal fun isLiveLockEvent(eventWallMs: Long, watchStartedWallMs: Long): Boolean =
+    eventWallMs >= watchStartedWallMs

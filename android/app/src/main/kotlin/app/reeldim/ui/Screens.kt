@@ -357,7 +357,7 @@ fun WordingScreen(ui: UiState, actions: Actions, onBack: () -> Unit) {
                 if (i > 0) Divider()
                 val pattern = app.reeldim.notify.RecentNotifications.template(item)
                 Column(Modifier.padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(item.content.bigText ?: item.content.text ?: item.content.messages.lastOrNull() ?: stringResource(R.string.wording_no_content),
+                    Text(item.content.messages.lastOrNull() ?: item.content.bigText ?: item.content.text ?: stringResource(R.string.wording_no_content),
                         style = MaterialTheme.typography.bodyLarge)
                     if (pattern != null) {
                         Text(stringResource(R.string.wording_will_save, pattern.replace("{*}", stringResource(R.string.wording_sender))), style = MaterialTheme.typography.bodyMedium,

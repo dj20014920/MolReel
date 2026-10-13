@@ -73,13 +73,13 @@
     <string name="open_settings">Open settings</string>
     <string name="listener_disconnected">All permissions are granted, but notification detection isn’t connected. Turn notification access off and on again.</string>
     <string name="wording_title">Reel notification wording</string>
-    <string name="wording_intro">Ask a friend to send you a reel, then pick the notification below. The sender’s name is replaced and the wording you confirm is saved locally. The five most recent previews stay in memory only, not on disk or a server.</string>
+    <string name="wording_intro">Ask a friend to send you a reel, then pick the notification below. The sender’s name in the title is not saved; names in the body are replaced. Only the reel wording you confirm is saved locally. The five most recent previews stay in memory only, not on disk or a server.</string>
     <string name="wording_empty">No Instagram notifications yet. Only ones received after notification access was allowed appear here.</string>
     <string name="wording_no_content">No text</string>
     <string name="wording_will_save">Will save: %1$s</string>
     <string name="wording_sender">(sender)</string>
     <string name="wording_register">Register this wording</string>
-    <string name="wording_no_sender">The sender’s name isn’t in the text, so this can’t be registered.</string>
+    <string name="wording_no_sender">No supported reel wording was found in this notification. Choose a new reel-share notification.</string>
     <string name="wording_registered">Registered wording</string>
     <string name="delete">Delete</string>
     <string name="history_empty">Nothing yet. Results appear here after you open Instagram from a reel notification.</string>

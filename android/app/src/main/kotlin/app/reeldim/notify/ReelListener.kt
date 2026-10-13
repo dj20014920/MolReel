@@ -113,11 +113,6 @@ object RecentNotifications {
     @Synchronized
     fun snapshot(): List<Item> = items.toList()
 
-    /** Normalized body with every occurrence of the sender replaced by the wildcard. */
-    fun template(item: Item): String? {
-        val body = Classifier.normalize(item.content.bigText ?: item.content.text ?: item.content.messages.lastOrNull() ?: return null)
-        val sender = item.sender?.let(Classifier::normalize)?.takeIf { it.isNotEmpty() } ?: return null
-        if (sender !in body) return null
-        return body.replace(sender, "{*}")
-    }
+    /** Use the same body selection as classification; never persist the title/sender. */
+    fun template(item: Item): String? = Classifier.registrationPattern(item.sender, item.content)
 }
