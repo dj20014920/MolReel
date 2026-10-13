@@ -1,0 +1,691 @@
+package app.reeldim.core
+
+import kotlin.math.abs
+import kotlin.math.floor
+
+const val INSTAGRAM_PACKAGE = "com.instagram.android"
+
+object SettingsValidation {
+    const val TARGET_MIN = 0.01
+    const val TARGET_MAX = 1.0
+    const val IOS_VALIDITY_MAX_MS = 300_000.0
+
+    /** Returns the list of invalid field names; empty means the patch is acceptable as a whole. */
+    fun problems(p: SettingsPatch): List<String> {
+        val bad = mutableListOf<String>()
+        p.targetBrightness?.let { if (!(it.isFinite() && it >= TARGET_MIN && it <= TARGET_MAX)) bad += "targetBrightness" }
+        p.iosValidityMs?.let {
+            if (!(it.isFinite() && it == truncate(it) && it >= 0.0 && it <= IOS_VALIDITY_MAX_MS)) bad += "iosValidityMs"
+        }
+        return bad
+    }
+
+    private fun truncate(x: Double) = if (x < 0) -floor(-x) else floor(x)
+}
+
+object Levels {
+    fun target(settings: Settings, platform: Platform): Int = when (platform) {
+        Platform.IOS -> floor(settings.targetBrightness * 10_000 + 0.5).toInt()
+        Platform.ANDROID -> floor(settings.targetBrightness * 255 + 0.5).toInt().coerceIn(1, 255)
+    }
+
+    fun tolerance(platform: Platform): Int = if (platform == Platform.IOS) 100 else 1
+
+    internal fun isValid(o: BrightnessReading, platform: Platform): Boolean = when (platform) {
+        Platform.IOS -> o.level in 0..10_000 && o.mode == null
+        Platform.ANDROID -> o.level in 0..255 && o.mode != null
+    }
+}
+
+data class Reduction(val state: RuntimeState, val commands: List<Command>)
+
+fun reduce(state: RuntimeState, event: Event, tuning: Tuning = Tuning()): Reduction {
+    val r = Reducer(state, tuning, event.at)
+    r.handle(event)
+    r.pruneJournal()
+    return Reduction(r.s, r.out)
+}
+
+private sealed class OpResult {
+    data class Verified(val obs: BrightnessReading) : OpResult()
+    data class NoEffect(val obs: BrightnessReading?) : OpResult()
+    data object Indeterminate : OpResult()
+}
+
+internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private val at: Long) {
+    val out = mutableListOf<Command>()
+
+    private val session: Session get() = s.session!!
+
+    private fun setSession(f: Session.() -> Session) {
+        s = s.copy(session = s.session!!.f())
+    }
+
+    private fun setOp(i: Int, f: JournalEntry.() -> JournalEntry) {
+        s = s.copy(journal = s.journal.toMutableList().also { it[i] = it[i].f() })
+    }
+
+    // Entry point
+
+    fun handle(e: Event) {
+        when (val k = e.kind) {
+            is EventKind.ProcessRestarted -> return processRestarted(e, k.instagramForeground)
+            is EventKind.ClockDiscontinuity -> if (e.installationId == s.installationId) return clockDiscontinuity(e)
+            else -> {}
+        }
+        if (e.installationId != s.installationId) return diag("FOREIGN_EVENT_IGNORED")
+        if (e.epoch != s.epoch) return diag("STALE_EPOCH_EVENT_IGNORED")
+        s = s.copy(lastAt = maxOf(s.lastAt, e.at))
+        advanceTime()
+
+        when (val k = e.kind) {
+            is EventKind.ReelCandidateObserved -> reelCandidateObserved()
+            is EventKind.NotificationUpdated -> notificationUpdated(k.info)
+            is EventKind.NotificationRemoved -> notificationRemoved(k.key, k.generation, k.reason)
+            is EventKind.InstagramEntryObserved -> instagramEntry()
+            is EventKind.InstagramExitObserved, is EventKind.OtherAppForegroundConfirmed -> exitObserved(lock = false)
+            is EventKind.ScreenLockObserved -> exitObserved(lock = true)
+            is EventKind.SettingsChanged -> settingsChanged(k.patch)
+            is EventKind.CapabilityChanged -> capabilityChanged(k.readiness, k.reason)
+            is EventKind.BrightnessObserved -> brightnessObserved(k.sessionId, k.purpose, k.observation)
+            is EventKind.ExternalSettingChangeObserved -> externalChange(k.observation)
+            is EventKind.SnapshotPersisted -> persisted(k.opId, snapshot = true)
+            is EventKind.JournalPersisted -> persisted(k.opId, snapshot = false)
+            is EventKind.SnapshotPersistFailed -> persistFailed(k.opId, snapshot = true)
+            is EventKind.JournalPersistFailed -> persistFailed(k.opId, snapshot = false)
+            is EventKind.OperationIssued -> operationIssued(k.opId)
+            is EventKind.OperationVerified -> operationResult(k.opId, OpResult.Verified(k.observation))
+            is EventKind.OperationFailedNoEffect -> operationResult(k.opId, OpResult.NoEffect(k.observation))
+            is EventKind.OperationIndeterminate -> operationResult(k.opId, OpResult.Indeterminate)
+            is EventKind.TimeAdvanced -> {}
+            is EventKind.ManualRestoreRequested -> manualRestore(reset = false)
+            is EventKind.RecoveryDismissed -> recoveryDismissed()
+            is EventKind.DataResetRequested -> dataReset()
+            is EventKind.ProcessRestarted, is EventKind.ClockDiscontinuity -> diag("FOREIGN_EVENT_IGNORED")
+        }
+    }
+
+    // Time
+
+    /** Deadlines are evaluated lazily from event time; there is no background timer. */
+    private fun advanceTime() {
+        val c = s.iosCandidate
+        if (c != null && at - c.observedAt > s.settings.iosValidityMs) {
+            s = s.copy(iosCandidate = null)
+            diag("CANDIDATE_EXPIRED")
+        }
+        val current = s.session ?: return
+        val deadline = current.waitingDeadline
+        if (current.state == SessionState.WAITING_ENTRY && deadline != null && at > deadline) {
+            endSession("ENTRY_NOT_CONFIRMED")
+            return
+        }
+        val opId = current.opId
+        val i = opId?.let { opIndex(it) }
+        val issuedAt = i?.let { s.journal[it].issuedAt }
+        if (current.stage == Stage.ISSUED && i != null && issuedAt != null && at - issuedAt > tuning.operationResultTimeoutMs) {
+            setOp(i) { copy(phase = OpPhase.INDETERMINATE) }
+            toRecovery("OPERATION_RESULT_TIMEOUT")
+        }
+    }
+
+    // Candidates
+
+    private fun reelCandidateObserved() {
+        if (s.platform != Platform.IOS) return diag("PLATFORM_EVENT_IGNORED")
+        if (!s.effectiveEnabled) return diag("CANDIDATE_IGNORED_NOT_READY")
+        if (s.session != null) return diag("CANDIDATE_IGNORED_ACTIVE_SESSION")
+        if (s.instagramForeground == true) return diag("LATE_CANDIDATE")
+        val id = nextId("c")
+        s = s.copy(iosCandidate = IosCandidate(id, at, s.epoch, s.installationId))
+        diag("CANDIDATE_RECORDED")
+    }
+
+    private fun notificationUpdated(n: NotificationInfo) {
+        if (s.platform != Platform.ANDROID) return diag("PLATFORM_EVENT_IGNORED")
+        if (n.packageName != INSTAGRAM_PACKAGE || !n.personalProfile) return diag("NOTIFICATION_NOT_TARGET")
+        s = s.copy(androidCandidates = s.androidCandidates.filter { it.key != n.key })
+        if (n.classification != Classification.REEL_SHARE || n.isGroupSummary) {
+            return diag(if (n.isGroupSummary) "NOTIFICATION_GROUP_AMBIGUOUS" else "NOTIFICATION_NOT_REEL_${n.classification.name}")
+        }
+        if (!s.effectiveEnabled) return diag("CANDIDATE_IGNORED_NOT_READY")
+        s = s.copy(androidCandidates = (s.androidCandidates + AndroidCandidate(n.key, n.generation, at)).sortedBy { it.key })
+        diag("CANDIDATE_RECORDED")
+    }
+
+    private fun notificationRemoved(key: String, generation: Int, reason: RemovalReason) {
+        if (s.platform != Platform.ANDROID) return diag("PLATFORM_EVENT_IGNORED")
+        val candidate = s.androidCandidates.firstOrNull { it.key == key }
+        s = s.copy(androidCandidates = s.androidCandidates.filter { it.key != key })
+        if (reason != RemovalReason.CLICK) return
+        if (candidate == null || candidate.generation != generation) return diag("CLICK_NOT_REEL_CANDIDATE")
+        if (s.session != null) return diag("CLICK_DURING_SESSION")
+        if (!s.effectiveEnabled) return diag("CLICK_IGNORED_NOT_READY")
+        if (!noOpenOperation()) return diag("BLOCKED_BY_OPEN_OPERATION")
+        val created = newSession(SessionState.WAITING_ENTRY, key)
+        s = s.copy(session = created)
+        setSession { copy(waitingDeadline = at + tuning.entryConfirmationTimeoutMs) }
+        diag("CLICK_ACCEPTED")
+        val seen = s.foregroundObservedAt
+        if (s.instagramForeground == true && seen != null && at - seen <= tuning.foregroundObservationMaxAgeMs) {
+            beginPreparing()
+        }
+    }
+
+    // Foreground
+
+    private fun instagramEntry() {
+        s = s.copy(instagramForeground = true, foregroundObservedAt = at)
+        when (s.platform) {
+            Platform.ANDROID -> if (s.session?.state == SessionState.WAITING_ENTRY) beginPreparing()
+            Platform.IOS -> {
+                // Every candidate recorded before this entry is used up by it, whatever the outcome.
+                val candidate = s.iosCandidate
+                s = s.copy(iosCandidate = null)
+                val current = s.session
+                if (current != null) {
+                    if (current.state == SessionState.RECOVERY_REQUIRED) out += Command.ShowRecoveryStatus("PENDING_RECOVERY")
+                    return diag("ENTRY_DURING_SESSION")
+                }
+                if (candidate == null) return diag("ENTRY_WITHOUT_CANDIDATE")
+                if (candidate.installationId != s.installationId || candidate.epoch != s.epoch) return diag("CANDIDATE_FOREIGN")
+                val age = at - candidate.observedAt
+                if (age < 0) return diag("CLOCK_ORDER_ERROR")
+                if (age > s.settings.iosValidityMs) return diag("CANDIDATE_EXPIRED")
+                if (!s.effectiveEnabled) return diag("ENTRY_IGNORED_NOT_READY")
+                if (!noOpenOperation()) return diag("BLOCKED_BY_OPEN_OPERATION")
+                val created = newSession(SessionState.PREPARING, candidate.candidateId)
+                s = s.copy(session = created)
+                beginPreparing()
+            }
+        }
+    }
+
+    private fun exitObserved(lock: Boolean) {
+        s = s.copy(instagramForeground = false, foregroundObservedAt = at)
+        val current = s.session ?: return
+        when (current.state) {
+            // Another app is expected in front until Instagram finishes launching; only a lock cancels.
+            SessionState.WAITING_ENTRY -> if (lock) endSession("ENTRY_CANCELLED_SCREEN_LOCK")
+            SessionState.PREPARING, SessionState.DIMMED, SessionState.USER_CONTROLLED, SessionState.BYPASSED ->
+                cleanup(if (lock) "SCREEN_LOCK" else "EXIT")
+            SessionState.RESTORING -> diag("DUPLICATE_EXIT")
+            SessionState.RECOVERY_REQUIRED -> out += Command.ShowRecoveryStatus("PENDING_RECOVERY")
+        }
+    }
+
+    /** Exit / OFF / lock: release whatever the session holds without starting anything new. */
+    private fun cleanup(cause: String) {
+        val current = s.session ?: return
+        when (current.state) {
+            SessionState.WAITING_ENTRY -> endSession("${cause}_BEFORE_ENTRY")
+            SessionState.PREPARING -> if (current.stage == Stage.ISSUED) {
+                setSession { copy(cleanupRequested = true) }
+                diag("${cause}_DURING_ISSUED_OPERATION")
+            } else {
+                endSession("${cause}_BEFORE_DIM")
+            }
+            SessionState.DIMMED, SessionState.USER_CONTROLLED -> startRestore()
+            SessionState.BYPASSED -> endSession("${cause}_BYPASSED")
+            SessionState.RESTORING, SessionState.RECOVERY_REQUIRED -> {}
+        }
+    }
+
+    // Settings & capability
+
+    private fun settingsChanged(p: SettingsPatch) {
+        val bad = SettingsValidation.problems(p)
+        if (bad.isNotEmpty()) return diag("SETTINGS_REJECTED_" + bad.joinToString("_"))
+        var next = s.settings
+        p.enabled?.let { next = next.copy(enabled = it) }
+        p.targetBrightness?.let { next = next.copy(targetBrightness = it) }
+        p.iosValidityMs?.let { next = next.copy(iosValidityMs = it.toInt()) }
+        p.androidTemporaryManualConsent?.let { next = next.copy(androidTemporaryManualConsent = it) }
+        if (next == s.settings) return
+        val turnedOff = s.settings.enabled && !next.enabled
+        s = s.copy(settings = next.copy(revision = s.settings.revision + 1))
+        diag("SETTINGS_APPLIED")
+        if (turnedOff) {
+            clearCandidates()
+            cleanup("OFF")
+        }
+    }
+
+    private fun capabilityChanged(readiness: Readiness, reason: String?) {
+        s = s.copy(readiness = readiness, readinessReason = reason)
+        diag("READINESS_${readiness.name}")
+        if (readiness == Readiness.READY) return
+        clearCandidates()
+        val current = s.session
+        if (current != null && (current.state == SessionState.WAITING_ENTRY ||
+                (current.state == SessionState.PREPARING && current.stage != Stage.ISSUED))
+        ) {
+            endSession("NOT_READY_BEFORE_DIM")
+        }
+    }
+
+    // Dim path
+
+    private fun beginPreparing() {
+        setSession { copy(state = SessionState.PREPARING, stage = Stage.READING, waitingDeadline = null) }
+        out += Command.ReadBrightness(session.sessionId, ReadPurpose.DIM)
+    }
+
+    private fun brightnessObserved(sid: String, purpose: ReadPurpose, obs: BrightnessReading?) {
+        val current = s.session
+        if (current == null || current.sessionId != sid || current.stage != Stage.READING) return diag("STALE_READ_IGNORED")
+        if (current.state == SessionState.PREPARING && purpose == ReadPurpose.DIM) {
+            if (obs == null || !Levels.isValid(obs, s.platform)) {
+                s = s.copy(readiness = Readiness.DEGRADED, readinessReason = "BRIGHTNESS_READ_FAILED")
+                return endSession("BRIGHTNESS_READ_FAILED")
+            }
+            if (obs.level <= current.targetLevel) {
+                setSession { copy(state = SessionState.BYPASSED, stage = null) }
+                return diag("BYPASSED_ALREADY_AT_OR_BELOW_TARGET")
+            }
+            val autoMode = s.platform == Platform.ANDROID && obs.mode == BrightnessMode.AUTO
+            if (autoMode && !s.settings.androidTemporaryManualConsent) return endSession("AUTO_MODE_CONSENT_REQUIRED")
+            val op = newOp(OpType.DIM, obs, Patch(current.targetLevel, if (autoMode) BrightnessMode.MANUAL else null), manual = false)
+            setSession { copy(baseline = obs, stage = Stage.PERSISTING, opId = op) }
+            out += Command.PersistSnapshot(op, sid, obs)
+        } else if (current.state == SessionState.RESTORING && purpose == ReadPurpose.RESTORE) {
+            if (obs == null || !Levels.isValid(obs, s.platform)) return toRecovery("RESTORE_READ_FAILED")
+            releaseExternallyChangedFields(obs)
+            val updated = session
+            val patch = Patch(
+                level = if (updated.own.level) updated.baseline?.level else null,
+                mode = if (updated.own.mode) updated.baseline?.mode else null,
+            )
+            if (patch.isEmpty) return endSession("RESTORE_SKIPPED_EXTERNAL_CHANGE")
+            val op = newOp(OpType.RESTORE, obs, patch, manual = false)
+            setSession { copy(stage = Stage.PERSISTING, opId = op) }
+            out += Command.PersistJournal(op, sid)
+        } else {
+            diag("STALE_READ_IGNORED")
+        }
+    }
+
+    private fun persisted(opId: String, snapshot: Boolean) {
+        val current = s.session
+        if (current == null || current.opId != opId || current.stage != Stage.PERSISTING ||
+            current.state != (if (snapshot) SessionState.PREPARING else SessionState.RESTORING)
+        ) return diag("STALE_PERSIST_ACK")
+        setSession { copy(stage = Stage.AWAITING_ISSUE) }
+        out += Command.IssueOperation(opId)
+    }
+
+    private fun persistFailed(opId: String, snapshot: Boolean) {
+        val current = s.session
+        if (current == null || current.opId != opId || current.stage != Stage.PERSISTING) return diag("STALE_PERSIST_ACK")
+        opIndex(opId)?.let { i -> setOp(i) { copy(phase = OpPhase.CANCELLED) } }
+        if (snapshot) {
+            s = s.copy(readiness = Readiness.DEGRADED, readinessReason = "SNAPSHOT_PERSIST_FAILED")
+            endSession("SNAPSHOT_PERSIST_FAILED")
+        } else {
+            toRecovery("JOURNAL_PERSIST_FAILED")
+        }
+    }
+
+    /** The validation gate right before the OS write (App Intent ValidateOperation). */
+    private fun operationIssued(opId: String) {
+        val i = opIndex(opId) ?: return diag("UNKNOWN_OPERATION")
+        val current = s.session
+        if (s.journal[i].phase != OpPhase.PREPARED || current == null || current.opId != opId || current.stage != Stage.AWAITING_ISSUE) {
+            if (s.journal[i].phase == OpPhase.PREPARED) setOp(i) { copy(phase = OpPhase.CANCELLED) }
+            return diag("OPERATION_VALIDATION_REJECTED")
+        }
+        setOp(i) { copy(phase = OpPhase.ISSUED, issuedAt = at) }
+        setSession { copy(stage = Stage.ISSUED) }
+        val patch = s.journal[i].patch
+        when (s.journal[i].type) {
+            OpType.DIM -> {
+                patch.mode?.let { out += Command.WriteAutoBrightnessMode(opId, it) }
+                patch.level?.let { out += Command.WriteBrightness(opId, it) }
+            }
+            OpType.RESTORE -> {
+                patch.level?.let { out += Command.WriteBrightness(opId, it) }
+                patch.mode?.let { out += Command.WriteAutoBrightnessMode(opId, it) }
+            }
+        }
+    }
+
+    private fun operationResult(opId: String, result: OpResult) {
+        val i = opIndex(opId) ?: return diag("UNKNOWN_OPERATION")
+        if (s.journal[i].phase != OpPhase.ISSUED) {
+            if (s.journal[i].observed == null && result is OpResult.Verified) setOp(i) { copy(observed = result.obs) }
+            return diag("LATE_OR_DUPLICATE_RESULT")
+        }
+        val current = s.session
+        if (current == null || current.opId != opId) {
+            // A result for an operation that no longer belongs to the live session: ledger only.
+            setOp(i) { copy(phase = OpPhase.INDETERMINATE) }
+            return diag("FOREIGN_SESSION_RESULT")
+        }
+        val op = s.journal[i]
+        when (result) {
+            is OpResult.Indeterminate -> {
+                setOp(i) { copy(phase = OpPhase.INDETERMINATE) }
+                toRecovery("OPERATION_INDETERMINATE")
+            }
+            is OpResult.NoEffect -> {
+                setOp(i) { copy(phase = OpPhase.FAILED_NO_EFFECT, observed = result.obs) }
+                if (op.type == OpType.DIM) endSession("DIM_FAILED_NO_EFFECT")
+                else toRecovery(if (op.manual) "MANUAL_RESTORE_FAILED" else "RESTORE_FAILED")
+            }
+            is OpResult.Verified -> {
+                setOp(i) { copy(observed = result.obs) }
+                if (op.type == OpType.DIM) dimVerified(i, result.obs, current) else restoreVerified(i, result.obs, current)
+            }
+        }
+    }
+
+    private fun dimVerified(i: Int, obs: BrightnessReading, current: Session) {
+        val patch = s.journal[i].patch
+        val tol = Levels.tolerance(s.platform)
+        val levelTook = patch.level?.let { abs(obs.level - it) <= tol } ?: false
+        val modeTook = patch.mode?.let { obs.mode == it } ?: false
+        if (!levelTook && !modeTook) {
+            setOp(i) { copy(phase = OpPhase.FAILED_NO_EFFECT) }
+            return endSession("DIM_NO_EFFECT_OBSERVED")
+        }
+        setOp(i) { copy(phase = OpPhase.COMMITTED) }
+        setSession {
+            copy(
+                applied = Patch(if (levelTook) patch.level else null, if (modeTook) patch.mode else null),
+                own = Ownership(levelTook, modeTook), opId = null, stage = null,
+            )
+        }
+        val complete = levelTook == (patch.level != null) && modeTook == (patch.mode != null)
+        if (!complete) {
+            diag("DIM_PARTIAL")
+            startRestore()
+        } else if (current.cleanupRequested) {
+            diag("DIM_APPLIED_AFTER_CLEANUP_REQUEST")
+            startRestore()
+        } else {
+            setSession { copy(state = SessionState.DIMMED) }
+            diag("DIM_APPLIED")
+        }
+    }
+
+    // Restore path
+
+    private fun startRestore() {
+        val current = s.session ?: return
+        if (!current.own.level && !current.own.mode) return endSession("RESTORE_SKIPPED_EXTERNAL_CHANGE")
+        setSession { copy(state = SessionState.RESTORING, stage = Stage.READING, opId = null) }
+        out += Command.ReadBrightness(current.sessionId, ReadPurpose.RESTORE)
+    }
+
+    private fun externalChange(obs: BrightnessReading) {
+        val current = s.session ?: return
+        if ((current.state != SessionState.DIMMED && current.state != SessionState.USER_CONTROLLED) ||
+            !Levels.isValid(obs, s.platform)
+        ) return
+        releaseExternallyChangedFields(obs)
+    }
+
+    /**
+     * Field-level ownership: a field whose current value no longer matches what we applied
+     * was changed by someone else and is never written back automatically.
+     */
+    private fun releaseExternallyChangedFields(obs: BrightnessReading) {
+        var current = s.session ?: return
+        val tol = Levels.tolerance(s.platform)
+        val appliedLevel = current.applied.level
+        if (current.own.level && appliedLevel != null && abs(obs.level - appliedLevel) > tol) {
+            current = current.copy(own = current.own.copy(level = false))
+            diag("OWNERSHIP_RELEASED_LEVEL")
+        }
+        val appliedMode = current.applied.mode
+        if (current.own.mode && appliedMode != null && obs.mode != appliedMode) {
+            current = current.copy(own = current.own.copy(mode = false))
+            diag("OWNERSHIP_RELEASED_MODE")
+        }
+        if (!current.own.level && current.state == SessionState.DIMMED) current = current.copy(state = SessionState.USER_CONTROLLED)
+        s = s.copy(session = current)
+    }
+
+    private fun restoreVerified(i: Int, obs: BrightnessReading, current: Session) {
+        val op = s.journal[i]
+        val tol = Levels.tolerance(s.platform)
+        val dimPatch = dimPatchOf(current)
+        var restored = true
+        var stuck = false
+        op.patch.level?.let { target ->
+            if (abs(obs.level - target) > tol) {
+                restored = false
+                val applied = current.applied.level ?: dimPatch.level
+                if (op.manual || (applied?.let { abs(obs.level - it) <= tol } ?: true)) stuck = true
+            }
+        }
+        op.patch.mode?.let { target ->
+            if (obs.mode != target) {
+                restored = false
+                val applied = current.applied.mode ?: dimPatch.mode
+                if (op.manual || applied == null || obs.mode == applied) stuck = true
+            }
+        }
+        if (restored) {
+            setOp(i) { copy(phase = OpPhase.COMMITTED) }
+            return endSession(if (op.manual) "MANUAL_RESTORE_DONE" else "RESTORED")
+        }
+        if (stuck) {
+            setOp(i) { copy(phase = OpPhase.FAILED_NO_EFFECT) }
+            return toRecovery(if (op.manual) "MANUAL_RESTORE_NOT_CONFIRMED" else "RESTORE_NOT_EFFECTIVE")
+        }
+        // Every unrestored field now holds a third value: someone else changed it after our write.
+        setOp(i) { copy(phase = OpPhase.COMMITTED) }
+        setSession { copy(state = SessionState.USER_CONTROLLED) }
+        endSession("RESTORE_SUPERSEDED_BY_EXTERNAL_CHANGE")
+    }
+
+    private fun manualRestore(reset: Boolean) {
+        val current = s.session
+        if (current == null) {
+            out += Command.ShowRecoveryStatus("NO_SNAPSHOT")
+            return diag("MANUAL_RESTORE_NO_SNAPSHOT")
+        }
+        if (current.state != SessionState.DIMMED && current.state != SessionState.USER_CONTROLLED &&
+            current.state != SessionState.RECOVERY_REQUIRED
+        ) {
+            if (current.stage == Stage.ISSUED || current.state == SessionState.RESTORING) {
+                out += Command.ShowRecoveryStatus("OPERATION_IN_PROGRESS")
+                return diag("MANUAL_RESTORE_BUSY")
+            }
+            out += Command.ShowRecoveryStatus("NO_SNAPSHOT")
+            return diag("MANUAL_RESTORE_NO_SNAPSHOT")
+        }
+        val baseline = current.baseline
+        if (baseline == null) {
+            out += Command.ShowRecoveryStatus("NO_SNAPSHOT")
+            return diag("MANUAL_RESTORE_NO_SNAPSHOT")
+        }
+        // The user asked explicitly: ownership is not re-checked, but only fields we may have changed are written.
+        val touched = dimPatchOf(current)
+        val patch = Patch(
+            level = if ((current.applied.level ?: touched.level) != null) baseline.level else null,
+            mode = if ((current.applied.mode ?: touched.mode) != null) baseline.mode else null,
+        )
+        if (patch.isEmpty) {
+            out += Command.ShowRecoveryStatus("NO_SNAPSHOT")
+            return diag("MANUAL_RESTORE_NO_SNAPSHOT")
+        }
+        val op = newOp(OpType.RESTORE, null, patch, manual = true)
+        setSession { copy(state = SessionState.RESTORING, stage = Stage.PERSISTING, opId = op, resetRequested = reset) }
+        diag("MANUAL_RESTORE_STARTED")
+        out += Command.PersistJournal(op, current.sessionId)
+    }
+
+    private fun recoveryDismissed() {
+        if (s.session?.state != SessionState.RECOVERY_REQUIRED) return diag("NOTHING_TO_DISMISS")
+        endSession("RECOVERY_DISMISSED_BY_USER")
+    }
+
+    private fun dataReset() {
+        val current = s.session ?: return wipe()
+        when (current.state) {
+            SessionState.DIMMED, SessionState.USER_CONTROLLED -> {
+                setSession { copy(resetRequested = true) }
+                diag("RESET_WAITS_FOR_RESTORE")
+                startRestore()
+            }
+            SessionState.RECOVERY_REQUIRED -> manualRestore(reset = true)
+            SessionState.WAITING_ENTRY, SessionState.BYPASSED -> {
+                endSession("RESET")
+                wipe()
+            }
+            SessionState.PREPARING, SessionState.RESTORING ->
+                if (current.state == SessionState.PREPARING && current.stage != Stage.ISSUED) {
+                    endSession("RESET")
+                    wipe()
+                } else {
+                    out += Command.ShowRecoveryStatus("OPERATION_IN_PROGRESS")
+                    diag("RESET_DEFERRED_OPERATION_IN_PROGRESS")
+                }
+        }
+    }
+
+    private fun wipe() {
+        s = RuntimeState(
+            platform = s.platform, installationId = s.installationId, epoch = s.epoch, lastAt = s.lastAt,
+            settings = Settings(revision = s.settings.revision + 1), seq = s.seq, readinessReason = "DATA_RESET",
+        )
+        out += Command.WipeRuntimeData
+        diag("DATA_RESET_DONE")
+    }
+
+    // Process & clock lifecycle
+
+    private fun processRestarted(e: Event, foreground: Boolean?) {
+        if (e.installationId != s.installationId) {
+            // Runtime state restored from another device (backup/sync) is never used (FR-15).
+            s = RuntimeState(
+                platform = s.platform, installationId = e.installationId, epoch = e.epoch, lastAt = e.at,
+                settings = s.settings, seq = s.seq, readinessReason = "INSTALLATION_CHANGED",
+            )
+            out += Command.WipeRuntimeData
+            return diag("FOREIGN_RUNTIME_DISCARDED")
+        }
+        if (e.epoch != s.epoch) {
+            s = s.copy(epoch = e.epoch, lastAt = e.at, instagramForeground = null, foregroundObservedAt = null)
+            clearCandidates()
+            val current = s.session ?: return diag("REBOOT_DETECTED")
+            when {
+                current.state == SessionState.WAITING_ENTRY || current.state == SessionState.BYPASSED -> endSession("REBOOT_DETECTED")
+                current.state == SessionState.PREPARING && current.stage != Stage.ISSUED -> endSession("REBOOT_DETECTED")
+                current.state == SessionState.RECOVERY_REQUIRED -> out += Command.ShowRecoveryStatus("PENDING_RECOVERY")
+                else -> {
+                    markOpenOperationIndeterminate()
+                    toRecovery("REBOOT_WITH_OPEN_SESSION")
+                }
+            }
+            return
+        }
+        s = s.copy(lastAt = maxOf(s.lastAt, e.at))
+        advanceTime()
+        if (foreground != null) s = s.copy(instagramForeground = foreground, foregroundObservedAt = e.at)
+        val current = s.session ?: return diag("PROCESS_RESTARTED")
+        when (current.state) {
+            SessionState.WAITING_ENTRY -> {}
+            SessionState.PREPARING, SessionState.RESTORING ->
+                if (current.stage == Stage.ISSUED) {
+                    markOpenOperationIndeterminate()
+                    toRecovery("PROCESS_RESTART_DURING_OPERATION")
+                } else if (current.state == SessionState.PREPARING) {
+                    endSession("PROCESS_RESTART_BEFORE_DIM")
+                } else {
+                    cancelPreparedOperation()
+                    startRestore()
+                }
+            SessionState.DIMMED, SessionState.USER_CONTROLLED ->
+                if (foreground == false) startRestore() else if (foreground == null) diag("RESTART_FOREGROUND_UNKNOWN")
+            SessionState.BYPASSED -> if (foreground == false) endSession("EXIT_BYPASSED")
+            SessionState.RECOVERY_REQUIRED -> out += Command.ShowRecoveryStatus("PENDING_RECOVERY")
+        }
+    }
+
+    private fun clockDiscontinuity(e: Event) {
+        s = s.copy(epoch = e.epoch, lastAt = e.at)
+        clearCandidates()
+        if (s.session?.state == SessionState.WAITING_ENTRY) endSession("CLOCK_DISCONTINUITY")
+        // Re-base in-flight timers on the new clock instead of comparing across epochs.
+        val i = s.session?.opId?.let { opIndex(it) }
+        if (i != null && s.journal[i].phase == OpPhase.ISSUED) setOp(i) { copy(issuedAt = e.at) }
+        diag("CLOCK_DISCONTINUITY")
+    }
+
+    // Helpers
+
+    private fun newSession(state: SessionState, trigger: String): Session = Session(
+        sessionId = nextId("s"), state = state, configRevision = s.settings.revision,
+        targetLevel = Levels.target(s.settings, s.platform), startedAt = at, trigger = trigger,
+        baseline = null, applied = Patch(), own = Ownership(level = false, mode = false), stage = null,
+        opId = null, waitingDeadline = null, cleanupRequested = false, resetRequested = false,
+    )
+
+    private fun newOp(type: OpType, preimage: BrightnessReading?, patch: Patch, manual: Boolean): String {
+        val id = nextId("o")
+        s = s.copy(
+            journal = s.journal + JournalEntry(
+                id, session.sessionId, session.configRevision, type, preimage, patch,
+                OpPhase.PREPARED, null, null, manual,
+            ),
+        )
+        return id
+    }
+
+    private fun nextId(prefix: String): String {
+        s = s.copy(seq = s.seq + 1)
+        return "$prefix${s.seq}"
+    }
+
+    private fun opIndex(opId: String): Int? = s.journal.indexOfFirst { it.opId == opId }.takeIf { it >= 0 }
+
+    private fun noOpenOperation(): Boolean = s.journal.none { it.phase.isOpen }
+
+    private fun dimPatchOf(current: Session): Patch =
+        s.journal.lastOrNull { it.sessionId == current.sessionId && it.type == OpType.DIM }?.patch ?: Patch()
+
+    private fun clearCandidates() {
+        s = s.copy(iosCandidate = null, androidCandidates = emptyList())
+    }
+
+    private fun cancelPreparedOperation() {
+        val i = s.session?.opId?.let { opIndex(it) } ?: return
+        if (s.journal[i].phase == OpPhase.PREPARED) setOp(i) { copy(phase = OpPhase.CANCELLED) }
+    }
+
+    private fun markOpenOperationIndeterminate() {
+        val i = s.session?.opId?.let { opIndex(it) } ?: return
+        if (s.journal[i].phase == OpPhase.ISSUED) setOp(i) { copy(phase = OpPhase.INDETERMINATE) }
+        if (s.journal[i].phase == OpPhase.PREPARED) setOp(i) { copy(phase = OpPhase.CANCELLED) }
+    }
+
+    private fun endSession(code: String) {
+        val current = s.session ?: return
+        cancelPreparedOperation()
+        diag(code)
+        s = s.copy(session = null)
+        if (current.resetRequested) wipe()
+    }
+
+    private fun toRecovery(code: String) {
+        if (s.session == null) return
+        setSession { copy(state = SessionState.RECOVERY_REQUIRED, stage = null, resetRequested = false) }
+        diag(code)
+        out += Command.ShowRecoveryStatus(code)
+    }
+
+    private fun diag(code: String) {
+        out += Command.RecordDiagnostic(code, s.session?.sessionId)
+    }
+
+    /** Keep every open entry and the live session's entries; keep a bounded tail of closed history. */
+    fun pruneJournal() {
+        val live = s.session?.sessionId
+        val closed = s.journal.indices.filter { !s.journal[it].phase.isOpen && s.journal[it].sessionId != live }
+        val drop = closed.dropLast(tuning.closedJournalRetention).toSet()
+        if (drop.isNotEmpty()) s = s.copy(journal = s.journal.filterIndexed { i, _ -> i !in drop })
+    }
+}

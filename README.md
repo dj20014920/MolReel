@@ -1,0 +1,90 @@
+# MolReel
+
+## 현재 체크포인트 — 2026-10-13
+
+**iPhone 기본 실사용 흐름 성공.** iPhone 12 Pro에서 제출 빌드 2 아카이브의 개발용 재서명 앱으로 실제 한국어 릴스 알림 → Instagram 진입 → **25%→15%→이탈 후25% 복원**을 확인했다. 사용자 요청에 따른 추가 재시험도 성공했다. 제어센터를 열어도 이탈로 처리돼 복원되는 제한은 유지한다. Android 실제 Instagram 동작과 스토어 경유 설치는 미검증이다.
+
+최신 상태는 [`release/STATUS.md`](release/STATUS.md), 추가 재시험은 [`reports/iphone-use-2026-10-13/recheck-1611/README.md`](reports/iphone-use-2026-10-13/recheck-1611/README.md)를 따른다. 아래 수치에는 날짜별 과거 검증도 포함된다.
+
+Git에는 소스·테스트·설정·배포 자산·보고서 문서를 보존한다. 서명키, 빌드 산출물, 원본 기기/브라우저 기록과 캡처는 `.gitignore`로 제외하고 로컬에 유지한다. 문서가 참조하는 원본 증거가 clone에 모두 포함되는 것은 아니다. 내부 패키지/프로젝트 이름 `ReelDim`은 유지한다.
+
+Instagram 릴스 공유 알림 뒤 Instagram에 들어가면 화면 밝기를 15%로 낮추고, Instagram을 나가면 원래대로 되돌리는 개인용 유틸리티. iOS·Android 명세, 두 플랫폼 구현, 검증 도구를 담는다.
+
+기준일 2026-10-08, 개정 2026-10-09 (v1.0.1). 확정값: **기능 ON / 목표 밝기 15% / iPhone 후보 유효시간 45초 / Instagram 이탈 시 복구**.
+
+## 출시 순서
+
+2026-10-12 결정: **1차 MVP는 릴스 알림 뒤 Instagram 진입 시 밝기 감소 → 이탈 시 복귀**다. 보낸 사람 지정은 제외한다. 1차의 필수 동작·안전성 확인 후 App Store와 Google Play 심사를 제출하고, 심사 대기 중 **2차 MVP인 사람 지정**을 개발한다. 2026-10-12 마지막 확인에서 iOS 빌드 2는 심사 대기, Android 빌드 2는 비공개 Alpha 검토 중이었다. 승인·공개 출시는 확인되지 않았다. 후속 항목은 [`RELEASE_PLAN.md`](RELEASE_PLAN.md)에 정리했다.
+
+## iPhone 설치
+
+앱의 **설정 이어하기** 또는 **밝기·연결 설정 → 단축어 연결 확인**에서 완성된 복구 → 진입 → 알림 단축어를 가져온다. 동작 블록을 직접 만들지 않는다. iOS의 추가 승인, 각 자동화 ON, 최초 권한 동의는 필요하다. 마지막 단계에서 **밝기 미리 보기 → 어둡게 해보기**로 한 번 확인하고, **새 릴스 알림을 이용한 감광·복구**를 확인한다. 미리 보기는 약 3초간 낮췄다가 되돌리며, 일반 앱 실행 시 자동으로 시작하지 않는다. 자세한 절차는 [`shortcuts/README.md`](shortcuts/README.md).
+
+**iOS 제한:** 알림을 숨기거나 지워도 45초 안에 앱을 직접 열면 낮아질 수 있다. 실제 알림 탭만 구분하는 방식이 아니다. 이미 Instagram 안에서 받은 알림으로는 새로 낮추지 않는다.
+
+## 구성
+
+| 경로 | 내용 |
+|---|---|
+| `01_functional_spec.md` | 기능명세. 18개 요구사항, 상태 모델, 플랫폼별 명세, 변경 내역(§12) |
+| `02_state_machine_test_spec.md` | 98개 테스트의 사전조건·입력·기대값과 각 케이스의 실행 상태 |
+| `03_default_config.json` | 확정값과 설계값. 실제 휴대전화 설정을 바꾸는 파일이 아님 |
+| `04_test_case_catalog.json` | 98개 케이스의 기계 판독용 카탈로그와 실행 증거 |
+| `05_structure_validation.json` | 문서·JSON 구조 검사 결과. 기능 결과가 아님 |
+| `contracts/` | 두 구현이 따르는 도메인 계약, 공유 시나리오 122개와 형식 |
+| `fixtures/` | 분류기 입력과 합성 문구 템플릿(모두 `verified=false`) |
+| `ios/ReelDimCore/` | Swift 패키지: 리듀서·분류기, SQLite 엔진, 시뮬레이터·퍼저, `reeldim-replay` |
+| `ios/App/` | SwiftUI 앱과 App Intents (`xcodegen generate`로 프로젝트 생성). UI는 한국어·영어(String Catalog) |
+| `android/` | Kotlin 코어(JVM)와 Compose 앱, 알림 리스너·전경 감시·밝기 어댑터. UI는 한국어·영어(문자열 리소스) |
+| `shortcuts/README.md` | 완성 자동화 A/B/C 설치·서명 생성·실기기 확인 범위 |
+| `reports/qa-live-2026-10-11/README.md` | 실제 릴스/일반 DM·알림 삭제 시험과 설치기 회귀 검사 |
+| `reports/ux-2026-10-12/README.md` | 밝기 반복 변경 조사, 사전 확인·화면 개선과 실제 밝기를 쓰지 않는 후속 검사 |
+| `tools/` | 명세 검사·검증 보고서 생성, Swift·Kotlin 재생 비교 |
+| `reports/verification_report.md` | 마지막 실행의 검증 보고서 |
+| `reports/implementation_review_2026-10-11.md` | 결함 재현·수정 내역, 빌드 결과, 남은 출시 차단 항목 |
+
+## 중요한 구현 계약
+
+알림이 도착하기만 해서는 밝기/자동 밝기 모드를 바꾸지 않는다. 45초는 iPhone 진입 판정 기간이며 밝기 유지·복구 타이머가 아니다. 현재 밝기가 이미 15% 이하이면 올리지 않는다. 원래 밝기는 실제 쓰기 직전에 한 번만 저장하고, 저장이 커밋된 뒤에만 쓴다. 결과는 쓴 뒤 다시 읽은 값으로만 판정한다. 사용자의 관측된 외부 변경은 존중하며 복구 원장을 먼저 삭제하지 않는다.
+
+Android는 식별된 알림이 REASON_CLICK으로 제거되는 경우와 Instagram 전경을 연결한다. iOS는 최근 후보와 앱 열림을 연결하는 추정형으로, 앱 아이콘/다른 DM 진입과 실제 릴스 알림 탭을 직접 구별하지 않는다.
+
+## 검증 상태
+
+`python3 tools/spec_check.py --run`이 Swift·Kotlin 코어/엔진과 검증 도구 시험을 실행하고 카탈로그를 갱신한다(Android 빌드에는 JDK 17 이상이 필요하다). 기기 계측 시험은 별도 명령이며 보고서는 기존 결과 파일의 출처를 표시한다. 최신 자동 검증: **2026-10-11**. 실패한 실행기·건너뛴 테스트·이전 Kotlin 결과·빈 재생 출력은 PASS 증거로 인정하지 않는다.
+
+| 범위 | 결과 |
+|---|---|
+| 문서·카탈로그 구조 | 통과 |
+| UNIT 57개 | 57개 PASS. Swift와 Kotlin 각각 공유 시나리오 122개 통과 |
+| 교차 플랫폼 재생 | 시나리오 122개와 시드 이력 10,000개(리듀서 506,574단계)의 정규 트레이스가 두 구현에서 일치. 불변식 INV-01~12 위반 0 |
+| SQLite 엔진(Swift) | 단축어 토큰 흐름, 프로세스 재시작, 쓰기 후 미확인 종료, 재부팅, 다른 설치 원장, 미지 스키마 차단, 토큰 1회 사용, 되읽기 불변 시 결과 불명 처리에 더해 동시 토큰 검증, 비정상 밝기 입력, 앱 화면 경로의 지연 반영, SQLite 읽기 오류, 수동 테스트 복구 원장 보호·부팅 구간·구버전 마이그레이션·재진입 — 26개 테스트 함수 통과(2026-10-12: 이미 복구된 밝기의 중복 쓰기 방지 추가) |
+| Android 에뮬레이터(Android 16) | 실제 `Settings.System`으로 감광·복구, 자동 밝기 동의 유무, 사용자 변경 유지, 권한 회수 후 복구 필요, 재시작 후 복구에 더해 스냅샷 저장 실패·진단 저장 실패·수동 테스트 원장 보호 — 13개 통과(2026-10-11 재실행). Instagram 이벤트는 주입 |
+| 검증 도구(Python) | 28개 통과: 기존 검증 도구 21개 + 네이티브 변수 연결 등 단축어 생성기 7개 |
+| iPhone 12 Pro 반복 시험(iOS 27.0.1) | 2026-10-12 사용자 승인 후 **단일 실행 31/31 통과**, 실패·건너뜀 0(`installer-final-3.xcresult`). 이는 후속 UX 변경 전 결과다. UX 변경 검증은 별도 보고서에 기록하며 이 수치와 합산하지 않는다 |
+| 실제 Instagram/Shortcuts | 새 한국어 릴스 알림 → 1.168초 후 진입 → **15% → 홈 이탈 → 기준 30% 복구**, 양쪽 원장 COMMITTED. 이미 앱 안에서 수신/시험한 일반 DM은 30% 유지. 숨김·삭제 뒤 18초 내 직접 진입은 15% 적용되는 제한 재현 |
+| INTEGRATION 22개 / DEVICE 19개 | **NOT_RUN.** 도메인 재생·에뮬레이터·iPhone 부분 증거가 있어도 전체 절차를 실행하지 않은 항목은 통과로 세지 않는다 |
+
+iPhone에서는 실제 한국어 문구 `릴스를 보냈습니다`, 0–1 밝기 전달, 관찰한 구간의 백그라운드 App Intent 실행을 확인했다. 영어·모든 알림 변형·잠금·실제 재부팅과 Galaxy 실기기는 미검증이다. iPhone의 확인 문구를 Android의 검증된 분류기로 자동 승격하지 않는다. Android는 사용자가 실제 알림으로 문구를 등록해야 한다. 두 OS가 알림 탭을 같은 정확도로 판별한다고 결론 내리지 않는다.
+
+**출시 완료 상태는 아니다.** 최신 빌드의 실제 iPhone 재부팅·잠금·장기 종료·경합 등 전체 안전성 목록과 Android 실제 Instagram 동작은 미검증이다. UX 변경 뒤 전체 기기 검사를 재실행한 것은 아니지만 빌드 2의 기본 실사용 흐름은 위 체크포인트에서 새로 확인했다. 최신 실기기 근거는 [`reports/iphone-use-2026-10-13/README.md`](reports/iphone-use-2026-10-13/README.md), 이전 실제 알림 시험은 `reports/qa-live-2026-10-11/README.md`, 설치기 변경 전 시험은 `reports/iphone12_review_2026-10-11.md`를 따른다. 누락된 설치 자산으로 인한 실패와 그 수정, UI Runner 승인 실패도 원본 결과에 보존했다.
+
+## 실행
+
+```sh
+# 명세 검사만
+python3 tools/spec_check.py
+# Swift 코어·엔진 테스트, 재생 도구
+swift test --package-path ios/ReelDimCore
+swift run --package-path ios/ReelDimCore reeldim-replay scenarios contracts/scenarios
+# Kotlin 코어 테스트, Android 앱
+(cd android && ./gradlew --no-daemon :core:test :app:assembleDebug :app:lintDebug)
+# 연결된 에뮬레이터·기기에서 Android 계측 테스트
+(cd android && ./gradlew --no-daemon :app:connectedDebugAndroidTest)
+# iOS 앱
+(cd ios/App && xcodegen generate && xcodebuild -scheme ReelDim -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build)
+# 검증 도구 자체의 회귀 테스트
+python3 -m unittest -v tools.test_spec_check tools.test_compare_replay tools.test_generate_shortcuts
+```
+
+macOS에서 Homebrew JDK가 설치돼 있어도 기본 Java를 찾지 못하면, 실행 전에 해당 설치 경로를 지정한다. 이 환경의 검증에는 `export JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home`을 사용했다.

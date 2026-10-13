@@ -1,0 +1,2484 @@
+{
+ "scenarios": [
+  {
+   "id": "TC-REC-001@IOS",
+   "cases": [
+    "TC-REC-001"
+   ],
+   "platform": "IOS",
+   "initial": {
+    "device": {
+     "level": 1000
+    }
+   },
+   "steps": [
+    {
+     "at": 0,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 1000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "expect": {
+      "state": "BYPASSED",
+      "baselineLevel": null
+     }
+    },
+    {
+     "at": 9000,
+     "event": "INSTAGRAM_EXIT_OBSERVED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "visited": [
+     "BYPASSED"
+    ],
+    "writes": [],
+    "snapshots": 0,
+    "journal": [],
+    "reads": 1
+   }
+  },
+  {
+   "id": "TC-REC-001@ANDROID",
+   "cases": [
+    "TC-REC-001"
+   ],
+   "platform": "ANDROID",
+   "initial": {
+    "device": {
+     "level": 25
+    }
+   },
+   "steps": [
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "expect": {
+      "state": "BYPASSED"
+     }
+    },
+    {
+     "at": 9000,
+     "event": "OTHER_APP_FOREGROUND_CONFIRMED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "visited": [
+     "BYPASSED"
+    ],
+    "writes": [],
+    "snapshots": 0,
+    "journal": []
+   }
+  },
+  {
+   "id": "TC-REC-001@ANDROID:auto-mode-untouched",
+   "cases": [
+    "TC-REC-001"
+   ],
+   "platform": "ANDROID",
+   "initial": {
+    "device": {
+     "level": 25,
+     "mode": "AUTO"
+    },
+    "settings": {
+     "androidTemporaryManualConsent": true
+    }
+   },
+   "steps": [
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "at": 9000,
+     "event": "OTHER_APP_FOREGROUND_CONFIRMED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [],
+    "device": {
+     "level": 25,
+     "mode": "AUTO"
+    }
+   }
+  },
+  {
+   "id": "TC-REC-002@IOS",
+   "cases": [
+    "TC-REC-002"
+   ],
+   "platform": "IOS",
+   "initial": {
+    "device": {
+     "level": 1500
+    }
+   },
+   "steps": [
+    {
+     "at": 0,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 1000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "expect": {
+      "state": "BYPASSED",
+      "baselineLevel": null
+     }
+    },
+    {
+     "at": 9000,
+     "event": "INSTAGRAM_EXIT_OBSERVED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [],
+    "snapshots": 0,
+    "journal": []
+   }
+  },
+  {
+   "id": "TC-REC-002@ANDROID",
+   "cases": [
+    "TC-REC-002"
+   ],
+   "platform": "ANDROID",
+   "initial": {
+    "device": {
+     "level": 38
+    }
+   },
+   "steps": [
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "expect": {
+      "state": "BYPASSED",
+      "baselineLevel": null
+     }
+    },
+    {
+     "at": 9000,
+     "event": "OTHER_APP_FOREGROUND_CONFIRMED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [],
+    "snapshots": 0,
+    "journal": []
+   }
+  },
+  {
+   "id": "TC-REC-003@IOS",
+   "cases": [
+    "TC-REC-003"
+   ],
+   "platform": "IOS",
+   "initial": {
+    "device": {
+     "level": 8000
+    }
+   },
+   "steps": [
+    {
+     "at": 0,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "device": {
+      "level": 4000
+     }
+    },
+    {
+     "at": 5000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "expect": {
+      "baselineLevel": 4000
+     }
+    },
+    {
+     "at": 9000,
+     "event": "INSTAGRAM_EXIT_OBSERVED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [
+     "BRIGHTNESS 1500",
+     "BRIGHTNESS 4000"
+    ],
+    "device": {
+     "level": 4000
+    }
+   }
+  },
+  {
+   "id": "TC-REC-003@ANDROID",
+   "cases": [
+    "TC-REC-003"
+   ],
+   "platform": "ANDROID",
+   "initial": {
+    "device": {
+     "level": 204
+    }
+   },
+   "steps": [
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "device": {
+      "level": 102
+     }
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "expect": {
+      "baselineLevel": 102
+     }
+    },
+    {
+     "at": 9000,
+     "event": "OTHER_APP_FOREGROUND_CONFIRMED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [
+     "BRIGHTNESS 38",
+     "BRIGHTNESS 102"
+    ],
+    "device": {
+     "level": 102
+    }
+   }
+  },
+  {
+   "id": "TC-REC-004@IOS",
+   "cases": [
+    "TC-REC-004"
+   ],
+   "platform": "IOS",
+   "steps": [
+    {
+     "policy": {
+      "readFails": true
+     }
+    },
+    {
+     "at": 0,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 1000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "readiness": "DEGRADED",
+    "writes": [],
+    "snapshots": 0,
+    "diagnostics": [
+     "BRIGHTNESS_READ_FAILED"
+    ]
+   }
+  },
+  {
+   "id": "TC-REC-004@ANDROID",
+   "cases": [
+    "TC-REC-004"
+   ],
+   "platform": "ANDROID",
+   "steps": [
+    {
+     "policy": {
+      "readFails": true
+     }
+    },
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "readiness": "DEGRADED",
+    "writes": [],
+    "snapshots": 0,
+    "diagnostics": [
+     "BRIGHTNESS_READ_FAILED"
+    ]
+   }
+  },
+  {
+   "id": "TC-REC-004@ANDROID:out-of-range",
+   "cases": [
+    "TC-REC-004"
+   ],
+   "platform": "ANDROID",
+   "initial": {
+    "device": {
+     "level": 300
+    }
+   },
+   "steps": [
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "readiness": "DEGRADED",
+    "writes": [],
+    "snapshots": 0
+   }
+  },
+  {
+   "id": "TC-REC-005@IOS",
+   "cases": [
+    "TC-REC-005"
+   ],
+   "platform": "IOS",
+   "steps": [
+    {
+     "policy": {
+      "snapshotPersistFails": true
+     }
+    },
+    {
+     "at": 0,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 1000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "readiness": "DEGRADED",
+    "writes": [],
+    "journal": [
+     "DIM:CANCELLED"
+    ],
+    "diagnostics": [
+     "SNAPSHOT_PERSIST_FAILED"
+    ]
+   }
+  },
+  {
+   "id": "TC-REC-005@ANDROID",
+   "cases": [
+    "TC-REC-005"
+   ],
+   "platform": "ANDROID",
+   "steps": [
+    {
+     "policy": {
+      "snapshotPersistFails": true
+     }
+    },
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "readiness": "DEGRADED",
+    "writes": [],
+    "journal": [
+     "DIM:CANCELLED"
+    ]
+   }
+  },
+  {
+   "id": "TC-REC-006@IOS",
+   "cases": [
+    "TC-REC-006"
+   ],
+   "platform": "IOS",
+   "steps": [
+    {
+     "policy": {
+      "dimWrite": "noEffect"
+     }
+    },
+    {
+     "at": 0,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 1000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "at": 9000,
+     "event": "INSTAGRAM_EXIT_OBSERVED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [],
+    "device": {
+     "level": 6000
+    },
+    "reads": 1,
+    "journal": [
+     "DIM:FAILED_NO_EFFECT"
+    ],
+    "diagnostics": [
+     "DIM_FAILED_NO_EFFECT"
+    ]
+   }
+  },
+  {
+   "id": "TC-REC-006@ANDROID",
+   "cases": [
+    "TC-REC-006"
+   ],
+   "platform": "ANDROID",
+   "steps": [
+    {
+     "policy": {
+      "dimWrite": "silentNoEffect"
+     }
+    },
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "at": 9000,
+     "event": "OTHER_APP_FOREGROUND_CONFIRMED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [],
+    "reads": 1,
+    "journal": [
+     "DIM:FAILED_NO_EFFECT"
+    ],
+    "diagnostics": [
+     "DIM_NO_EFFECT_OBSERVED"
+    ]
+   }
+  },
+  {
+   "id": "DOMAIN:TC-REC-007",
+   "cases": [
+    "TC-REC-007"
+   ],
+   "domainOnly": true,
+   "platform": "IOS",
+   "steps": [
+    {
+     "policy": {
+      "dimWrite": "lost"
+     }
+    },
+    {
+     "at": 0,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 1000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "expect": {
+      "state": "PREPARING",
+      "device": {
+       "level": 1500
+      }
+     }
+    },
+    {
+     "at": 3000,
+     "event": "PROCESS_RESTARTED",
+     "instagramForeground": null
+    },
+    {
+     "expect": {
+      "state": "RECOVERY_REQUIRED",
+      "baselineLevel": 6000,
+      "journal": [
+       "DIM:INDETERMINATE"
+      ]
+     }
+    },
+    {
+     "policy": {
+      "dimWrite": "normal"
+     }
+    },
+    {
+     "at": 4000,
+     "event": "INSTAGRAM_EXIT_OBSERVED"
+    },
+    {
+     "at": 5000,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 6000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    }
+   ],
+   "expect": {
+    "state": "RECOVERY_REQUIRED",
+    "baselineLevel": 6000,
+    "writes": [
+     "BRIGHTNESS 1500"
+    ],
+    "snapshots": 1,
+    "commands": [
+     "SHOW_RECOVERY_STATUS reason=PROCESS_RESTART_DURING_OPERATION"
+    ]
+   }
+  },
+  {
+   "id": "TC-REC-008@IOS",
+   "cases": [
+    "TC-REC-008"
+   ],
+   "platform": "IOS",
+   "steps": [
+    {
+     "policy": {
+      "dimWrite": "holdBeforeIssue"
+     }
+    },
+    {
+     "at": 0,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 1000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "expect": {
+      "state": "PREPARING"
+     }
+    },
+    {
+     "at": 1500,
+     "event": "INSTAGRAM_EXIT_OBSERVED"
+    },
+    {
+     "expect": {
+      "state": "IDLE"
+     }
+    },
+    {
+     "release": "normal"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [],
+    "journal": [
+     "DIM:CANCELLED"
+    ],
+    "diagnostics": [
+     "EXIT_BEFORE_DIM",
+     "OPERATION_VALIDATION_REJECTED"
+    ]
+   }
+  },
+  {
+   "id": "TC-REC-008@ANDROID",
+   "cases": [
+    "TC-REC-008"
+   ],
+   "platform": "ANDROID",
+   "steps": [
+    {
+     "policy": {
+      "dimWrite": "holdBeforeIssue"
+     }
+    },
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "at": 1500,
+     "event": "OTHER_APP_FOREGROUND_CONFIRMED"
+    },
+    {
+     "release": "normal"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [],
+    "journal": [
+     "DIM:CANCELLED"
+    ],
+    "diagnostics": [
+     "OPERATION_VALIDATION_REJECTED"
+    ]
+   }
+  },
+  {
+   "id": "DOMAIN:TC-REC-009:late-success-restored",
+   "cases": [
+    "TC-REC-009"
+   ],
+   "domainOnly": true,
+   "platform": "IOS",
+   "steps": [
+    {
+     "policy": {
+      "dimWrite": "hold"
+     }
+    },
+    {
+     "at": 0,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 1000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "at": 1500,
+     "event": "INSTAGRAM_EXIT_OBSERVED"
+    },
+    {
+     "expect": {
+      "state": "PREPARING",
+      "writes": []
+     }
+    },
+    {
+     "release": "normal"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [
+     "BRIGHTNESS 1500",
+     "BRIGHTNESS 6000"
+    ],
+    "device": {
+     "level": 6000
+    },
+    "journal": [
+     "DIM:COMMITTED",
+     "RESTORE:COMMITTED"
+    ],
+    "diagnostics": [
+     "DIM_APPLIED_AFTER_CLEANUP_REQUEST"
+    ]
+   }
+  },
+  {
+   "id": "DOMAIN:TC-REC-009:late-unknown",
+   "cases": [
+    "TC-REC-009"
+   ],
+   "domainOnly": true,
+   "platform": "ANDROID",
+   "steps": [
+    {
+     "policy": {
+      "dimWrite": "hold"
+     }
+    },
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "at": 1500,
+     "event": "OTHER_APP_FOREGROUND_CONFIRMED"
+    },
+    {
+     "release": "indeterminate"
+    },
+    {
+     "expect": {
+      "state": "RECOVERY_REQUIRED",
+      "baselineLevel": 153
+     }
+    },
+    {
+     "at": 2000,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K2"
+    },
+    {
+     "at": 2500,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K2",
+     "reason": "CLICK"
+    }
+   ],
+   "expect": {
+    "state": "RECOVERY_REQUIRED",
+    "baselineLevel": 153,
+    "snapshots": 1,
+    "journal": [
+     "DIM:INDETERMINATE"
+    ]
+   }
+  },
+  {
+   "id": "TC-REC-010@IOS",
+   "cases": [
+    "TC-REC-010"
+   ],
+   "platform": "IOS",
+   "steps": [
+    {
+     "policy": {
+      "dimWrite": "hold"
+     }
+    },
+    {
+     "at": 0,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 1000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "at": 1001,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 1002,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "expect": {
+      "state": "PREPARING",
+      "snapshots": 1,
+      "reads": 1
+     }
+    },
+    {
+     "release": "normal"
+    }
+   ],
+   "expect": {
+    "state": "DIMMED",
+    "visited": [
+     "PREPARING",
+     "DIMMED"
+    ],
+    "snapshots": 1,
+    "baselineLevel": 6000,
+    "writes": [
+     "BRIGHTNESS 1500"
+    ],
+    "journal": [
+     "DIM:COMMITTED"
+    ]
+   }
+  },
+  {
+   "id": "TC-REC-010@ANDROID",
+   "cases": [
+    "TC-REC-010"
+   ],
+   "platform": "ANDROID",
+   "steps": [
+    {
+     "policy": {
+      "dimWrite": "hold"
+     }
+    },
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K1"
+    },
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K2"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K1",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1100,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "at": 1101,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K2",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1102,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "expect": {
+      "state": "PREPARING",
+      "snapshots": 1
+     }
+    },
+    {
+     "release": "normal"
+    }
+   ],
+   "expect": {
+    "state": "DIMMED",
+    "snapshots": 1,
+    "baselineLevel": 153,
+    "writes": [
+     "BRIGHTNESS 38"
+    ],
+    "diagnostics": [
+     "CLICK_DURING_SESSION"
+    ]
+   }
+  },
+  {
+   "id": "TC-REC-011@IOS",
+   "cases": [
+    "TC-REC-011"
+   ],
+   "platform": "IOS",
+   "steps": [
+    {
+     "at": 0,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 1000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "device": {
+      "level": 4000
+     }
+    },
+    {
+     "at": 9000,
+     "event": "INSTAGRAM_EXIT_OBSERVED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [
+     "BRIGHTNESS 1500"
+    ],
+    "device": {
+     "level": 4000
+    },
+    "diagnostics": [
+     "OWNERSHIP_RELEASED_LEVEL",
+     "RESTORE_SKIPPED_EXTERNAL_CHANGE"
+    ]
+   }
+  },
+  {
+   "id": "TC-REC-011@ANDROID",
+   "cases": [
+    "TC-REC-011"
+   ],
+   "platform": "ANDROID",
+   "steps": [
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "device": {
+      "level": 102
+     }
+    },
+    {
+     "at": 4000,
+     "event": "EXTERNAL_SETTING_CHANGE_OBSERVED"
+    },
+    {
+     "expect": {
+      "state": "USER_CONTROLLED"
+     }
+    },
+    {
+     "at": 9000,
+     "event": "OTHER_APP_FOREGROUND_CONFIRMED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [
+     "BRIGHTNESS 38"
+    ],
+    "device": {
+     "level": 102
+    },
+    "reads": 1
+   }
+  },
+  {
+   "id": "TC-REC-011@ANDROID:own-write-echo-is-not-external",
+   "cases": [
+    "TC-REC-011"
+   ],
+   "platform": "ANDROID",
+   "steps": [
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "at": 1300,
+     "event": "EXTERNAL_SETTING_CHANGE_OBSERVED",
+     "level": 39,
+     "mode": "MANUAL"
+    }
+   ],
+   "expect": {
+    "state": "DIMMED",
+    "noDiagnostics": [
+     "OWNERSHIP_RELEASED_LEVEL"
+    ]
+   }
+  },
+  {
+   "id": "DOMAIN:TC-REC-012",
+   "cases": [
+    "TC-REC-012"
+   ],
+   "domainOnly": true,
+   "platform": "IOS",
+   "steps": [
+    {
+     "at": 0,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 1000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "device": {
+      "level": 4000
+     }
+    },
+    {
+     "device": {
+      "level": 1500
+     }
+    },
+    {
+     "at": 9000,
+     "event": "INSTAGRAM_EXIT_OBSERVED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [
+     "BRIGHTNESS 1500",
+     "BRIGHTNESS 6000"
+    ]
+   }
+  },
+  {
+   "id": "DOMAIN:TC-REC-013",
+   "cases": [
+    "TC-REC-013"
+   ],
+   "domainOnly": true,
+   "platform": "ANDROID",
+   "initial": {
+    "device": {
+     "level": 153,
+     "mode": "AUTO"
+    },
+    "settings": {
+     "androidTemporaryManualConsent": true
+    }
+   },
+   "steps": [
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "expect": {
+      "state": "DIMMED",
+      "writes": [
+       "MODE MANUAL",
+       "BRIGHTNESS 38"
+      ]
+     }
+    },
+    {
+     "at": 9000,
+     "event": "OTHER_APP_FOREGROUND_CONFIRMED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [
+     "MODE MANUAL",
+     "BRIGHTNESS 38",
+     "BRIGHTNESS 153",
+     "MODE AUTO"
+    ],
+    "device": {
+     "level": 153,
+     "mode": "AUTO"
+    }
+   }
+  },
+  {
+   "id": "DOMAIN:TC-REC-014",
+   "cases": [
+    "TC-REC-014"
+   ],
+   "domainOnly": true,
+   "platform": "ANDROID",
+   "initial": {
+    "device": {
+     "level": 153,
+     "mode": "AUTO"
+    }
+   },
+   "steps": [
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [],
+    "snapshots": 0,
+    "device": {
+     "level": 153,
+     "mode": "AUTO"
+    },
+    "diagnostics": [
+     "AUTO_MODE_CONSENT_REQUIRED"
+    ]
+   }
+  },
+  {
+   "id": "DOMAIN:TC-REC-015:compensated",
+   "cases": [
+    "TC-REC-015"
+   ],
+   "domainOnly": true,
+   "platform": "ANDROID",
+   "initial": {
+    "device": {
+     "level": 153,
+     "mode": "AUTO"
+    },
+    "settings": {
+     "androidTemporaryManualConsent": true
+    }
+   },
+   "steps": [
+    {
+     "policy": {
+      "dimWrite": "modeOnly"
+     }
+    },
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [
+     "MODE MANUAL",
+     "MODE AUTO"
+    ],
+    "device": {
+     "level": 153,
+     "mode": "AUTO"
+    },
+    "journal": [
+     "DIM:COMMITTED",
+     "RESTORE:COMMITTED"
+    ],
+    "diagnostics": [
+     "DIM_PARTIAL",
+     "RESTORED"
+    ]
+   }
+  },
+  {
+   "id": "DOMAIN:TC-REC-015:compensation-fails",
+   "cases": [
+    "TC-REC-015"
+   ],
+   "domainOnly": true,
+   "platform": "ANDROID",
+   "initial": {
+    "device": {
+     "level": 153,
+     "mode": "AUTO"
+    },
+    "settings": {
+     "androidTemporaryManualConsent": true
+    }
+   },
+   "steps": [
+    {
+     "policy": {
+      "dimWrite": "modeOnly",
+      "restoreWrite": "noEffect"
+     }
+    },
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    }
+   ],
+   "expect": {
+    "state": "RECOVERY_REQUIRED",
+    "writes": [
+     "MODE MANUAL"
+    ],
+    "baselineLevel": 153,
+    "journal": [
+     "DIM:COMMITTED",
+     "RESTORE:FAILED_NO_EFFECT"
+    ]
+   }
+  },
+  {
+   "id": "DOMAIN:TC-REC-016",
+   "cases": [
+    "TC-REC-016"
+   ],
+   "domainOnly": true,
+   "platform": "ANDROID",
+   "initial": {
+    "device": {
+     "level": 153,
+     "mode": "AUTO"
+    },
+    "settings": {
+     "androidTemporaryManualConsent": true
+    }
+   },
+   "steps": [
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "device": {
+      "level": 102,
+      "mode": "AUTO"
+     }
+    },
+    {
+     "at": 4000,
+     "event": "EXTERNAL_SETTING_CHANGE_OBSERVED"
+    },
+    {
+     "expect": {
+      "state": "USER_CONTROLLED"
+     }
+    },
+    {
+     "at": 9000,
+     "event": "OTHER_APP_FOREGROUND_CONFIRMED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [
+     "MODE MANUAL",
+     "BRIGHTNESS 38"
+    ],
+    "device": {
+     "level": 102,
+     "mode": "AUTO"
+    },
+    "diagnostics": [
+     "OWNERSHIP_RELEASED_LEVEL",
+     "OWNERSHIP_RELEASED_MODE"
+    ]
+   }
+  },
+  {
+   "id": "DOMAIN:TC-REC-017",
+   "cases": [
+    "TC-REC-017"
+   ],
+   "domainOnly": true,
+   "platform": "ANDROID",
+   "initial": {
+    "device": {
+     "level": 153,
+     "mode": "AUTO"
+    },
+    "settings": {
+     "androidTemporaryManualConsent": true
+    }
+   },
+   "steps": [
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "device": {
+      "level": 102
+     }
+    },
+    {
+     "at": 4000,
+     "event": "EXTERNAL_SETTING_CHANGE_OBSERVED"
+    },
+    {
+     "expect": {
+      "state": "USER_CONTROLLED"
+     }
+    },
+    {
+     "at": 9000,
+     "event": "OTHER_APP_FOREGROUND_CONFIRMED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [
+     "MODE MANUAL",
+     "BRIGHTNESS 38",
+     "MODE AUTO"
+    ],
+    "device": {
+     "level": 102,
+     "mode": "AUTO"
+    },
+    "noDiagnostics": [
+     "OWNERSHIP_RELEASED_MODE"
+    ]
+   }
+  },
+  {
+   "id": "DOMAIN:TC-REC-018",
+   "cases": [
+    "TC-REC-018"
+   ],
+   "domainOnly": true,
+   "platform": "ANDROID",
+   "steps": [
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "policy": {
+      "restoreWrite": "noEffect"
+     }
+    },
+    {
+     "at": 9000,
+     "event": "OTHER_APP_FOREGROUND_CONFIRMED"
+    },
+    {
+     "at": 9500,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K2"
+    },
+    {
+     "at": 9600,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K2",
+     "reason": "CLICK"
+    }
+   ],
+   "expect": {
+    "state": "RECOVERY_REQUIRED",
+    "baselineLevel": 153,
+    "writes": [
+     "BRIGHTNESS 38"
+    ],
+    "snapshots": 1,
+    "journal": [
+     "DIM:COMMITTED",
+     "RESTORE:FAILED_NO_EFFECT"
+    ],
+    "commands": [
+     "SHOW_RECOVERY_STATUS reason=RESTORE_FAILED"
+    ],
+    "noDiagnostics": [
+     "RESTORED"
+    ]
+   }
+  },
+  {
+   "id": "DOMAIN:TC-REC-019:external",
+   "cases": [
+    "TC-REC-019"
+   ],
+   "domainOnly": true,
+   "platform": "IOS",
+   "steps": [
+    {
+     "at": 0,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 1000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "policy": {
+      "restoreWrite": "externalOverride",
+      "overrideLevel": 4000
+     }
+    },
+    {
+     "at": 9000,
+     "event": "INSTAGRAM_EXIT_OBSERVED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "device": {
+     "level": 4000
+    },
+    "diagnostics": [
+     "RESTORE_SUPERSEDED_BY_EXTERNAL_CHANGE"
+    ],
+    "noDiagnostics": [
+     "RESTORED"
+    ]
+   }
+  },
+  {
+   "id": "DOMAIN:TC-REC-019:unconfirmed",
+   "cases": [
+    "TC-REC-019"
+   ],
+   "domainOnly": true,
+   "platform": "ANDROID",
+   "steps": [
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "policy": {
+      "restoreWrite": "silentNoEffect"
+     }
+    },
+    {
+     "at": 9000,
+     "event": "OTHER_APP_FOREGROUND_CONFIRMED"
+    }
+   ],
+   "expect": {
+    "state": "RECOVERY_REQUIRED",
+    "baselineLevel": 153,
+    "journal": [
+     "DIM:COMMITTED",
+     "RESTORE:FAILED_NO_EFFECT"
+    ],
+    "diagnostics": [
+     "RESTORE_NOT_EFFECTIVE"
+    ]
+   }
+  },
+  {
+   "id": "DOMAIN:TC-REC-020",
+   "cases": [
+    "TC-REC-020"
+   ],
+   "domainOnly": true,
+   "platform": "ANDROID",
+   "steps": [
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "at": 5000,
+     "event": "PROCESS_RESTARTED",
+     "instagramForeground": false
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [
+     "BRIGHTNESS 38",
+     "BRIGHTNESS 153"
+    ],
+    "snapshots": 1
+   }
+  },
+  {
+   "id": "DOMAIN:TC-REC-020:foreground-unknown-waits",
+   "cases": [
+    "TC-REC-020"
+   ],
+   "domainOnly": true,
+   "platform": "IOS",
+   "steps": [
+    {
+     "at": 0,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 1000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "at": 5000,
+     "event": "PROCESS_RESTARTED",
+     "instagramForeground": null
+    }
+   ],
+   "expect": {
+    "state": "DIMMED",
+    "writes": [
+     "BRIGHTNESS 1500"
+    ],
+    "diagnostics": [
+     "RESTART_FOREGROUND_UNKNOWN"
+    ]
+   }
+  },
+  {
+   "id": "DOMAIN:TC-REC-021",
+   "cases": [
+    "TC-REC-021"
+   ],
+   "domainOnly": true,
+   "platform": "IOS",
+   "steps": [
+    {
+     "at": 0,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 1000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "at": 100,
+     "event": "PROCESS_RESTARTED",
+     "epoch": "boot-2",
+     "instagramForeground": null
+    },
+    {
+     "expect": {
+      "state": "RECOVERY_REQUIRED",
+      "writes": [
+       "BRIGHTNESS 1500"
+      ]
+     }
+    },
+    {
+     "at": 200,
+     "event": "INSTAGRAM_EXIT_OBSERVED"
+    },
+    {
+     "expect": {
+      "state": "RECOVERY_REQUIRED",
+      "writes": [
+       "BRIGHTNESS 1500"
+      ]
+     }
+    },
+    {
+     "at": 300,
+     "event": "MANUAL_RESTORE_REQUESTED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [
+     "BRIGHTNESS 1500",
+     "BRIGHTNESS 6000"
+    ],
+    "commands": [
+     "SHOW_RECOVERY_STATUS reason=REBOOT_WITH_OPEN_SESSION"
+    ],
+    "diagnostics": [
+     "MANUAL_RESTORE_DONE"
+    ]
+   }
+  },
+  {
+   "id": "DOMAIN:TC-REC-021:candidate-void",
+   "cases": [
+    "TC-REC-021"
+   ],
+   "domainOnly": true,
+   "platform": "IOS",
+   "steps": [
+    {
+     "at": 40000,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 10,
+     "event": "PROCESS_RESTARTED",
+     "epoch": "boot-2",
+     "instagramForeground": null
+    },
+    {
+     "at": 20,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [],
+    "reads": 0
+   }
+  },
+  {
+   "id": "TC-REC-022@IOS",
+   "cases": [
+    "TC-REC-022"
+   ],
+   "platform": "IOS",
+   "steps": [
+    {
+     "at": 0,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 1000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "at": 46000,
+     "event": "TIME_ADVANCED"
+    },
+    {
+     "at": 61000,
+     "event": "TIME_ADVANCED"
+    },
+    {
+     "at": 91000,
+     "event": "TIME_ADVANCED"
+    },
+    {
+     "at": 601000,
+     "event": "TIME_ADVANCED"
+    }
+   ],
+   "expect": {
+    "state": "DIMMED",
+    "writes": [
+     "BRIGHTNESS 1500"
+    ],
+    "reads": 1
+   }
+  },
+  {
+   "id": "TC-REC-022@ANDROID",
+   "cases": [
+    "TC-REC-022"
+   ],
+   "platform": "ANDROID",
+   "steps": [
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "at": 46000,
+     "event": "TIME_ADVANCED"
+    },
+    {
+     "at": 61000,
+     "event": "TIME_ADVANCED"
+    },
+    {
+     "at": 91000,
+     "event": "TIME_ADVANCED"
+    },
+    {
+     "at": 601000,
+     "event": "TIME_ADVANCED"
+    }
+   ],
+   "expect": {
+    "state": "DIMMED",
+    "writes": [
+     "BRIGHTNESS 38"
+    ],
+    "reads": 1
+   }
+  },
+  {
+   "id": "TC-REC-023@IOS",
+   "cases": [
+    "TC-REC-023"
+   ],
+   "platform": "IOS",
+   "steps": [
+    {
+     "at": 0,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 1000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "policy": {
+      "restoreWrite": "hold"
+     }
+    },
+    {
+     "at": 9000,
+     "event": "INSTAGRAM_EXIT_OBSERVED"
+    },
+    {
+     "at": 9001,
+     "event": "INSTAGRAM_EXIT_OBSERVED"
+    },
+    {
+     "expect": {
+      "state": "RESTORING",
+      "reads": 2
+     }
+    },
+    {
+     "release": "normal"
+    },
+    {
+     "at": 9100,
+     "event": "OPERATION_VERIFIED",
+     "op": "o4",
+     "level": 6000
+    },
+    {
+     "at": 9101,
+     "event": "INSTAGRAM_EXIT_OBSERVED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [
+     "BRIGHTNESS 1500",
+     "BRIGHTNESS 6000"
+    ],
+    "reads": 2,
+    "journal": [
+     "DIM:COMMITTED",
+     "RESTORE:COMMITTED"
+    ],
+    "diagnostics": [
+     "DUPLICATE_EXIT",
+     "LATE_OR_DUPLICATE_RESULT"
+    ]
+   }
+  },
+  {
+   "id": "TC-REC-023@ANDROID",
+   "cases": [
+    "TC-REC-023"
+   ],
+   "platform": "ANDROID",
+   "steps": [
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "policy": {
+      "restoreWrite": "hold"
+     }
+    },
+    {
+     "at": 9000,
+     "event": "OTHER_APP_FOREGROUND_CONFIRMED"
+    },
+    {
+     "at": 9001,
+     "event": "OTHER_APP_FOREGROUND_CONFIRMED"
+    },
+    {
+     "release": "normal"
+    },
+    {
+     "at": 9100,
+     "event": "OPERATION_VERIFIED",
+     "op": "o3",
+     "level": 153
+    },
+    {
+     "at": 9101,
+     "event": "OPERATION_VERIFIED",
+     "op": "o3",
+     "level": 153
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [
+     "BRIGHTNESS 38",
+     "BRIGHTNESS 153"
+    ],
+    "journal": [
+     "DIM:COMMITTED",
+     "RESTORE:COMMITTED"
+    ],
+    "diagnostics": [
+     "LATE_OR_DUPLICATE_RESULT"
+    ]
+   }
+  },
+  {
+   "id": "TC-REC-024@IOS",
+   "cases": [
+    "TC-REC-024"
+   ],
+   "platform": "IOS",
+   "steps": [
+    {
+     "at": 0,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 1000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "at": 9000,
+     "event": "INSTAGRAM_EXIT_OBSERVED"
+    },
+    {
+     "device": {
+      "level": 7000
+     }
+    },
+    {
+     "at": 10000,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 11000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "expect": {
+      "state": "DIMMED",
+      "baselineLevel": 7000
+     }
+    },
+    {
+     "at": 12000,
+     "event": "OPERATION_VERIFIED",
+     "op": "o3",
+     "level": 1500
+    },
+    {
+     "at": 12001,
+     "event": "OPERATION_VERIFIED",
+     "op": "o4",
+     "level": 6000
+    },
+    {
+     "at": 12002,
+     "event": "OPERATION_INDETERMINATE",
+     "op": "o3"
+    }
+   ],
+   "expect": {
+    "state": "DIMMED",
+    "baselineLevel": 7000,
+    "writes": [
+     "BRIGHTNESS 1500",
+     "BRIGHTNESS 6000",
+     "BRIGHTNESS 1500"
+    ],
+    "journal": [
+     "DIM:COMMITTED",
+     "RESTORE:COMMITTED",
+     "DIM:COMMITTED"
+    ]
+   }
+  },
+  {
+   "id": "TC-REC-024@ANDROID",
+   "cases": [
+    "TC-REC-024"
+   ],
+   "platform": "ANDROID",
+   "steps": [
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "at": 9000,
+     "event": "OTHER_APP_FOREGROUND_CONFIRMED"
+    },
+    {
+     "device": {
+      "level": 204
+     }
+    },
+    {
+     "at": 10000,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K2"
+    },
+    {
+     "at": 11000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K2",
+     "reason": "CLICK"
+    },
+    {
+     "at": 11200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "at": 12000,
+     "event": "OPERATION_VERIFIED",
+     "op": "o2",
+     "level": 38
+    },
+    {
+     "at": 12001,
+     "event": "OPERATION_FAILED_NO_EFFECT",
+     "op": "o3",
+     "level": 38
+    }
+   ],
+   "expect": {
+    "state": "DIMMED",
+    "baselineLevel": 204,
+    "writes": [
+     "BRIGHTNESS 38",
+     "BRIGHTNESS 153",
+     "BRIGHTNESS 38"
+    ],
+    "journal": [
+     "DIM:COMMITTED",
+     "RESTORE:COMMITTED",
+     "DIM:COMMITTED"
+    ]
+   }
+  },
+  {
+   "id": "TC-REC-025@IOS",
+   "cases": [
+    "TC-REC-025"
+   ],
+   "platform": "IOS",
+   "steps": [
+    {
+     "at": 0,
+     "event": "MANUAL_RESTORE_REQUESTED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [],
+    "commands": [
+     "SHOW_RECOVERY_STATUS reason=NO_SNAPSHOT"
+    ]
+   }
+  },
+  {
+   "id": "TC-REC-025@ANDROID",
+   "cases": [
+    "TC-REC-025"
+   ],
+   "platform": "ANDROID",
+   "initial": {
+    "device": {
+     "level": 10
+    }
+   },
+   "steps": [
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "expect": {
+      "state": "BYPASSED"
+     }
+    },
+    {
+     "at": 2000,
+     "event": "MANUAL_RESTORE_REQUESTED"
+    }
+   ],
+   "expect": {
+    "state": "BYPASSED",
+    "writes": [],
+    "commands": [
+     "SHOW_RECOVERY_STATUS reason=NO_SNAPSHOT"
+    ]
+   }
+  },
+  {
+   "id": "DOMAIN:TC-REC-026",
+   "cases": [
+    "TC-REC-026"
+   ],
+   "domainOnly": true,
+   "platform": "ANDROID",
+   "steps": [
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "device": {
+      "level": 90
+     }
+    },
+    {
+     "at": 1300,
+     "event": "EXTERNAL_SETTING_CHANGE_OBSERVED"
+    },
+    {
+     "at": 100,
+     "event": "PROCESS_RESTARTED",
+     "epoch": "boot-2",
+     "instagramForeground": null
+    },
+    {
+     "expect": {
+      "state": "RECOVERY_REQUIRED"
+     }
+    },
+    {
+     "at": 200,
+     "event": "MANUAL_RESTORE_REQUESTED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [
+     "BRIGHTNESS 38",
+     "BRIGHTNESS 153"
+    ],
+    "device": {
+     "level": 153
+    },
+    "diagnostics": [
+     "MANUAL_RESTORE_DONE"
+    ]
+   }
+  },
+  {
+   "id": "TC-REC-027@IOS",
+   "cases": [
+    "TC-REC-027"
+   ],
+   "platform": "IOS",
+   "steps": [
+    {
+     "at": 0,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 1000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "device": {
+      "level": 500
+     }
+    },
+    {
+     "at": 9000,
+     "event": "INSTAGRAM_EXIT_OBSERVED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [
+     "BRIGHTNESS 1500"
+    ],
+    "device": {
+     "level": 500
+    }
+   }
+  },
+  {
+   "id": "TC-REC-027@ANDROID",
+   "cases": [
+    "TC-REC-027"
+   ],
+   "platform": "ANDROID",
+   "steps": [
+    {
+     "at": 0,
+     "event": "NOTIFICATION_UPDATED",
+     "key": "K"
+    },
+    {
+     "at": 1000,
+     "event": "NOTIFICATION_REMOVED",
+     "key": "K",
+     "reason": "CLICK"
+    },
+    {
+     "at": 1200,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "device": {
+      "level": 12
+     }
+    },
+    {
+     "at": 4000,
+     "event": "EXTERNAL_SETTING_CHANGE_OBSERVED"
+    },
+    {
+     "at": 9000,
+     "event": "OTHER_APP_FOREGROUND_CONFIRMED"
+    }
+   ],
+   "expect": {
+    "state": "IDLE",
+    "writes": [
+     "BRIGHTNESS 38"
+    ],
+    "device": {
+     "level": 12
+    }
+   }
+  },
+  {
+   "id": "DOMAIN:TC-REC-028",
+   "cases": [
+    "TC-REC-028"
+   ],
+   "domainOnly": true,
+   "platform": "IOS",
+   "steps": [
+    {
+     "policy": {
+      "dimWrite": "hold"
+     }
+    },
+    {
+     "at": 0,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 1000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "at": 16000,
+     "event": "TIME_ADVANCED"
+    },
+    {
+     "expect": {
+      "state": "PREPARING"
+     }
+    },
+    {
+     "at": 16001,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "expect": {
+      "state": "RECOVERY_REQUIRED",
+      "journal": [
+       "DIM:INDETERMINATE"
+      ]
+     }
+    },
+    {
+     "at": 16500,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "release": "normal"
+    }
+   ],
+   "expect": {
+    "state": "RECOVERY_REQUIRED",
+    "snapshots": 1,
+    "reads": 1,
+    "journal": [
+     "DIM:INDETERMINATE"
+    ],
+    "diagnostics": [
+     "OPERATION_RESULT_TIMEOUT",
+     "LATE_OR_DUPLICATE_RESULT"
+    ]
+   }
+  },
+  {
+   "id": "X-RECOVERY-DISMISSED",
+   "cases": [],
+   "platform": "IOS",
+   "steps": [
+    {
+     "at": 0,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "at": 1000,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    },
+    {
+     "at": 100,
+     "event": "PROCESS_RESTARTED",
+     "epoch": "boot-2",
+     "instagramForeground": null
+    },
+    {
+     "at": 200,
+     "event": "RECOVERY_DISMISSED"
+    },
+    {
+     "at": 300,
+     "event": "REEL_CANDIDATE_OBSERVED"
+    },
+    {
+     "device": {
+      "level": 6000
+     }
+    },
+    {
+     "at": 400,
+     "event": "INSTAGRAM_ENTRY_OBSERVED"
+    }
+   ],
+   "expect": {
+    "state": "DIMMED",
+    "writes": [
+     "BRIGHTNESS 1500",
+     "BRIGHTNESS 1500"
+    ],
+    "diagnostics": [
+     "RECOVERY_DISMISSED_BY_USER"
+    ]
+   }
+  }
+ ]
+}

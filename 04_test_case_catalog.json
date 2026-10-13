@@ -1,0 +1,4159 @@
+{
+ "schemaVersion": "1.0.0",
+ "documentDate": "2026-10-11",
+ "configurationFile": "03_default_config.json",
+ "functionalSpecification": "01_functional_spec.md",
+ "purpose": "개발용 상태 머신/어댑터/실기기 테스트 설계. 실행 가능한 앱 테스트 코드나 실행 결과가 아님.",
+ "executionStatus": "PARTIAL: UNIT EXECUTED, INTEGRATION/DEVICE NOT_RUN",
+ "states": [
+  "IDLE",
+  "ARMED",
+  "WAITING_ENTRY",
+  "PREPARING",
+  "DIMMED",
+  "BYPASSED",
+  "USER_CONTROLLED",
+  "RESTORING",
+  "RECOVERY_REQUIRED"
+ ],
+ "cases": [
+  {
+   "id": "TC-CFG-001",
+   "title": "확정 기본 설정의 로딩",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-02",
+    "FR-03",
+    "FR-08",
+    "FR-13",
+    "FR-18"
+   ],
+   "given": "신규 설치, 설정 저장소 없음",
+   "when": [
+    "기본 설정을 로드한다"
+   ],
+   "then": [
+    "enabled=true, targetBrightness=0.15, iOS validity=45000ms, restore=ON_INSTAGRAM_EXIT",
+    "scheduledRestoreAfterMs=null",
+    "readiness는 NEEDS_SETUP이며 실제 감광은 아직 허용되지 않음"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-CFG-001@IOS (Swift)",
+     "scenario TC-CFG-001@IOS (Kotlin)",
+     "scenario TC-CFG-001@ANDROID (Swift)",
+     "scenario TC-CFG-001@ANDROID (Kotlin)",
+     "swift:DefaultConfig",
+     "kotlin:DefaultConfigTest"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-CFG-002",
+   "title": "준비 미완료에서 활성화 설정 유지",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-13"
+   ],
+   "given": "enabled=true, readiness=NEEDS_SETUP, brightness=0.60",
+   "when": [
+    "릴스 후보와 진입 이벤트를 입력한다"
+   ],
+   "then": [
+    "신규 밝기/모드 쓰기 0회",
+    "활성화 의도와 준비 미완료를 따로 표시"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-CFG-002@IOS (Swift)",
+     "scenario TC-CFG-002@IOS (Kotlin)",
+     "scenario TC-CFG-002@ANDROID (Swift)",
+     "scenario TC-CFG-002@ANDROID (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-CFG-003",
+   "title": "대기 중 OFF",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-11"
+   ],
+   "given": "ARMED, enabled=true",
+   "when": [
+    "사용자가 기능을 끈 후 진입한다"
+   ],
+   "then": [
+    "후보 삭제, enabled=false",
+    "밝기/모드 쓰기 0회"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-CFG-003@IOS (Swift)",
+     "scenario TC-CFG-003@IOS (Kotlin)",
+     "scenario TC-CFG-003@ANDROID (Swift)",
+     "scenario TC-CFG-003@ANDROID (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-CFG-004",
+   "title": "감광 중 OFF는 정리 허용",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-08",
+    "FR-10",
+    "FR-11"
+   ],
+   "given": "DIMMED, baseline=0.60, applied=current=0.15, 소유권 유지",
+   "when": [
+    "사용자가 OFF로 바꾼다"
+   ],
+   "then": [
+    "새 감광 0회",
+    "복구 0.60 요청 1회, 읽기 확인 후 원장 종료",
+    "enabled=false 유지"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-CFG-004@IOS (Swift)",
+     "scenario TC-CFG-004@IOS (Kotlin)",
+     "scenario TC-CFG-004@ANDROID (Swift)",
+     "scenario TC-CFG-004@ANDROID (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-CFG-005",
+   "title": "활성 세션 중 설정 변경 격리",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-07",
+    "FR-17",
+    "FR-18"
+   ],
+   "given": "DIMMED, configRevision=1, baseline=0.60",
+   "when": [
+    "설정 revision=2를 저장한다"
+   ],
+   "then": [
+    "현재 세션의 baseline/configRevision 불변",
+    "설정 변경만으로 반복 감광 없음",
+    "다음 신규 세션만 revision=2 사용"
+   ],
+   "expectedStates": [
+    "DIMMED"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-CFG-005@IOS (Swift)",
+     "scenario TC-CFG-005@IOS (Kotlin)",
+     "scenario TC-CFG-005@ANDROID (Swift)",
+     "scenario TC-CFG-005@ANDROID (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-CFG-006",
+   "title": "잘못된 설정 입력 원자적 거부",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-02",
+    "FR-03",
+    "FR-17"
+   ],
+   "given": "유효한 기본 설정이 저장됨",
+   "when": [
+    "targetBrightness에 NaN, 음수, 1초과 값을 각각 입력",
+    "유효시간에 음수와 비정수를 각각 입력"
+   ],
+   "then": [
+    "유효하지 않은 변경을 거부",
+    "기존 설정과 활성 세션 원장 유지"
+   ],
+   "expectedStates": [],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-CFG-006@IOS (Swift)",
+     "scenario TC-CFG-006@IOS (Kotlin)",
+     "scenario TC-CFG-006@ANDROID (Swift)",
+     "scenario TC-CFG-006@ANDROID (Kotlin)",
+     "swift:SettingsValidationTests",
+     "kotlin:DefaultConfigTest"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-CFG-007",
+   "title": "OFF 상태에서도 이탈 정리 액션 처리",
+   "platform": "IOS",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-08",
+    "FR-11"
+   ],
+   "given": "OFF이나 이전 DIMMED 스냅샷이 남고 현재값이 적용값과 같음",
+   "when": [
+    "자동화 C가 실행된다"
+   ],
+   "then": [
+    "복구를 수행하고 확인",
+    "OFF 검사를 이유로 C 전체를 조기 종료하지 않음"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-CFG-007@IOS (Swift)",
+     "scenario TC-CFG-007@IOS (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-CFG-008",
+   "title": "소유 설정이 있는 데이터 초기화",
+   "platform": "BOTH",
+   "layer": "INTEGRATION",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-06",
+    "FR-10"
+   ],
+   "given": "DIMMED, 복구 스냅샷 있음",
+   "when": [
+    "앱의 데이터 초기화 기능을 실행한다"
+   ],
+   "then": [
+    "소유 필드 복구를 먼저 확인",
+    "복구 실패 시 원장 삭제 보류",
+    "복구 확인 뒤 초기화"
+   ],
+   "expectedStates": [
+    "IDLE",
+    "RECOVERY_REQUIRED"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-CFG-008@IOS:restore-then-reset",
+     "swift": true,
+     "kotlin": true
+    },
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-CFG-008@ANDROID:restore-fails-reset-withheld",
+     "swift": true,
+     "kotlin": true
+    },
+    {
+     "kind": "ENGINE_SQLITE_TEST",
+     "test": "EngineIntegration",
+     "passed": true
+    },
+    {
+     "kind": "EMULATOR_ADAPTER_TEST",
+     "test": "pendingBrightnessTestBlocksAutomaticSessionAndSurvivesReset",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "TC-CLS-001",
+   "title": "대상 외 앱의 동일 문구 무시",
+   "platform": "ANDROID",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-01",
+    "FR-04",
+    "FR-14"
+   ],
+   "given": "다른 패키지에서 릴스 공유와 같은 텍스트를 제공",
+   "when": [
+    "onNotificationPosted를 입력한다"
+   ],
+   "then": [
+    "후보 생성 0개",
+    "밝기/모드 쓰기 0회"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-CLS-001 (Swift)",
+     "scenario TC-CLS-001 (Kotlin)",
+     "scenario TC-CLS-001:work-profile (Swift)",
+     "scenario TC-CLS-001:work-profile (Kotlin)",
+     "swift:ClassifierFixtures",
+     "kotlin:ClassifierTest"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-CLS-002",
+   "title": "검증된 릴스 공유 fixture",
+   "platform": "ANDROID",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-01",
+    "FR-04"
+   ],
+   "given": "테스트에 등록된 익명화 REEL_SHARE 구조 fixture",
+   "when": [
+    "분류기를 실행한다"
+   ],
+   "then": [
+    "REEL_SHARE 반환",
+    "이벤트 처리 시 후보만 저장",
+    "밝기 쓰기 0회"
+   ],
+   "expectedStates": [
+    "ARMED"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-CLS-002 (Swift)",
+     "scenario TC-CLS-002 (Kotlin)",
+     "swift:ClassifierFixtures",
+     "kotlin:ClassifierTest"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-CLS-003",
+   "title": "릴스 단어만 포함한 일반 DM",
+   "platform": "ANDROID",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-01",
+    "FR-04"
+   ],
+   "given": "합성 일반 DM 본문: 릴스 그만 봐",
+   "when": [
+    "분류기를 실행한다"
+   ],
+   "then": [
+    "REEL_SHARE로 분류하지 않음",
+    "후보 기반 감광 없음"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-CLS-003 (Swift)",
+     "scenario TC-CLS-003 (Kotlin)",
+     "swift:ClassifierFixtures",
+     "kotlin:ClassifierTest"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-CLS-004",
+   "title": "비공개·누락 알림 내용",
+   "platform": "ANDROID",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-04"
+   ],
+   "given": "알림 본문/메시지 필드가 비공개 또는 누락",
+   "when": [
+    "분류 후 클릭을 입력한다"
+   ],
+   "then": [
+    "UNKNOWN 처리",
+    "클릭 사유가 있어도 감광하지 않음"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-CLS-004 (Swift)",
+     "scenario TC-CLS-004 (Kotlin)",
+     "swift:ClassifierFixtures",
+     "kotlin:ClassifierTest"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-CLS-005",
+   "title": "그룹 요약의 릴스 단어",
+   "platform": "ANDROID",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-04"
+   ],
+   "given": "요약 알림에 릴스와 일반 DM이 함께 표시됨",
+   "when": [
+    "요약 알림 클릭을 입력한다"
+   ],
+   "then": [
+    "GROUP_AMBIGUOUS 처리",
+    "개별 릴스 클릭으로 간주하지 않음"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-CLS-005 (Swift)",
+     "scenario TC-CLS-005 (Kotlin)",
+     "scenario TC-CLS-005:summary-flag-wins (Swift)",
+     "scenario TC-CLS-005:summary-flag-wins (Kotlin)",
+     "swift:ClassifierFixtures",
+     "kotlin:ClassifierTest"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-CLS-006",
+   "title": "정규화와 새로운 언어",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-04",
+    "FR-05"
+   ],
+   "given": "등록된 한국어/영어 fixture와 미등록 언어 fixture",
+   "when": [
+    "공백·대소문자·유니코드 변형을 입력한다"
+   ],
+   "then": [
+    "등록된 템플릿의 동등 변형은 동일 판정",
+    "미등록 언어는 UNKNOWN",
+    "발신자 이름 자체는 분류 근거로 사용하지 않음"
+   ],
+   "expectedStates": [],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "swift:ClassifierFixtures",
+     "kotlin:ClassifierTest"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-CLS-007",
+   "title": "동일 알림 키의 최신 내용 우선",
+   "platform": "ANDROID",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-04",
+    "FR-07"
+   ],
+   "given": "키 K의 이전 세대/내용은 릴스",
+   "when": [
+    "키 K가 일반 DM 내용으로 갱신된 뒤 클릭된다"
+   ],
+   "then": [
+    "최신 분류/세대로 판정",
+    "과거 릴스 분류 때문에 감광하지 않음"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-CLS-007 (Swift)",
+     "scenario TC-CLS-007 (Kotlin)",
+     "scenario TC-CLS-007:stale-generation-click (Swift)",
+     "scenario TC-CLS-007:stale-generation-click (Kotlin)",
+     "swift:ClassifierFixtures",
+     "kotlin:ClassifierTest"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-CLS-008",
+   "title": "합성 fixture와 실제 알림 증거 분리",
+   "platform": "BOTH",
+   "layer": "DEVICE",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-04",
+    "FR-05",
+    "FR-16"
+   ],
+   "given": "실제 Instagram 한국어/영어 알림 형식은 아직 검증되지 않음",
+   "when": [
+    "동의한 테스트 계정으로 실제 릴스와 일반 DM을 각각 전송한다"
+   ],
+   "then": [
+    "실제 구조·필터 반응을 관찰하여 익명화 fixture 등록",
+    "합성 텍스트 성공만으로 G0 통과 판정 금지"
+   ],
+   "expectedStates": [],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null
+  },
+  {
+   "id": "TC-AND-001",
+   "title": "알림 수신만으로 변경 없음",
+   "platform": "ANDROID",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-01"
+   ],
+   "given": "IDLE, brightness=0.60",
+   "when": [
+    "유효 릴스 알림 K 수신 후 앱을 열지 않는다"
+   ],
+   "then": [
+    "후보 K 존재",
+    "밝기/모드 쓰기 0회"
+   ],
+   "expectedStates": [
+    "ARMED"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-AND-001 (Swift)",
+     "scenario TC-AND-001 (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-AND-002",
+   "title": "해당 알림 클릭과 전경 확인",
+   "platform": "ANDROID",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-02",
+    "FR-04",
+    "FR-06"
+   ],
+   "given": "ARMED K, brightness=0.60, permissions ready",
+   "when": [
+    "K의 REASON_CLICK",
+    "Instagram 전경 확인",
+    "쓰기/읽기 성공"
+   ],
+   "then": [
+    "WAITING_ENTRY와 PREPARING 경유",
+    "원래 값 0.60 1회 저장",
+    "Android 목표 raw 38 요청 1회"
+   ],
+   "expectedStates": [
+    "DIMMED"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-AND-002 (Swift)",
+     "scenario TC-AND-002 (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-AND-003",
+   "title": "스와이프 제거",
+   "platform": "ANDROID",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-01",
+    "FR-04"
+   ],
+   "given": "ARMED K",
+   "when": [
+    "K의 REASON_CANCEL을 입력한다"
+   ],
+   "then": [
+    "후보 K 삭제",
+    "밝기/모드 쓰기 0회"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-AND-003 (Swift)",
+     "scenario TC-AND-003 (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-AND-004",
+   "title": "전체 지우기·앱 자체 제거",
+   "platform": "ANDROID",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-04"
+   ],
+   "given": "ARMED K",
+   "when": [
+    "REASON_CANCEL_ALL 및 REASON_APP_CANCEL 시나리오를 따로 실행한다"
+   ],
+   "then": [
+    "클릭으로 승격하지 않음",
+    "밝기/모드 쓰기 0회"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-AND-004:cancel-all (Swift)",
+     "scenario TC-AND-004:cancel-all (Kotlin)",
+     "scenario TC-AND-004:app-cancel (Swift)",
+     "scenario TC-AND-004:app-cancel (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-AND-005",
+   "title": "릴스 후보 후 앱 아이콘 실행",
+   "platform": "ANDROID",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-04"
+   ],
+   "given": "ARMED K, REASON_CLICK 없음",
+   "when": [
+    "Instagram 전경 이벤트만 입력한다"
+   ],
+   "then": [
+    "감광하지 않음",
+    "K는 활성 알림이면 계속 후보"
+   ],
+   "expectedStates": [
+    "ARMED"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-AND-005 (Swift)",
+     "scenario TC-AND-005 (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-AND-006",
+   "title": "다른 일반 DM 알림 클릭",
+   "platform": "ANDROID",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-04"
+   ],
+   "given": "릴스 K와 일반 DM D가 각각 존재",
+   "when": [
+    "D 클릭 후 Instagram 전경"
+   ],
+   "then": [
+    "K를 클릭한 것으로 오인하지 않음",
+    "밝기 쓰기 0회"
+   ],
+   "expectedStates": [
+    "ARMED"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-AND-006 (Swift)",
+     "scenario TC-AND-006 (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-AND-007",
+   "title": "복수 릴스 중 정확한 키 매칭",
+   "platform": "ANDROID",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-04",
+    "FR-07"
+   ],
+   "given": "서로 다른 키 K1/K2 릴스 후보",
+   "when": [
+    "K2만 클릭하고 전경 확인"
+   ],
+   "then": [
+    "K2 근거로 세션 생성",
+    "K1 때문에 중첩 세션을 만들지 않음"
+   ],
+   "expectedStates": [
+    "DIMMED"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-AND-007 (Swift)",
+     "scenario TC-AND-007 (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-AND-008",
+   "title": "45초 넘은 활성 알림",
+   "platform": "ANDROID",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-04"
+   ],
+   "given": "5분 전 릴스 K가 아직 활성이며 분류 가능",
+   "when": [
+    "K 클릭 후 Instagram 전경 확인"
+   ],
+   "then": [
+    "iOS 45초 설정을 Android에 적용하지 않음",
+    "정상 감광 수행"
+   ],
+   "expectedStates": [
+    "DIMMED"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-AND-008 (Swift)",
+     "scenario TC-AND-008 (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-AND-009",
+   "title": "클릭했으나 앱 진입 없음",
+   "platform": "ANDROID",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-04",
+    "FR-16"
+   ],
+   "given": "ARMED K",
+   "when": [
+    "K 클릭 후 10초 동안 Instagram 전경 확인 실패"
+   ],
+   "then": [
+    "진입 대기 취소",
+    "밝기/모드 쓰기 0회",
+    "미진입 결과 기록"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-AND-009 (Swift)",
+     "scenario TC-AND-009 (Kotlin)",
+     "scenario TC-AND-009:deadline-inclusive (Swift)",
+     "scenario TC-AND-009:deadline-inclusive (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-AND-010",
+   "title": "전경 이벤트가 클릭 콜백보다 먼저 도착",
+   "platform": "ANDROID",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-04",
+    "FR-07"
+   ],
+   "given": "K 후보 있음",
+   "when": [
+    "Instagram 전경 관측 직후 K 클릭 콜백이 늦게 도착"
+   ],
+   "then": [
+    "신선한 현재 전경 관측을 재사용해 정상 판정",
+    "중복 세션 없음"
+   ],
+   "expectedStates": [
+    "DIMMED"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-AND-010 (Swift)",
+     "scenario TC-AND-010 (Kotlin)",
+     "scenario TC-AND-010:stale-foreground-waits (Swift)",
+     "scenario TC-AND-010:stale-foreground-waits (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-AND-011",
+   "title": "클릭 후 제거 콜백이 오지 않음",
+   "platform": "ANDROID",
+   "layer": "DEVICE",
+   "priority": "P0",
+   "classification": "KNOWN_LIMITATION",
+   "releaseDisposition": "DOCUMENT_AND_MEASURE_LIMITATION",
+   "requirements": [
+    "FR-04",
+    "FR-16"
+   ],
+   "given": "실제 Instagram 알림이 클릭되어도 제거되지 않는 환경",
+   "when": [
+    "해당 알림을 실제 탭한다"
+   ],
+   "then": [
+    "임의 클릭 이벤트를 만들어내지 않음",
+    "실제 탭 미검출로 집계",
+    "그 알림 형식의 지원 한계 표시"
+   ],
+   "expectedStates": [
+    "ARMED"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null
+  },
+  {
+   "id": "TC-AND-012",
+   "title": "이미 Instagram 전경일 때 식별 가능한 클릭",
+   "platform": "ANDROID",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-04"
+   ],
+   "given": "Instagram 전경, 세션 없음, K 후보 있음",
+   "when": [
+    "실제 K 클릭 제거 이벤트 입력"
+   ],
+   "then": [
+    "새 전경 전환 자체를 필수로 요구하지 않음",
+    "현재 전경 확인으로 1회 감광"
+   ],
+   "expectedStates": [
+    "DIMMED"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-AND-012 (Swift)",
+     "scenario TC-AND-012 (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-AND-013",
+   "title": "같은 Instagram 내부 Activity 전환",
+   "platform": "ANDROID",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-08"
+   ],
+   "given": "DIMMED",
+   "when": [
+    "Instagram Activity pause/resume가 교차하지만 다른 앱이 전경이 아님"
+   ],
+   "then": [
+    "이탈로 판정하지 않음",
+    "복구 쓰기 0회"
+   ],
+   "expectedStates": [
+    "DIMMED"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-AND-013 (Swift)",
+     "scenario TC-AND-013 (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-AND-014",
+   "title": "실제 다른 앱으로 이탈",
+   "platform": "ANDROID",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-08",
+    "FR-10"
+   ],
+   "given": "DIMMED, baseline raw153, current raw38",
+   "when": [
+    "다른 일반 앱 전경이 500ms 지속됨"
+   ],
+   "then": [
+    "원래 raw153으로 복구 요청 1회",
+    "결과 확인 뒤 세션 종료"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-AND-014 (Swift)",
+     "scenario TC-AND-014 (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-AND-015",
+   "title": "일시적 알림 패널 표시",
+   "platform": "ANDROID",
+   "layer": "DEVICE",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-08",
+    "FR-13"
+   ],
+   "given": "DIMMED, Instagram 표시 중",
+   "when": [
+    "알림 패널을 열었다 닫는다"
+   ],
+   "then": [
+    "지원 어댑터는 단일 pause를 이탈로 쓰지 않음",
+    "구별 불가 환경은 제한으로 기록하고 READY 범위 재검토"
+   ],
+   "expectedStates": [
+    "DIMMED"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null
+  },
+  {
+   "id": "TC-AND-016",
+   "title": "사용정보 권한 미허용",
+   "platform": "ANDROID",
+   "layer": "INTEGRATION",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-13",
+    "FR-18"
+   ],
+   "given": "알림과 밝기 권한만 허용",
+   "when": [
+    "자동 모드를 활성화하고 릴스 알림 탭"
+   ],
+   "then": [
+    "이탈 복구 준비 미완료 안내",
+    "신규 감광 없음",
+    "타이머 복구로 자동 대체하지 않음"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-AND-016",
+     "swift": true,
+     "kotlin": true
+    }
+   ]
+  },
+  {
+   "id": "TC-AND-017",
+   "title": "타 앱 알림 클릭을 FGS 예외로 오인하지 않음",
+   "platform": "ANDROID",
+   "layer": "INTEGRATION",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-13",
+    "FR-16"
+   ],
+   "given": "우리 앱은 백그라운드, 지속 실행 경로 미준비",
+   "when": [
+    "Instagram 알림 클릭만으로 FGS 시작을 시도하는 경로를 검증"
+   ],
+   "then": [
+    "허용 근거 없는 시작을 전제로 READY 선언하지 않음",
+    "차단/예외 발생 시 감광 전 안전 중단",
+    "정책·실행 수명 게이트 미통과로 남김"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null
+  },
+  {
+   "id": "TC-AND-018",
+   "title": "리스너 단절 중 신규 감광 금지",
+   "platform": "ANDROID",
+   "layer": "INTEGRATION",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-10",
+    "FR-13"
+   ],
+   "given": "알림 접근이 정상이다가 리스너 단절",
+   "when": [
+    "단절 상태에서 진입 이벤트 발생"
+   ],
+   "then": [
+    "readiness=DEGRADED",
+    "새 감광 0회",
+    "기존 소유 세션이 있으면 가능한 정리 후 실패를 원장에 유지"
+   ],
+   "expectedStates": [
+    "IDLE",
+    "RECOVERY_REQUIRED"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-AND-018:no-session",
+     "swift": true,
+     "kotlin": true
+    },
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-AND-018:owned-session-cleanup",
+     "swift": true,
+     "kotlin": true
+    },
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-AND-018:cleanup-fails",
+     "swift": true,
+     "kotlin": true
+    }
+   ]
+  },
+  {
+   "id": "TC-AND-019",
+   "title": "재연결 활성 알림 재분류",
+   "platform": "ANDROID",
+   "layer": "INTEGRATION",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-01",
+    "FR-04",
+    "FR-07"
+   ],
+   "given": "리스너 재연결, 현재 활성 K 존재",
+   "when": [
+    "getActiveNotifications 상당의 현황을 재처리"
+   ],
+   "then": [
+    "후보만 재구성",
+    "과거 클릭/감광을 재생하지 않음"
+   ],
+   "expectedStates": [
+    "ARMED"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-AND-019",
+     "swift": true,
+     "kotlin": true
+    }
+   ]
+  },
+  {
+   "id": "TC-AND-020",
+   "title": "분할 화면·보안 폴더 지원 범위",
+   "platform": "ANDROID",
+   "layer": "DEVICE",
+   "priority": "P1",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-13",
+    "FR-16"
+   ],
+   "given": "검증하지 않은 분할 화면 또는 별도 프로필",
+   "when": [
+    "동일 알림/진입 시나리오 실행"
+   ],
+   "then": [
+    "지원 미검증 또는 UNSUPPORTED 표시",
+    "기본 개인 프로필의 보장과 혼합하지 않음"
+   ],
+   "expectedStates": [],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null
+  },
+  {
+   "id": "TC-IOS-001",
+   "title": "A만 실행",
+   "platform": "IOS",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-01",
+    "FR-05"
+   ],
+   "given": "IDLE, brightness=0.60",
+   "when": [
+    "릴스 필터 통과 A 실행"
+   ],
+   "then": [
+    "후보 시각만 저장",
+    "밝기/복구 스냅샷 쓰기 없음"
+   ],
+   "expectedStates": [
+    "ARMED"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-IOS-001 (Swift)",
+     "scenario TC-IOS-001 (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-IOS-002",
+   "title": "동일 시각 진입",
+   "platform": "IOS",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-02",
+    "FR-03",
+    "FR-05"
+   ],
+   "given": "ARMED, 후보 시각 0ms, 밝기 0.60",
+   "when": [
+    "진입 시각 0ms에서 B 실행"
+   ],
+   "then": [
+    "후보 1회 소비",
+    "15% 요청 1회",
+    "원래 밝기 0.60 저장"
+   ],
+   "expectedStates": [
+    "DIMMED"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-IOS-002 (Swift)",
+     "scenario TC-IOS-002 (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-IOS-003",
+   "title": "44.999초 경계",
+   "platform": "IOS",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-02",
+    "FR-03",
+    "FR-05"
+   ],
+   "given": "ARMED, 후보 시각 0ms, 밝기 0.60",
+   "when": [
+    "진입 시각 44999ms에서 B 실행"
+   ],
+   "then": [
+    "후보 1회 소비",
+    "15% 요청 1회",
+    "원래 밝기 0.60 저장"
+   ],
+   "expectedStates": [
+    "DIMMED"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-IOS-003 (Swift)",
+     "scenario TC-IOS-003 (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-IOS-004",
+   "title": "45.000초 포함 경계",
+   "platform": "IOS",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-02",
+    "FR-03",
+    "FR-05"
+   ],
+   "given": "ARMED, 후보 시각 0ms, 밝기 0.60",
+   "when": [
+    "진입 시각 45000ms에서 B 실행"
+   ],
+   "then": [
+    "후보 1회 소비",
+    "15% 요청 1회",
+    "원래 밝기 0.60 저장"
+   ],
+   "expectedStates": [
+    "DIMMED"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-IOS-004 (Swift)",
+     "scenario TC-IOS-004 (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-IOS-005",
+   "title": "45.001초 제외 경계",
+   "platform": "IOS",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-02",
+    "FR-03",
+    "FR-05"
+   ],
+   "given": "ARMED, 후보 시각 0ms, 밝기 0.60",
+   "when": [
+    "진입 시각 45001ms에서 B 실행"
+   ],
+   "then": [
+    "후보 만료",
+    "밝기 쓰기 0회"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-IOS-005 (Swift)",
+     "scenario TC-IOS-005 (Kotlin)",
+     "scenario TC-IOS-005:expiry-without-timer (Swift)",
+     "scenario TC-IOS-005:expiry-without-timer (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-IOS-006",
+   "title": "후보 없이 열림",
+   "platform": "IOS",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-03",
+    "FR-05"
+   ],
+   "given": "IDLE, 유효 후보 없음",
+   "when": [
+    "B 실행"
+   ],
+   "then": [
+    "감광 없음",
+    "이미 켜진 Instagram 상태만 추적"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-IOS-006 (Swift)",
+     "scenario TC-IOS-006 (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-IOS-007",
+   "title": "알림 기록보다 진입 시각이 앞섬",
+   "platform": "IOS",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-03",
+    "FR-12"
+   ],
+   "given": "후보시각=1000ms",
+   "when": [
+    "entryTime=999ms 입력"
+   ],
+   "then": [
+    "음수 간격 거부",
+    "감광 없음",
+    "클록/이벤트 순서 오류 기록"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-IOS-007 (Swift)",
+     "scenario TC-IOS-007 (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-IOS-008",
+   "title": "릴스 수신 후 아이콘 진입 오인식",
+   "platform": "IOS",
+   "layer": "DEVICE",
+   "priority": "P0",
+   "classification": "KNOWN_LIMITATION",
+   "releaseDisposition": "DOCUMENT_AND_MEASURE_LIMITATION",
+   "requirements": [
+    "FR-05",
+    "FR-16"
+   ],
+   "given": "실제 릴스 A가 기록되고 10초 경과",
+   "when": [
+    "알림 대신 홈의 Instagram 아이콘을 누른다"
+   ],
+   "then": [
+    "시간 조건 때문에 감광할 수 있음",
+    "actual_entry=ICON, predicted_entry=REEL을 별도 집계",
+    "직접 탭 감지 성공으로 계산하지 않음"
+   ],
+   "expectedStates": [
+    "DIMMED"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-IOS-008",
+     "swift": true,
+     "kotlin": true
+    }
+   ]
+  },
+  {
+   "id": "TC-IOS-009",
+   "title": "릴스 수신 후 일반 DM 진입 오인식",
+   "platform": "IOS",
+   "layer": "DEVICE",
+   "priority": "P0",
+   "classification": "KNOWN_LIMITATION",
+   "releaseDisposition": "DOCUMENT_AND_MEASURE_LIMITATION",
+   "requirements": [
+    "FR-05",
+    "FR-16"
+   ],
+   "given": "릴스 A 기록 후 10초, 별도 일반 DM도 수신",
+   "when": [
+    "일반 DM 알림을 누른다"
+   ],
+   "then": [
+    "시간 조건 때문에 감광할 수 있음",
+    "일반 DM을 정확히 구별한다고 안내하지 않음"
+   ],
+   "expectedStates": [
+    "DIMMED"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null
+  },
+  {
+   "id": "TC-IOS-010",
+   "title": "삭제한 릴스 알림의 후보 잔존",
+   "platform": "IOS",
+   "layer": "DEVICE",
+   "priority": "P0",
+   "classification": "KNOWN_LIMITATION",
+   "releaseDisposition": "DOCUMENT_AND_MEASURE_LIMITATION",
+   "requirements": [
+    "FR-05",
+    "FR-16"
+   ],
+   "given": "릴스 후보가 기록됨",
+   "when": [
+    "원래 알림을 스와이프로 지운 후 45초 안에 Instagram 아이콘 실행"
+   ],
+   "then": [
+    "삭제 이벤트가 전달되지 않으면 후보가 남아 감광할 수 있음",
+    "삭제 인식 기능을 허위로 추가하지 않음"
+   ],
+   "expectedStates": [
+    "DIMMED"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null
+  },
+  {
+   "id": "TC-IOS-011",
+   "title": "이미 전경인 앱에 새 열림 이벤트 없음",
+   "platform": "IOS",
+   "layer": "DEVICE",
+   "priority": "P0",
+   "classification": "KNOWN_LIMITATION",
+   "releaseDisposition": "DOCUMENT_AND_MEASURE_LIMITATION",
+   "requirements": [
+    "FR-05",
+    "FR-16"
+   ],
+   "given": "Instagram 이미 전경, 새 릴스가 도착",
+   "when": [
+    "앱 내부 배너/대화를 통해 릴스에 접근"
+   ],
+   "then": [
+    "새 Is Opened가 없으면 감광 실행 없음",
+    "미검출 한계로 집계"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-IOS-011",
+     "swift": true,
+     "kotlin": true
+    }
+   ]
+  },
+  {
+   "id": "TC-IOS-012",
+   "title": "B보다 A가 늦게 실행",
+   "platform": "IOS",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-01",
+    "FR-05",
+    "FR-16"
+   ],
+   "given": "후보 없는 상태에서 B가 먼저 진입을 기록",
+   "when": [
+    "B 종료",
+    "그 후 A가 실행됨"
+   ],
+   "then": [
+    "소급 감광 없음",
+    "이미 앱 전경으로 관측되면 후보를 다음 진입용으로 남기지 않음",
+    "LATE_CANDIDATE 결과 기록"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-IOS-012 (Swift)",
+     "scenario TC-IOS-012 (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-IOS-013",
+   "title": "중복 B로 기준값 오염 방지",
+   "platform": "IOS",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-07"
+   ],
+   "given": "DIMMED baseline=0.60 applied=0.15",
+   "when": [
+    "동일 진입 B를 두 번 추가 실행"
+   ],
+   "then": [
+    "새 밝기 쓰기 0회",
+    "baseline이 0.15로 덮어써지지 않음"
+   ],
+   "expectedStates": [
+    "DIMMED"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-IOS-013 (Swift)",
+     "scenario TC-IOS-013 (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-IOS-014",
+   "title": "후보는 최신 한 개·진입당 한 번",
+   "platform": "IOS",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-03",
+    "FR-07"
+   ],
+   "given": "A1 후 10초 뒤 A2 수신, 이후 10초 경과",
+   "when": [
+    "B 실행 후 C 종료, 다시 B 실행"
+   ],
+   "then": [
+    "첫 B에서 최신 후보만 1회 소비",
+    "두 번째 B에는 과거 A1/A2로 감광 없음"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-IOS-014 (Swift)",
+     "scenario TC-IOS-014 (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-IOS-015",
+   "title": "활성 세션 중 A가 다음 진입을 무장하지 않음",
+   "platform": "IOS",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-01",
+    "FR-07"
+   ],
+   "given": "DIMMED",
+   "when": [
+    "A 실행, C 종료, 새 알림 없이 B 실행"
+   ],
+   "then": [
+    "활성 세션 중 A는 다음 진입 후보로 유지되지 않음",
+    "이탈 후 재진입에서 감광 없음"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-IOS-015 (Swift)",
+     "scenario TC-IOS-015 (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-IOS-016",
+   "title": "C 정상 복구",
+   "platform": "IOS",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-08",
+    "FR-10"
+   ],
+   "given": "DIMMED baseline=0.60 current=0.15",
+   "when": [
+    "C 실행 및 복구 읽기 확인"
+   ],
+   "then": [
+    "원래 밝기 0.60으로 복구",
+    "후보/세션 정리"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-IOS-016 (Swift)",
+     "scenario TC-IOS-016 (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-IOS-017",
+   "title": "C 실행 누락",
+   "platform": "IOS",
+   "layer": "DEVICE",
+   "priority": "P0",
+   "classification": "KNOWN_LIMITATION",
+   "releaseDisposition": "DOCUMENT_AND_MEASURE_LIMITATION",
+   "requirements": [
+    "FR-10",
+    "FR-16",
+    "FR-18"
+   ],
+   "given": "DIMMED, 사용자가 Instagram을 나갔지만 C가 실행되지 않음",
+   "when": [
+    "C 미실행 상태 관찰",
+    "다음 우리 앱/단축어 실행"
+   ],
+   "then": [
+    "실행되지 않은 C를 성공으로 기록하지 않음",
+    "다음 호출에서 미완료 원장을 확인하고 복구/안내",
+    "백그라운드 타이머로 반드시 복구된다고 보장하지 않음"
+   ],
+   "expectedStates": [
+    "DIMMED",
+    "RECOVERY_REQUIRED"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-IOS-017",
+     "swift": true,
+     "kotlin": true
+    }
+   ]
+  },
+  {
+   "id": "TC-IOS-018",
+   "title": "다른 기기의 저장값 차단",
+   "platform": "IOS",
+   "layer": "INTEGRATION",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-12",
+    "FR-15"
+   ],
+   "given": "iPhone A의 후보/스냅샷이 동기화 파일로 iPhone B에 들어옴",
+   "when": [
+    "B에서 진입/복구 시도"
+   ],
+   "then": [
+    "installationId 불일치 런타임 상태 폐기",
+    "다른 기기의 밝기 기준으로 쓰기 없음"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-IOS-018:snapshot",
+     "swift": true,
+     "kotlin": true
+    },
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-IOS-018:candidate",
+     "swift": true,
+     "kotlin": true
+    },
+    {
+     "kind": "ENGINE_SQLITE_TEST",
+     "test": "EngineIntegration.foreignLedgerIsDiscarded",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "TC-IOS-019",
+   "title": "사용자 확인을 요구하는 자동화",
+   "platform": "IOS",
+   "layer": "DEVICE",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-13"
+   ],
+   "given": "A/B/C 중 하나가 매 실행 확인을 요구하거나 액션 권한 미허용",
+   "when": [
+    "실제 릴스 알림 탭"
+   ],
+   "then": [
+    "무인 자동 실행 준비 완료로 표시하지 않음",
+    "설정 미완료 항목과 마지막 검증 결과 표시"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null
+  },
+  {
+   "id": "TC-IOS-020",
+   "title": "App Intent가 우리 앱을 전경으로 가져오는지 검증",
+   "platform": "IOS",
+   "layer": "DEVICE",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-05",
+    "FR-08",
+    "FR-13"
+   ],
+   "given": "실제 A/B/C + 앱 정의 액션 연결",
+   "when": [
+    "B와 C를 실제 Instagram 전환으로 실행"
+   ],
+   "then": [
+    "우리 앱/단축어 편집기로 전경을 빼앗지 않아야 함",
+    "그렇게 되면 통합 게이트 실패이며 해당 경로 활성화 금지"
+   ],
+   "expectedStates": [],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null
+  },
+  {
+   "id": "TC-IOS-021",
+   "title": "제어 센터·잠금의 Is Closed 동작",
+   "platform": "IOS",
+   "layer": "DEVICE",
+   "priority": "P0",
+   "classification": "KNOWN_LIMITATION",
+   "releaseDisposition": "DOCUMENT_AND_MEASURE_LIMITATION",
+   "requirements": [
+    "FR-08",
+    "FR-16"
+   ],
+   "given": "DIMMED",
+   "when": [
+    "제어 센터, 알림 센터, 화면 잠금, 해제를 각각 시험"
+   ],
+   "then": [
+    "실제 Is Closed 발생 여부와 원복/미복구를 기록",
+    "OS 빌드별 제한 명시",
+    "모든 경우를 다른 앱 이탈과 동일하게 보장하지 않음"
+   ],
+   "expectedStates": [
+    "DIMMED",
+    "IDLE",
+    "RECOVERY_REQUIRED"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null
+  },
+  {
+   "id": "TC-IOS-022",
+   "title": "자동 밝기에 따른 값 변화",
+   "platform": "IOS",
+   "layer": "DEVICE",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-09",
+    "FR-18"
+   ],
+   "given": "DIMMED, 시스템 자동 밝기 켜짐",
+   "when": [
+    "주변 조명이 달라지고 이후 C 실행"
+   ],
+   "then": [
+    "반복해서 15%로 강제하지 않음",
+    "현재값이 적용값과 다르면 외부 변경으로 처리",
+    "자동 밝기 스위치를 앱이 임의 변경하지 않음"
+   ],
+   "expectedStates": [
+    "USER_CONTROLLED",
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null
+  },
+  {
+   "id": "TC-IOS-023",
+   "title": "원본 알림 내용·ID 입력 미제공",
+   "platform": "IOS",
+   "layer": "DEVICE",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-05",
+    "FR-14",
+    "FR-16"
+   ],
+   "given": "Notification 필터는 실행되지만 원문/원본시각/알림ID 입력이 없음",
+   "when": [
+    "A를 실행한다"
+   ],
+   "then": [
+    "필터 통과 및 자동화 관측시각까지만 근거로 저장",
+    "가짜 Instagram 알림 ID나 발송시각을 생성하지 않음"
+   ],
+   "expectedStates": [
+    "ARMED"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null
+  },
+  {
+   "id": "TC-IOS-024",
+   "title": "OS 이벤트 순서와 액션 관측 순서 차이",
+   "platform": "IOS",
+   "layer": "DEVICE",
+   "priority": "P0",
+   "classification": "KNOWN_LIMITATION",
+   "releaseDisposition": "DOCUMENT_AND_MEASURE_LIMITATION",
+   "requirements": [
+    "FR-10",
+    "FR-16",
+    "FR-17"
+   ],
+   "given": "빠른 진입→이탈→재진입에서 자동화 실행 순서가 달라질 수 있음",
+   "when": [
+    "여러 번 빠르게 앱을 전환하여 원본 이벤트/액션 실행 기록 비교"
+   ],
+   "then": [
+    "원본 시각 없는 경우 완전한 순서 재구성 보장 없음",
+    "낡은 쓰기·복구 실패가 있으면 G3 통과 금지",
+    "논리 이벤트 단위 성공과 실기기 성공을 분리"
+   ],
+   "expectedStates": [],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null
+  },
+  {
+   "id": "TC-REC-001",
+   "title": "현재 10%는 유지",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-02",
+    "FR-08"
+   ],
+   "given": "유효 진입, 현재밝기=0.10",
+   "when": [
+    "감광 판정 후 Instagram 이탈"
+   ],
+   "then": [
+    "밝기 쓰기/모드 쓰기/복구 쓰기 모두 0회",
+    "중간 BYPASSED 경유"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-REC-001@IOS (Swift)",
+     "scenario TC-REC-001@IOS (Kotlin)",
+     "scenario TC-REC-001@ANDROID (Swift)",
+     "scenario TC-REC-001@ANDROID (Kotlin)",
+     "scenario TC-REC-001@ANDROID:auto-mode-untouched (Swift)",
+     "scenario TC-REC-001@ANDROID:auto-mode-untouched (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-REC-002",
+   "title": "현재 정확히 15%는 유지",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-02",
+    "FR-08"
+   ],
+   "given": "유효 진입, 현재밝기=0.15",
+   "when": [
+    "감광 판정 후 이탈"
+   ],
+   "then": [
+    "OS 쓰기 0회",
+    "불필요한 baseline 복구값 생성 없음"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-REC-002@IOS (Swift)",
+     "scenario TC-REC-002@IOS (Kotlin)",
+     "scenario TC-REC-002@ANDROID (Swift)",
+     "scenario TC-REC-002@ANDROID (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-REC-003",
+   "title": "알림 시점이 아닌 진입 직전 밝기 저장",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-02",
+    "FR-06",
+    "FR-08"
+   ],
+   "given": "알림 수신 시 0.80, 진입 직전 사용자가 0.40으로 변경",
+   "when": [
+    "유효 진입 후 이탈"
+   ],
+   "then": [
+    "baseline=0.40",
+    "감광 0.15 후 복구 0.40",
+    "0.80으로 복구하지 않음"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-REC-003@IOS (Swift)",
+     "scenario TC-REC-003@IOS (Kotlin)",
+     "scenario TC-REC-003@ANDROID (Swift)",
+     "scenario TC-REC-003@ANDROID (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-REC-004",
+   "title": "현재 밝기 읽기 실패",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-02",
+    "FR-06",
+    "FR-13"
+   ],
+   "given": "유효 진입, brightness adapter read 실패",
+   "when": [
+    "PrepareDim 실행"
+   ],
+   "then": [
+    "OS 쓰기 0회",
+    "기준 밝기를 추측하지 않음",
+    "DEGRADED 사유 기록"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-REC-004@IOS (Swift)",
+     "scenario TC-REC-004@IOS (Kotlin)",
+     "scenario TC-REC-004@ANDROID (Swift)",
+     "scenario TC-REC-004@ANDROID (Kotlin)",
+     "scenario TC-REC-004@ANDROID:out-of-range (Swift)",
+     "scenario TC-REC-004@ANDROID:out-of-range (Kotlin)",
+     "swift:EngineIntegration.invalidBrightnessNeverCreatesToken"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-REC-005",
+   "title": "스냅샷 저장 실패",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-06"
+   ],
+   "given": "유효 진입, DB 저장 실패를 주입",
+   "when": [
+    "PrepareDim 실행"
+   ],
+   "then": [
+    "밝기/모드 쓰기 0회",
+    "readiness=DEGRADED"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-REC-005@IOS (Swift)",
+     "scenario TC-REC-005@IOS (Kotlin)",
+     "scenario TC-REC-005@ANDROID (Swift)",
+     "scenario TC-REC-005@ANDROID (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-REC-006",
+   "title": "첫 OS 쓰기가 부작용 없이 실패",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-06",
+    "FR-10",
+    "FR-16"
+   ],
+   "given": "PREPARING, 저널 저장 완료",
+   "when": [
+    "FAILED_NO_EFFECT 결과 주입"
+   ],
+   "then": [
+    "실제 변경 없음으로 원장 종료",
+    "불필요한 복구 쓰기 없음",
+    "실패 결과 보존"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-REC-006@IOS (Swift)",
+     "scenario TC-REC-006@IOS (Kotlin)",
+     "scenario TC-REC-006@ANDROID (Swift)",
+     "scenario TC-REC-006@ANDROID (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-REC-007",
+   "title": "쓰기 후 ACK 전에 종료",
+   "platform": "BOTH",
+   "layer": "INTEGRATION",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-06",
+    "FR-10",
+    "FR-17"
+   ],
+   "given": "PREPARING, 실제 0.15 쓰기 성공",
+   "when": [
+    "Acknowledge 전에 프로세스를 종료하고 다시 실행"
+   ],
+   "then": [
+    "baseline/미결 저널 보존",
+    "결과를 무조건 실패·성공으로 단정하지 않음",
+    "관측 기반 정리 전 신규 감광 없음"
+   ],
+   "expectedStates": [
+    "RECOVERY_REQUIRED"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-REC-007",
+     "swift": true,
+     "kotlin": true
+    },
+    {
+     "kind": "ENGINE_SQLITE_TEST",
+     "test": "EngineIntegration.writeWithoutAckBecomesRecovery",
+     "passed": true
+    },
+    {
+     "kind": "ENGINE_SQLITE_TEST",
+     "test": "EngineIntegration.delayedAppWriteKeepsRecoveryLedger",
+     "passed": true
+    },
+    {
+     "kind": "ENGINE_SQLITE_TEST",
+     "test": "EngineIntegration.invalidAcknowledgementKeepsRecoveryLedger",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "TC-REC-008",
+   "title": "종료가 Prepare와 OS 쓰기 사이에 발생",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-08",
+    "FR-17"
+   ],
+   "given": "PREPARING, 아직 쓰기 미발행",
+   "when": [
+    "EXIT 입력 후 ValidateOperation 호출"
+   ],
+   "then": [
+    "기존 감광 token 무효",
+    "신규 감광 0회"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-REC-008@IOS (Swift)",
+     "scenario TC-REC-008@IOS (Kotlin)",
+     "scenario TC-REC-008@ANDROID (Swift)",
+     "scenario TC-REC-008@ANDROID (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-REC-009",
+   "title": "발행한 감광이 이탈 후 늦게 완료",
+   "platform": "BOTH",
+   "layer": "INTEGRATION",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-10",
+    "FR-17"
+   ],
+   "given": "PREPARING의 명령이 이미 ISSUED",
+   "when": [
+    "EXIT 이후 DIM 적용 결과가 늦게 반환됨"
+   ],
+   "then": [
+    "기존 opId 원장에 결과 연결",
+    "소유권 확인 후 정리 또는 RECOVERY_REQUIRED",
+    "다음 세션의 기준값을 덮어쓰지 않음"
+   ],
+   "expectedStates": [
+    "IDLE",
+    "RECOVERY_REQUIRED"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-REC-009:late-success-restored",
+     "swift": true,
+     "kotlin": true
+    },
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-REC-009:late-unknown",
+     "swift": true,
+     "kotlin": true
+    }
+   ]
+  },
+  {
+   "id": "TC-REC-010",
+   "title": "서로 다른 진입의 동시 준비",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-06",
+    "FR-07",
+    "FR-17"
+   ],
+   "given": "세션 없음, 유효한 두 Prepare 요청 경합",
+   "when": [
+    "두 요청을 교차 실행"
+   ],
+   "then": [
+    "활성 세션 최대1, 미결 명령 최대1",
+    "baseline 최초 저장1회",
+    "두 번째 요청은 no-op/보류"
+   ],
+   "expectedStates": [
+    "PREPARING",
+    "DIMMED"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-REC-010@IOS (Swift)",
+     "scenario TC-REC-010@IOS (Kotlin)",
+     "scenario TC-REC-010@ANDROID (Swift)",
+     "scenario TC-REC-010@ANDROID (Kotlin)",
+     "swift:EngineIntegration.concurrentEnginesGrantOneWrite"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-REC-011",
+   "title": "감광 중 외부 밝기 변경",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-09"
+   ],
+   "given": "DIMMED baseline=0.60 applied=0.15",
+   "when": [
+    "외부에서 0.40으로 변경한 사실을 관측한 뒤 이탈"
+   ],
+   "then": [
+    "밝기 수치 소유권 해제",
+    "0.60 자동 복구 요청 없음",
+    "현재 0.40 유지"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-REC-011@IOS (Swift)",
+     "scenario TC-REC-011@IOS (Kotlin)",
+     "scenario TC-REC-011@ANDROID (Swift)",
+     "scenario TC-REC-011@ANDROID (Kotlin)",
+     "scenario TC-REC-011@ANDROID:own-write-echo-is-not-external (Swift)",
+     "scenario TC-REC-011@ANDROID:own-write-echo-is-not-external (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-REC-012",
+   "title": "iOS에서 중간 조작 후 같은 값으로 돌아옴",
+   "platform": "IOS",
+   "layer": "DEVICE",
+   "priority": "P0",
+   "classification": "KNOWN_LIMITATION",
+   "releaseDisposition": "DOCUMENT_AND_MEASURE_LIMITATION",
+   "requirements": [
+    "FR-09",
+    "FR-16"
+   ],
+   "given": "DIMMED applied=0.15",
+   "when": [
+    "사용자가 0.40으로 바꿨다가 C 실행 전 0.15로 되돌린다"
+   ],
+   "then": [
+    "끝점 비교만으로 중간 조작을 알 수 없음을 기록",
+    "완벽한 사용자 조작 감지를 주장하지 않음"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-REC-012",
+     "swift": true,
+     "kotlin": true
+    }
+   ]
+  },
+  {
+   "id": "TC-REC-013",
+   "title": "자동 밝기 모드 보존과 복구",
+   "platform": "ANDROID",
+   "layer": "INTEGRATION",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-02",
+    "FR-06",
+    "FR-08"
+   ],
+   "given": "원래 AUTO, 일시 수동 전환 동의, 원래 raw153",
+   "when": [
+    "감광 및 정상 이탈"
+   ],
+   "then": [
+    "원래 모드와 raw값 저장",
+    "감광 동안 검증된 수동 모드·raw38 요청",
+    "이탈 시 원래 raw값/모드를 소유권 조건으로 복구"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-REC-013",
+     "swift": true,
+     "kotlin": true
+    },
+    {
+     "kind": "EMULATOR_ADAPTER_TEST",
+     "test": "autoBrightnessIsSwitchedBackWithConsent",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "TC-REC-014",
+   "title": "자동 밝기 일시 전환 미동의",
+   "platform": "ANDROID",
+   "layer": "INTEGRATION",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-13"
+   ],
+   "given": "AUTO 켜짐, 일시 변경 미동의",
+   "when": [
+    "감광할 조건이 충족됨"
+   ],
+   "then": [
+    "해당 조건에서 자동 감광 보류",
+    "모드/밝기 임의 변경 0회",
+    "준비 제한 설명"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-REC-014",
+     "swift": true,
+     "kotlin": true
+    },
+    {
+     "kind": "EMULATOR_ADAPTER_TEST",
+     "test": "autoBrightnessWithoutConsentIsLeftAlone",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "TC-REC-015",
+   "title": "모드만 변경한 뒤 밝기 쓰기 실패",
+   "platform": "ANDROID",
+   "layer": "INTEGRATION",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-06",
+    "FR-08",
+    "FR-10"
+   ],
+   "given": "원래 AUTO, 모드 MANUAL 쓰기만 성공",
+   "when": [
+    "밝기 쓰기 실패 주입"
+   ],
+   "then": [
+    "부분 변경 원장 기록",
+    "앱 소유 모드만 AUTO로 보상 복구",
+    "결과 확인 실패 시 원장 유지"
+   ],
+   "expectedStates": [
+    "IDLE",
+    "RECOVERY_REQUIRED"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-REC-015:compensated",
+     "swift": true,
+     "kotlin": true
+    },
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-REC-015:compensation-fails",
+     "swift": true,
+     "kotlin": true
+    }
+   ]
+  },
+  {
+   "id": "TC-REC-016",
+   "title": "사용자가 모드까지 바꾼 경우",
+   "platform": "ANDROID",
+   "layer": "INTEGRATION",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-09"
+   ],
+   "given": "DIMMED, 앱이 모드 MANUAL을 소유",
+   "when": [
+    "사용자가 밝기와 자동 밝기 모드를 변경 후 이탈"
+   ],
+   "then": [
+    "외부 변경 필드의 소유권 해제",
+    "사용자 모드/수치를 과거값으로 덮어쓰지 않음"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-REC-016",
+     "swift": true,
+     "kotlin": true
+    },
+    {
+     "kind": "EMULATOR_ADAPTER_TEST",
+     "test": "userChangeIsKept",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "TC-REC-017",
+   "title": "밝기만 외부 변경했고 앱 소유 모드는 남음",
+   "platform": "ANDROID",
+   "layer": "INTEGRATION",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-08",
+    "FR-09"
+   ],
+   "given": "원래 AUTO, 앱이 MANUAL로 변경, 사용자는 밝기값만 변경",
+   "when": [
+    "Instagram 이탈"
+   ],
+   "then": [
+    "과거 brightness 수치 복구 안 함",
+    "앱이 소유한 MANUAL 모드만 원래 AUTO로 복구 가능",
+    "센서에 의한 후속 값 변화와 수치 복구를 구분"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-REC-017",
+     "swift": true,
+     "kotlin": true
+    },
+    {
+     "kind": "EMULATOR_ADAPTER_TEST",
+     "test": "userChangeIsKept",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "TC-REC-018",
+   "title": "복구 전 권한 회수",
+   "platform": "ANDROID",
+   "layer": "INTEGRATION",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-10",
+    "FR-13"
+   ],
+   "given": "DIMMED",
+   "when": [
+    "WRITE_SETTINGS를 회수한 뒤 이탈"
+   ],
+   "then": [
+    "권한 실패 표시",
+    "복구 완료로 기록하지 않음",
+    "baseline/저널 유지, 신규 감광 중단"
+   ],
+   "expectedStates": [
+    "RECOVERY_REQUIRED"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-REC-018",
+     "swift": true,
+     "kotlin": true
+    },
+    {
+     "kind": "EMULATOR_ADAPTER_TEST",
+     "test": "revokedPermissionNeedsRecovery",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "TC-REC-019",
+   "title": "복구 요청 성공값과 읽기값 불일치",
+   "platform": "BOTH",
+   "layer": "INTEGRATION",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-09",
+    "FR-10",
+    "FR-16"
+   ],
+   "given": "RESTORING",
+   "when": [
+    "OS 반환은 성공이나 읽기값이 목표 복구값과 다름"
+   ],
+   "then": [
+    "외부 변경인지 결과 불명인지 재관측으로 구분",
+    "확인 없이 COMPLETED 처리 금지",
+    "읽은 값이 원래 값도 적용값도 아니면 외부 변경으로 보고 소유권 반납 후 종료",
+    "적용값 그대로면 원장 유지"
+   ],
+   "expectedStates": [
+    "IDLE",
+    "RECOVERY_REQUIRED"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-REC-019:external",
+     "swift": true,
+     "kotlin": true
+    },
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-REC-019:unconfirmed",
+     "swift": true,
+     "kotlin": true
+    }
+   ]
+  },
+  {
+   "id": "TC-REC-020",
+   "title": "같은 부팅 구간의 미완료 세션 정리",
+   "platform": "BOTH",
+   "layer": "INTEGRATION",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-10",
+    "FR-17"
+   ],
+   "given": "프로세스만 종료, baseline=0.60, current=0.15, 신뢰 가능한 비전경 확인",
+   "when": [
+    "다음 실행에서 원장 복구"
+   ],
+   "then": [
+    "스냅샷/소유권 검증 후 복구 허용",
+    "새로운 감광 세션을 먼저 만들지 않음"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-REC-020",
+     "swift": true,
+     "kotlin": true
+    },
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-REC-020:foreground-unknown-waits",
+     "swift": true,
+     "kotlin": true
+    },
+    {
+     "kind": "EMULATOR_ADAPTER_TEST",
+     "test": "newProcessRestoresWhenInstagramIsGone",
+     "passed": true
+    },
+    {
+     "kind": "ENGINE_SQLITE_TEST",
+     "test": "EngineIntegration.restoreAfterProcessRestart",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "TC-REC-021",
+   "title": "재부팅 후 오래된 스냅샷",
+   "platform": "BOTH",
+   "layer": "INTEGRATION",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-12"
+   ],
+   "given": "감광 원장이 남은 채 OS 재부팅",
+   "when": [
+    "새 부팅 구간에서 앱/단축어 실행"
+   ],
+   "then": [
+    "후보 무효",
+    "옛 수치 자동 적용 없음",
+    "복구 필요 안내와 명시적 수동 경로"
+   ],
+   "expectedStates": [
+    "RECOVERY_REQUIRED"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-REC-021",
+     "swift": true,
+     "kotlin": true
+    },
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-REC-021:candidate-void",
+     "swift": true,
+     "kotlin": true
+    },
+    {
+     "kind": "ENGINE_SQLITE_TEST",
+     "test": "EngineIntegration.rebootLeavesRecoveryToTheUser",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "TC-REC-022",
+   "title": "유효시간 경과는 복구 트리거가 아님",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-18"
+   ],
+   "given": "DIMMED, Instagram 계속 전경",
+   "when": [
+    "45초, 60초, 90초, 10분 경과 이벤트 입력"
+   ],
+   "then": [
+    "복구 쓰기 0회",
+    "새 감광 반복 0회"
+   ],
+   "expectedStates": [
+    "DIMMED"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-REC-022@IOS (Swift)",
+     "scenario TC-REC-022@IOS (Kotlin)",
+     "scenario TC-REC-022@ANDROID (Swift)",
+     "scenario TC-REC-022@ANDROID (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-REC-023",
+   "title": "중복 이탈과 중복 ACK",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-07",
+    "FR-10",
+    "FR-17"
+   ],
+   "given": "DIMMED, 정상 복구 진행",
+   "when": [
+    "EXIT 두 번과 동일 opId ACK 두 번 입력"
+   ],
+   "then": [
+    "복구 도메인 완료1회",
+    "원장 중복 종료/기준값 변경 없음"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-REC-023@IOS (Swift)",
+     "scenario TC-REC-023@IOS (Kotlin)",
+     "scenario TC-REC-023@ANDROID (Swift)",
+     "scenario TC-REC-023@ANDROID (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-REC-024",
+   "title": "이전 세션 ACK가 새 세션 도착",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-17"
+   ],
+   "given": "새 DIMMED 세션 S2, 이전 세션 S1 종료",
+   "when": [
+    "S1의 오래된 ACK 입력"
+   ],
+   "then": [
+    "S2의 상태/baseline/소유권 불변",
+    "오래된 결과는 S1 원장에만 반영"
+   ],
+   "expectedStates": [
+    "DIMMED"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-REC-024@IOS (Swift)",
+     "scenario TC-REC-024@IOS (Kotlin)",
+     "scenario TC-REC-024@ANDROID (Swift)",
+     "scenario TC-REC-024@ANDROID (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-REC-025",
+   "title": "복구 스냅샷 없는 수동 복구",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-06",
+    "FR-10"
+   ],
+   "given": "IDLE, baseline 없음",
+   "when": [
+    "사용자가 수동 복구 실행"
+   ],
+   "then": [
+    "저장된 복구값 없음 표시",
+    "50% 등 임의 기본값 쓰기 없음"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-REC-025@IOS (Swift)",
+     "scenario TC-REC-025@IOS (Kotlin)",
+     "scenario TC-REC-025@ANDROID (Swift)",
+     "scenario TC-REC-025@ANDROID (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-REC-026",
+   "title": "알려진 미완료 수동 복구",
+   "platform": "BOTH",
+   "layer": "INTEGRATION",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-10",
+    "FR-15"
+   ],
+   "given": "동일 기기 유효 스냅샷, 자동 소유권은 불명",
+   "when": [
+    "사용자가 표시된 값 복구를 명시적으로 실행"
+   ],
+   "then": [
+    "사용자 승인 범위의 원래 값만 복구",
+    "결과 확인 후 원장 정리",
+    "다른 기기 스냅샷은 사용하지 않음"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-REC-026",
+     "swift": true,
+     "kotlin": true
+    },
+    {
+     "kind": "ENGINE_SQLITE_TEST",
+     "test": "EngineIntegration.writeWithoutAckBecomesRecovery",
+     "passed": true
+    },
+    {
+     "kind": "ENGINE_SQLITE_TEST",
+     "test": "EngineIntegration.failedTestRestoreRetainsBaselineUntilReadBackConfirms",
+     "passed": true
+    },
+    {
+     "kind": "EMULATOR_ADAPTER_TEST",
+     "test": "failedBrightnessTestRestoreKeepsBaseline",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "TC-REC-027",
+   "title": "감광보다 더 낮은 값으로 외부 변경",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-09"
+   ],
+   "given": "DIMMED applied=0.15",
+   "when": [
+    "외부에서 0.05로 바뀐 후 이탈"
+   ],
+   "then": [
+    "사용자/외부의 더 낮은 값 유지",
+    "원래 0.60으로 올리지 않음"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-REC-027@IOS (Swift)",
+     "scenario TC-REC-027@IOS (Kotlin)",
+     "scenario TC-REC-027@ANDROID (Swift)",
+     "scenario TC-REC-027@ANDROID (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-REC-028",
+   "title": "명령 만료가 새 쓰기 허가를 만들지 않음",
+   "platform": "IOS",
+   "layer": "INTEGRATION",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-10",
+    "FR-17"
+   ],
+   "given": "ISSUED 명령이 멈췄고 나중에 재개될 수 있음",
+   "when": [
+    "토큰 시간 만료 후 새 진입 시도"
+   ],
+   "then": [
+    "이전 미결 명령의 소멸을 추정하지 않음",
+    "신규 쓰기 보류",
+    "후속 재개에 의한 낡은 쓰기를 실제 경합 시험"
+   ],
+   "expectedStates": [
+    "RECOVERY_REQUIRED"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "DOMAIN_REPLAY",
+     "scenario": "DOMAIN:TC-REC-028",
+     "swift": true,
+     "kotlin": true
+    },
+    {
+     "kind": "ENGINE_SQLITE_TEST",
+     "test": "EngineIntegration.staleTokenIsRefused",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "TC-SYS-001",
+   "title": "시계 전환/시간대 변화",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-03",
+    "FR-12"
+   ],
+   "given": "ARMED, 연속 단조시계가 정상",
+   "when": [
+    "벽시계 변경·시간대 변경·불연속 클록 상황을 분리 입력"
+   ],
+   "then": [
+    "단순 시간대 변경은 같은 단조 간격 유지",
+    "부팅 구간/연속성 불명은 후보 무효",
+    "미래 후보 또는 음수 나이를 허용하지 않음"
+   ],
+   "expectedStates": [
+    "ARMED",
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "scenario TC-SYS-001@IOS:timezone-change-keeps-candidate (Swift)",
+     "scenario TC-SYS-001@IOS:timezone-change-keeps-candidate (Kotlin)",
+     "scenario TC-SYS-001@IOS:discontinuity-voids-candidate (Swift)",
+     "scenario TC-SYS-001@IOS:discontinuity-voids-candidate (Kotlin)",
+     "scenario TC-SYS-001@ANDROID:discontinuity-voids-candidate (Swift)",
+     "scenario TC-SYS-001@ANDROID:discontinuity-voids-candidate (Kotlin)",
+     "scenario TC-SYS-001@IOS:old-epoch-event-ignored (Swift)",
+     "scenario TC-SYS-001@IOS:old-epoch-event-ignored (Kotlin)",
+     "scenario TC-SYS-001@ANDROID:dimmed-session-survives-discontinuity (Swift)",
+     "scenario TC-SYS-001@ANDROID:dimmed-session-survives-discontinuity (Kotlin)"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-SYS-002",
+   "title": "오프라인 핵심 동작",
+   "platform": "BOTH",
+   "layer": "DEVICE",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-14"
+   ],
+   "given": "설치·설정 완료, 새로운 유효 후보를 준비",
+   "when": [
+    "네트워크를 끊은 뒤 후보 판정/진입/복구를 검증"
+   ],
+   "then": [
+    "외부 서버에 의존하는 앱 자체 요청 없음",
+    "이미 전달된 후보의 로컬 처리와 복구 성공",
+    "Instagram의 신규 알림 수신 자체와 로컬 기능을 혼동하지 않음"
+   ],
+   "expectedStates": [
+    "IDLE"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null
+  },
+  {
+   "id": "TC-SYS-003",
+   "title": "민감 알림 내용 비저장",
+   "platform": "BOTH",
+   "layer": "INTEGRATION",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-14"
+   ],
+   "given": "이름·메시지·릴스 URL이 포함된 테스트 알림",
+   "when": [
+    "감광/복구 후 DB·로그·진단 내보내기 검사"
+   ],
+   "then": [
+    "원문·이름·URL·이미지·토큰이 없음",
+    "허용된 메타데이터만 존재"
+   ],
+   "expectedStates": [],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "ENGINE_SQLITE_TEST",
+     "test": "EngineIntegration.diagnosticRetention",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "TC-SYS-004",
+   "title": "로그 보존 한도",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-10",
+    "FR-14"
+   ],
+   "given": "진단 200건 및 7일 경계 데이터",
+   "when": [
+    "새 진단 이벤트 입력과 정리 수행"
+   ],
+   "then": [
+    "200건/7일 중 먼저 도달한 한도 적용",
+    "미완료 복구 저널은 진단 로그 TTL로 삭제하지 않음"
+   ],
+   "expectedStates": [],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "swift:Diagnostics",
+     "kotlin:DiagnosticLogTest",
+     "swift:EngineIntegration"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-SYS-005",
+   "title": "유휴 상태 사용정보 폴링 없음",
+   "platform": "ANDROID",
+   "layer": "INTEGRATION",
+   "priority": "P1",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-18"
+   ],
+   "given": "IDLE 또는 ARMED, 활성 세션 없음",
+   "when": [
+    "충분한 대기 구간의 쿼리 호출을 계측"
+   ],
+   "then": [
+    "전경 감시용 사용정보 폴링0회",
+    "알림 수신에 따른 후보 처리만 수행"
+   ],
+   "expectedStates": [
+    "IDLE",
+    "ARMED"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null
+  },
+  {
+   "id": "TC-SYS-006",
+   "title": "설정/원장 DB 마이그레이션",
+   "platform": "BOTH",
+   "layer": "INTEGRATION",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-06",
+    "FR-10",
+    "FR-15"
+   ],
+   "given": "구버전 미완료 세션이 존재",
+   "when": [
+    "DB 업그레이드 수행"
+   ],
+   "then": [
+    "유효 원장/기기 ID 유지 또는 안전한 복구 필요 상태",
+    "원장 누락 상태에서 새 감광 허용 금지"
+   ],
+   "expectedStates": [
+    "RECOVERY_REQUIRED"
+   ],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null,
+   "partialEvidence": [
+    {
+     "kind": "ENGINE_SQLITE_TEST",
+     "test": "EngineIntegration.unknownLedgerSchemaBlocksDimming",
+     "passed": true
+    },
+    {
+     "kind": "ENGINE_SQLITE_TEST",
+     "test": "EngineIntegration.failedQueryIsNotAnEmptyLedger",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "id": "TC-SYS-007",
+   "title": "OS/Instagram 버전 변경 후 준비 상태",
+   "platform": "BOTH",
+   "layer": "DEVICE",
+   "priority": "P1",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-13",
+    "FR-16"
+   ],
+   "given": "이전 빌드는 검증됨, 앱/OS/Instagram이 변경됨",
+   "when": [
+    "새 버전으로 첫 실행과 통합 테스트 수행"
+   ],
+   "then": [
+    "검증 시각/환경을 구분",
+    "미검증 동작을 이전 성공률로 광고하지 않음"
+   ],
+   "expectedStates": [],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null
+  },
+  {
+   "id": "TC-SYS-008",
+   "title": "첫 프레임 대비 지연 계측",
+   "platform": "BOTH",
+   "layer": "DEVICE",
+   "priority": "P1",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-16"
+   ],
+   "given": "실제 기기와 실제 릴스 알림",
+   "when": [
+    "실제 탭→첫 Instagram 화면→밝기 설정 변경 시각을 측정"
+   ],
+   "then": [
+    "알림 탭부터의 지연과 callback부터의 지연을 각각 기록",
+    "밝기 변경 전 노출 프레임을 숨기지 않음",
+    "화면 녹화만으로 물리적 화면 밝기 감소를 판정하지 않음"
+   ],
+   "expectedStates": [],
+   "minimumEvidence": [
+    "OS/기기/Instagram 빌드",
+    "실행 시각과 이벤트 로그",
+    "상태/명령/저널",
+    "OS 밝기 설정값 전후"
+   ],
+   "executionStatus": "NOT_RUN",
+   "actualResult": null
+  },
+  {
+   "id": "TC-SYS-009",
+   "title": "테스트 실행 여부 표시",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-16"
+   ],
+   "given": "테스트 카탈로그만 작성된 상태",
+   "when": [
+    "리포트 생성"
+   ],
+   "then": [
+    "미실행=NOT_RUN",
+    "JSON 구조 검사 결과와 기능 테스트 결과 분리",
+    "KNOWN_LIMITATION 재현을 정확한 탭 감지 PASS로 집계하지 않음"
+   ],
+   "expectedStates": [],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "python:spec_check_tests"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  },
+  {
+   "id": "TC-SYS-010",
+   "title": "상태 모델 교차 플랫폼 재생",
+   "platform": "BOTH",
+   "layer": "UNIT",
+   "priority": "P0",
+   "classification": "REQUIREMENT",
+   "releaseDisposition": "BLOCK_ON_NONCONFORMANCE",
+   "requirements": [
+    "FR-06",
+    "FR-07",
+    "FR-10",
+    "FR-17"
+   ],
+   "given": "동일 의미의 도메인 이벤트 fixtures",
+   "when": [
+    "Swift/Kotlin reducer에 동일 시간·관측값·명령 결과를 입력"
+   ],
+   "then": [
+    "플랫폼별 트리거 정책 외 공통 불변식 일치",
+    "모든 P0 전이/가드의 양성·음성 분기 확인",
+    "반복 이벤트·실패주입 시 스냅샷 불변"
+   ],
+   "expectedStates": [],
+   "minimumEvidence": [
+    "이벤트 입력",
+    "상태 전이",
+    "발행 명령",
+    "저널 전후"
+   ],
+   "executionStatus": "PASS",
+   "actualResult": {
+    "runDate": "2026-10-11",
+    "evidence": [
+     "replay:MATCH",
+     "swift:Properties",
+     "kotlin:PropertyTest"
+    ],
+    "failed": [],
+    "missing": [],
+    "crossPlatformReplay": "MATCH"
+   }
+  }
+ ],
+ "executionSummary": {
+  "byStatus": {
+   "PASS": 57,
+   "NOT_RUN": 41
+  },
+  "requirementCases": 89,
+  "requirementPass": 57,
+  "knownLimitationCases": 9,
+  "knownLimitationCountedAsPass": 0,
+  "byLayer": {
+   "UNIT": {
+    "PASS": 57
+   },
+   "INTEGRATION": {
+    "NOT_RUN": 22
+   },
+   "DEVICE": {
+    "NOT_RUN": 19
+   }
+  }
+ }
+}

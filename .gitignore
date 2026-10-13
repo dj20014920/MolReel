@@ -1,0 +1,45 @@
+# Build outputs
+ios/ReelDimCore/.build/
+ios/App/build/
+ios/App/build-device/
+ios/App/ReelDim.xcodeproj/
+android/.gradle/
+android/build/
+android/*/build/
+android/local.properties
+# Agent tool state
+.omc/
+**/.omc/
+.wrangler/
+
+# Local caches and IDE state
+.DS_Store
+__pycache__/
+*.py[cod]
+android/.kotlin/
+xcuserdata/
+*.xcuserstate
+
+# Credentials and private signing material
+.env
+.env.*
+!.env.example
+signing.env
+*.p12
+*.p8
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+*.sqlite*
+*.db-wal
+*.db-shm
+
+# Keep submitted artifacts and raw device/browser evidence local
+/release/builds/
+/release/evidence/
+/release/captures/
+/release/references/
+/reports/**
+!/reports/**/
+!/reports/**/*.md

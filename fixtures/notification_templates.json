@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "note": "Reel-share wording templates. Production loads only entries with verified=true. The synthetic entries below are NOT real Instagram wording; they exist so classifier logic can be unit-tested before gate G0 records real, consented, anonymized notifications (01_functional_spec.md §5.3, TC-CLS-008).",
+  "templates": [
+    {"id": "ko-synthetic-1", "language": "ko", "pattern": "{*}님이 릴스를 보냈습니다", "verified": false, "source": "SYNTHETIC_PLACEHOLDER"},
+    {"id": "ko-synthetic-2", "language": "ko", "pattern": "{*}님이 {*}님의 릴스를 공유했습니다", "verified": false, "source": "SYNTHETIC_PLACEHOLDER"},
+    {"id": "en-synthetic-1", "language": "en", "pattern": "{*} sent a reel", "verified": false, "source": "SYNTHETIC_PLACEHOLDER"},
+    {"id": "en-synthetic-2", "language": "en", "pattern": "{*} sent a reel by {*}", "verified": false, "source": "SYNTHETIC_PLACEHOLDER"}
+  ]
+}

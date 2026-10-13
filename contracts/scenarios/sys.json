@@ -1,0 +1,54 @@
+{
+  "scenarios": [
+    {
+      "id": "TC-SYS-001@IOS:timezone-change-keeps-candidate", "cases": ["TC-SYS-001"], "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 10000, "event": "TIME_ADVANCED"},
+        {"expect": {"state": "ARMED"}},
+        {"at": 20000, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "DIMMED", "writes": ["BRIGHTNESS 1500"]}
+    },
+    {
+      "id": "TC-SYS-001@IOS:discontinuity-voids-candidate", "cases": ["TC-SYS-001"], "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 3, "event": "CLOCK_DISCONTINUITY", "epoch": "boot-1b"},
+        {"expect": {"state": "IDLE", "candidates": 0}},
+        {"at": 10, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "writes": [], "reads": 0, "diagnostics": ["CLOCK_DISCONTINUITY"]}
+    },
+    {
+      "id": "TC-SYS-001@ANDROID:discontinuity-voids-candidate", "cases": ["TC-SYS-001"], "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 5, "event": "CLOCK_DISCONTINUITY", "epoch": "boot-1b"},
+        {"at": 10, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 20, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "candidates": 0, "writes": [], "reads": 0}
+    },
+    {
+      "id": "TC-SYS-001@IOS:old-epoch-event-ignored", "cases": ["TC-SYS-001"], "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "CLOCK_DISCONTINUITY", "epoch": "boot-1b"},
+        {"at": 5, "event": "REEL_CANDIDATE_OBSERVED", "epoch": "boot-1"},
+        {"at": 6, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "writes": [], "diagnostics": ["STALE_EPOCH_EVENT_IGNORED"]}
+    },
+    {
+      "id": "TC-SYS-001@ANDROID:dimmed-session-survives-discontinuity", "cases": ["TC-SYS-001"], "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 50, "event": "CLOCK_DISCONTINUITY", "epoch": "boot-1b"},
+        {"at": 60, "event": "OTHER_APP_FOREGROUND_CONFIRMED"}
+      ],
+      "expect": {"state": "IDLE", "writes": ["BRIGHTNESS 38", "BRIGHTNESS 153"]}
+    }
+  ]
+}

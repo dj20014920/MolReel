@@ -1,0 +1,78 @@
+import ReelDimCore
+import SwiftUI
+import UIKit
+
+/// Import is a system-owned consent flow, not proof that an automation is enabled.
+enum AutomationTemplate: String, Identifiable {
+    case restore = "ReelDim-C-Restore"
+    case entry = "ReelDim-B-Entry"
+    case notification = "ReelDim-A-Notification"
+
+    var id: String { rawValue }
+
+    func resourceName(language: String) -> String {
+        self == .notification && !language.hasPrefix("ko") ? rawValue + "-English" : rawValue
+    }
+
+    var url: URL? {
+        Bundle.main.url(forResource: resourceName(language: Bundle.main.preferredLocalizations.first ?? "en"),
+                        withExtension: "shortcut", subdirectory: "AutomationTemplates")
+    }
+}
+
+struct ShortcutInstaller: UIViewControllerRepresentable {
+    let url: URL
+    let finished: (String?) -> Void
+
+    func makeUIViewController(context: Context) -> UIViewController {
+        DocumentHost(url: url, finished: finished)
+    }
+
+    func updateUIViewController(_ controller: UIViewController, context: Context) {}
+}
+
+@MainActor
+private final class DocumentHost: UIViewController, @preconcurrency UIDocumentInteractionControllerDelegate {
+    private let url: URL
+    private let finished: (String?) -> Void
+    private var document: UIDocumentInteractionController?
+    private var sending = false
+    private var completed = false
+
+    init(url: URL, finished: @escaping (String?) -> Void) {
+        self.url = url
+        self.finished = finished
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    required init?(coder: NSCoder) { return nil }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        guard document == nil else { return }
+        let controller = UIDocumentInteractionController(url: url)
+        controller.delegate = self
+        document = controller
+        if !controller.presentOpenInMenu(from: view.bounds, in: view, animated: true) {
+            complete(String(localized: "단축어를 열지 못했어요. iPhone에 단축어 앱이 있는지 확인해 주세요."))
+        }
+    }
+
+    func documentInteractionController(_ controller: UIDocumentInteractionController, willBeginSendingToApplication application: String?) {
+        sending = true
+    }
+
+    func documentInteractionController(_ controller: UIDocumentInteractionController, didEndSendingToApplication application: String?) {
+        complete(nil)
+    }
+
+    func documentInteractionControllerDidDismissOpenInMenu(_ controller: UIDocumentInteractionController) {
+        if !sending { complete(nil) }
+    }
+
+    private func complete(_ message: String?) {
+        guard !completed else { return }
+        completed = true
+        finished(message)
+    }
+}

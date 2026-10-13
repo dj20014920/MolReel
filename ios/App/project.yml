@@ -1,0 +1,93 @@
+name: ReelDim
+options:
+  bundleIdPrefix: app.reeldim
+  deploymentTarget:
+    iOS: "27.0"
+  developmentLanguage: en
+  knownRegions: [ko, en]
+packages:
+  ReelDimCore:
+    path: ../ReelDimCore
+targets:
+  ReelDim:
+    type: application
+    platform: iOS
+    sources:
+      - path: ReelDim
+        excludes:
+          - "**/.omc/**"
+          - Resources/AutomationTemplates
+      - path: ReelDim/Resources/AutomationTemplates
+        type: folder
+        buildPhase: resources
+    preBuildScripts:
+      - name: Verify signed automation templates
+        basedOnDependencyAnalysis: false
+        inputFiles:
+          - $(SRCROOT)/ReelDim/Resources/AutomationTemplates
+        script: |
+          for name in A-Notification A-Notification-English B-Entry C-Restore; do
+            file="$SRCROOT/ReelDim/Resources/AutomationTemplates/ReelDim-$name.shortcut"
+            if [ "$(head -c 4 "$file" 2>/dev/null)" != "AEA1" ]; then
+              echo "error: Missing signed automation template: $file. Run tools/generate_shortcuts.py with --sign."
+              exit 1
+            fi
+          done
+    dependencies:
+      - package: ReelDimCore
+        product: ReelDimCore
+      - package: ReelDimCore
+        product: ReelDimEngine
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.reeldim.ios
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "2"
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: MolReel
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGNING_ALLOWED: YES
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: D4P5YAD8CF
+        SWIFT_EMIT_LOC_STRINGS: YES
+  ReelDimDeviceTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [DeviceTests]
+    dependencies:
+      - target: ReelDim
+      - package: ReelDimCore
+        product: ReelDimEngine
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.reeldim.ios.devicetests
+        DEVELOPMENT_TEAM: D4P5YAD8CF
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+  ReelDimUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: ReelDim
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.reeldim.ios.uitests
+        DEVELOPMENT_TEAM: D4P5YAD8CF
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  ReelDim:
+    build:
+      targets:
+        ReelDim: all
+    test:
+      targets: [ReelDimDeviceTests, ReelDimUITests]

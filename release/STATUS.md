@@ -1,0 +1,56 @@
+# MolReel MVP1 출시 현황
+
+스토어 상태는 2026-10-12 확인 기준이며, 아래 실기기 검증은 2026-10-13 추가했다(스토어 상태를 새로 조회한 것은 아님). **iOS 1.0.0 (2)는 정식 App Store 심사 제출 완료, `심사 대기 중`이다. 승인 후 자동 출시 설정이다.** 승인·공개 출시는 아직 아니다. Android 1.0.0 (2)는 비공개 Alpha 트랙의 Google 사전 검사 후 **`변경사항을 검토 중입니다`** 상태까지 확인했다. 아직 승인·비공개 배포·프로덕션 출시는 아니다.
+
+## 확인된 상태
+
+### iOS 1.0.0 (2)
+
+- App Store Connect 앱 `6821714197`, 번들 `app.reeldim.ios`. 앱 내 개인정보/지원 링크를 보완한 빌드 2의 서명 아카이브/IPA 생성·업로드·처리 완료. 버전 1.0.0에 빌드 2를 연결하고 최종 `심사를 위해 제출`까지 실행했다. `1개의 항목 제출됨` 및 `심사 대기 중` 확인.
+- Apple 지침·화면 점검: [ios-guideline-device-audit.md](ios-guideline-device-audit.md). iPhone 전용/portrait/iOS 27+, iPad에서는 iPhone 호환 모드다. 네이티브 iPad 지원이라고 소개하지 않는다.
+- TestFlight `MolReel MVP1`: 내부 테스터 1명 / 빌드 1개. `vinny4920@gmail.com`은 콘솔에서 **초대됨**. 수락·실제 설치·메일 수신은 확인하지 않았다. 그룹의 자동 배포는 생성 시 껐다.
+- 영어 기본·한국어 현지화 설명과 각 3장의 스크린샷 등록. 실제 격리 시뮬레이터 UI를 균일 축소한 이미지이며, READY 예시는 실제 Instagram 연결 완료 증거가 아니다. 한국어 01→02→03 순서는 최종 재조회에서도 확인했다.
+- 가격 페이지 재조회: **175개 국가/지역 사용 가능**, 현재 가격 표의 각 통화 0.00. Mac 및 Vision Pro 사용 가능 체크는 꺼져 있다. 이는 출시 지역 설정이지 공개 출시 완료가 아니다.
+- 유틸리티, 기본 언어 en-US, 연령 등급 172개 지역 4+ / 대한민국 전체. 개인정보 페이지에서 정책 URL과 **데이터 수집 없음·게시됨** 확인.
+- 지원/개인정보 사이트: https://molreel.pages.dev/ . iOS 45초 근사 조건·알림 삭제 후에도 동작할 수 있음·수동 단축어 설정을 공개했다.
+- 심사 연락처 차단은 해결했다. 인증된 Apple Developer 계정의 실제 등록 번호를 사용해 연락처/메모·로그인 불필요를 저장했다. 번호는 추측하지 않았으며 보고서에서는 가린다.
+- 제출 증거: `evidence/app-store-submission-build2-redacted.txt`. **자동 출시**가 선택되어 있다. Apple 승인 및 실제 스토어 공개 여부는 후속 확인이 필요하다.
+
+### Android 1.0.0 (2)
+
+- Play 앱 `4972183629949935093`, 패키지 `app.reeldim`. 서명키는 checkout 밖 0700 디렉터리/0600 파일로 유지했다.
+- 빌드 2에 홈의 개인정보처리방침·지원 링크와 브라우저 열기 실패 안내를 추가했다. 알림/사용 정보의 백그라운드·기기 내 처리를 EN/KO로 명시하고, 사실과 달랐던 ‘문구 화면을 닫으면 알림 내용이 사라짐’ 안내를 ‘최근 5개 메모리 전용’으로 바로잡았다. 엔진/밝기 동작은 바꾸지 않았다.
+- 서명 AAB/APK 빌드 및 AAB `jarsigner` 검증 성공. APK에서 versionCode 2 / 1.0.0 / min 29 / target 36 확인. INTERNET·광고 ID 권한 없음. 자체 서명 체인·타임스탬프 경고는 보존했다.
+- **영어 기본 + 한국어 등록정보 저장 및 검토 요청 완료.** 각 언어 공통 이미지 01→02 두 장을 적용했다. 이미지/상세 설명에 **iOS 화면 예시이며 Android UI/설정은 다름**을 명시하고 iOS 전용 단축어 이미지는 제외했다. 실제 Android 캡처나 Google 승인 증거가 아니며 교체 요구 가능성은 남는다.
+- Play AI 애셋 선언에서는 AI 보조로 구성한 feature graphic 및 EN/KO 홍보 이미지 4장을 표시했다. 제공받은 원본 아이콘의 생성 출처는 추정하지 않았다. 실제 UI 캡처의 픽셀을 생성/재그림한 것은 아니다.
+- 앱 설정 필수 항목 완료: 개인정보 URL, MolReel 로그인 불필요, 광고/광고 ID 없음, 서버 수집·공유 없음, 정부/금융/건강 기능 없음, 도구 카테고리, 13세 이상 타겟. IARC 설문 결과 ESRB 전체/PEGI 3/한국 3세 이상. 콘텐츠 등급과 타겟 연령은 다른 개념이다. 공개 연락처는 `studio@cdjstudio.xyz`와 지원 사이트만 등록했고 개인 전화는 공개하지 않았다.
+- 비공개 **Alpha**, 트랙 `4698507678941961645`: 177개 국가/지역 + 기타 국가, `1.0.0 (2) - MVP1 closed`, EN/KO 출시 노트. LuneTest 제공 CSV와 정확히 대조한 전용 `MolReel LuneTest 15` 및 `MolReel owner QA`를 선택·저장했다. 다른 앱의 기존 목록은 변경하지 않았다.
+- 변경사항 16개를 최종 전송했다. 빠른 검사 완료를 기다린 뒤 **`변경사항을 검토 중입니다. 앱을 검토하는 과정에서 추가 문제가 발견될 수도 있습니다.`**로 전환한 것을 확인했다. 최종 증거 `evidence/play-closed-build2-in-review.txt`; 앞선 검사 대기 증거도 `play-closed-build2-review-requested.txt`에 보존했다. 관리형 게시 꺼짐. 승인/테스터 배포/프로덕션 공개 완료로 해석하지 않는다.
+- 비공개 참여 주소: https://play.google.com/apps/testing/app.reeldim . 아직 게시 전이므로 참여 가능 여부·설치를 확인하지 않았다. 마지막 대시보드 실제 참여자 **0명**. 12명 이상·14일 이상 조건은 아직 시작 완료가 아니다.
+- 기존 내부 테스트 빌드 1과 소유자 목록은 그대로 유지했다. 내부 URL https://play.google.com/apps/internaltest/4701065403089095987 . 내부 참여는 비공개 테스트 조건을 대신하지 않는다.
+- LuneTest 폼의 트랙을 `Alpha`로 맞추고 이메일 등록만 확인했다. 서비스는 15대/15일/하루 1~2회 실행을 안내한다. **트랙 게시 및 쿠폰 적용 후 0원 미확인으로 신청·결제하지 않았다.** 화면에는 2,900원과 쿠폰 `4E3YLOZG`가 표시되며 할인은 신청 시 적용한다고 한다. 게시되지 않은 트랙을 게시됐다고 체크하지 않았다. `evidence/lunetest-pending-publication-and-zero-total.txt`.
+
+## 검증과 남은 제한
+
+- **2026-10-13 16:16 추가 재시험:** 실제 릴스 1회로 새 s30/o31/o32에서 25→15→25 재확인. **제어센터를 열어도 Instagram 이탈로 처리되어 복원됨**을 확인했다. 제어센터의25% 화면은 dim 중 화면이 아니라 이미 복원된 상태다. 녹화 시작/중지는 응답했지만 xcresult 미완성으로 재생 가능한 영상 추출은 실패했다. 새 원장·캡처 및 한계: [재시험 보고서](../reports/iphone-use-2026-10-13/recheck-1611/README.md).
+
+- **2026-10-13 iPhone 12 Pro 실제 한국어 Instagram 검증:** 제출 빌드 2 아카이브를 개발용 재서명하여 설치하고, 실제 릴스 알림→45초 이내 앱 진입→**25%→15%→이탈 후25%** 두 차례 확인. 두 번째 복원은 MolReel을 열지 않고 설정 앱으로 나가 C 자동화만으로 확인했다. DM 왕복도 확인. 기존 설정/설치 ID/과거 원장은 유지됐고 최종 세션/후보 없음, READY/현재25%. [실기기 증거](../reports/iphone-use-2026-10-13/README.md). 스토어 경유 설치·제출 IPA와 byte-identical 실행파일·배너 직접 탭 검증은 아니다. 초기 WDA homescreen 이탈에서는 C 실행을 관측하지 못했으므로 모든 홈 전환 성공으로 일반화하지 않는다. Android 실사용 검증은 여전히 미완료.
+
+- 최신 빌드 2 소스: 작은 iPhone SE 3세대 **13/13**(모델 11 + UI 2), iPad mini A17 Pro 호환 모드 **4/4**(UI 2 + EN/KO 캡처 2) 통과. `evidence/layout-20261012/{compact-final,ipad-confirm}-summary.json`. 앞선 큰 iPhone 18 Pro Max의 모델/캡처 13/13은 빌드 1 시점이다. 이 시뮬레이터 점검에서는 물리 기기의 밝기·글자 크기·테마를 바꾸지 않았다.
+- iPad 최초 app-window 캡처는 잘못 잘려 최종 증거로 쓰지 않는다. 전체 화면 방식으로 수정 후 `captures/layout-ipad-confirm/`에서 재검증했다. 회전·분할 화면·큰 글자/VoiceOver·iPad 실기기 Instagram 연동은 미검증.
+- 과거 실기기 31/31은 UX 변경 전 결과다. 과거 한국어 실제 Instagram 흐름과 최신 시뮬레이터 결과를 혼합하지 않는다. 영어 알림 실기기 E2E, Android 실제 Instagram/OEM 동작, 전체 재부팅·잠금·백업 복구는 미검증.
+- Android 빌드 2: 호스트 테스트를 `--rerun-tasks`로 새로 실행해 **15/15**, 실패/건너뜀 0. lint 오류 0/경고 8(의존성 2·Cursor 5·단색 아이콘 1). `evidence/android-build2-core-tests-summary.json`, `android-build2.log` 참조. 새 UI/브라우저 실패 경로의 기기 실행은 미검증. 이번 release 작업에서는 계측 테스트를 실행하지 않았다. 이전 13개 에뮬레이터 계측은 주입 이벤트 기반이다.
+- Android 캡처 AVD는 데이터 파티션 생성에 7372.80 MB를 요구해 부팅 전 실패했다. 별도 소유 AVD에 `-partition-size 1024`를 지정한 재시도도 같은 요구량으로 실패했다(`evidence/android-shots-emulator.log`). 실패 AVD/설정은 삭제했다. 당시 소유 캐시 정리 후 약 5.4 GiB, 이번 Android 빌드 2 작업 후 약 4.6 GiB 여유로 실제 캡처에는 추가 공간 또는 허용된 다른 환경이 필요하다. `pripic36`과 기존 adb는 변경하지 않았다.
+- 지원 사이트 내용은 Aside DOM에서 확인했고 정적 디자인 검사 결과는 `[]`이다. 모바일 viewport API는 `TypeError: not a function`으로 사용할 수 없었다. full-page 캡처는 첫 화면이 반복되어 `evidence/site-desktop-fullpage-invalid.jpeg`로 보존했다. 전체 페이지/모바일 시각 검증 완료나 독립 디자인 리뷰 완료로 취급하지 않는다. 대체 브라우저를 설치하지 않았다.
+- 사용한 iOS 캡처 시뮬레이터와 실패한 전용 Android AVD는 종료·삭제했다. 세 release 작업자 터미널도 종료했다. 원본 실패 로그와 결과는 유지한다.
+
+## MVP1 보존
+
+- Android 빌드 2는 `builds/MolReel-1.0.0-2.{aab,apk}`, 해시는 `evidence/android-build2-sha256.txt`에 별도 보존한다. 제출 요청 직후 iOS 2 + Android 2 소스는 `builds/MolReel-MVP1-source-complete-ios2-android2.tar.gz`에 별도 보존한다(동봉 상태 문서는 빠른 검사 진행 시점이며 최신 심사 상태는 이 문서 기준). 기존 iOS 제출물 및 빌드 1 아티팩트를 덮어쓰지 않았다. 상세 변경·정책 근거는 [android-play-policy-pass.md](android-play-policy-pass.md).
+
+- 제출된 iOS 빌드 2: `builds/MolReel-1.0.0-2.xcarchive`, `builds/ios-1.0.0-2/ReelDim.ipa`. `evidence/ios-build2-sha256.txt`의 IPA·앱 실행파일·Info/Privacy plist·4개 템플릿 검증 통과. 소스는 `builds/MolReel-MVP1-source-complete-1.0.0-2.tar.gz`에 별도 보존한다(같이 포함된 Android는 빌드 1). 깨끗한 환경 재빌드는 미검증.
+- 이전 `builds/MolReel-1.0.0-1.aab`, `builds/MolReel-1.0.0-1.apk`, `builds/ios-export/ReelDim.ipa`, `builds/MolReel.xcarchive`도 덮어쓰지 않고 보존한다.
+- `evidence/mvp1-artifact-sha256.txt`의 네 아티팩트와 `evidence/archived-template-sha256.txt`의 네 단축어 해시 검증 통과. 아카이브 버전/빌드, 네 AEA1 템플릿, 개인정보 manifest 존재도 확인했다(`evidence/archived-build-check.json`).
+- 기존 `builds/MolReel-MVP1-source-1.0.0-1.tar.gz`는 선택된 앱/테스트/설정 소스 스냅샷이다. Gradle 실행 스크립트·contracts·일부 검증 도구가 빠져 있어 전체 소스 백업으로 부르지 않는다.
+- 보완 스냅샷 `builds/MolReel-MVP1-source-complete-1.0.0-1.tar.gz`에는 소스·설정·wrapper·contracts/fixtures·도구·단축어·스토어 자료를 포함한다. 빌드 캐시, agent 세션, 테스트 결과, 개인 서명키는 제외한다. 목록·해시는 `evidence/mvp1-source-complete-*`에 기록한다. 깨끗한 환경에서의 재빌드는 별도 검증이 필요하다.
+- 제출 시점에는 Git 메타데이터가 없어 commit/branch 동결 대신 아카이브와 해시로 보존했다. 2026-10-13 사용자 요청으로 현재 소스·문서의 Git 관리를 시작했다. 서명키·빌드 산출물·원본 기기/브라우저 증거는 Git에서 제외하고 로컬에 유지한다. iOS는 빌드 2를 심사 제출했으며, 제출/보존된 바이너리와 자료를 MVP2 작업으로 덮어쓰지 않는다. 발신자 지정은 후속 버전으로 미룬다.

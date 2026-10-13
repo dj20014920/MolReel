@@ -1,0 +1,314 @@
+{
+  "scenarios": [
+    {
+      "id": "TC-CLS-001", "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K", "packageName": "com.example.other", "classification": "REEL_SHARE"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "candidates": 0, "writes": [], "reads": 0, "diagnostics": ["NOTIFICATION_NOT_TARGET"]}
+    },
+    {
+      "id": "TC-CLS-001:work-profile", "cases": ["TC-CLS-001"], "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K", "personalProfile": false}
+      ],
+      "expect": {"state": "IDLE", "candidates": 0, "writes": [], "diagnostics": ["NOTIFICATION_NOT_TARGET"]}
+    },
+    {
+      "id": "TC-CLS-002", "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K", "classification": "REEL_SHARE"}
+      ],
+      "expect": {"state": "ARMED", "candidates": 1, "writes": [], "reads": 0, "snapshots": 0}
+    },
+    {
+      "id": "TC-CLS-003", "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "D", "classification": "NON_REEL"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "D", "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "candidates": 0, "writes": [], "reads": 0,
+                 "diagnostics": ["NOTIFICATION_NOT_REEL_NON_REEL", "CLICK_NOT_REEL_CANDIDATE"]}
+    },
+    {
+      "id": "TC-CLS-004", "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K", "classification": "UNKNOWN"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "writes": [], "reads": 0, "diagnostics": ["NOTIFICATION_NOT_REEL_UNKNOWN"]}
+    },
+    {
+      "id": "TC-CLS-005", "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "G", "classification": "GROUP_AMBIGUOUS", "isGroupSummary": true},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "G", "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "writes": [], "reads": 0, "diagnostics": ["NOTIFICATION_GROUP_AMBIGUOUS"]}
+    },
+    {
+      "id": "TC-CLS-005:summary-flag-wins", "cases": ["TC-CLS-005"], "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "G", "classification": "REEL_SHARE", "isGroupSummary": true},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "G", "reason": "CLICK"}
+      ],
+      "expect": {"state": "IDLE", "writes": [], "reads": 0}
+    },
+    {
+      "id": "TC-CLS-007", "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K", "generation": 1, "classification": "REEL_SHARE"},
+        {"at": 500, "event": "NOTIFICATION_UPDATED", "key": "K", "generation": 2, "classification": "NON_REEL"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "generation": 2, "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "writes": [], "reads": 0, "diagnostics": ["CLICK_NOT_REEL_CANDIDATE"]}
+    },
+    {
+      "id": "TC-CLS-007:stale-generation-click", "cases": ["TC-CLS-007"], "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K", "generation": 2, "classification": "REEL_SHARE"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "generation": 1, "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "writes": [], "diagnostics": ["CLICK_NOT_REEL_CANDIDATE"]}
+    },
+    {
+      "id": "TC-AND-001", "platform": "ANDROID",
+      "steps": [{"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"}],
+      "expect": {"state": "ARMED", "candidateKeys": ["K"], "writes": [], "reads": 0}
+    },
+    {
+      "id": "TC-AND-002", "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"expect": {"state": "WAITING_ENTRY", "writes": []}},
+        {"at": 1400, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "DIMMED", "visited": ["WAITING_ENTRY", "PREPARING"], "snapshots": 1, "baselineLevel": 153,
+                 "writes": ["BRIGHTNESS 38"], "device": {"level": 38}, "journal": ["DIM:COMMITTED"]}
+    },
+    {
+      "id": "TC-AND-003", "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CANCEL"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "candidates": 0, "writes": [], "reads": 0}
+    },
+    {
+      "id": "TC-AND-004:cancel-all", "cases": ["TC-AND-004"], "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CANCEL_ALL"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "writes": [], "reads": 0}
+    },
+    {
+      "id": "TC-AND-004:app-cancel", "cases": ["TC-AND-004"], "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "APP_CANCEL"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "writes": [], "reads": 0}
+    },
+    {
+      "id": "TC-AND-005", "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 1000, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "ARMED", "candidateKeys": ["K"], "writes": [], "reads": 0}
+    },
+    {
+      "id": "TC-AND-006", "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 100, "event": "NOTIFICATION_UPDATED", "key": "D", "classification": "NON_REEL"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "D", "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "ARMED", "candidateKeys": ["K"], "writes": [], "reads": 0}
+    },
+    {
+      "id": "TC-AND-007", "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K1"},
+        {"at": 100, "event": "NOTIFICATION_UPDATED", "key": "K2"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K2", "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"expect": {"state": "DIMMED", "candidateKeys": ["K1"]}},
+        {"at": 3000, "event": "NOTIFICATION_REMOVED", "key": "K1", "reason": "CLICK"}
+      ],
+      "expect": {"state": "DIMMED", "candidates": 0, "writes": ["BRIGHTNESS 38"], "snapshots": 1,
+                 "diagnostics": ["CLICK_DURING_SESSION"]}
+    },
+    {
+      "id": "TC-AND-008", "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 300000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 300400, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "DIMMED", "writes": ["BRIGHTNESS 38"], "noDiagnostics": ["CANDIDATE_EXPIRED"]}
+    },
+    {
+      "id": "TC-AND-009", "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 6000, "event": "OTHER_APP_FOREGROUND_CONFIRMED"},
+        {"expect": {"state": "WAITING_ENTRY"}},
+        {"at": 11001, "event": "TIME_ADVANCED"},
+        {"at": 11500, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "writes": [], "reads": 0, "diagnostics": ["ENTRY_NOT_CONFIRMED"]}
+    },
+    {
+      "id": "TC-AND-009:deadline-inclusive", "cases": ["TC-AND-009"], "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 11000, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "DIMMED", "writes": ["BRIGHTNESS 38"]}
+    },
+    {
+      "id": "TC-AND-010", "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 900, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 1100, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "DIMMED", "notVisited": ["WAITING_ENTRY"], "snapshots": 1, "reads": 1, "writes": ["BRIGHTNESS 38"]}
+    },
+    {
+      "id": "TC-AND-010:stale-foreground-waits", "cases": ["TC-AND-010"], "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 100, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 2101, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"}
+      ],
+      "expect": {"state": "WAITING_ENTRY", "reads": 0, "writes": []}
+    },
+    {
+      "id": "TC-AND-012", "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 60000, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 60100, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"expect": {"state": "WAITING_ENTRY"}},
+        {"at": 60150, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "DIMMED", "snapshots": 1, "writes": ["BRIGHTNESS 38"]}
+    },
+    {
+      "id": "TC-AND-013", "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 5000, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 5300, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "DIMMED", "writes": ["BRIGHTNESS 38"], "reads": 1}
+    },
+    {
+      "id": "TC-AND-014", "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 9000, "event": "OTHER_APP_FOREGROUND_CONFIRMED"}
+      ],
+      "expect": {"state": "IDLE", "writes": ["BRIGHTNESS 38", "BRIGHTNESS 153"], "device": {"level": 153},
+                 "journal": ["DIM:COMMITTED", "RESTORE:COMMITTED"]}
+    },
+    {
+      "id": "DOMAIN:TC-AND-016", "cases": ["TC-AND-016"], "domainOnly": true, "platform": "ANDROID",
+      "initial": {"readiness": "NEEDS_SETUP"},
+      "steps": [
+        {"at": 0, "event": "CAPABILITY_CHANGED", "readiness": "NEEDS_SETUP", "reason": "USAGE_ACCESS_MISSING"},
+        {"at": 100, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 61200, "event": "TIME_ADVANCED"}
+      ],
+      "expect": {"state": "IDLE", "readiness": "NEEDS_SETUP", "writes": [], "reads": 0}
+    },
+    {
+      "id": "DOMAIN:TC-AND-018:no-session", "cases": ["TC-AND-018"], "domainOnly": true, "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 500, "event": "CAPABILITY_CHANGED", "readiness": "DEGRADED", "reason": "LISTENER_DISCONNECTED"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "readiness": "DEGRADED", "candidates": 0, "writes": [], "reads": 0}
+    },
+    {
+      "id": "DOMAIN:TC-AND-018:owned-session-cleanup", "cases": ["TC-AND-018"], "domainOnly": true, "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 2000, "event": "CAPABILITY_CHANGED", "readiness": "DEGRADED", "reason": "LISTENER_DISCONNECTED"},
+        {"expect": {"state": "DIMMED"}},
+        {"at": 3000, "event": "OTHER_APP_FOREGROUND_CONFIRMED"}
+      ],
+      "expect": {"state": "IDLE", "readiness": "DEGRADED", "writes": ["BRIGHTNESS 38", "BRIGHTNESS 153"]}
+    },
+    {
+      "id": "DOMAIN:TC-AND-018:cleanup-fails", "cases": ["TC-AND-018"], "domainOnly": true, "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 2000, "event": "CAPABILITY_CHANGED", "readiness": "DEGRADED", "reason": "LISTENER_DISCONNECTED"},
+        {"policy": {"restoreWrite": "noEffect"}},
+        {"at": 3000, "event": "OTHER_APP_FOREGROUND_CONFIRMED"}
+      ],
+      "expect": {"state": "RECOVERY_REQUIRED", "baselineLevel": 153, "writes": ["BRIGHTNESS 38"],
+                 "journal": ["DIM:COMMITTED", "RESTORE:FAILED_NO_EFFECT"]}
+    },
+    {
+      "id": "DOMAIN:TC-AND-019", "cases": ["TC-AND-019"], "domainOnly": true, "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "CAPABILITY_CHANGED", "readiness": "DEGRADED", "reason": "LISTENER_DISCONNECTED"},
+        {"at": 5000, "event": "CAPABILITY_CHANGED", "readiness": "READY"},
+        {"at": 5001, "event": "NOTIFICATION_UPDATED", "key": "K", "generation": 3}
+      ],
+      "expect": {"state": "ARMED", "candidateKeys": ["K"], "writes": [], "reads": 0}
+    },
+    {
+      "id": "X-ANDROID-SCREEN-LOCK", "cases": [], "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 9000, "event": "SCREEN_LOCK_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "writes": ["BRIGHTNESS 38", "BRIGHTNESS 153"]}
+    },
+    {
+      "id": "X-ANDROID-LOCK-WHILE-WAITING", "cases": [], "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 2000, "event": "SCREEN_LOCK_OBSERVED"},
+        {"at": 3000, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "writes": [], "reads": 0, "diagnostics": ["ENTRY_CANCELLED_SCREEN_LOCK"]}
+    }
+  ]
+}

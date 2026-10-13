@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "targetBrightness": 0.15,
+  "neverIncreaseOnEntry": true,
+  "restorePolicy": "ON_INSTAGRAM_EXIT",
+  "scheduledRestoreAfterMs": null,
+  "preserveObservedExternalBrightnessChanges": true,
+  "operationResultTimeoutMs": 15000,
+  "ios": {
+    "triggerMode": "RECENT_REEL_CANDIDATE_THEN_INSTAGRAM_OPEN",
+    "notificationValidityMs": 45000,
+    "validityUpperBoundInclusive": true,
+    "candidateTimeSource": "AUTOMATION_OBSERVED_CONTINUOUS_CLOCK",
+    "allowCandidateRecordedAfterEntry": false,
+    "candidateConsumption": "ONCE_PER_ENTRY",
+    "maxPendingCandidates": 1,
+    "recordCandidateWhileInstagramObservedForeground": false,
+    "brightnessExecutor": "SHORTCUTS_BUILTIN_ACTION_PENDING_DEVICE_VALIDATION",
+    "autoBrightnessPolicy": "LEAVE_SYSTEM_SETTING_UNCHANGED",
+    "runtimeStorage": "DEVICE_LOCAL_TRANSACTIONAL_STORE",
+    "ownershipToleranceNormalized": 0.01
+  },
+  "android": {
+    "triggerMode": "CLASSIFIED_NOTIFICATION_REMOVED_REASON_CLICK",
+    "requireInstagramForeground": true,
+    "applyIosCandidateExpiry": false,
+    "entryConfirmationTimeoutMs": 10000,
+    "foregroundPollIntervalMsWhileActive": 250,
+    "foregroundObservationMaxAgeMs": 2000,
+    "exitConfirmationMs": 500,
+    "pollForegroundWhileIdle": false,
+    "unknownOrGroupAmbiguousPolicy": "DO_NOT_DIM",
+    "autoBrightnessPolicy": "TEMPORARY_MANUAL_ONLY_WITH_EXPLICIT_CONSENT_AND_VALIDATED_ADAPTER",
+    "ownershipToleranceNativeSteps": 1,
+    "systemSettingsTargetRaw": 38,
+    "temporaryManualConsentDefault": false
+  },
+  "diagnostics": {
+    "localOnly": true,
+    "maxEvents": 200,
+    "maxAgeDays": 7,
+    "storeRawNotificationText": false
+  },
+  "settingsValidation": {
+    "targetBrightnessMin": 0.01,
+    "targetBrightnessMax": 1.0,
+    "iosValidityMsMin": 0,
+    "iosValidityMsMax": 300000,
+    "iosValidityMsInteger": true,
+    "rejectWholeChangeOnAnyInvalidField": true
+  },
+  "runtimeStateNotIncluded": true
+}

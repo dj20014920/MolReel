@@ -1,0 +1,104 @@
+[
+  {
+    "asset": "release/assets/store/ios-en-01.png",
+    "source": "release/captures/ios/09A2A58A-D405-46FA-AA99-43E4627E4A86.png",
+    "sourceSHA256": "5b704d26f83daa08df6dad9e2ea9aa4e995bb95a6fc246aeaafe832922b9d39c",
+    "method": "Actual simulator application screenshot; scaled uniformly and framed. No app UI pixels retouched; rounded frame masks outer corners.",
+    "fixture": "Isolated configured UI example; not live Instagram integration evidence.",
+    "size": [
+      1320,
+      2868
+    ],
+    "mediumAsset": "release/assets/store/ios-en-01-medium.png",
+    "mediumSize": [
+      1206,
+      2622
+    ],
+    "mediumMethod": "Uniform whole-poster scaling with approximately two pixels of outer-background padding; app content is not cropped."
+  },
+  {
+    "asset": "release/assets/store/ios-en-02.png",
+    "source": "release/captures/ios/CBEDCD73-8E74-4AA7-A2B3-171F88D5A16F.png",
+    "sourceSHA256": "b94cec7aeb409f01e9f186e60dfc30f73327904053b404596ed3442ef63bca1e",
+    "method": "Actual simulator application screenshot; scaled uniformly and framed. No app UI pixels retouched; rounded frame masks outer corners.",
+    "fixture": "Isolated configured UI example; not live Instagram integration evidence.",
+    "size": [
+      1320,
+      2868
+    ],
+    "mediumAsset": "release/assets/store/ios-en-02-medium.png",
+    "mediumSize": [
+      1206,
+      2622
+    ],
+    "mediumMethod": "Uniform whole-poster scaling with approximately two pixels of outer-background padding; app content is not cropped."
+  },
+  {
+    "asset": "release/assets/store/ios-en-03.png",
+    "source": "release/captures/ios/B833F456-6E4F-4CC0-89EA-27A91D98307B.png",
+    "sourceSHA256": "08755851e2d384163a2219f27e8dba4d74a030eddd8aa0cc225ab9119e4cf449",
+    "method": "Actual simulator application screenshot; scaled uniformly and framed. No app UI pixels retouched; rounded frame masks outer corners.",
+    "fixture": "Isolated configured UI example; not live Instagram integration evidence.",
+    "size": [
+      1320,
+      2868
+    ],
+    "mediumAsset": "release/assets/store/ios-en-03-medium.png",
+    "mediumSize": [
+      1206,
+      2622
+    ],
+    "mediumMethod": "Uniform whole-poster scaling with approximately two pixels of outer-background padding; app content is not cropped."
+  },
+  {
+    "asset": "release/assets/store/ios-ko-01.png",
+    "source": "release/captures/ios/A983D251-8E8E-468A-BC7F-59E33A0429D8.png",
+    "sourceSHA256": "1f570d1a403468adbc4efc21e8aa2745d8d999bb087291bbc7d5b0c471deaffe",
+    "method": "Actual simulator application screenshot; scaled uniformly and framed. No app UI pixels retouched; rounded frame masks outer corners.",
+    "fixture": "Isolated configured UI example; not live Instagram integration evidence.",
+    "size": [
+      1320,
+      2868
+    ],
+    "mediumAsset": "release/assets/store/ios-ko-01-medium.png",
+    "mediumSize": [
+      1206,
+      2622
+    ],
+    "mediumMethod": "Uniform whole-poster scaling with approximately two pixels of outer-background padding; app content is not cropped."
+  },
+  {
+    "asset": "release/assets/store/ios-ko-02.png",
+    "source": "release/captures/ios/A248E3BF-B53D-41F3-A5A2-0BB8BD92523C.png",
+    "sourceSHA256": "478848e8fb270210ef2e15f2689e3d4b0c0b37e0a0686cb8acdaff47940e16e2",
+    "method": "Actual simulator application screenshot; scaled uniformly and framed. No app UI pixels retouched; rounded frame masks outer corners.",
+    "fixture": "Isolated configured UI example; not live Instagram integration evidence.",
+    "size": [
+      1320,
+      2868
+    ],
+    "mediumAsset": "release/assets/store/ios-ko-02-medium.png",
+    "mediumSize": [
+      1206,
+      2622
+    ],
+    "mediumMethod": "Uniform whole-poster scaling with approximately two pixels of outer-background padding; app content is not cropped."
+  },
+  {
+    "asset": "release/assets/store/ios-ko-03.png",
+    "source": "release/captures/ios/B58DA9EA-DFA3-42C3-B249-CB9344B8B460.png",
+    "sourceSHA256": "7a9a6d8331574c9c8c37cc9dbe3b9ab6d1232f72b03b7bf838e0b7d43ce027f7",
+    "method": "Actual simulator application screenshot; scaled uniformly and framed. No app UI pixels retouched; rounded frame masks outer corners.",
+    "fixture": "Isolated configured UI example; not live Instagram integration evidence.",
+    "size": [
+      1320,
+      2868
+    ],
+    "mediumAsset": "release/assets/store/ios-ko-03-medium.png",
+    "mediumSize": [
+      1206,
+      2622
+    ],
+    "mediumMethod": "Uniform whole-poster scaling with approximately two pixels of outer-background padding; app content is not cropped."
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "note": "Synthetic classifier inputs evaluated against ALL templates in notification_templates.json (including unverified ones). Shared by ios/ReelDimCore and android/core.",
+  "cases": [
+    {"id": "ko-reel", "cases": ["TC-CLS-002", "TC-CLS-006"], "text": "민지님이 릴스를 보냈습니다", "expect": "REEL_SHARE"},
+    {"id": "ko-reel-forwarded", "cases": ["TC-CLS-006"], "text": "민지님이 travel.kr님의 릴스를 공유했습니다", "expect": "REEL_SHARE"},
+    {"id": "en-reel", "cases": ["TC-CLS-002", "TC-CLS-006"], "text": "minji sent a reel", "expect": "REEL_SHARE"},
+    {"id": "en-reel-case-space", "cases": ["TC-CLS-006"], "text": "  Minji   SENT\ta  Reel ", "expect": "REEL_SHARE"},
+    {"id": "en-reel-fullwidth", "cases": ["TC-CLS-006"], "text": "Ｍｉｎｊｉ ｓｅｎｔ ａ ｒｅｅｌ", "expect": "REEL_SHARE"},
+    {"id": "ko-reel-nbsp-ideographic-space", "cases": ["TC-CLS-006"], "text": "민지님이 릴스를　보냈습니다", "expect": "REEL_SHARE"},
+    {"id": "ko-reel-decomposed-jamo", "cases": ["TC-CLS-006"], "text": "민지님이 릴스를 보냈습니다", "expect": "REEL_SHARE"},
+    {"id": "en-reel-sender-hangul", "cases": ["TC-CLS-006"], "text": "민지 sent a reel", "expect": "REEL_SHARE"},
+    {"id": "ko-plain-dm-with-word", "cases": ["TC-CLS-003"], "text": "릴스 그만 봐", "expect": "NON_REEL"},
+    {"id": "en-plain-dm-with-word", "cases": ["TC-CLS-003"], "text": "stop watching reels lol", "expect": "NON_REEL"},
+    {"id": "sender-name-only", "cases": ["TC-CLS-006"], "text": "nn님", "expect": "NON_REEL"},
+    {"id": "template-without-sender", "cases": ["TC-CLS-006"], "text": "님이 릴스를 보냈습니다", "expect": "NON_REEL"},
+    {"id": "unsupported-language", "cases": ["TC-CLS-006"], "text": "minji a envoyé un réel", "expect": "UNKNOWN"},
+    {"id": "japanese", "cases": ["TC-CLS-006"], "text": "ミンジさんがリールを送信しました", "expect": "UNKNOWN"},
+    {"id": "hidden-content", "cases": ["TC-CLS-004"], "text": null, "expect": "UNKNOWN"},
+    {"id": "blank-content", "cases": ["TC-CLS-004"], "text": "   ", "expect": "UNKNOWN"},
+    {"id": "bigtext-preferred", "cases": ["TC-CLS-006"], "text": "New message", "bigText": "minji sent a reel", "expect": "REEL_SHARE"},
+    {"id": "group-summary", "cases": ["TC-CLS-005"], "text": "minji sent a reel", "isGroupSummary": true, "expect": "GROUP_AMBIGUOUS"},
+    {"id": "messaging-mixed", "cases": ["TC-CLS-005"], "messages": ["hey", "minji sent a reel"], "expect": "GROUP_AMBIGUOUS"},
+    {"id": "messaging-all-reels", "cases": ["TC-CLS-006"], "messages": ["minji sent a reel", "minji sent a reel"], "expect": "REEL_SHARE"},
+    {"id": "messaging-latest-plain", "cases": ["TC-CLS-007"], "messages": ["minji sent a reel", "lol"], "expect": "NON_REEL"},
+    {"id": "other-package", "cases": ["TC-CLS-001"], "packageName": "com.example.other", "text": "minji sent a reel", "expect": "NON_REEL"},
+    {"id": "work-profile", "cases": ["TC-CLS-001"], "personalProfile": false, "text": "minji sent a reel", "expect": "NON_REEL"},
+    {"id": "verified-only-registry", "cases": ["TC-CLS-008"], "text": "minji sent a reel", "verifiedOnly": true, "expect": "NON_REEL"}
+  ]
+}

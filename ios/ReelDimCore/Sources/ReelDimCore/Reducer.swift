@@ -1,0 +1,720 @@
+import Foundation
+
+public let instagramPackage = "com.instagram.android"
+
+public enum SettingsValidation {
+    public static let targetRange = 0.01...1.0
+    public static let iosValidityRangeMs = 0.0...300_000.0
+
+    /// Returns the list of invalid field names; empty means the patch is acceptable as a whole.
+    public static func problems(_ p: SettingsPatch) -> [String] {
+        var bad: [String] = []
+        if let t = p.targetBrightness, !(t.isFinite && targetRange.contains(t)) { bad.append("targetBrightness") }
+        if let v = p.iosValidityMs, !(v.isFinite && v.rounded(.towardZero) == v && iosValidityRangeMs.contains(v)) {
+            bad.append("iosValidityMs")
+        }
+        return bad
+    }
+}
+
+public enum Levels {
+    public static func target(_ settings: Settings, _ platform: Platform) -> Int {
+        switch platform {
+        case .ios: Int((settings.targetBrightness * 10_000 + 0.5).rounded(.down))
+        case .android: min(max(Int((settings.targetBrightness * 255 + 0.5).rounded(.down)), 1), 255)
+        }
+    }
+
+    public static func tolerance(_ platform: Platform) -> Int {
+        platform == .ios ? 100 : 1
+    }
+
+    static func isValid(_ o: BrightnessReading, _ platform: Platform) -> Bool {
+        switch platform {
+        case .ios: (0...10_000).contains(o.level) && o.mode == nil
+        case .android: (0...255).contains(o.level) && o.mode != nil
+        }
+    }
+}
+
+public func reduce(_ state: RuntimeState, _ event: Event, tuning: Tuning = Tuning()) -> (RuntimeState, [Command]) {
+    var r = Reducer(s: state, tuning: tuning, at: event.at)
+    r.handle(event)
+    r.pruneJournal()
+    return (r.s, r.out)
+}
+
+struct Reducer {
+    var s: RuntimeState
+    let tuning: Tuning
+    let at: Int
+    var out: [Command] = []
+
+    // MARK: - Entry point
+
+    mutating func handle(_ e: Event) {
+        switch e.kind {
+        case .processRestarted(let fg):
+            processRestarted(e, foreground: fg)
+            return
+        case .clockDiscontinuity where e.installationId == s.installationId:
+            clockDiscontinuity(e)
+            return
+        default:
+            break
+        }
+        guard e.installationId == s.installationId else { return diag("FOREIGN_EVENT_IGNORED") }
+        guard e.epoch == s.epoch else { return diag("STALE_EPOCH_EVENT_IGNORED") }
+        s.lastAt = max(s.lastAt, e.at)
+        advanceTime()
+
+        switch e.kind {
+        case .reelCandidateObserved: reelCandidateObserved()
+        case .notificationUpdated(let info): notificationUpdated(info)
+        case .notificationRemoved(let key, let gen, let reason): notificationRemoved(key, gen, reason)
+        case .instagramEntryObserved: instagramEntry()
+        case .instagramExitObserved, .otherAppForegroundConfirmed: exitObserved(lock: false)
+        case .screenLockObserved: exitObserved(lock: true)
+        case .settingsChanged(let patch): settingsChanged(patch)
+        case .capabilityChanged(let readiness, let reason): capabilityChanged(readiness, reason)
+        case .brightnessObserved(let sid, let purpose, let obs): brightnessObserved(sid, purpose, obs)
+        case .externalSettingChangeObserved(let obs): externalChange(obs)
+        case .snapshotPersisted(let opId): persisted(opId, snapshot: true)
+        case .journalPersisted(let opId): persisted(opId, snapshot: false)
+        case .snapshotPersistFailed(let opId): persistFailed(opId, snapshot: true)
+        case .journalPersistFailed(let opId): persistFailed(opId, snapshot: false)
+        case .operationIssued(let opId): operationIssued(opId)
+        case .operationVerified(let opId, let obs): operationResult(opId, .verified(obs))
+        case .operationFailedNoEffect(let opId, let obs): operationResult(opId, .noEffect(obs))
+        case .operationIndeterminate(let opId): operationResult(opId, .indeterminate)
+        case .timeAdvanced: break
+        case .manualRestoreRequested: manualRestore(reset: false)
+        case .recoveryDismissed: recoveryDismissed()
+        case .dataResetRequested: dataReset()
+        case .processRestarted, .clockDiscontinuity: diag("FOREIGN_EVENT_IGNORED")
+        }
+    }
+
+    // MARK: - Time
+
+    /// Deadlines are evaluated lazily from event time; there is no background timer.
+    mutating func advanceTime() {
+        if let c = s.iosCandidate, at - c.observedAt > s.settings.iosValidityMs {
+            s.iosCandidate = nil
+            diag("CANDIDATE_EXPIRED")
+        }
+        guard let session = s.session else { return }
+        if session.state == .waitingEntry, let deadline = session.waitingDeadline, at > deadline {
+            endSession("ENTRY_NOT_CONFIRMED")
+            return
+        }
+        if session.stage == .issued, let opId = session.opId, let i = opIndex(opId),
+           let issuedAt = s.journal[i].issuedAt, at - issuedAt > tuning.operationResultTimeoutMs {
+            s.journal[i].phase = .indeterminate
+            toRecovery("OPERATION_RESULT_TIMEOUT")
+        }
+    }
+
+    // MARK: - Candidates
+
+    mutating func reelCandidateObserved() {
+        guard s.platform == .ios else { return diag("PLATFORM_EVENT_IGNORED") }
+        guard s.effectiveEnabled else { return diag("CANDIDATE_IGNORED_NOT_READY") }
+        guard s.session == nil else { return diag("CANDIDATE_IGNORED_ACTIVE_SESSION") }
+        guard s.instagramForeground != true else { return diag("LATE_CANDIDATE") }
+        s.iosCandidate = IosCandidate(candidateId: nextId("c"), observedAt: at, epoch: s.epoch,
+                                      installationId: s.installationId)
+        diag("CANDIDATE_RECORDED")
+    }
+
+    mutating func notificationUpdated(_ n: NotificationInfo) {
+        guard s.platform == .android else { return diag("PLATFORM_EVENT_IGNORED") }
+        guard n.packageName == instagramPackage, n.personalProfile else { return diag("NOTIFICATION_NOT_TARGET") }
+        s.androidCandidates.removeAll { $0.key == n.key }
+        guard n.classification == .reelShare, !n.isGroupSummary else {
+            return diag(n.isGroupSummary ? "NOTIFICATION_GROUP_AMBIGUOUS" : "NOTIFICATION_NOT_REEL_\(n.classification.rawValue)")
+        }
+        guard s.effectiveEnabled else { return diag("CANDIDATE_IGNORED_NOT_READY") }
+        s.androidCandidates.append(AndroidCandidate(key: n.key, generation: n.generation, observedAt: at))
+        s.androidCandidates.sort { $0.key < $1.key }
+        diag("CANDIDATE_RECORDED")
+    }
+
+    mutating func notificationRemoved(_ key: String, _ generation: Int, _ reason: RemovalReason) {
+        guard s.platform == .android else { return diag("PLATFORM_EVENT_IGNORED") }
+        let candidate = s.androidCandidates.first { $0.key == key }
+        s.androidCandidates.removeAll { $0.key == key }
+        guard reason == .click else { return }
+        guard let candidate, candidate.generation == generation else { return diag("CLICK_NOT_REEL_CANDIDATE") }
+        guard s.session == nil else { return diag("CLICK_DURING_SESSION") }
+        guard s.effectiveEnabled else { return diag("CLICK_IGNORED_NOT_READY") }
+        guard noOpenOperation() else { return diag("BLOCKED_BY_OPEN_OPERATION") }
+        s.session = newSession(.waitingEntry, trigger: key)
+        s.session!.waitingDeadline = at + tuning.entryConfirmationTimeoutMs
+        diag("CLICK_ACCEPTED")
+        if s.instagramForeground == true, let seen = s.foregroundObservedAt,
+           at - seen <= tuning.foregroundObservationMaxAgeMs {
+            beginPreparing()
+        }
+    }
+
+    // MARK: - Foreground
+
+    mutating func instagramEntry() {
+        s.instagramForeground = true
+        s.foregroundObservedAt = at
+        switch s.platform {
+        case .android:
+            if s.session?.state == .waitingEntry { beginPreparing() }
+        case .ios:
+            // Every candidate recorded before this entry is used up by it, whatever the outcome.
+            let candidate = s.iosCandidate
+            s.iosCandidate = nil
+            if let session = s.session {
+                if session.state == .recoveryRequired { out.append(.showRecoveryStatus(reason: "PENDING_RECOVERY")) }
+                return diag("ENTRY_DURING_SESSION")
+            }
+            guard let candidate else { return diag("ENTRY_WITHOUT_CANDIDATE") }
+            guard candidate.installationId == s.installationId, candidate.epoch == s.epoch else {
+                return diag("CANDIDATE_FOREIGN")
+            }
+            let age = at - candidate.observedAt
+            guard age >= 0 else { return diag("CLOCK_ORDER_ERROR") }
+            guard age <= s.settings.iosValidityMs else { return diag("CANDIDATE_EXPIRED") }
+            guard s.effectiveEnabled else { return diag("ENTRY_IGNORED_NOT_READY") }
+            guard noOpenOperation() else { return diag("BLOCKED_BY_OPEN_OPERATION") }
+            s.session = newSession(.preparing, trigger: candidate.candidateId)
+            beginPreparing()
+        }
+    }
+
+    mutating func exitObserved(lock: Bool) {
+        s.instagramForeground = false
+        s.foregroundObservedAt = at
+        guard let session = s.session else { return }
+        switch session.state {
+        case .waitingEntry:
+            // Another app is expected in front until Instagram finishes launching; only a lock cancels.
+            if lock { endSession("ENTRY_CANCELLED_SCREEN_LOCK") }
+        case .preparing, .dimmed, .userControlled, .bypassed:
+            cleanup(lock ? "SCREEN_LOCK" : "EXIT")
+        case .restoring:
+            diag("DUPLICATE_EXIT")
+        case .recoveryRequired:
+            out.append(.showRecoveryStatus(reason: "PENDING_RECOVERY"))
+        }
+    }
+
+    /// Exit / OFF / lock: release whatever the session holds without starting anything new.
+    mutating func cleanup(_ cause: String) {
+        guard let session = s.session else { return }
+        switch session.state {
+        case .waitingEntry:
+            endSession("\(cause)_BEFORE_ENTRY")
+        case .preparing:
+            if session.stage == .issued {
+                s.session!.cleanupRequested = true
+                diag("\(cause)_DURING_ISSUED_OPERATION")
+            } else {
+                endSession("\(cause)_BEFORE_DIM")
+            }
+        case .dimmed, .userControlled:
+            startRestore()
+        case .bypassed:
+            endSession("\(cause)_BYPASSED")
+        case .restoring, .recoveryRequired:
+            break
+        }
+    }
+
+    // MARK: - Settings & capability
+
+    mutating func settingsChanged(_ p: SettingsPatch) {
+        let bad = SettingsValidation.problems(p)
+        guard bad.isEmpty else { return diag("SETTINGS_REJECTED_" + bad.joined(separator: "_")) }
+        var next = s.settings
+        if let v = p.enabled { next.enabled = v }
+        if let v = p.targetBrightness { next.targetBrightness = v }
+        if let v = p.iosValidityMs { next.iosValidityMs = Int(v) }
+        if let v = p.androidTemporaryManualConsent { next.androidTemporaryManualConsent = v }
+        guard next != s.settings else { return }
+        let turnedOff = s.settings.enabled && !next.enabled
+        next.revision = s.settings.revision + 1
+        s.settings = next
+        diag("SETTINGS_APPLIED")
+        if turnedOff {
+            clearCandidates()
+            cleanup("OFF")
+        }
+    }
+
+    mutating func capabilityChanged(_ readiness: Readiness, _ reason: String?) {
+        s.readiness = readiness
+        s.readinessReason = reason
+        diag("READINESS_\(readiness.rawValue)")
+        guard readiness != .ready else { return }
+        clearCandidates()
+        if let session = s.session, session.state == .waitingEntry || (session.state == .preparing && session.stage != .issued) {
+            endSession("NOT_READY_BEFORE_DIM")
+        }
+    }
+
+    // MARK: - Dim path
+
+    mutating func beginPreparing() {
+        s.session!.state = .preparing
+        s.session!.stage = .reading
+        s.session!.waitingDeadline = nil
+        out.append(.readBrightness(sessionId: s.session!.sessionId, purpose: .dim))
+    }
+
+    mutating func brightnessObserved(_ sid: String, _ purpose: ReadPurpose, _ obs: BrightnessReading?) {
+        guard let session = s.session, session.sessionId == sid, session.stage == .reading else {
+            return diag("STALE_READ_IGNORED")
+        }
+        switch (session.state, purpose) {
+        case (.preparing, .dim):
+            guard let obs, Levels.isValid(obs, s.platform) else {
+                s.readiness = .degraded
+                s.readinessReason = "BRIGHTNESS_READ_FAILED"
+                return endSession("BRIGHTNESS_READ_FAILED")
+            }
+            if obs.level <= session.targetLevel {
+                s.session!.state = .bypassed
+                s.session!.stage = nil
+                return diag("BYPASSED_ALREADY_AT_OR_BELOW_TARGET")
+            }
+            let autoMode = s.platform == .android && obs.mode == .auto
+            if autoMode && !s.settings.androidTemporaryManualConsent {
+                return endSession("AUTO_MODE_CONSENT_REQUIRED")
+            }
+            let op = newOp(.dim, preimage: obs,
+                           patch: Patch(level: session.targetLevel, mode: autoMode ? .manual : nil), manual: false)
+            s.session!.baseline = obs
+            s.session!.stage = .persisting
+            s.session!.opId = op
+            out.append(.persistSnapshot(opId: op, sessionId: sid, baseline: obs))
+        case (.restoring, .restore):
+            guard let obs, Levels.isValid(obs, s.platform) else { return toRecovery("RESTORE_READ_FAILED") }
+            releaseExternallyChangedFields(obs)
+            let current = s.session!
+            let patch = Patch(level: current.own.level ? current.baseline?.level : nil,
+                              mode: current.own.mode ? current.baseline?.mode : nil)
+            if patch.isEmpty { return endSession("RESTORE_SKIPPED_EXTERNAL_CHANGE") }
+            let op = newOp(.restore, preimage: obs, patch: patch, manual: false)
+            s.session!.stage = .persisting
+            s.session!.opId = op
+            out.append(.persistJournal(opId: op, sessionId: sid))
+        default:
+            diag("STALE_READ_IGNORED")
+        }
+    }
+
+    mutating func persisted(_ opId: String, snapshot: Bool) {
+        guard let session = s.session, session.opId == opId, session.stage == .persisting,
+              session.state == (snapshot ? .preparing : .restoring) else {
+            return diag("STALE_PERSIST_ACK")
+        }
+        s.session!.stage = .awaitingIssue
+        out.append(.issueOperation(opId: opId))
+    }
+
+    mutating func persistFailed(_ opId: String, snapshot: Bool) {
+        guard let session = s.session, session.opId == opId, session.stage == .persisting else {
+            return diag("STALE_PERSIST_ACK")
+        }
+        if let i = opIndex(opId) { s.journal[i].phase = .cancelled }
+        if snapshot {
+            s.readiness = .degraded
+            s.readinessReason = "SNAPSHOT_PERSIST_FAILED"
+            endSession("SNAPSHOT_PERSIST_FAILED")
+        } else {
+            toRecovery("JOURNAL_PERSIST_FAILED")
+        }
+    }
+
+    /// The validation gate right before the OS write (App Intent ValidateOperation).
+    mutating func operationIssued(_ opId: String) {
+        guard let i = opIndex(opId) else { return diag("UNKNOWN_OPERATION") }
+        guard s.journal[i].phase == .prepared, let session = s.session, session.opId == opId,
+              session.stage == .awaitingIssue else {
+            if s.journal[i].phase == .prepared { s.journal[i].phase = .cancelled }
+            return diag("OPERATION_VALIDATION_REJECTED")
+        }
+        s.journal[i].phase = .issued
+        s.journal[i].issuedAt = at
+        s.session!.stage = .issued
+        let patch = s.journal[i].patch
+        switch s.journal[i].type {
+        case .dim:
+            if let mode = patch.mode { out.append(.writeAutoBrightnessMode(opId: opId, mode: mode)) }
+            if let level = patch.level { out.append(.writeBrightness(opId: opId, level: level)) }
+        case .restore:
+            if let level = patch.level { out.append(.writeBrightness(opId: opId, level: level)) }
+            if let mode = patch.mode { out.append(.writeAutoBrightnessMode(opId: opId, mode: mode)) }
+        }
+    }
+
+    enum OpResult {
+        case verified(BrightnessReading)
+        case noEffect(BrightnessReading?)
+        case indeterminate
+    }
+
+    mutating func operationResult(_ opId: String, _ result: OpResult) {
+        guard let i = opIndex(opId) else { return diag("UNKNOWN_OPERATION") }
+        guard s.journal[i].phase == .issued else {
+            if s.journal[i].observed == nil, case .verified(let obs) = result { s.journal[i].observed = obs }
+            return diag("LATE_OR_DUPLICATE_RESULT")
+        }
+        guard let session = s.session, session.opId == opId else {
+            // A result for an operation that no longer belongs to the live session: ledger only.
+            s.journal[i].phase = .indeterminate
+            return diag("FOREIGN_SESSION_RESULT")
+        }
+        let op = s.journal[i]
+        switch result {
+        case .indeterminate:
+            s.journal[i].phase = .indeterminate
+            toRecovery("OPERATION_INDETERMINATE")
+        case .noEffect(let obs):
+            s.journal[i].phase = .failedNoEffect
+            s.journal[i].observed = obs
+            if op.type == .dim {
+                endSession("DIM_FAILED_NO_EFFECT")
+            } else {
+                toRecovery(op.manual ? "MANUAL_RESTORE_FAILED" : "RESTORE_FAILED")
+            }
+        case .verified(let obs):
+            s.journal[i].observed = obs
+            if op.type == .dim {
+                dimVerified(i, obs, session)
+            } else {
+                restoreVerified(i, obs, session)
+            }
+        }
+    }
+
+    mutating func dimVerified(_ i: Int, _ obs: BrightnessReading, _ session: Session) {
+        let patch = s.journal[i].patch
+        let tol = Levels.tolerance(s.platform)
+        let levelTook = patch.level.map { abs(obs.level - $0) <= tol } ?? false
+        let modeTook = patch.mode.map { obs.mode == $0 } ?? false
+        guard levelTook || modeTook else {
+            s.journal[i].phase = .failedNoEffect
+            return endSession("DIM_NO_EFFECT_OBSERVED")
+        }
+        s.journal[i].phase = .committed
+        s.session!.applied = Patch(level: levelTook ? patch.level : nil, mode: modeTook ? patch.mode : nil)
+        s.session!.own = Ownership(level: levelTook, mode: modeTook)
+        s.session!.opId = nil
+        s.session!.stage = nil
+        let complete = levelTook == (patch.level != nil) && modeTook == (patch.mode != nil)
+        if !complete {
+            diag("DIM_PARTIAL")
+            startRestore()
+        } else if session.cleanupRequested {
+            diag("DIM_APPLIED_AFTER_CLEANUP_REQUEST")
+            startRestore()
+        } else {
+            s.session!.state = .dimmed
+            diag("DIM_APPLIED")
+        }
+    }
+
+    // MARK: - Restore path
+
+    mutating func startRestore() {
+        guard let session = s.session else { return }
+        if !session.own.level && !session.own.mode {
+            return endSession("RESTORE_SKIPPED_EXTERNAL_CHANGE")
+        }
+        s.session!.state = .restoring
+        s.session!.stage = .reading
+        s.session!.opId = nil
+        out.append(.readBrightness(sessionId: session.sessionId, purpose: .restore))
+    }
+
+    mutating func externalChange(_ obs: BrightnessReading) {
+        guard let session = s.session, session.state == .dimmed || session.state == .userControlled,
+              Levels.isValid(obs, s.platform) else { return }
+        releaseExternallyChangedFields(obs)
+    }
+
+    /// Field-level ownership: a field whose current value no longer matches what we applied
+    /// was changed by someone else and is never written back automatically.
+    mutating func releaseExternallyChangedFields(_ obs: BrightnessReading) {
+        guard var session = s.session else { return }
+        let tol = Levels.tolerance(s.platform)
+        if session.own.level, let applied = session.applied.level, abs(obs.level - applied) > tol {
+            session.own.level = false
+            diag("OWNERSHIP_RELEASED_LEVEL")
+        }
+        if session.own.mode, let applied = session.applied.mode, obs.mode != applied {
+            session.own.mode = false
+            diag("OWNERSHIP_RELEASED_MODE")
+        }
+        if !session.own.level && session.state == .dimmed { session.state = .userControlled }
+        s.session = session
+    }
+
+    mutating func restoreVerified(_ i: Int, _ obs: BrightnessReading, _ session: Session) {
+        let op = s.journal[i]
+        let tol = Levels.tolerance(s.platform)
+        let dimPatch = dimPatchOf(session)
+        var restored = true, stuck = false
+        if let target = op.patch.level {
+            if abs(obs.level - target) > tol {
+                restored = false
+                let applied = session.applied.level ?? dimPatch.level
+                if op.manual || applied.map({ abs(obs.level - $0) <= tol }) ?? true { stuck = true }
+            }
+        }
+        if let target = op.patch.mode, obs.mode != target {
+            restored = false
+            let applied = session.applied.mode ?? dimPatch.mode
+            if op.manual || applied == nil || obs.mode == applied { stuck = true }
+        }
+        if restored {
+            s.journal[i].phase = .committed
+            return endSession(op.manual ? "MANUAL_RESTORE_DONE" : "RESTORED")
+        }
+        if stuck {
+            s.journal[i].phase = .failedNoEffect
+            return toRecovery(op.manual ? "MANUAL_RESTORE_NOT_CONFIRMED" : "RESTORE_NOT_EFFECTIVE")
+        }
+        // Every unrestored field now holds a third value: someone else changed it after our write.
+        s.journal[i].phase = .committed
+        s.session!.state = .userControlled
+        endSession("RESTORE_SUPERSEDED_BY_EXTERNAL_CHANGE")
+    }
+
+    mutating func manualRestore(reset: Bool) {
+        guard let session = s.session else {
+            out.append(.showRecoveryStatus(reason: "NO_SNAPSHOT"))
+            return diag("MANUAL_RESTORE_NO_SNAPSHOT")
+        }
+        guard [.dimmed, .userControlled, .recoveryRequired].contains(session.state) else {
+            if session.stage == .issued || session.state == .restoring {
+                out.append(.showRecoveryStatus(reason: "OPERATION_IN_PROGRESS"))
+                return diag("MANUAL_RESTORE_BUSY")
+            }
+            out.append(.showRecoveryStatus(reason: "NO_SNAPSHOT"))
+            return diag("MANUAL_RESTORE_NO_SNAPSHOT")
+        }
+        guard let baseline = session.baseline else {
+            out.append(.showRecoveryStatus(reason: "NO_SNAPSHOT"))
+            return diag("MANUAL_RESTORE_NO_SNAPSHOT")
+        }
+        // The user asked explicitly: ownership is not re-checked, but only fields we may have changed are written.
+        let touched = dimPatchOf(session)
+        let patch = Patch(level: (session.applied.level ?? touched.level) != nil ? baseline.level : nil,
+                          mode: (session.applied.mode ?? touched.mode) != nil ? baseline.mode : nil)
+        guard !patch.isEmpty else {
+            out.append(.showRecoveryStatus(reason: "NO_SNAPSHOT"))
+            return diag("MANUAL_RESTORE_NO_SNAPSHOT")
+        }
+        let op = newOp(.restore, preimage: nil, patch: patch, manual: true)
+        s.session!.state = .restoring
+        s.session!.stage = .persisting
+        s.session!.opId = op
+        s.session!.resetRequested = reset
+        diag("MANUAL_RESTORE_STARTED")
+        out.append(.persistJournal(opId: op, sessionId: session.sessionId))
+    }
+
+    mutating func recoveryDismissed() {
+        guard s.session?.state == .recoveryRequired else { return diag("NOTHING_TO_DISMISS") }
+        endSession("RECOVERY_DISMISSED_BY_USER")
+    }
+
+    mutating func dataReset() {
+        guard let session = s.session else { return wipe() }
+        switch session.state {
+        case .dimmed, .userControlled:
+            s.session!.resetRequested = true
+            diag("RESET_WAITS_FOR_RESTORE")
+            startRestore()
+        case .recoveryRequired:
+            manualRestore(reset: true)
+        case .waitingEntry, .bypassed:
+            endSession("RESET")
+            wipe()
+        case .preparing where session.stage != .issued:
+            endSession("RESET")
+            wipe()
+        case .preparing, .restoring:
+            out.append(.showRecoveryStatus(reason: "OPERATION_IN_PROGRESS"))
+            diag("RESET_DEFERRED_OPERATION_IN_PROGRESS")
+        }
+    }
+
+    mutating func wipe() {
+        let keepRevision = s.settings.revision
+        var fresh = RuntimeState(platform: s.platform, installationId: s.installationId, epoch: s.epoch, at: s.lastAt)
+        fresh.settings.revision = keepRevision + 1
+        fresh.seq = s.seq
+        fresh.readinessReason = "DATA_RESET"
+        s = fresh
+        out.append(.wipeRuntimeData)
+        diag("DATA_RESET_DONE")
+    }
+
+    // MARK: - Process & clock lifecycle
+
+    mutating func processRestarted(_ e: Event, foreground: Bool?) {
+        if e.installationId != s.installationId {
+            // Runtime state restored from another device (backup/sync) is never used (FR-15).
+            let settings = s.settings
+            let seq = s.seq
+            s = RuntimeState(platform: s.platform, installationId: e.installationId, epoch: e.epoch, at: e.at)
+            s.settings = settings
+            s.seq = seq
+            s.readinessReason = "INSTALLATION_CHANGED"
+            out.append(.wipeRuntimeData)
+            return diag("FOREIGN_RUNTIME_DISCARDED")
+        }
+        if e.epoch != s.epoch {
+            s.epoch = e.epoch
+            s.lastAt = e.at
+            s.instagramForeground = nil
+            s.foregroundObservedAt = nil
+            clearCandidates()
+            guard let session = s.session else { return diag("REBOOT_DETECTED") }
+            switch session.state {
+            case .waitingEntry, .bypassed:
+                endSession("REBOOT_DETECTED")
+            case .preparing where session.stage != .issued:
+                endSession("REBOOT_DETECTED")
+            case .recoveryRequired:
+                out.append(.showRecoveryStatus(reason: "PENDING_RECOVERY"))
+            case .preparing, .dimmed, .userControlled, .restoring:
+                markOpenOperationIndeterminate()
+                toRecovery("REBOOT_WITH_OPEN_SESSION")
+            }
+            return
+        }
+        s.lastAt = max(s.lastAt, e.at)
+        advanceTime()
+        if let fg = foreground {
+            s.instagramForeground = fg
+            s.foregroundObservedAt = e.at
+        }
+        guard let session = s.session else { return diag("PROCESS_RESTARTED") }
+        switch session.state {
+        case .waitingEntry:
+            break
+        case .preparing, .restoring:
+            if session.stage == .issued {
+                markOpenOperationIndeterminate()
+                toRecovery("PROCESS_RESTART_DURING_OPERATION")
+            } else if session.state == .preparing {
+                endSession("PROCESS_RESTART_BEFORE_DIM")
+            } else {
+                cancelPreparedOperation()
+                startRestore()
+            }
+        case .dimmed, .userControlled:
+            if foreground == false {
+                startRestore()
+            } else if foreground == nil {
+                diag("RESTART_FOREGROUND_UNKNOWN")
+            }
+        case .bypassed:
+            if foreground == false { endSession("EXIT_BYPASSED") }
+        case .recoveryRequired:
+            out.append(.showRecoveryStatus(reason: "PENDING_RECOVERY"))
+        }
+    }
+
+    mutating func clockDiscontinuity(_ e: Event) {
+        s.epoch = e.epoch
+        s.lastAt = e.at
+        clearCandidates()
+        if s.session?.state == .waitingEntry { endSession("CLOCK_DISCONTINUITY") }
+        // Re-base in-flight timers on the new clock instead of comparing across epochs.
+        if let opId = s.session?.opId, let i = opIndex(opId), s.journal[i].phase == .issued {
+            s.journal[i].issuedAt = e.at
+        }
+        diag("CLOCK_DISCONTINUITY")
+    }
+
+    // MARK: - Helpers
+
+    mutating func newSession(_ state: SessionState, trigger: String) -> Session {
+        Session(sessionId: nextId("s"), state: state, configRevision: s.settings.revision,
+                targetLevel: Levels.target(s.settings, s.platform), startedAt: at, trigger: trigger,
+                baseline: nil, applied: Patch(), own: Ownership(level: false, mode: false), stage: nil,
+                opId: nil, waitingDeadline: nil, cleanupRequested: false, resetRequested: false)
+    }
+
+    mutating func newOp(_ type: OpType, preimage: BrightnessReading?, patch: Patch, manual: Bool) -> String {
+        let id = nextId("o")
+        s.journal.append(JournalEntry(opId: id, sessionId: s.session!.sessionId,
+                                      configRevision: s.session!.configRevision, type: type, preimage: preimage,
+                                      patch: patch, phase: .prepared, issuedAt: nil, observed: nil, manual: manual))
+        return id
+    }
+
+    mutating func nextId(_ prefix: String) -> String {
+        s.seq += 1
+        return "\(prefix)\(s.seq)"
+    }
+
+    func opIndex(_ opId: String) -> Int? { s.journal.firstIndex { $0.opId == opId } }
+
+    func noOpenOperation() -> Bool { !s.journal.contains { $0.phase.isOpen } }
+
+    func dimPatchOf(_ session: Session) -> Patch {
+        s.journal.last { $0.sessionId == session.sessionId && $0.type == .dim }?.patch ?? Patch()
+    }
+
+    mutating func clearCandidates() {
+        s.iosCandidate = nil
+        s.androidCandidates.removeAll()
+    }
+
+    mutating func cancelPreparedOperation() {
+        if let opId = s.session?.opId, let i = opIndex(opId), s.journal[i].phase == .prepared {
+            s.journal[i].phase = .cancelled
+        }
+    }
+
+    mutating func markOpenOperationIndeterminate() {
+        if let opId = s.session?.opId, let i = opIndex(opId) {
+            if s.journal[i].phase == .issued { s.journal[i].phase = .indeterminate }
+            if s.journal[i].phase == .prepared { s.journal[i].phase = .cancelled }
+        }
+    }
+
+    mutating func endSession(_ code: String) {
+        guard let session = s.session else { return }
+        cancelPreparedOperation()
+        diag(code)
+        s.session = nil
+        if session.resetRequested { wipe() }
+    }
+
+    mutating func toRecovery(_ code: String) {
+        guard s.session != nil else { return }
+        s.session!.state = .recoveryRequired
+        s.session!.stage = nil
+        s.session!.resetRequested = false
+        diag(code)
+        out.append(.showRecoveryStatus(reason: code))
+    }
+
+    mutating func diag(_ code: String) {
+        out.append(.recordDiagnostic(code: code, sessionId: s.session?.sessionId))
+    }
+
+    /// Keep every open entry and the live session's entries; keep a bounded tail of closed history.
+    mutating func pruneJournal() {
+        let live = s.session?.sessionId
+        let closedIdx = s.journal.indices.filter { !s.journal[$0].phase.isOpen && s.journal[$0].sessionId != live }
+        let drop = Set(closedIdx.dropLast(tuning.closedJournalRetention))
+        if !drop.isEmpty {
+            s.journal = s.journal.indices.filter { !drop.contains($0) }.map { s.journal[$0] }
+        }
+    }
+}

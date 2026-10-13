@@ -1,0 +1,179 @@
+{
+  "scenarios": [
+    {
+      "id": "TC-IOS-001", "platform": "IOS",
+      "steps": [{"at": 0, "event": "REEL_CANDIDATE_OBSERVED"}],
+      "expect": {"state": "ARMED", "candidates": 1, "writes": [], "reads": 0, "snapshots": 0}
+    },
+    {
+      "id": "TC-IOS-002", "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 0, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "DIMMED", "candidates": 0, "writes": ["BRIGHTNESS 1500"], "baselineLevel": 6000, "snapshots": 1}
+    },
+    {
+      "id": "TC-IOS-003", "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 44999, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "DIMMED", "candidates": 0, "writes": ["BRIGHTNESS 1500"], "baselineLevel": 6000, "snapshots": 1}
+    },
+    {
+      "id": "TC-IOS-004", "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 45000, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "DIMMED", "candidates": 0, "writes": ["BRIGHTNESS 1500"], "baselineLevel": 6000, "snapshots": 1}
+    },
+    {
+      "id": "TC-IOS-005", "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 45001, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "candidates": 0, "writes": [], "reads": 0, "diagnostics": ["CANDIDATE_EXPIRED"]}
+    },
+    {
+      "id": "TC-IOS-005:expiry-without-timer", "cases": ["TC-IOS-005"], "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 45000, "event": "TIME_ADVANCED"},
+        {"expect": {"state": "ARMED"}},
+        {"at": 45001, "event": "TIME_ADVANCED"}
+      ],
+      "expect": {"state": "IDLE", "writes": []}
+    },
+    {
+      "id": "TC-IOS-006", "platform": "IOS",
+      "steps": [{"at": 0, "event": "INSTAGRAM_ENTRY_OBSERVED"}],
+      "expect": {"state": "IDLE", "writes": [], "reads": 0, "diagnostics": ["ENTRY_WITHOUT_CANDIDATE"]}
+    },
+    {
+      "id": "TC-IOS-007", "platform": "IOS",
+      "steps": [
+        {"at": 1000, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 999, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "candidates": 0, "writes": [], "reads": 0, "diagnostics": ["CLOCK_ORDER_ERROR"]}
+    },
+    {
+      "id": "DOMAIN:TC-IOS-008", "cases": ["TC-IOS-008"], "domainOnly": true, "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 10000, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "DIMMED", "writes": ["BRIGHTNESS 1500"]}
+    },
+    {
+      "id": "DOMAIN:TC-IOS-011", "cases": ["TC-IOS-011"], "domainOnly": true, "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 5000, "event": "REEL_CANDIDATE_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "writes": [], "reads": 0, "diagnostics": ["LATE_CANDIDATE"]}
+    },
+    {
+      "id": "TC-IOS-012", "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 500, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"expect": {"state": "IDLE", "candidates": 0}},
+        {"at": 1000, "event": "INSTAGRAM_EXIT_OBSERVED"},
+        {"at": 2000, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "writes": [], "reads": 0, "diagnostics": ["LATE_CANDIDATE"]}
+    },
+    {
+      "id": "TC-IOS-013", "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 1000, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 1100, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "DIMMED", "baselineLevel": 6000, "writes": ["BRIGHTNESS 1500"], "snapshots": 1, "reads": 1}
+    },
+    {
+      "id": "TC-IOS-014", "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 10000, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"expect": {"candidates": 1}},
+        {"at": 20000, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"expect": {"state": "DIMMED"}},
+        {"at": 25000, "event": "INSTAGRAM_EXIT_OBSERVED"},
+        {"at": 26000, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "writes": ["BRIGHTNESS 1500", "BRIGHTNESS 6000"], "snapshots": 1}
+    },
+    {
+      "id": "TC-IOS-015", "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 1000, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 5000, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"expect": {"state": "DIMMED", "candidates": 0}},
+        {"at": 6000, "event": "INSTAGRAM_EXIT_OBSERVED"},
+        {"at": 7000, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "writes": ["BRIGHTNESS 1500", "BRIGHTNESS 6000"], "snapshots": 1,
+                 "diagnostics": ["CANDIDATE_IGNORED_ACTIVE_SESSION"]}
+    },
+    {
+      "id": "TC-IOS-016", "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 1000, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 9000, "event": "INSTAGRAM_EXIT_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "candidates": 0, "writes": ["BRIGHTNESS 1500", "BRIGHTNESS 6000"],
+                 "device": {"level": 6000}, "journal": ["DIM:COMMITTED", "RESTORE:COMMITTED"], "reads": 2}
+    },
+    {
+      "id": "DOMAIN:TC-IOS-017", "cases": ["TC-IOS-017"], "domainOnly": true, "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 1000, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 60000, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"expect": {"state": "DIMMED", "writes": ["BRIGHTNESS 1500"], "noDiagnostics": ["RESTORED"]}},
+        {"at": 70000, "event": "INSTAGRAM_EXIT_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "writes": ["BRIGHTNESS 1500", "BRIGHTNESS 6000"]}
+    },
+    {
+      "id": "DOMAIN:TC-IOS-018:snapshot", "cases": ["TC-IOS-018"], "domainOnly": true, "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 1000, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 2000, "event": "PROCESS_RESTARTED", "installationId": "device-B", "epoch": "boot-b1", "instagramForeground": false},
+        {"at": 3000, "event": "INSTAGRAM_EXIT_OBSERVED"},
+        {"at": 4000, "event": "MANUAL_RESTORE_REQUESTED"}
+      ],
+      "expect": {"state": "IDLE", "writes": ["BRIGHTNESS 1500"], "journal": [],
+                 "diagnostics": ["FOREIGN_RUNTIME_DISCARDED", "MANUAL_RESTORE_NO_SNAPSHOT"]}
+    },
+    {
+      "id": "DOMAIN:TC-IOS-018:candidate", "cases": ["TC-IOS-018"], "domainOnly": true, "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 100, "event": "PROCESS_RESTARTED", "installationId": "device-B", "epoch": "boot-b1", "instagramForeground": null},
+        {"at": 200, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "candidates": 0, "writes": [], "reads": 0}
+    },
+    {
+      "id": "X-IOS-FOREIGN-EVENT", "cases": [], "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED", "installationId": "device-B"},
+        {"at": 10, "event": "REEL_CANDIDATE_OBSERVED", "epoch": "boot-0"},
+        {"at": 100, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "writes": [], "reads": 0,
+                 "diagnostics": ["FOREIGN_EVENT_IGNORED", "STALE_EPOCH_EVENT_IGNORED"]}
+    }
+  ]
+}

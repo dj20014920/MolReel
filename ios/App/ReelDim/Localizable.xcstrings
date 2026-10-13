@@ -1,0 +1,1964 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "개인정보 처리방침": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Privacy policy"}},"ko":{"stringUnit":{"state":"translated","value":"개인정보 처리방침"}}}},
+    "도움말 및 문의": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Help and support"}},"ko":{"stringUnit":{"state":"translated","value":"도움말 및 문의"}}}},
+    "Instagram에서 사용할 밝기예요. 이미 이보다 어두우면 그대로 둬요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The brightness to use in Instagram. If your screen is already dimmer, it stays as it is."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instagram에서 사용할 밝기예요. 이미 이보다 어두우면 그대로 둬요."
+          }
+        }
+      }
+    },
+    "Instagram을 나오면 이전 밝기로 돌아와요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your previous brightness returns when you leave Instagram."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instagram을 나오면 이전 밝기로 돌아와요."
+          }
+        }
+      }
+    },
+    "Instagram을 나왔을 때 이전 밝기로 돌아오도록 먼저 연결해요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect restoration first so your previous brightness returns when you leave Instagram."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instagram을 나왔을 때 이전 밝기로 돌아오도록 먼저 연결해요."
+          }
+        }
+      }
+    },
+    "‘릴스를 보냈습니다’라는 알림을 알아봐요. 알림이 온 것만으로 화면을 어둡게 하지는 않아요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looks for notifications containing “sent you a reel”. Receiving one alone does not dim the screen."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘릴스를 보냈습니다’라는 알림을 알아봐요. 알림이 온 것만으로 화면을 어둡게 하지는 않아요."
+          }
+        }
+      }
+    },
+    "기록 공유": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Share History"}},"ko":{"stringUnit":{"state":"translated","value":"기록 공유"}}}},
+    "나오면 밝기 되돌리기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Restore when you leave"}},"ko":{"stringUnit":{"state":"translated","value":"나오면 밝기 되돌리기"}}}},
+    "낮출 밝기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Dim to"}},"ko":{"stringUnit":{"state":"translated","value":"낮출 밝기"}}}},
+    "다시 켜기 전까지 밝기를 그대로 둬요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brightness stays unchanged until you turn this back on."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 켜기 전까지 밝기를 그대로 둬요."
+          }
+        }
+      }
+    },
+    "다음 화면에서 ‘단축어’를 선택하고 추가해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Shortcuts on the next screen, then add the shortcut."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 화면에서 ‘단축어’를 선택하고 추가해 주세요."
+          }
+        }
+      }
+    },
+    "단축어 연결": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Connect Shortcuts"}},"ko":{"stringUnit":{"state":"translated","value":"단축어 연결"}}}},
+    "단축어 연결 확인": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Check Shortcut Connections"}},"ko":{"stringUnit":{"state":"translated","value":"단축어 연결 확인"}}}},
+    "단축어 추가하기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Add Shortcut"}},"ko":{"stringUnit":{"state":"translated","value":"단축어 추가하기"}}}},
+    "단축어 파일을 찾지 못했어요. 최신 버전의 앱으로 다시 시도해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The shortcut file is missing. Try again with the latest version of the app."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "단축어 파일을 찾지 못했어요. 최신 버전의 앱으로 다시 시도해 주세요."
+          }
+        }
+      }
+    },
+    "단축어를 열지 못했어요. iPhone에 단축어 앱이 있는지 확인해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to open the shortcut. Check that the Shortcuts app is on your iPhone."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "단축어를 열지 못했어요. iPhone에 단축어 앱이 있는지 확인해 주세요."
+          }
+        }
+      }
+    },
+    "단축어를 끄거나 지웠다면 다시 연결해 주세요. 여기에는 예전에 실행한 기록이 남아 있을 수 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconnect any shortcuts you turned off or deleted. Their earlier checks may still appear here."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "단축어를 끄거나 지웠다면 다시 연결해 주세요. 여기에는 예전에 실행한 기록이 남아 있을 수 있어요."
+          }
+        }
+      }
+    },
+    "단축어를 연결하면 릴스 알림 뒤에 밝기를 낮추고, Instagram을 나오면 되돌려요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect shortcuts to dim after a Reel notification and restore brightness when you leave Instagram."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "단축어를 연결하면 릴스 알림 뒤에 밝기를 낮추고, Instagram을 나오면 되돌려요."
+          }
+        }
+      }
+    },
+    "닫기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Close"}},"ko":{"stringUnit":{"state":"translated","value":"닫기"}}}},
+    "돌아갈 밝기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Restore to"}},"ko":{"stringUnit":{"state":"translated","value":"돌아갈 밝기"}}}},
+    "들어가면 어둡게 하기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Dim when you open Instagram"}},"ko":{"stringUnit":{"state":"translated","value":"들어가면 어둡게 하기"}}}},
+    "릴스 알림 뒤에 Instagram을 열면 설정한 밝기로 낮춰요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dims to your chosen brightness when you open Instagram after a Reel notification."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "릴스 알림 뒤에 Instagram을 열면 설정한 밝기로 낮춰요."
+          }
+        }
+      }
+    },
+    "릴스 알림 연결하기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Connect Reel notifications"}},"ko":{"stringUnit":{"state":"translated","value":"릴스 알림 연결하기"}}}},
+    "릴스 알림을 기다리고 있어요": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Waiting for a Reel notification"}},"ko":{"stringUnit":{"state":"translated","value":"릴스 알림을 기다리고 있어요"}}}},
+    "마지막으로 새 릴스 알림을 눌러 보세요. Instagram에서 어두워지고, 나오면 이전 밝기로 돌아오는지 확인하세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finally, tap a new Reel notification. Check that Instagram dims and your previous brightness returns when you leave."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마지막으로 새 릴스 알림을 눌러 보세요. Instagram에서 어두워지고, 나오면 이전 밝기로 돌아오는지 확인하세요."
+          }
+        }
+      }
+    },
+    "먼저 이전 밝기로 되돌리거나 지금 밝기를 유지해 주세요. 그다음 설정을 지울 수 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First restore your previous brightness or choose to keep the current brightness. You can then clear settings."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "먼저 이전 밝기로 되돌리거나 지금 밝기를 유지해 주세요. 그다음 설정을 지울 수 있어요."
+          }
+        }
+      }
+    },
+    "낮출 밝기와 연결 확인 기록이 지워져요. 단축어 앱에 추가한 항목은 남아 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your dimming level and connection checks will be cleared. Items added to the Shortcuts app will remain."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "낮출 밝기와 연결 확인 기록이 지워져요. 단축어 앱에 추가한 항목은 남아 있어요."
+          }
+        }
+      }
+    },
+    "밝기 미리 보기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Preview Brightness"}},"ko":{"stringUnit":{"state":"translated","value":"밝기 미리 보기"}}}},
+    "밝기 한 번 확인하기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Check brightness once"}},"ko":{"stringUnit":{"state":"translated","value":"밝기 한 번 확인하기"}}}},
+    "밝기·연결 설정": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Brightness & Connections"}},"ko":{"stringUnit":{"state":"translated","value":"밝기·연결 설정"}}}},
+    "밝기를 낮추고 되돌릴 수 있는지 처음 한 번만 확인해요. 앱을 열 때마다 할 필요는 없어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check once that brightness can dim and return. You don't need to do this every time you open the app."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "밝기를 낮추고 되돌릴 수 있는지 처음 한 번만 확인해요. 앱을 열 때마다 할 필요는 없어요."
+          }
+        }
+      }
+    },
+    "밝기를 낮추고 있어요.": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Dimming the screen."}},"ko":{"stringUnit":{"state":"translated","value":"밝기를 낮추고 있어요."}}}},
+    "밝기를 낮추지 못했어요. 앱을 열어 둔 상태에서 다시 해주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The screen didn't dim. Keep the app open and try again."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "밝기를 낮추지 못했어요. 앱을 열어 둔 상태에서 다시 해주세요."
+          }
+        }
+      }
+    },
+    "밝기를 되돌렸는지 확인이 필요해요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check whether brightness was restored"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "밝기를 되돌렸는지 확인이 필요해요"
+          }
+        }
+      }
+    },
+    "밝기를 되돌리지 못했어요. 아래에서 이전 밝기로 되돌리거나 지금 밝기를 유지해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brightness couldn't be restored. Choose to restore your previous brightness or keep the current brightness."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "밝기를 되돌리지 못했어요. 아래에서 이전 밝기로 되돌리거나 지금 밝기를 유지해 주세요."
+          }
+        }
+      }
+    },
+    "밝기를 되돌리지 못했어요. 제어 센터에서 원하는 밝기로 맞춰 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brightness couldn't be restored. Set your preferred brightness in Control Center."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "밝기를 되돌리지 못했어요. 제어 센터에서 원하는 밝기로 맞춰 주세요."
+          }
+        }
+      }
+    },
+    "밝기를 어떻게 할까요?": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Which brightness would you like?"}},"ko":{"stringUnit":{"state":"translated","value":"밝기를 어떻게 할까요?"}}}},
+    "밝기를 확인하고 있어요": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Checking brightness"}},"ko":{"stringUnit":{"state":"translated","value":"밝기를 확인하고 있어요"}}}},
+    "설정 이어하기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Continue Setup"}},"ko":{"stringUnit":{"state":"translated","value":"설정 이어하기"}}}},
+    "설정과 기록 지우기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Clear Settings and History"}},"ko":{"stringUnit":{"state":"translated","value":"설정과 기록 지우기"}}}},
+    "설정과 기록을 지울까요?": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Clear settings and history?"}},"ko":{"stringUnit":{"state":"translated","value":"설정과 기록을 지울까요?"}}}},
+    "시작하면 약 3초 동안 어두워져요. 확인이 끝날 때까지 앱을 열어 두세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The screen will dim for about 3 seconds. Keep the app open until the check finishes."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작하면 약 3초 동안 어두워져요. 확인이 끝날 때까지 앱을 열어 두세요."
+          }
+        }
+      }
+    },
+    "확인했어요": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Checked"}},"ko":{"stringUnit":{"state":"translated","value":"확인했어요"}}}},
+    "아직 밝기를 바꾼 기록이 없어요. 릴스 알림 뒤에 Instagram을 열면 여기에 결과가 남아요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No brightness changes yet. Results will appear here when you open Instagram after a Reel notification."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 밝기를 바꾼 기록이 없어요. 릴스 알림 뒤에 Instagram을 열면 여기에 결과가 남아요."
+          }
+        }
+      }
+    },
+    "어둡게 해보기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Try Dimming"}},"ko":{"stringUnit":{"state":"translated","value":"어둡게 해보기"}}}},
+    "연결 확인을 마쳤어요": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Connections checked"}},"ko":{"stringUnit":{"state":"translated","value":"연결 확인을 마쳤어요"}}}},
+    "연결이 늦어져 밝기를 바꾸지 않았어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The connection was delayed, so brightness stayed unchanged"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결이 늦어져 밝기를 바꾸지 않았어요"
+          }
+        }
+      }
+    },
+    "완성된 단축어를 추가해요. 직접 만들 필요는 없어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the ready-made shortcuts. There's nothing to build yourself."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완성된 단축어를 추가해요. 직접 만들 필요는 없어요."
+          }
+        }
+      }
+    },
+    "위에서 사용할 밝기를 선택해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the brightness you want above."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "위에서 사용할 밝기를 선택해 주세요."
+          }
+        }
+      }
+    },
+    "위에서부터 하나씩 연결해 주세요": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Connect each step from the top"}},"ko":{"stringUnit":{"state":"translated","value":"위에서부터 하나씩 연결해 주세요"}}}},
+    "이미 Instagram을 사용 중이라 그대로 뒀어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You were already in Instagram, so brightness stayed unchanged"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미 Instagram을 사용 중이라 그대로 뒀어요"
+          }
+        }
+      }
+    },
+    "이미 충분히 어두워서 그대로 뒀어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The screen was already dim enough, so it stayed unchanged."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미 충분히 어두워서 그대로 뒀어요."
+          }
+        }
+      }
+    },
+    "이전 밝기로 돌아가고 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restoring your previous brightness."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이전 밝기로 돌아가고 있어요."
+          }
+        }
+      }
+    },
+    "이전 밝기로 돌아왔는지 확인하지 못했어요. 원하는 밝기를 선택하기 전까지 자동으로 낮추지 않아요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn't confirm that brightness was restored. Automatic dimming is paused until you choose the brightness you want."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이전 밝기로 돌아왔는지 확인하지 못했어요. 원하는 밝기를 선택하기 전까지 자동으로 낮추지 않아요."
+          }
+        }
+      }
+    },
+    "자동 밝기를 꺼뒀어요": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Automatic dimming is off"}},"ko":{"stringUnit":{"state":"translated","value":"자동 밝기를 꺼뒀어요"}}}},
+    "자동으로 밝기 낮추기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Dim Automatically"}},"ko":{"stringUnit":{"state":"translated","value":"자동으로 밝기 낮추기"}}}},
+    "잘 안 된다면": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"If something isn't working"}},"ko":{"stringUnit":{"state":"translated","value":"잘 안 된다면"}}}},
+    "잠깐 어두워졌다 돌아오는지 확인해요. 이후에는 다시 누르지 않아도 돼요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check that the screen briefly dims and returns. You won't need to repeat this afterward."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠깐 어두워졌다 돌아오는지 확인해요. 이후에는 다시 누르지 않아도 돼요."
+          }
+        }
+      }
+    },
+    "잠시 뒤 원래 밝기로 돌아와요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original brightness will return shortly"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠시 뒤 원래 밝기로 돌아와요"
+          }
+        }
+      }
+    },
+    "잠시 뒤 원래 밝기로 돌아와요. 앱을 열어 두세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original brightness will return shortly. Keep the app open."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠시 뒤 원래 밝기로 돌아와요. 앱을 열어 두세요."
+          }
+        }
+      }
+    },
+    "정보 공유를 물으면 ‘항상 허용’을 선택하세요. 알림 언어가 다르면 단축어의 ‘릴스를 보냈습니다’를 실제 알림 문구로 바꿔주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Always Allow when asked to share information. If your notification wording differs, replace “sent you a reel” in the shortcut with the exact phrase you receive."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정보 공유를 물으면 ‘항상 허용’을 선택하세요. 알림 언어가 다르면 단축어의 ‘릴스를 보냈습니다’를 실제 알림 문구로 바꿔주세요."
+          }
+        }
+      }
+    },
+    "중단된 확인을 마치고 이전 밝기로 돌아왔어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your previous brightness was restored after the interrupted check."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "중단된 확인을 마치고 이전 밝기로 돌아왔어요."
+          }
+        }
+      }
+    },
+    "지금 화면 밝기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Current brightness"}},"ko":{"stringUnit":{"state":"translated","value":"지금 화면 밝기"}}}},
+    "지금 화면이 이미 어두워요. 제어 센터에서 밝기를 조금 올린 뒤 다시 해주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your screen is already dim. Raise brightness a little in Control Center, then try again."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금 화면이 이미 어두워요. 제어 센터에서 밝기를 조금 올린 뒤 다시 해주세요."
+          }
+        }
+      }
+    },
+    "지금보다 어두워졌다가 원래 밝기로 돌아와요. 확인 중에는 앱을 열어 두세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The screen will dim, then return to its current brightness. Keep the app open during the check."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금보다 어두워졌다가 원래 밝기로 돌아와요. 확인 중에는 앱을 열어 두세요."
+          }
+        }
+      }
+    },
+    "직접 바꾼 밝기를 그대로 둘게요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We'll keep the brightness you chose."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "직접 바꾼 밝기를 그대로 둘게요."
+          }
+        }
+      }
+    },
+    "처음 한 번만 연결해 주세요": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Connect once to get started"}},"ko":{"stringUnit":{"state":"translated","value":"처음 한 번만 연결해 주세요"}}}},
+    "처음부터 다시 연결할 때만 사용하세요. 되돌릴 밝기가 남아 있으면 먼저 되돌려요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use this only to start setup again. Any pending brightness restoration is handled first."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "처음부터 다시 연결할 때만 사용하세요. 되돌릴 밝기가 남아 있으면 먼저 되돌려요."
+          }
+        }
+      }
+    },
+    "최근 밝기 변화": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Recent Brightness Changes"}},"ko":{"stringUnit":{"state":"translated","value":"최근 밝기 변화"}}}},
+    "추가한 단축어 맨 위에서 ‘자동화’를 켜고 한 번 실행하세요. 권한을 묻는 화면에서는 허용해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on Automation at the top of each added shortcut and run it once. Allow the requested permissions."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "추가한 단축어 맨 위에서 ‘자동화’를 켜고 한 번 실행하세요. 권한을 묻는 화면에서는 허용해 주세요."
+          }
+        }
+      }
+    },
+    "취소": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Cancel"}},"ko":{"stringUnit":{"state":"translated","value":"취소"}}}},
+    "화면을 잠깐 어둡게 할까요?": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Briefly dim the screen?"}},"ko":{"stringUnit":{"state":"translated","value":"화면을 잠깐 어둡게 할까요?"}}}},
+    "화면이 잠깐 어두워졌다 돌아와요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The screen briefly dims, then returns"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면이 잠깐 어두워졌다 돌아와요"
+          }
+        }
+      }
+    },
+    "확인 전": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Not checked yet"}},"ko":{"stringUnit":{"state":"translated","value":"확인 전"}}}},
+    "확인을 마치지 못했어요": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"The check couldn't finish"}},"ko":{"stringUnit":{"state":"translated","value":"확인을 마치지 못했어요"}}}},
+    "확인이 중단됐어요. 앱을 열어 둔 상태에서 다시 해주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The check was interrupted. Keep the app open and try again."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "확인이 중단됐어요. 앱을 열어 둔 상태에서 다시 해주세요."
+          }
+        }
+      }
+    },
+    "확인했어요. 원래 밝기로 돌아왔어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checked. Your original brightness is back."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "확인했어요. 원래 밝기로 돌아왔어요."
+          }
+        }
+      }
+    },
+    "알림을 지워도 %lld초 안에 Instagram을 직접 열면 어두워질 수 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Even after deleting the notification, opening Instagram yourself within %lld seconds may dim the screen."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알림을 지워도 %lld초 안에 Instagram을 직접 열면 어두워질 수 있어요."
+          }
+        }
+      }
+    },
+    "이전 밝기 %lld%%로 되돌리기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore Previous Brightness (%lld%%)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이전 밝기 %lld%%로 되돌리기"
+          }
+        }
+      }
+    },
+    "릴스 알림 뒤에 Instagram을 열면 %lld%%로 낮추고, 나오면 이전 밝기로 돌아와요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Instagram after a Reel notification to dim to %lld%%. Your previous brightness returns when you leave."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "릴스 알림 뒤에 Instagram을 열면 %lld%%로 낮추고, 나오면 이전 밝기로 돌아와요."
+          }
+        }
+      }
+    },
+    "완성된 단축어를 추가하세요. 동작 블록을 직접 만들 필요는 없습니다. iOS의 추가 승인을 마친 뒤 각 단축어의 ‘자동화’를 켜주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the complete shortcuts—no action blocks to build. Approve each import in iOS, then turn on its Automation switch."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완성된 단축어를 추가하세요. 동작 블록을 직접 만들 필요는 없습니다. iOS의 추가 승인을 마친 뒤 각 단축어의 ‘자동화’를 켜주세요."
+          }
+        }
+      }
+    },
+    "추가한 단축어의 맨 위 조건을 펼쳐 ‘자동화’를 켜세요. 재생 버튼으로 한 번 실행해 필요한 권한을 허용하고, ReelDim과 정보를 공유하는 안내에는 ‘항상 허용’을 선택하세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expand the condition at the top of each imported shortcut and turn on Automation. Run it once to grant required permissions, and choose Always Allow when asked to share information with MolReel."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "추가한 단축어의 맨 위 조건을 펼쳐 ‘자동화’를 켜세요. 재생 버튼으로 한 번 실행해 필요한 권한을 허용하고, MolReel과 정보를 공유하는 안내에는 ‘항상 허용’을 선택하세요."
+          }
+        }
+      }
+    },
+    "안전하게 되돌릴 수 있도록 복구 자동화부터 준비합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set up restoration first so brightness can be safely restored."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "안전하게 되돌릴 수 있도록 복구 자동화부터 준비합니다."
+          }
+        }
+      }
+    },
+    "Instagram이 닫힐 때 저장한 밝기로 복구합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restores the saved brightness when Instagram closes."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instagram이 닫힐 때 저장한 밝기로 복구합니다."
+          }
+        }
+      }
+    },
+    "최근 릴스 알림이 있을 때만 밝기를 낮춥니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only dims when a recent Reel notification is recorded."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최근 릴스 알림이 있을 때만 밝기를 낮춥니다."
+          }
+        }
+      }
+    },
+    "Instagram 알림의 메시지에 ‘릴스를 보냈습니다’가 포함될 때 기록합니다. 알림 언어가 다르면 조건 문구도 바꿔야 합니다. 알림 수신만으로 밝기를 바꾸지는 않습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Records Instagram notifications whose message contains ‘릴스를 보냈습니다’. Change this phrase if your notification language differs. Receiving a notification alone does not change brightness."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instagram 알림의 메시지에 ‘릴스를 보냈습니다’가 포함될 때 기록합니다. 알림 언어가 다르면 조건 문구도 바꿔야 합니다. 알림 수신만으로 밝기를 바꾸지는 않습니다."
+          }
+        }
+      }
+    },
+    "추가한 뒤 Instagram을 열고 닫아 실행 기록을 확인하세요. 릴스 알림 기록과 밝기 확인까지 모두 도착해야 준비가 완료됩니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After adding the shortcuts, open and close Instagram to check their run records. Setup also requires a Reel notification record and a successful brightness test."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "추가한 뒤 Instagram을 열고 닫아 실행 기록을 확인하세요. 릴스 알림 기록과 밝기 확인까지 모두 도착해야 준비가 완료됩니다."
+          }
+        }
+      }
+    },
+    "알림을 숨기거나 지운 뒤에도 유효 시간 안에 Instagram을 직접 열면 밝기가 낮아질 수 있습니다. 이미 Instagram 안에서 받은 릴스 알림으로는 새로 낮추지 않습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Even after hiding or deleting a notification, opening Instagram yourself within the validity window may dim the screen. Reel notifications received while already in Instagram do not start dimming."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알림을 숨기거나 지운 뒤에도 유효 시간 안에 Instagram을 직접 열면 밝기가 낮아질 수 있습니다. 이미 Instagram 안에서 받은 릴스 알림으로는 새로 낮추지 않습니다."
+          }
+        }
+      }
+    },
+    "단축어 추가": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Add Shortcut"}},"ko":{"stringUnit":{"state":"translated","value":"단축어 추가"}}}},
+    "이 빌드에는 자동화 설치 파일이 없습니다. 준비 완료로 처리하지 않았습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This build does not include the automation files. Setup has not been marked complete."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 빌드에는 자동화 설치 파일이 없습니다. 준비 완료로 처리하지 않았습니다."
+          }
+        }
+      }
+    },
+    "이 단축어 파일을 열 수 없습니다. 단축어 앱이 설치되어 있는지 확인해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to open this shortcut file. Check that the Shortcuts app is installed."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 단축어 파일을 열 수 없습니다. 단축어 앱이 설치되어 있는지 확인해 주세요."
+          }
+        }
+      }
+    },
+    "%": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"%"}},"ko":{"stringUnit":{"state":"translated","value":"%"}}}},
+    "%lld": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"%lld"}},"ko":{"stringUnit":{"state":"translated","value":"%lld"}}}},
+    "%lld%%로 되돌리기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Restore to %lld%%"}},"ko":{"stringUnit":{"state":"translated","value":"%lld%%로 되돌리기"}}}},
+    "%lld단계 남음": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld step left"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld steps left"
+                }
+              }
+            }
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld단계 남음"
+          }
+        }
+      }
+    },
+    "%lld초": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"%lld s"}},"ko":{"stringUnit":{"state":"translated","value":"%lld초"}}}},
+    "0": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"0"}},"ko":{"stringUnit":{"state":"translated","value":"0"}}}},
+    "100": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"100"}},"ko":{"stringUnit":{"state":"translated","value":"100"}}}},
+    "1초 대기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Wait 1 second"}},"ko":{"stringUnit":{"state":"translated","value":"1초 대기"}}}},
+    "Instagram 알림의 메시지에 릴스 공유 문구가 있을 때": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An Instagram notification whose message has the reel-share wording"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instagram 알림의 메시지에 릴스 공유 문구가 있을 때"
+          }
+        }
+      }
+    },
+    "Instagram 이탈 처리": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Handle Instagram exit"}},"ko":{"stringUnit":{"state":"translated","value":"Instagram 이탈 처리"}}}},
+    "Instagram 진입 처리": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Handle Instagram entry"}},"ko":{"stringUnit":{"state":"translated","value":"Instagram 진입 처리"}}}},
+    "Instagram을 나가면 %lld%%로 되돌립니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leaving Instagram puts it back to %lld%%."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instagram을 나가면 %lld%%로 되돌립니다."
+          }
+        }
+      }
+    },
+    "Instagram을 나가면 되돌리기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore when leaving Instagram"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instagram을 나가면 되돌리기"
+          }
+        }
+      }
+    },
+    "Instagram을 나가면 되돌립니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leaving Instagram puts it back."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instagram을 나가면 되돌립니다."
+          }
+        }
+      }
+    },
+    "Instagram을 나갈 때": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"When you leave Instagram"}},"ko":{"stringUnit":{"state":"translated","value":"Instagram을 나갈 때"}}}},
+    "Instagram을 열면 낮추기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Dim when Instagram opens"}},"ko":{"stringUnit":{"state":"translated","value":"Instagram을 열면 낮추기"}}}},
+    "Instagram이 닫힐 때": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Instagram is closed"}},"ko":{"stringUnit":{"state":"translated","value":"Instagram이 닫힐 때"}}}},
+    "Instagram이 열릴 때": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Instagram is opened"}},"ko":{"stringUnit":{"state":"translated","value":"Instagram이 열릴 때"}}}},
+    "ReelDim": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"MolReel"}},"ko":{"stringUnit":{"state":"translated","value":"MolReel"}}}},
+    "ReelDim 상태 가져오기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Get MolReel Status"}},"ko":{"stringUnit":{"state":"translated","value":"MolReel 상태 가져오기"}}}},
+    "ReelDim 진단 기록 (알림 내용·이름·링크는 저장하지 않습니다)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MolReel diagnostics (no notification text, names or links are stored)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MolReel 진단 기록 (알림 내용·이름·링크는 저장하지 않습니다)"
+          }
+        }
+      }
+    },
+    "ReelDim은 단축어 앱의 개인 자동화 세 개로 동작합니다. 각 자동화는 ‘실행 전에 묻기’를 끄고 ‘즉시 실행’으로 두세요. 자동화가 한 번 실행되면 이 화면에 표시됩니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MolReel runs on three personal automations in the Shortcuts app. Turn off “Ask Before Running” and set each to “Run Immediately”. Each one shows up here after it has run once."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MolReel은 단축어 앱의 개인 자동화 세 개로 동작합니다. 각 자동화는 ‘실행 전에 묻기’를 끄고 ‘즉시 실행’으로 두세요. 자동화가 한 번 실행되면 이 화면에 표시됩니다."
+          }
+        }
+      }
+    },
+    "iOS는 다른 앱이 자동화 설정을 읽게 하지 않습니다. 여기 표시는 각 자동화가 마지막으로 이 앱에 도착한 기록이며, 자동화를 지우거나 끄면 다음 실행 전까지 알 수 없습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS doesn’t let other apps read automation settings. What you see here is when each automation last reached this app; a deleted or disabled automation can’t be noticed until the next run."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS는 다른 앱이 자동화 설정을 읽게 하지 않습니다. 여기 표시는 각 자동화가 마지막으로 이 앱에 도착한 기록이며, 자동화를 지우거나 끄면 다음 실행 전까지 알 수 없습니다."
+          }
+        }
+      }
+    },
+    "iPhone은 알림을 누른 것 자체를 알 수 없습니다. 릴스 알림이 온 뒤 45초 안에 Instagram이 열리면, 앱 아이콘이나 다른 대화로 열었어도 어두워질 수 있습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone can’t tell that a notification was tapped. If Instagram opens within 45 seconds of a reel notification, it may dim even when opened from the app icon or another chat."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone은 알림을 누른 것 자체를 알 수 없습니다. 릴스 알림이 온 뒤 45초 안에 Instagram이 열리면, 앱 아이콘이나 다른 대화로 열었어도 어두워질 수 있습니다."
+          }
+        }
+      }
+    },
+    "‘릴스 알림 기록’ 실행": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Run “Record Reel Notification”"}},"ko":{"stringUnit":{"state":"translated","value":"‘릴스 알림 기록’ 실행"}}}},
+    "결과 확인 불가: 복구 필요": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Result unknown: restore needed"}},"ko":{"stringUnit":{"state":"translated","value":"결과 확인 불가: 복구 필요"}}}},
+    "결과가 0 이상이면 그 값으로 밝기 설정": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If the result is 0 or more, Set Brightness to it"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "결과가 0 이상이면 그 값으로 밝기 설정"
+          }
+        }
+      }
+    },
+    "결과를 확인할 수 없어서 새로 어둡게 하는 동작을 멈췄습니다. 원래 값으로 되돌리거나 지금 밝기를 그대로 쓰세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The result couldn’t be confirmed, so new dimming is paused. Restore the saved value or keep the current brightness."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "결과를 확인할 수 없어서 새로 어둡게 하는 동작을 멈췄습니다. 원래 값으로 되돌리거나 지금 밝기를 그대로 쓰세요."
+          }
+        }
+      }
+    },
+    "그 값으로 ‘Instagram 이탈 처리’ 실행": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run “Handle Instagram exit” with it"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그 값으로 ‘Instagram 이탈 처리’ 실행"
+          }
+        }
+      }
+    },
+    "그 값으로 ‘Instagram 진입 처리’ 실행": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run “Handle Instagram entry” with it"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그 값으로 ‘Instagram 진입 처리’ 실행"
+          }
+        }
+      }
+    },
+    "기기 세부사항 가져오기(현재 밝기)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get Device Details (Current Brightness)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기 세부사항 가져오기(현재 밝기)"
+          }
+        }
+      }
+    },
+    "꺼져 있습니다. 알림이 와도 밝기를 바꾸지 않습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off. Notifications won’t change the brightness."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "꺼져 있습니다. 알림이 와도 밝기를 바꾸지 않습니다."
+          }
+        }
+      }
+    },
+    "나가면 %lld%%로": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Back to %lld%% on exit"}},"ko":{"stringUnit":{"state":"translated","value":"나가면 %lld%%로"}}}},
+    "나가면 %lld퍼센트로 되돌림": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to %lld percent when you leave"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나가면 %lld퍼센트로 되돌림"
+          }
+        }
+      }
+    },
+    "나머지는 2번의 3–6단계와 같음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The rest is the same as steps 3–6 of automation 2"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나머지는 2번의 3–6단계와 같음"
+          }
+        }
+      }
+    },
+    "내보내기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Export"}},"ko":{"stringUnit":{"state":"translated","value":"내보내기"}}}},
+    "다시 확인 필요": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Needs a recheck"}},"ko":{"stringUnit":{"state":"translated","value":"다시 확인 필요"}}}},
+    "데이터 초기화": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Reset data"}},"ko":{"stringUnit":{"state":"translated","value":"데이터 초기화"}}}},
+    "동작 안 함: 기록 순서가 맞지 않음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not applied: events out of order"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "동작 안 함: 기록 순서가 맞지 않음"
+          }
+        }
+      }
+    },
+    "동작 안 함: 알림 기록이 진입보다 늦게 도착": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not applied: notification recorded after Instagram opened"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "동작 안 함: 알림 기록이 진입보다 늦게 도착"
+          }
+        }
+      }
+    },
+    "동작 안 함: 알림 뒤 시간이 너무 지남": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not applied: too long after the notification"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "동작 안 함: 알림 뒤 시간이 너무 지남"
+          }
+        }
+      }
+    },
+    "동작 안 함: 알림을 눌렀지만 Instagram이 열리지 않음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not applied: tapped, but Instagram didn’t open"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "동작 안 함: 알림을 눌렀지만 Instagram이 열리지 않음"
+          }
+        }
+      }
+    },
+    "동작 안 함: 원래 밝기를 저장하지 못함": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not applied: couldn’t save the original value"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "동작 안 함: 원래 밝기를 저장하지 못함"
+          }
+        }
+      }
+    },
+    "동작 안 함: 자동 밝기 일시 해제 동의 필요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not applied: adaptive brightness pause not allowed"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "동작 안 함: 자동 밝기 일시 해제 동의 필요"
+          }
+        }
+      }
+    },
+    "동작 안 함: 준비가 끝나지 않음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not applied: setup not finished"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "동작 안 함: 준비가 끝나지 않음"
+          }
+        }
+      }
+    },
+    "동작 안 함: 최근 릴스 알림 없음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not applied: no recent reel notification"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "동작 안 함: 최근 릴스 알림 없음"
+          }
+        }
+      }
+    },
+    "동작 안 함: 현재 밝기를 읽지 못함": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not applied: couldn’t read the brightness"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "동작 안 함: 현재 밝기를 읽지 못함"
+          }
+        }
+      }
+    },
+    "되돌리기를 마치기 전까지 새로 어둡게 하지 않습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No new dimming until the brightness is put back."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "되돌리기를 마치기 전까지 새로 어둡게 하지 않습니다."
+          }
+        }
+      }
+    },
+    "되돌리는 때": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Puts back"}},"ko":{"stringUnit":{"state":"translated","value":"되돌리는 때"}}}},
+    "되돌리지 못함": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn’t put back"}},"ko":{"stringUnit":{"state":"translated","value":"되돌리지 못함"}}}},
+    "되돌린 직후 밝기가 바뀌어 그대로 둠": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changed right after restoring, left alone"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "되돌린 직후 밝기가 바뀌어 그대로 둠"
+          }
+        }
+      }
+    },
+    "릴스 알림 기록": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Record Reel Notification"}},"ko":{"stringUnit":{"state":"translated","value":"릴스 알림 기록"}}}},
+    "릴스 알림을 기록했습니다. %lld초 안에 Instagram을 열면 %lld%%로 낮춥니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reel notification recorded. Open Instagram within %lld seconds and it dims to %lld%%."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "릴스 알림을 기록했습니다. %lld초 안에 Instagram을 열면 %lld%%로 낮춥니다."
+          }
+        }
+      }
+    },
+    "릴스 알림이 온 뒤 %lld초 안에 Instagram을 열면 %lld%%로 낮추고, 나가면 되돌립니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Instagram within %lld seconds of a reel notification and it dims to %lld%%. Leaving puts it back."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "릴스 알림이 온 뒤 %lld초 안에 Instagram을 열면 %lld%%로 낮추고, 나가면 되돌립니다."
+          }
+        }
+      }
+    },
+    "마지막 실행 %@": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Last run %@"}},"ko":{"stringUnit":{"state":"translated","value":"마지막 실행 %@"}}}},
+    "모든 기록과 설정을 지울까요?": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Erase all history and settings?"}},"ko":{"stringUnit":{"state":"translated","value":"모든 기록과 설정을 지울까요?"}}}},
+    "목표": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"target"}},"ko":{"stringUnit":{"state":"translated","value":"목표"}}}},
+    "목표 밝기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Target brightness"}},"ko":{"stringUnit":{"state":"translated","value":"목표 밝기"}}}},
+    "목표 밝기 %lld퍼센트": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Target brightness %lld percent"}},"ko":{"stringUnit":{"state":"translated","value":"목표 밝기 %lld퍼센트"}}}},
+    "받은 토큰으로 ‘밝기 변경 확인’ 실행": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run “Confirm Brightness Change” with the token"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "받은 토큰으로 ‘밝기 변경 확인’ 실행"
+          }
+        }
+      }
+    },
+    "밝기 바꾸기 확인": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Test brightness change"}},"ko":{"stringUnit":{"state":"translated","value":"밝기 바꾸기 확인"}}}},
+    "밝기 변경 결과 보고": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Report Brightness Change"}},"ko":{"stringUnit":{"state":"translated","value":"밝기 변경 결과 보고"}}}},
+    "밝기 변경 확인": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Confirm Brightness Change"}},"ko":{"stringUnit":{"state":"translated","value":"밝기 변경 확인"}}}},
+    "밝기를 낮추는 중입니다.": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Dimming…"}},"ko":{"stringUnit":{"state":"translated","value":"밝기를 낮추는 중입니다."}}}},
+    "밝기를 설정하기 직전에 실행합니다. 아직 유효한 작업이면 설정할 밝기(0~1)를, 취소된 작업이면 -1을 돌려줍니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run right before setting the brightness. Returns the brightness to set (0–1) if the operation is still valid, or -1 if it was cancelled."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "밝기를 설정하기 직전에 실행합니다. 아직 유효한 작업이면 설정할 밝기(0~1)를, 취소된 작업이면 -1을 돌려줍니다."
+          }
+        }
+      }
+    },
+    "밝기를 설정한 뒤 다시 읽은 화면 밝기를 보고합니다. 설정이 실제로 적용됐는지는 이 값으로만 판단합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reports the brightness read back after setting it. Whether the change took effect is judged from this value only."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "밝기를 설정한 뒤 다시 읽은 화면 밝기를 보고합니다. 설정이 실제로 적용됐는지는 이 값으로만 판단합니다."
+          }
+        }
+      }
+    },
+    "밝기를 직접 바꾸셨습니다. 나갈 때 바꾼 값을 그대로 둡니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You changed the brightness yourself. Your value stays when you leave."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "밝기를 직접 바꾸셨습니다. 나갈 때 바꾼 값을 그대로 둡니다."
+          }
+        }
+      }
+    },
+    "보관된 값 %lld%%로 되돌립니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restores the saved value, %lld%%."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보관된 값 %lld%%로 되돌립니다."
+          }
+        }
+      }
+    },
+    "보관된 원래 밝기가 없어서 되돌릴 값이 없습니다. 임의의 밝기로 바꾸지 않습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No saved brightness, so there’s nothing to restore. No made-up value is used."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보관된 원래 밝기가 없어서 되돌릴 값이 없습니다. 임의의 밝기로 바꾸지 않습니다."
+          }
+        }
+      }
+    },
+    "상태 %@ %@": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"State %@ %@"}},"ko":{"stringUnit":{"state":"translated","value":"상태 %@ %@"}}}},
+    "설정 후 화면 밝기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Brightness After Setting"}},"ko":{"stringUnit":{"state":"translated","value":"설정 후 화면 밝기"}}}},
+    "실행 조건: %@": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Runs when: %@"}},"ko":{"stringUnit":{"state":"translated","value":"실행 조건: %@"}}}},
+    "아직 기록이 없습니다. 릴스 알림으로 Instagram을 열면 여기에 결과가 남습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing yet. Results appear here after you open Instagram from a reel notification."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 기록이 없습니다. 릴스 알림으로 Instagram을 열면 여기에 결과가 남습니다."
+          }
+        }
+      }
+    },
+    "아직 실행되지 않음": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Hasn’t run yet"}},"ko":{"stringUnit":{"state":"translated","value":"아직 실행되지 않음"}}}},
+    "알림 유효시간": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Notification window"}},"ko":{"stringUnit":{"state":"translated","value":"알림 유효시간"}}}},
+    "알림이 오면 기록": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Record when a notification arrives"}},"ko":{"stringUnit":{"state":"translated","value":"알림이 오면 기록"}}}},
+    "앱이 종료되어 결과 확인 불가": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"App stopped, result unknown"}},"ko":{"stringUnit":{"state":"translated","value":"앱이 종료되어 결과 확인 불가"}}}},
+    "어둡게 하지 못함": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Couldn’t dim"}},"ko":{"stringUnit":{"state":"translated","value":"어둡게 하지 못함"}}}},
+    "어둡게 함": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Dimmed"}},"ko":{"stringUnit":{"state":"translated","value":"어둡게 함"}}}},
+    "원래 밝기로 되돌리기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Restore original brightness"}},"ko":{"stringUnit":{"state":"translated","value":"원래 밝기로 되돌리기"}}}},
+    "원래 밝기로 되돌리는 중입니다.": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Putting the brightness back…"}},"ko":{"stringUnit":{"state":"translated","value":"원래 밝기로 되돌리는 중입니다."}}}},
+    "원래 밝기로 되돌림": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Brightness put back"}},"ko":{"stringUnit":{"state":"translated","value":"원래 밝기로 되돌림"}}}},
+    "원래 밝기로 자동 복구하지 못했습니다": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t put the brightness back automatically"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "원래 밝기로 자동 복구하지 못했습니다"
+          }
+        }
+      }
+    },
+    "이 앱이 낮춘 밝기가 남아 있으면 먼저 되돌린 뒤 지웁니다. 되돌리지 못하면 기록을 지우지 않습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If this app still holds the brightness down, it’s restored first. Nothing is erased if that fails."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 앱이 낮춘 밝기가 남아 있으면 먼저 되돌린 뒤 지웁니다. 되돌리지 못하면 기록을 지우지 않습니다."
+          }
+        }
+      }
+    },
+    "이 앱이 마지막으로 기록한 상태를 돌려줍니다. 단축어 앱의 자동화 설정 자체를 확인한 결과는 아닙니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Returns the state this app last recorded. It doesn’t check the automations in the Shortcuts app."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 앱이 마지막으로 기록한 상태를 돌려줍니다. 단축어 앱의 자동화 설정 자체를 확인한 결과는 아닙니다."
+          }
+        }
+      }
+    },
+    "이미 %lld%% 이하라서 그대로 두었습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already at or below %lld%%, so nothing was changed."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미 %lld%% 이하라서 그대로 두었습니다."
+          }
+        }
+      }
+    },
+    "이미 어두워서 그대로 둠": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Already dim, left alone"}},"ko":{"stringUnit":{"state":"translated","value":"이미 어두워서 그대로 둠"}}}},
+    "자동으로 어둡게": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Dim automatically"}},"ko":{"stringUnit":{"state":"translated","value":"자동으로 어둡게"}}}},
+    "자동화 A에서 실행합니다. 밝기는 바꾸지 않고, 방금 릴스 알림이 왔다는 사실과 시각만 기록합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run from automation A. Records only that a reel notification just arrived and when; the brightness isn’t touched."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자동화 A에서 실행합니다. 밝기는 바꾸지 않고, 방금 릴스 알림이 왔다는 사실과 시각만 기록합니다."
+          }
+        }
+      }
+    },
+    "자동화 B에서 실행합니다. 45초 안에 기록된 릴스 알림이 있으면 작업 토큰을, 없으면 빈 값을 돌려줍니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run from automation B. Returns an operation token if a reel notification was recorded within 45 seconds, otherwise an empty value."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자동화 B에서 실행합니다. 45초 안에 기록된 릴스 알림이 있으면 작업 토큰을, 없으면 빈 값을 돌려줍니다."
+          }
+        }
+      }
+    },
+    "자동화 C에서 실행합니다. 이 앱이 낮춘 밝기가 그대로 남아 있을 때만 복구 작업 토큰을 돌려줍니다. 기능이 꺼져 있어도 정리는 합니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run from automation C. Returns a restore token only while the brightness this app lowered is still in place. Cleans up even when the feature is off."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자동화 C에서 실행합니다. 이 앱이 낮춘 밝기가 그대로 남아 있을 때만 복구 작업 토큰을 돌려줍니다. 기능이 꺼져 있어도 정리는 합니다."
+          }
+        }
+      }
+    },
+    "작업 토큰": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Operation Token"}},"ko":{"stringUnit":{"state":"translated","value":"작업 토큰"}}}},
+    "재시동 후 자동 복구하지 않음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not restored automatically after restart"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재시동 후 자동 복구하지 않음"
+          }
+        }
+      }
+    },
+    "준비 상태": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Setup"}},"ko":{"stringUnit":{"state":"translated","value":"준비 상태"}}}},
+    "준비가 끝나지 않아 아직 동작하지 않습니다. 준비 상태에서 남은 단계를 확인하세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not working yet: setup isn’t finished. See Setup for what’s left."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "준비가 끝나지 않아 아직 동작하지 않습니다. 준비 상태에서 남은 단계를 확인하세요."
+          }
+        }
+      }
+    },
+    "준비됨": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Ready"}},"ko":{"stringUnit":{"state":"translated","value":"준비됨"}}}},
+    "지금 %lld%%": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Now %lld%%"}},"ko":{"stringUnit":{"state":"translated","value":"지금 %lld%%"}}}},
+    "지금 %lld퍼센트": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Now %lld percent"}},"ko":{"stringUnit":{"state":"translated","value":"지금 %lld퍼센트"}}}},
+    "지금 밝기 유지": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Keep current brightness"}},"ko":{"stringUnit":{"state":"translated","value":"지금 밝기 유지"}}}},
+    "지금 밝기를 유지하기로 함": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You chose to keep the current brightness"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금 밝기를 유지하기로 함"
+          }
+        }
+      }
+    },
+    "지우기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Erase"}},"ko":{"stringUnit":{"state":"translated","value":"지우기"}}}},
+    "지원하지 않음": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Not supported"}},"ko":{"stringUnit":{"state":"translated","value":"지원하지 않음"}}}},
+    "직접 되돌림": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Restored by you"}},"ko":{"stringUnit":{"state":"translated","value":"직접 되돌림"}}}},
+    "직접 바꾼 밝기를 그대로 둠": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Kept the brightness you set"}},"ko":{"stringUnit":{"state":"translated","value":"직접 바꾼 밝기를 그대로 둠"}}}},
+    "직접 확인": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Check it yourself"}},"ko":{"stringUnit":{"state":"translated","value":"직접 확인"}}}},
+    "최근 기록": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"History"}},"ko":{"stringUnit":{"state":"translated","value":"최근 기록"}}}},
+    "현재 밝기를 다시 가져와 ‘밝기 변경 결과 보고’ 실행": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get the current brightness again and run “Report Brightness Change”"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 밝기를 다시 가져와 ‘밝기 변경 결과 보고’ 실행"
+          }
+        }
+      }
+    },
+    "현재 화면 밝기": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Current Brightness"}},"ko":{"stringUnit":{"state":"translated","value":"현재 화면 밝기"}}}},
+    "홈의 ‘밝기 바꾸기 확인’을 눌러 이 iPhone에서 밝기를 낮췄다가 되돌릴 수 있는지 봅니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap “Test brightness change” on Home to check that this iPhone’s brightness can be lowered and put back."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "홈의 ‘밝기 바꾸기 확인’을 눌러 이 iPhone에서 밝기를 낮췄다가 되돌릴 수 있는지 봅니다."
+          }
+        }
+      }
+    },
+    "목표 밝기 적용을 확인하지 못했습니다. 앱을 화면에 띄운 상태에서 다시 확인하세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The target brightness could not be confirmed. Keep the app on screen and try again."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목표 밝기 적용을 확인하지 못했습니다. 앱을 화면에 띄운 상태에서 다시 확인하세요."
+          }
+        }
+      }
+    },
+    "현재 밝기를 목표보다 충분히 높인 뒤 다시 확인하세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raise the current brightness clearly above the target, then try again."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 밝기를 목표보다 충분히 높인 뒤 다시 확인하세요."
+          }
+        }
+      }
+    },
+    "다음 토큰이 있으면 확인·설정·대기·결과 보고를 한 번 더 실행": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If another token is returned, repeat validation, setting, waiting and reporting once more"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 토큰이 있으면 확인·설정·대기·결과 보고를 한 번 더 실행"
+          }
+        }
+      }
+    },
+    "나머지는 2번의 3–7단계와 같음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Follow actions 3–7 from step 2"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나머지는 2번의 3–7단계와 같음"
+          }
+        }
+      }
+    },
+    "현재 밝기의 출력 단위를 확인하세요. 진입·이탈·결과 보고의 ‘밝기 단위’를 모두 0–1 또는 0–100 (%)로 맞추세요. 기본값은 0–1이며 앱은 단위를 추측하지 않습니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the current-brightness output unit. Set Brightness unit to either 0–1 or 0–100 (%) in entry, exit and reporting actions. The default is 0–1; the app never guesses units."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 밝기의 출력 단위를 확인하세요. 진입·이탈·결과 보고의 ‘밝기 단위’를 모두 0–1 또는 0–100 (%)로 맞추세요. 기본값은 0–1이며 앱은 단위를 추측하지 않습니다."
+          }
+        }
+      }
+    },
+    "보관값 %lld%%": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Saved %lld%%"}},"ko":{"stringUnit":{"state":"translated","value":"보관값 %lld%%"}}}},
+    "보관된 원래 밝기 %lld퍼센트": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved original brightness %lld percent"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보관된 원래 밝기 %lld퍼센트"
+          }
+        }
+      }
+    },
+    "밝기 단위": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Brightness unit"}},"ko":{"stringUnit":{"state":"translated","value":"밝기 단위"}}}},
+    "0–1": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"0–1"}},"ko":{"stringUnit":{"state":"translated","value":"0–1"}}}},
+    "0–100 (%)": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"0–100 (%)"}},"ko":{"stringUnit":{"state":"translated","value":"0–100 (%)"}}}},
+    "복구 기록을 저장하지 못했습니다. 밝기를 변경하지 말고 ReelDim 앱에서 상태를 확인하세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The recovery record could not be saved. Do not change brightness; open MolReel to check its status."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "복구 기록을 저장하지 못했습니다. 밝기를 변경하지 말고 MolReel 앱에서 상태를 확인하세요."
+          }
+        }
+      }
+    },
+    "이전 밝기 확인의 복구가 남아 있습니다. 원래 밝기로 되돌리거나 지금 밝기 유지를 선택한 뒤 초기화하세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A brightness test still needs recovery. Restore the saved brightness or choose to keep the current brightness before resetting."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이전 밝기 확인의 복구가 남아 있습니다. 원래 밝기로 되돌리거나 지금 밝기 유지를 선택한 뒤 초기화하세요."
+          }
+        }
+      }
+    },
+    "화면 밝기가 원래 값으로 돌아오지 않았습니다. 제어 센터에서 직접 맞춰 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The brightness didn’t return to its original value. Adjust it in Control Center."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면 밝기가 원래 값으로 돌아오지 않았습니다. 제어 센터에서 직접 맞춰 주세요."
+          }
+        }
+      }
+    },
+    "확인": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"OK"}},"ko":{"stringUnit":{"state":"translated","value":"확인"}}}},
+    "확인 실패": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Check failed"}},"ko":{"stringUnit":{"state":"translated","value":"확인 실패"}}}},
+    "확인 필요": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Needs a check"}},"ko":{"stringUnit":{"state":"translated","value":"확인 필요"}}}},
+    "확인하는 중…": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Checking…"}},"ko":{"stringUnit":{"state":"translated","value":"확인하는 중…"}}}},
+    "MolReel이 기기 정보에 접근할 수 없어요. iPhone 잠금을 한 번 해제한 뒤 다시 시도해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MolReel can’t access its device identity. Unlock your iPhone once, then tap Try Again."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MolReel이 기기 정보에 접근할 수 없어요. iPhone 잠금을 한 번 해제한 뒤 다시 시도해 주세요."
+          }
+        }
+      }
+    },
+    "MolReel이 저장된 복구 기록을 열지 못해 밝기를 변경하지 않았어요. iPhone 잠금을 해제한 뒤 다시 시도해 주세요. 계속되면 데이터를 지우지 말고 현재 밝기를 유지해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MolReel couldn’t read its saved recovery journal, so it did not request a brightness change. Unlock your iPhone, then tap Try Again. If this continues, leave brightness unchanged and don’t reset your data."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MolReel이 저장된 복구 기록을 열지 못해 밝기를 변경하지 않았어요. iPhone 잠금을 해제한 뒤 다시 시도해 주세요. 계속되면 데이터를 지우지 말고 현재 밝기를 유지해 주세요."
+          }
+        }
+      }
+    },
+    "저장된 복구 기록에 접근할 수 없어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved recovery data is unavailable"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장된 복구 기록에 접근할 수 없어요"
+          }
+        }
+      }
+    },
+    "다시 시도": {"localizations":{"en":{"stringUnit":{"state":"translated","value":"Try Again"}},"ko":{"stringUnit":{"state":"translated","value":"다시 시도"}}}}
+  },
+  "version": "1.0"
+}

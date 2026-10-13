@@ -1,0 +1,187 @@
+{
+  "scenarios": [
+    {
+      "id": "TC-CFG-001@IOS", "cases": ["TC-CFG-001"], "platform": "IOS",
+      "initial": {"readiness": "NEEDS_SETUP"},
+      "steps": [],
+      "expect": {"state": "IDLE", "readiness": "NEEDS_SETUP", "enabled": true, "revision": 1,
+                 "targetBrightness": 0.15, "iosValidityMs": 45000, "writes": []}
+    },
+    {
+      "id": "TC-CFG-001@ANDROID", "cases": ["TC-CFG-001"], "platform": "ANDROID",
+      "initial": {"readiness": "NEEDS_SETUP"},
+      "steps": [],
+      "expect": {"state": "IDLE", "readiness": "NEEDS_SETUP", "enabled": true, "revision": 1,
+                 "targetBrightness": 0.15, "iosValidityMs": 45000, "writes": []}
+    },
+    {
+      "id": "TC-CFG-002@IOS", "cases": ["TC-CFG-002"], "platform": "IOS",
+      "initial": {"readiness": "NEEDS_SETUP"},
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 1000, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "enabled": true, "readiness": "NEEDS_SETUP", "writes": [], "reads": 0,
+                 "diagnostics": ["CANDIDATE_IGNORED_NOT_READY"]}
+    },
+    {
+      "id": "TC-CFG-002@ANDROID", "cases": ["TC-CFG-002"], "platform": "ANDROID",
+      "initial": {"readiness": "NEEDS_SETUP"},
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "enabled": true, "readiness": "NEEDS_SETUP", "writes": [], "reads": 0,
+                 "diagnostics": ["CANDIDATE_IGNORED_NOT_READY"]}
+    },
+    {
+      "id": "TC-CFG-003@IOS", "cases": ["TC-CFG-003"], "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"expect": {"state": "ARMED"}},
+        {"at": 500, "event": "SETTINGS_CHANGED", "enabled": false},
+        {"at": 1000, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "enabled": false, "candidates": 0, "writes": [], "reads": 0}
+    },
+    {
+      "id": "TC-CFG-003@ANDROID", "cases": ["TC-CFG-003"], "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"expect": {"state": "ARMED"}},
+        {"at": 500, "event": "SETTINGS_CHANGED", "enabled": false},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "enabled": false, "candidates": 0, "writes": [], "reads": 0}
+    },
+    {
+      "id": "TC-CFG-004@IOS", "cases": ["TC-CFG-004"], "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 1000, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"expect": {"state": "DIMMED", "baselineLevel": 6000, "device": {"level": 1500}}},
+        {"at": 5000, "event": "SETTINGS_CHANGED", "enabled": false}
+      ],
+      "expect": {"state": "IDLE", "enabled": false, "writes": ["BRIGHTNESS 1500", "BRIGHTNESS 6000"],
+                 "device": {"level": 6000}, "journal": ["DIM:COMMITTED", "RESTORE:COMMITTED"], "snapshots": 1}
+    },
+    {
+      "id": "TC-CFG-004@ANDROID", "cases": ["TC-CFG-004"], "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"expect": {"state": "DIMMED", "baselineLevel": 153, "device": {"level": 38}}},
+        {"at": 5000, "event": "SETTINGS_CHANGED", "enabled": false}
+      ],
+      "expect": {"state": "IDLE", "enabled": false, "writes": ["BRIGHTNESS 38", "BRIGHTNESS 153"],
+                 "device": {"level": 153}, "journal": ["DIM:COMMITTED", "RESTORE:COMMITTED"], "snapshots": 1}
+    },
+    {
+      "id": "TC-CFG-005@IOS", "cases": ["TC-CFG-005"], "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 1000, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 2000, "event": "SETTINGS_CHANGED", "targetBrightness": 0.2},
+        {"expect": {"state": "DIMMED", "revision": 2, "sessionRevision": 1, "sessionTarget": 1500,
+                    "baselineLevel": 6000, "writes": ["BRIGHTNESS 1500"]}},
+        {"at": 3000, "event": "INSTAGRAM_EXIT_OBSERVED"},
+        {"at": 4000, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 5000, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "DIMMED", "sessionRevision": 2, "sessionTarget": 2000,
+                 "writes": ["BRIGHTNESS 1500", "BRIGHTNESS 6000", "BRIGHTNESS 2000"]}
+    },
+    {
+      "id": "TC-CFG-005@ANDROID", "cases": ["TC-CFG-005"], "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 2000, "event": "SETTINGS_CHANGED", "targetBrightness": 0.2},
+        {"expect": {"state": "DIMMED", "revision": 2, "sessionRevision": 1, "sessionTarget": 38,
+                    "baselineLevel": 153, "writes": ["BRIGHTNESS 38"]}},
+        {"at": 3000, "event": "OTHER_APP_FOREGROUND_CONFIRMED"},
+        {"at": 4000, "event": "NOTIFICATION_UPDATED", "key": "K2"},
+        {"at": 5000, "event": "NOTIFICATION_REMOVED", "key": "K2", "reason": "CLICK"},
+        {"at": 5200, "event": "INSTAGRAM_ENTRY_OBSERVED"}
+      ],
+      "expect": {"state": "DIMMED", "sessionRevision": 2, "sessionTarget": 51,
+                 "writes": ["BRIGHTNESS 38", "BRIGHTNESS 153", "BRIGHTNESS 51"]}
+    },
+    {
+      "id": "TC-CFG-006@IOS", "cases": ["TC-CFG-006"], "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 1000, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 2000, "event": "SETTINGS_CHANGED", "targetBrightness": "NaN"},
+        {"at": 2001, "event": "SETTINGS_CHANGED", "targetBrightness": -0.5},
+        {"at": 2002, "event": "SETTINGS_CHANGED", "targetBrightness": 1.5},
+        {"at": 2003, "event": "SETTINGS_CHANGED", "targetBrightness": "Inf"},
+        {"at": 2004, "event": "SETTINGS_CHANGED", "iosValidityMs": -1},
+        {"at": 2005, "event": "SETTINGS_CHANGED", "iosValidityMs": 1500.5},
+        {"at": 2006, "event": "SETTINGS_CHANGED", "enabled": false, "targetBrightness": 2.0}
+      ],
+      "expect": {"state": "DIMMED", "enabled": true, "revision": 1, "targetBrightness": 0.15, "iosValidityMs": 45000,
+                 "baselineLevel": 6000, "journal": ["DIM:COMMITTED"], "writes": ["BRIGHTNESS 1500"],
+                 "diagnostics": ["SETTINGS_REJECTED_targetBrightness", "SETTINGS_REJECTED_iosValidityMs"],
+                 "noDiagnostics": ["SETTINGS_APPLIED"]}
+    },
+    {
+      "id": "TC-CFG-006@ANDROID", "cases": ["TC-CFG-006"], "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 2000, "event": "SETTINGS_CHANGED", "targetBrightness": "NaN"},
+        {"at": 2001, "event": "SETTINGS_CHANGED", "targetBrightness": -0.5},
+        {"at": 2002, "event": "SETTINGS_CHANGED", "targetBrightness": 1.5},
+        {"at": 2004, "event": "SETTINGS_CHANGED", "iosValidityMs": -1},
+        {"at": 2005, "event": "SETTINGS_CHANGED", "iosValidityMs": 1500.5},
+        {"at": 2006, "event": "SETTINGS_CHANGED", "enabled": false, "targetBrightness": 2.0}
+      ],
+      "expect": {"state": "DIMMED", "enabled": true, "revision": 1, "targetBrightness": 0.15, "iosValidityMs": 45000,
+                 "baselineLevel": 153, "journal": ["DIM:COMMITTED"], "writes": ["BRIGHTNESS 38"],
+                 "diagnostics": ["SETTINGS_REJECTED_targetBrightness", "SETTINGS_REJECTED_iosValidityMs"],
+                 "noDiagnostics": ["SETTINGS_APPLIED"]}
+    },
+    {
+      "id": "TC-CFG-007@IOS", "cases": ["TC-CFG-007"], "platform": "IOS",
+      "initial": {"settings": {"enabled": false}, "device": {"level": 1500},
+                  "seed": {"dimmedSession": {"baselineLevel": 6000, "appliedLevel": 1500, "instagramForeground": true}}},
+      "steps": [
+        {"expect": {"state": "DIMMED", "enabled": false}},
+        {"at": 1000, "event": "INSTAGRAM_EXIT_OBSERVED"}
+      ],
+      "expect": {"state": "IDLE", "enabled": false, "writes": ["BRIGHTNESS 6000"], "device": {"level": 6000},
+                 "diagnostics": ["RESTORED"]}
+    },
+    {
+      "id": "DOMAIN:TC-CFG-008@IOS:restore-then-reset", "cases": ["TC-CFG-008"], "domainOnly": true, "platform": "IOS",
+      "steps": [
+        {"at": 0, "event": "REEL_CANDIDATE_OBSERVED"},
+        {"at": 1000, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"at": 2000, "event": "DATA_RESET_REQUESTED"}
+      ],
+      "expect": {"state": "IDLE", "readiness": "NEEDS_SETUP", "writes": ["BRIGHTNESS 1500", "BRIGHTNESS 6000"],
+                 "device": {"level": 6000}, "journal": [], "commands": ["WIPE_RUNTIME_DATA"],
+                 "diagnostics": ["RESET_WAITS_FOR_RESTORE", "RESTORED", "DATA_RESET_DONE"]}
+    },
+    {
+      "id": "DOMAIN:TC-CFG-008@ANDROID:restore-fails-reset-withheld", "cases": ["TC-CFG-008"], "domainOnly": true,
+      "platform": "ANDROID",
+      "steps": [
+        {"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K"},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"policy": {"restoreWrite": "noEffect"}},
+        {"at": 2000, "event": "DATA_RESET_REQUESTED"}
+      ],
+      "expect": {"state": "RECOVERY_REQUIRED", "readiness": "READY", "baselineLevel": 153,
+                 "writes": ["BRIGHTNESS 38"], "noCommands": ["WIPE_RUNTIME_DATA"],
+                 "journal": ["DIM:COMMITTED", "RESTORE:FAILED_NO_EFFECT"]}
+    }
+  ]
+}

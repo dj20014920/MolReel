@@ -1,0 +1,38 @@
+[
+  {
+    "asset": "release/assets/store/play-shared/shared-en-01.png",
+    "source": "release/assets/store/ios-en-01.png",
+    "sourceSHA256": "186db573c64b4a47217dd0539c424030a76af93570313790efceaf176563ea44",
+    "sourcePlatform": "iOS",
+    "androidCapture": false,
+    "method": "Original poster copied unchanged onto 1800x3200 (9:16) canvas; visible iOS-example disclosure added outside poster.",
+    "status": "Shared marketing draft; Google Play acceptance not verified."
+  },
+  {
+    "asset": "release/assets/store/play-shared/shared-en-02.png",
+    "source": "release/assets/store/ios-en-02.png",
+    "sourceSHA256": "7e9e77becc373f2574b7564ba39d42d4a16c4f738a458baeeb7bdefd059e4115",
+    "sourcePlatform": "iOS",
+    "androidCapture": false,
+    "method": "Original poster copied unchanged onto 1800x3200 (9:16) canvas; visible iOS-example disclosure added outside poster.",
+    "status": "Shared marketing draft; Google Play acceptance not verified."
+  },
+  {
+    "asset": "release/assets/store/play-shared/shared-ko-01.png",
+    "source": "release/assets/store/ios-ko-01.png",
+    "sourceSHA256": "8d5f04bd4e79562dd6b00706b566e3550a32095e5d3a497dfe659ff97ae9f273",
+    "sourcePlatform": "iOS",
+    "androidCapture": false,
+    "method": "Original poster copied unchanged onto 1800x3200 (9:16) canvas; visible iOS-example disclosure added outside poster.",
+    "status": "Shared marketing draft; Google Play acceptance not verified."
+  },
+  {
+    "asset": "release/assets/store/play-shared/shared-ko-02.png",
+    "source": "release/assets/store/ios-ko-02.png",
+    "sourceSHA256": "b2069ad2f5f579315866db5fd465c6f3a42e55bacbdf79f7adb366e4aef9fc32",
+    "sourcePlatform": "iOS",
+    "androidCapture": false,
+    "method": "Original poster copied unchanged onto 1800x3200 (9:16) canvas; visible iOS-example disclosure added outside poster.",
+    "status": "Shared marketing draft; Google Play acceptance not verified."
+  }
+]
