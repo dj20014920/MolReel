@@ -38,12 +38,13 @@
 - iPhone 제출 빌드2 개발용 재서명 앱도 실제 알림으로 **95→15→95% 두 차례** 재확인했다. 일반 DM은 감광하지 않음. 실제 직전 기준값을 복원했으며 낮 시간의25%로 강제하지 않았다.
 - core19 + app JVM2 =21개 PASS, lint0오류/8경고. 빌드4 APK 서명·빌드2와 인증서 일치 확인. 제출 iOS2/Android2 해시 불변. 이 실기기 검사 뒤 사용자 요청으로23:24에 빌드4를 Play 내부 테스트에만 게시했다. Alpha/프로덕션 승급과 Play 경유 실제 설치는 미검증. [내부 배포](android-internal-build4.md), [결과·실패·범위](../reports/dual-device-2026-10-13/README.md).
 
-### UI 다국어 확장 (2026-10-14) — 코드 반영 완료, 실기기·스토어 미검증
+### UI 다국어 확장 (2026-10-14) — 코드·스토어 문구 반영 완료, 콘솔 입력·실기기 미검증
 
 - 기존 ko·en에 주요 15개 언어(ja, zh-Hans, zh-Hant, es, pt-BR, fr, de, it, ru, id, hi, ar, vi, th, tr)를 추가해 iOS·Android 앱 UI 리소스를 17개 로케일로 구성했다. 자동 번역은 폐기하고 언어별 직접 의역으로 작성했다.
 - Android는 `values-*/strings.xml` 15개와 `res/xml/locales_config.xml`(앱별 언어, `android:localeConfig`)를 추가했고, `:app:processDebugResources`가 **BUILD SUCCESSFUL**로 병합 15개 로케일을 확인했다. iOS는 `Localizable.xcstrings` 221키 전량에 15개 로케일을 채우고 `project.yml` `knownRegions`에 반영했으며, `xcrun xcstringstool compile`이 **EXIT=0**, 로케일별 누락 0·플레이스홀더 불일치 0이다.
+- 스토어 등록정보도 같은 17개 로케일로 작성해 `release/store-copy.json`에 담았다. 작성 원본 `i18n/store-<tag>.json`·`i18n/store-shared.json`, 조립·검증 `tools/store_copy.py build|check`, 테스트 `python3 -m tools.test_store_copy`(8건). 기존 EN/KO 상세 설명이 "다른 언어는 영어로 표시된다"고 안내하던 사실 오류를 17개 언어 목록으로 바로잡았다. **App Store Connect·Play Console 입력은 하지 않았다.**
 - 2026-10-14 전문 번역가 시점으로 저장 문구를 재검수해 **Android 149건·iOS 62건**을 수정했다(뜻 손실·문법·설정/셋업 용어 혼동·복원 동사 오역·터키어 존칭 불일치·인용부호 이스케이프). 자세한 범주·범위는 [i18n-languages.md](i18n-languages.md).
-- **원어민 감수·회귀 번역과 아랍어 RTL·힌디어/태국어 줄바꿈·러시아어/아랍어 복수형의 실제 표시는 기기에서 확인하지 않았다.** iOS 단축어 전용 문구는 ar·hi·th·ru·ja만 전수 정독했고, 나머지 10개 언어는 핵심 용어 워치리스트와 자동 감사(placeholder·state·존칭)만 거쳤다. Android 아랍어 복수형 `zero/one/two`의 숫자 생략은 관례를 따랐으나 lint `StringFormatMatches`로는 확인하지 못했다(이 머신에서 `lintDebug`가 데몬 종료로 완주 실패). 실기기 E2E는 한국어 알림 기준이며 다른 언어 알림 문구로는 검증하지 않았다. **스토어 등록정보 문구·이미지는 아직 EN/KO만**이라 다른 언어 지역에는 영어가 노출된다. 상세와 검증 증거는 [i18n-languages.md](i18n-languages.md).
+- **원어민 감수·회귀 번역과 아랍어 RTL·힌디어/태국어 줄바꿈·러시아어/아랍어 복수형의 실제 표시는 기기에서 확인하지 않았다.** iOS 단축어 전용 문구는 ar·hi·th·ru·ja만 전수 정독했고, 나머지 10개 언어는 핵심 용어 워치리스트와 자동 감사(placeholder·state·존칭)만 거쳤다. Android 아랍어 복수형 `zero/one/two`의 숫자 생략은 관례를 따랐으나 lint `StringFormatMatches`로는 확인하지 못했다(이 머신에서 `lintDebug`가 데몬 종료로 완주 실패). 실기기 E2E는 한국어 알림 기준이며 다른 언어 알림 문구로는 검증하지 않았다. **스토어 등록정보 문구는 같은 17개 로케일로 작성해 `release/store-copy.json`에 담았지만 콘솔 입력은 하지 않아**, 다른 언어 지역에는 여전히 기존 영어 문구가 노출된다(스크린샷도 EN/KO 2장뿐). 상세와 검증 증거는 [i18n-languages.md](i18n-languages.md).
 
 ## 검증과 남은 제한
 

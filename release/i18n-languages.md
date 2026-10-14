@@ -55,10 +55,35 @@
 - **Android**: 15개 언어의 112개 키(라벨·문장·복수형) 전수 정독.
 - **iOS**: ar·hi·th·ru·ja는 219개 문구 전수 정독. 나머지 10개 언어(de·fr·es·it·pt-BR·id·vi·tr·zh-Hans·zh-Hant)는 **단축어/자동화 전용 문구를 개별 정독하지 않았고**, 셋업·복원·상태·복수형·라벨 등 핵심 용어 워치리스트와 자동 감사(placeholder·state·인용부호·존칭)만 거쳤다.
 
+## 스토어 등록정보 17개 로케일 (2026-10-14)
+
+App Store·Google Play 등록정보도 같은 17개 로케일로 작성했다. 기존 `release/store-copy.json`의 EN/KO만 있던 문구를 언어별로 확장했고, 작성 원본을 `i18n/store-<tag>.json`(로케일별)·`i18n/store-shared.json`(앱 이름·URL·연락처·심사 메모)로 분리해 재현 가능하게 만들었다.
+
+| 항목 | 내용 |
+|---|---|
+| 로케일 | `en-US, ko, ja, zh-Hans, zh-Hant, es, pt-BR, fr, de, it, ru, id, hi, ar, vi, th, tr` **17개** |
+| 필드 | Play `title`(30)·`shortDescription`(80), App Store `subtitle`(30)·`promotionalText`(170)·`keywords`(100), `iosDescription`·`androidDescription`(각 4000), `androidScreenshotNote`(500) |
+| 조립·검증 | `python3 tools/store_copy.py build`, `python3 tools/store_copy.py check` |
+| 테스트 | `python3 -m tools.test_store_copy` **8건** (한도 초과·누락·빈 값·출력 드리프트·17개 언어 고지 누락·스크린샷 고지를 실제로 거부하는지 확인) |
+
+- **기존 문구의 사실 오류를 바로잡았다.** EN/KO 상세 설명은 "English and Korean interfaces are included; other app languages fall back to English"라고 안내했지만 이번 작업으로 17개 언어를 제공하므로, 17개 로케일 전부에서 실제 언어 목록을 밝히도록 바꿨다(검사 도구가 `17` 고지가 빠진 문구를 거부한다).
+- iPhone 45초 제한, 발신자 식별·재생 감지 없음, Android 권한 3종, 광고·구독·계정·분석 없음, HDR·건강 효과 미보장, Instagram·Meta 비제휴 고지를 로케일마다 유지했다. Play `shortDescription`·`subtitle`은 길이 한도가 짧아 이 고지 대신 핵심 동작만 담았다.
+- 성별·호칭은 언어별 관례를 따랐다: es는 "Alguien te envía un Reel"(성별 중립), fr는 `vous`, it는 `tu`, de는 `du`, tr는 존칭(siz), ru는 `вы`, hi는 `आप`.
+- 스크린샷 이미지는 여전히 iOS 예시 EN/KO 2장뿐이다. 15개 언어 스크린샷과 실제 콘솔 입력은 이번 범위가 아니다.
+
+### 스토어 문구 검증 결과
+
+| 검사 | 명령 | 결과 |
+|---|---|---|
+| 입력 완전성·길이·고지 | `python3 tools/store_copy.py check` | 17개 로케일 **0 problems** |
+| 조립 결과 | `python3 tools/store_copy.py build` | `release/store-copy.json` 17개 로케일 재생성 |
+| 단위 테스트 | `python3 -m unittest discover -s tools -t . -p 'test_*.py'` | **36건 OK**(기존 28 + 스토어 8) |
+
 ## 남은 한계
 
 - 번역은 전부 필자가 의역했고, **해당 언어 원어민 검수·회귀 번역은 하지 않았다.** 이번 재검수도 필자 1인의 검토다.
 - Android 아랍어 복수형 `readiness_steps_left`의 `zero/one/two`는 관례대로 숫자(`%1$d`)를 생략했다. 표시는 자연스럽지만, 엄격한 Android lint `StringFormatMatches`가 문제 삼을 수 있다. 이 머신에서 `lintDebug`가 Gradle 데몬 종료로 완주하지 못해 **확인하지 못했다**(문제가 되면 해당 세 항목에 `%1$d`를 넣거나 항목을 제거하면 된다). 특히 아랍어 RTL 화면, 힌디어·태국어 줄바꿈, 러시아어·아랍어 복수형의 실제 표시는 **기기에서 확인하지 않았다.**
 - 실기기 E2E는 한국어 알림 기준이다. **영어권 외 다른 언어 알림 문구**로는 검증하지 않았다. 알림 감지용 등록 문구는 언어별로 달라질 수 있다.
-- **스토어 등록정보 문구·스크린샷은 아직 EN/KO만**이다. 앱 지역 설정은 iOS 175개 지역·Android 177개 지역이지만, 다른 언어 지역에는 영어 문구가 노출된다.
+- **스토어 등록정보 문구는 17개 로케일로 작성했지만 아직 콘솔에 입력하지 않았다.** App Store Connect·Play Console 로그인과 실제 입력은 이번 범위가 아니므로, 다른 언어 지역에는 여전히 기존 영어 문구가 노출된다(스크린샷도 EN/KO 2장뿐).
+- 스토어 문구도 필자 1인의 번역이며 **원어민 감수·역번역은 하지 않았다.** App Store·Play의 언어별 심사(금지 표현·과장 광고) 결과도 확인하지 않았다.
 - Android의 앱별 언어 전환은 OS 13+ 기능이며, 각 제조사 설정 경로·구형 OS 동작은 확인하지 않았다.
