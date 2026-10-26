@@ -50,6 +50,28 @@ final class LayoutSafetyTests: XCTestCase {
         capture("layout-fresh-setup")
     }
 
+    func testLargeTextRTLAndLongTranslationsKeepControlsReachable() {
+        app.launchEnvironment["REELDIM_UI_TEST_READY"] = "1"
+        for (language, locale) in [("ar", "ar_SA"), ("de", "de_DE"), ("hi", "hi_IN"), ("th", "th_TH"), ("ja", "ja_JP")] {
+            app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale,
+                                   "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+            app.launch()
+            XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10), language)
+            let settings = app.buttons["home.settings"]
+            reveal(settings)
+            capture("layout-\(language)-large-home")
+            settings.tap()
+            let preview = app.buttons["settings.preview"]
+            reveal(preview)
+            preview.tap()
+            let request = app.buttons["preview.request"]
+            reveal(request)
+            XCTAssertTrue(request.isEnabled, language)
+            capture("layout-\(language)-large-preview")
+            app.terminate()
+        }
+    }
+
     func testSettingsLinksAndPreviewConsentAreReachable() {
         app.launchEnvironment["REELDIM_UI_TEST_READY"] = "1"
         app.launch()

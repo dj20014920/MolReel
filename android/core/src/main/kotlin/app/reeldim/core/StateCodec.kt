@@ -5,7 +5,8 @@ import org.json.JSONObject
 
 /** RuntimeState <-> JSON for the device-local store. org.json ships with Android; core only compiles against it. */
 object StateCodec {
-    const val SCHEMA = 1
+    const val SCHEMA = 2
+    private const val LEGACY_SCHEMA = 1
 
     fun encode(s: RuntimeState): String = JSONObject().apply {
         put("platform", s.platform.name)
@@ -16,18 +17,21 @@ object StateCodec {
             put("targetBrightness", s.settings.targetBrightness)
             put("iosValidityMs", s.settings.iosValidityMs)
             put("androidTemporaryManualConsent", s.settings.androidTemporaryManualConsent)
+            put("bannerVisibleMs", s.settings.bannerVisibleMs)
+            put("targets", JSONArray(s.settings.targets.map(::target)))
             put("revision", s.settings.revision)
         })
         put("readiness", s.readiness.name)
         putOpt("readinessReason", s.readinessReason)
-        putOpt("instagramForeground", s.instagramForeground)
+        putOpt("foregroundTarget", s.foregroundTarget)
         putOpt("foregroundObservedAt", s.foregroundObservedAt)
         s.iosCandidate?.let { c ->
             put("iosCandidate", JSONObject().put("candidateId", c.candidateId).put("observedAt", c.observedAt)
                 .put("epoch", c.epoch).put("installationId", c.installationId))
         }
-        put("androidCandidates", JSONArray(s.androidCandidates.map {
-            JSONObject().put("key", it.key).put("generation", it.generation).put("observedAt", it.observedAt)
+        put("notificationCandidates", JSONArray(s.notificationCandidates.map {
+            JSONObject().put("targetId", it.targetId).put("key", it.key)
+                .put("generation", it.generation).put("observedAt", it.observedAt)
         }))
         s.session?.let { put("session", session(it)) }
         put("journal", JSONArray(s.journal.map(::entry)))
@@ -38,7 +42,29 @@ object StateCodec {
     fun decode(text: String): RuntimeState {
         val o = JSONObject(text)
         val st = o.getJSONObject("settings")
-        val candidates = o.getJSONArray("androidCandidates")
+        val targetBrightness = st.getDouble("targetBrightness")
+        val iosValidityMs = st.getDouble("iosValidityMs")
+        val bannerVisibleMs = if (st.has("bannerVisibleMs")) st.getDouble("bannerVisibleMs") else 3_000.0
+        val settingsRevision = st.getInt("revision")
+        val targets = st.optJSONArray("targets")?.let { a -> (0 until a.length()).map { target(a.getJSONObject(it)) } }
+            ?: listOf(INSTAGRAM_TARGET)
+        if (SettingsValidation.problems(
+                SettingsPatch(
+                    targetBrightness = targetBrightness, iosValidityMs = iosValidityMs,
+                    bannerVisibleMs = bannerVisibleMs, targets = targets,
+                ),
+            ).isNotEmpty() || settingsRevision < 1
+        ) {
+            throw IllegalArgumentException("invalid persisted settings")
+        }
+        val candidates = o.optJSONArray("notificationCandidates")?.let { a ->
+            (0 until a.length()).map { notificationCandidate(a.getJSONObject(it)) }
+        } ?: o.optJSONArray("androidCandidates")?.let { a ->
+            (0 until a.length()).map {
+                val c = a.getJSONObject(it)
+                NotificationCandidate(INSTAGRAM_TARGET_ID, c.getString("key"), c.getInt("generation"), c.getLong("observedAt"))
+            }
+        } ?: emptyList()
         val journal = o.getJSONArray("journal")
         return RuntimeState(
             platform = Platform.valueOf(o.getString("platform")),
@@ -46,27 +72,50 @@ object StateCodec {
             epoch = o.getString("epoch"),
             settings = Settings(
                 enabled = st.getBoolean("enabled"),
-                targetBrightness = st.getDouble("targetBrightness"),
-                iosValidityMs = st.getInt("iosValidityMs"),
+                targetBrightness = targetBrightness,
+                iosValidityMs = iosValidityMs.toInt(),
                 androidTemporaryManualConsent = st.getBoolean("androidTemporaryManualConsent"),
-                revision = st.getInt("revision"),
+                bannerVisibleMs = bannerVisibleMs.toInt(),
+                targets = targets.sortedBy { it.id },
+                revision = settingsRevision,
             ),
             readiness = Readiness.valueOf(o.getString("readiness")),
             readinessReason = o.optStringOrNull("readinessReason"),
-            instagramForeground = if (o.has("instagramForeground")) o.getBoolean("instagramForeground") else null,
+            foregroundTarget = when {
+                o.has("foregroundTarget") -> o.optStringOrNull("foregroundTarget")
+                o.has("instagramForeground") && !o.isNull("instagramForeground") ->
+                    if (o.getBoolean("instagramForeground")) INSTAGRAM_TARGET_ID else NO_TARGET
+                else -> null
+            },
             foregroundObservedAt = if (o.has("foregroundObservedAt")) o.getLong("foregroundObservedAt") else null,
             iosCandidate = o.optJSONObject("iosCandidate")?.let {
                 IosCandidate(it.getString("candidateId"), it.getLong("observedAt"), it.getString("epoch"), it.getString("installationId"))
             },
-            androidCandidates = (0 until candidates.length()).map { candidates.getJSONObject(it) }.map {
-                AndroidCandidate(it.getString("key"), it.getInt("generation"), it.getLong("observedAt"))
-            },
+            notificationCandidates = candidates,
             session = o.optJSONObject("session")?.let(::session),
             journal = (0 until journal.length()).map { entry(journal.getJSONObject(it)) },
             seq = o.getInt("seq"),
             lastAt = o.getLong("lastAt"),
         )
     }
+
+    private fun target(t: Target) = JSONObject().put("id", t.id).put("label", t.label)
+        .put("entry", t.entry).put("notification", t.notification).put("verifiedWording", t.verifiedWording)
+
+    private fun target(o: JSONObject) = Target(
+        id = o.getString("id"),
+        label = o.optString("label", o.getString("id")),
+        entry = o.optBoolean("entry", false),
+        notification = o.optBoolean("notification", false),
+        verifiedWording = o.optBoolean("verifiedWording", false),
+    )
+
+    private fun notificationCandidate(o: JSONObject) = NotificationCandidate(
+        targetId = o.optString("targetId", INSTAGRAM_TARGET_ID),
+        key = o.getString("key"),
+        generation = o.getInt("generation"),
+        observedAt = o.getLong("observedAt"),
+    )
 
     private fun reading(r: BrightnessReading) = JSONObject().put("level", r.level).putOpt("mode", r.mode?.name)
 
@@ -93,6 +142,10 @@ object StateCodec {
         putOpt("waitingDeadline", s.waitingDeadline)
         put("cleanupRequested", s.cleanupRequested)
         put("resetRequested", s.resetRequested)
+        put("targetId", s.targetId)
+        put("startedBy", s.startedBy.name)
+        putOpt("notificationKey", s.notificationKey)
+        putOpt("restoreDeadline", s.restoreDeadline)
     }
 
     private fun session(o: JSONObject) = Session(
@@ -110,6 +163,10 @@ object StateCodec {
         waitingDeadline = if (o.has("waitingDeadline")) o.getLong("waitingDeadline") else null,
         cleanupRequested = o.getBoolean("cleanupRequested"),
         resetRequested = o.getBoolean("resetRequested"),
+        targetId = o.optString("targetId", INSTAGRAM_TARGET_ID),
+        startedBy = o.optStringOrNull("startedBy")?.let(SessionTrigger::valueOf) ?: SessionTrigger.LEGACY_CLICK,
+        notificationKey = o.optStringOrNull("notificationKey"),
+        restoreDeadline = if (o.has("restoreDeadline")) o.getLong("restoreDeadline") else null,
     )
 
     private fun entry(e: JournalEntry) = JSONObject().apply {
@@ -139,4 +196,7 @@ object StateCodec {
     )
 
     private fun JSONObject.optStringOrNull(key: String): String? = if (has(key) && !isNull(key)) getString(key) else null
+
+    /** Schema versions this build can decode. Unknown schemas must fail closed (TC-SYS-006). */
+    fun accepts(schema: Int): Boolean = schema == SCHEMA || schema == LEGACY_SCHEMA
 }

@@ -6,13 +6,17 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
+            SenderScopeSection()
             Section {
                 BrightnessLevelControl()
                     .disabled(model.isBusy || model.recoveryPercent != nil)
             } footer: {
-                Text(String(localized: "Instagram에서 사용할 밝기예요. 이미 이보다 어두우면 그대로 둬요."))
+                Text(String(localized: "선택한 앱에서 사용할 밝기예요. 이미 이보다 어두우면 그대로 둬요."))
             }
             Section {
+                NavigationLink(String(localized: "감광할 앱")) { TargetsView() }
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("settings.targets")
                 NavigationLink(String(localized: "단축어 연결 확인")) { SetupView() }
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("settings.setup")
@@ -47,6 +51,19 @@ struct SettingsView: View {
             Button(String(localized: "취소"), role: .cancel) {}
         } message: {
             Text(String(localized: "낮출 밝기와 연결 확인 기록이 지워져요. 단축어 앱에 추가한 항목은 남아 있어요."))
+        }
+    }
+}
+
+/// Public Notification filters expose text, not a unique Instagram sender identity.
+struct SenderScopeSection: View {
+    var body: some View {
+        Section {
+            LabeledContent(String(localized: "Reel notification scope"), value: String(localized: "All senders"))
+                .accessibilityIdentifier("sender.scope")
+            LabeledContent(String(localized: "Selected sender only"), value: String(localized: "Unavailable on iPhone"))
+        } footer: {
+            Text(String(localized: "Shortcuts exposes notification title, subtitle and message filters, not a unique Instagram account ID. Duplicate names and groups cannot be distinguished safely, so sender selection is unavailable. All-sender mode is unchanged; a name filter alone is not sender verification."))
         }
     }
 }
@@ -138,7 +155,7 @@ struct BrightnessPreviewControl: View {
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
                     .accessibilityIdentifier("preview.request")
-                    .disabled(model.isBusy || model.testRecoveryPending || model.state.session != nil)
+                    .disabled(!model.canUseEngine || model.isBusy || model.testRecoveryPending || model.state.session != nil)
                 if let message = model.testMessage {
                     Label(message, systemImage: "checkmark.circle")
                         .accessibilityIdentifier("preview.result")

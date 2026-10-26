@@ -138,3 +138,143 @@ struct GetAutomationStatusIntent: AppIntent {
         return .result(value: "\(s.label) \(s.readiness.rawValue) \(s.readinessReason ?? "")")
     }
 }
+
+// MARK: - Multi-target actions
+
+/// Dynamic app picker backed by the targets stored in MolReel. The user adds an app once in the app,
+/// then selects it here from the Shortcuts automation editor.
+struct TargetEntity: AppEntity, Codable {
+    static var typeDisplayRepresentation: TypeDisplayRepresentation { "감광 대상 앱" }
+    static var defaultQuery: TargetEntityQuery { TargetEntityQuery() }
+
+    var id: String
+    var label: String
+
+    var displayRepresentation: DisplayRepresentation {
+        DisplayRepresentation(title: "\(label)", subtitle: "\(id)")
+    }
+
+    init(id: String, label: String) {
+        self.id = id
+        self.label = label
+    }
+}
+
+struct TargetEntityQuery: EntityQuery {
+    func entities(for identifiers: [String]) async throws -> [TargetEntity] {
+        let all = Self.all()
+        return identifiers.compactMap { id in all.first { $0.id == id } }
+    }
+
+    func suggestedEntities() async throws -> [TargetEntity] { Self.all() }
+
+    func defaultResult() async -> TargetEntity? { Self.all().first }
+
+    private static func all() -> [TargetEntity] {
+        guard let engine = try? Engine.requireShared() else { return [] }
+        return engine.currentState().settings.targets.map { TargetEntity(id: $0.id, label: $0.label) }
+    }
+}
+
+struct BeginTargetEntryIntent: AppIntent {
+    static let title: LocalizedStringResource = "앱 진입 처리"
+    static let description = IntentDescription("앱 열림 자동화에서 실행합니다. 대상 앱에 들어가면 설정한 밝기로 낮추고, 나가면 되돌릴 준비를 합니다.")
+    static let openAppWhenRun = false
+
+    @Parameter(title: "감광 대상 앱")
+    var target: TargetEntity
+
+    @Parameter(title: "현재 화면 밝기")
+    var currentBrightness: Double
+
+    @Parameter(title: "밝기 단위", default: .fraction)
+    var brightnessUnit: BrightnessInputUnit
+
+    func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        let engine = try Engine.requireShared()
+        let result = engine.dispatch(.targetEntryObserved(targetId: target.id),
+                                     actuator: .shortcut(observed: normalizedBrightness(currentBrightness, unit: brightnessUnit)),
+                                     foregroundTargetAtStart: target.id)
+        try requireCommit(result)
+        engine.recordAutomationRun("T:\(target.id):ENTRY")
+        return .result(value: result.pendingOpId ?? "")
+    }
+}
+
+struct BeginTargetExitIntent: AppIntent {
+    static let title: LocalizedStringResource = "앱 이탈 처리"
+    static let description = IntentDescription("앱 닫힘 자동화에서 실행합니다. 이 앱이 낮춘 밝기가 남아 있으면 복구합니다.")
+    static let openAppWhenRun = false
+
+    @Parameter(title: "감광 대상 앱")
+    var target: TargetEntity
+
+    @Parameter(title: "현재 화면 밝기")
+    var currentBrightness: Double
+
+    @Parameter(title: "밝기 단위", default: .fraction)
+    var brightnessUnit: BrightnessInputUnit
+
+    func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        let engine = try Engine.requireShared()
+        let result = engine.dispatch(.targetExitObserved(targetId: target.id),
+                                     actuator: .shortcut(observed: normalizedBrightness(currentBrightness, unit: brightnessUnit)),
+                                     foregroundTargetAtStart: noTarget)
+        try requireCommit(result)
+        engine.recordAutomationRun("T:\(target.id):EXIT")
+        return .result(value: result.pendingOpId ?? "")
+    }
+}
+
+struct TriggerTargetNotificationIntent: AppIntent {
+    static let title: LocalizedStringResource = "알림 감광"
+    static let description = IntentDescription("알림 자동화에서 실행합니다. 선택한 앱의 알림 배너가 뜨면 밝기를 낮추고, 배너가 사라질 때 되돌릴 세션 토큰을 돌려줍니다.")
+    static let openAppWhenRun = false
+
+    @Parameter(title: "감광 대상 앱")
+    var target: TargetEntity
+
+    @Parameter(title: "현재 화면 밝기")
+    var currentBrightness: Double
+
+    @Parameter(title: "밝기 단위", default: .fraction)
+    var brightnessUnit: BrightnessInputUnit
+
+    func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        let engine = try Engine.requireShared()
+        let result = engine.dispatch(.targetNotificationObserved(targetId: target.id),
+                                     actuator: .shortcut(observed: normalizedBrightness(currentBrightness, unit: brightnessUnit)))
+        try requireCommit(result)
+        engine.recordAutomationRun("T:\(target.id):NOTIFICATION")
+        return .result(value: result.pendingOpId ?? "")
+    }
+}
+
+struct EndNotificationWindowIntent: AppIntent {
+    static let title: LocalizedStringResource = "알림 배너 복구"
+    static let description = IntentDescription("알림 자동화에서 대기 후 실행합니다. 그 알림 세션이 아직 남아 있을 때만 밝기를 되돌립니다.")
+    static let openAppWhenRun = false
+
+    @Parameter(title: "알림 세션 토큰")
+    var token: String?
+
+    func perform() async throws -> some IntentResult {
+        guard let token, !token.isEmpty else { return .result() }
+        let engine = try Engine.requireShared()
+        try requireCommit(engine.dispatch(.notificationWindowEnded(sessionId: token),
+                                          actuator: .shortcut(observed: nil)))
+        return .result()
+    }
+}
+
+struct GetBannerWindowIntent: AppIntent {
+    static let title: LocalizedStringResource = "배너 표시 시간"
+    static let description = IntentDescription("알림 배너가 사라질 때까지 기다릴 시간(초)을 돌려줍니다. MolReel 설정에서 바꿀 수 있습니다.")
+    static let openAppWhenRun = false
+
+    func perform() async throws -> some IntentResult & ReturnsValue<Int> {
+        let engine = try Engine.requireShared()
+        let ms = engine.currentState().settings.bannerVisibleMs
+        return .result(value: max(1, Int((Double(ms) / 1000.0).rounded())))
+    }
+}

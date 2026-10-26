@@ -3,21 +3,22 @@ package app.reeldim
 import android.app.Application
 import app.reeldim.engine.Engine
 import app.reeldim.engine.ForegroundWatcher
-import java.io.File
-import java.security.SecureRandom
+import app.reeldim.notify.NotificationKeyMaterial
+import app.reeldim.notify.NotificationKeyStore
 
 class ReelDimApplication : Application() {
     lateinit var engine: Engine
         private set
 
+    private lateinit var notificationKey: NotificationKeyMaterial
+
     /** Per-installation secret for hashing notification keys; in the no-backup area. */
-    val hmacKey: ByteArray by lazy {
-        val file = File(noBackupFilesDir, "notification-key-secret")
-        if (file.exists()) file.readBytes() else ByteArray(32).also { SecureRandom().nextBytes(it); file.writeBytes(it) }
-    }
+    val hmacKey: ByteArray get() = notificationKey.bytes
+    val hasReliableNotificationKey: Boolean get() = notificationKey.persistent
 
     override fun onCreate() {
         super.onCreate()
+        notificationKey = NotificationKeyStore.load(noBackupFilesDir)
         engine = Engine(this)
         val watcher = ForegroundWatcher(this, engine)
         engine.addListener(watcher::onState)

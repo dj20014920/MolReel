@@ -1,5 +1,5 @@
 {
-  "documentDate": "2026-10-11",
+  "documentDate": "2026-10-26",
   "validationScope": "DOCUMENT_AND_JSON_STRUCTURE",
   "structureValidation": "PASS",
   "problems": [],
@@ -20,6 +20,6 @@
   },
   "knownLimitationCases": 9,
   "sharedScenarios": 122,
-  "functionalResults": "NOT_COLLECTED",
+  "functionalResults": "SEE_04_AND_REPORT",
   "note": "구조 검사 결과다. 기능 결과는 04_test_case_catalog.json의 executionStatus와 reports/verification_report.md에 따로 있다."
 }

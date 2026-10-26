@@ -13,9 +13,10 @@ class Brightness(private val resolver: ContentResolver) {
     fun read(): BrightnessReading? = try {
         val level = Settings.System.getInt(resolver, Settings.System.SCREEN_BRIGHTNESS)
         val mode = Settings.System.getInt(resolver, Settings.System.SCREEN_BRIGHTNESS_MODE)
+        val brightnessMode = brightnessModeFromSetting(mode) ?: return null
         BrightnessReading(
             level,
-            if (mode == Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC) BrightnessMode.AUTO else BrightnessMode.MANUAL,
+            brightnessMode,
         )
     } catch (_: Settings.SettingNotFoundException) {
         null
@@ -36,4 +37,10 @@ class Brightness(private val resolver: ContentResolver) {
         }
         check(Settings.System.putInt(resolver, Settings.System.SCREEN_BRIGHTNESS_MODE, value)) { "mode write refused" }
     }
+}
+
+internal fun brightnessModeFromSetting(value: Int): BrightnessMode? = when (value) {
+    Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL -> BrightnessMode.MANUAL
+    Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC -> BrightnessMode.AUTO
+    else -> null
 }

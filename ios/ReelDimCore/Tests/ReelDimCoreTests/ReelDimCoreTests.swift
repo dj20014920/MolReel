@@ -87,6 +87,62 @@ nonisolated(unsafe) let scenarios: [[String: Any]] = (try? ScenarioRunner.loadAl
     }
 }
 
+@Suite struct ReducerRegressions {
+    @Test func notificationGenerationsAreOpaqueAndLatestClassificationWins() {
+        var state = RuntimeState(platform: .android, installationId: "device-A", epoch: "boot-1")
+        state.readiness = .ready
+        state.readinessReason = nil
+
+        func event(_ kind: EventKind, _ at: Int) -> Event {
+            Event(kind, at: at, epoch: "boot-1", installationId: "device-A")
+        }
+        func notification(_ generation: Int, _ classification: Classification) -> EventKind {
+            .notificationUpdated(NotificationInfo(packageName: instagramPackage, personalProfile: true, key: "hmac-K",
+                generation: generation, classification: classification, isGroupSummary: false))
+        }
+
+        (state, _) = reduce(state, event(notification(2, .reelShare), 1))
+        (state, _) = reduce(state, event(notification(1, .nonReel), 2))
+        #expect(state.androidCandidates.isEmpty)
+        (state, _) = reduce(state, event(notification(-17, .reelShare), 3))
+        #expect(state.androidCandidates == [AndroidCandidate(key: "hmac-K", generation: -17, observedAt: 3)])
+
+        (state, _) = reduce(state, event(.notificationRemoved(key: "hmac-K", generation: 2, reason: .click), 4))
+        #expect(state.label == "IDLE")
+        #expect(state.session == nil)
+
+        (state, _) = reduce(state, event(notification(-17, .reelShare), 5))
+        (state, _) = reduce(state, event(.notificationRemoved(key: "hmac-K", generation: -17, reason: .click), 6))
+        #expect(state.label == "WAITING_ENTRY")
+    }
+
+    @Test func invalidWriteReadbackCannotClaimBrightnessOwnership() {
+        var state = RuntimeState(platform: .ios, installationId: "device-A", epoch: "boot-1")
+        state.readiness = .ready
+        state.readinessReason = nil
+        state.settings.targetBrightness = 0.995
+
+        func event(_ kind: EventKind, _ at: Int) -> Event {
+            Event(kind, at: at, epoch: "boot-1", installationId: "device-A")
+        }
+
+        (state, _) = reduce(state, event(.reelCandidateObserved, 1))
+        (state, _) = reduce(state, event(.instagramEntryObserved, 2))
+        let sessionId = state.session!.sessionId
+        (state, _) = reduce(state, event(.brightnessObserved(sessionId: sessionId, purpose: .dim,
+                                                              BrightnessReading(level: 10_000)), 3))
+        let operationId = state.session!.opId!
+        (state, _) = reduce(state, event(.snapshotPersisted(opId: operationId), 4))
+        (state, _) = reduce(state, event(.operationIssued(opId: operationId), 5))
+        (state, _) = reduce(state, event(.operationVerified(opId: operationId,
+                                                            BrightnessReading(level: 10_050)), 6))
+
+        #expect(state.session?.state == .recoveryRequired)
+        #expect(state.session?.own == Ownership(level: false, mode: false))
+        #expect(state.journal.first?.phase == .indeterminate)
+    }
+}
+
 @Suite struct ClassifierFixtures {
     nonisolated(unsafe) static let cases: [[String: Any]] = (try? json("fixtures/classifier_cases.json")["cases"] as? [[String: Any]]) ?? []
 

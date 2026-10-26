@@ -51,6 +51,8 @@ public enum ScenarioRunner {
             if let v = s["enabled"] as? Bool { state.settings.enabled = v }
             if let v = s["androidTemporaryManualConsent"] as? Bool { state.settings.androidTemporaryManualConsent = v }
             if let v = s["targetBrightness"] as? Double { state.settings.targetBrightness = v }
+            if let v = s["bannerVisibleMs"] as? Int { state.settings.bannerVisibleMs = v }
+            if let v = s["targets"] as? [[String: Any]] { state.settings.targets = try targets(v) }
         }
         let dev = initial["device"] as? [String: Any] ?? [:]
         let device = SimDevice(level: dev["level"] as? Int ?? (platform == .ios ? 6000 : 153),
@@ -113,24 +115,37 @@ public enum ScenarioRunner {
         switch name {
         case "REEL_CANDIDATE_OBSERVED": return .reelCandidateObserved
         case "NOTIFICATION_UPDATED":
+            let pkg = s["packageName"] as? String ?? instagramTargetId
             return .notificationUpdated(NotificationInfo(
-                packageName: s["packageName"] as? String ?? instagramPackage,
+                packageName: pkg,
                 personalProfile: s["personalProfile"] as? Bool ?? true,
                 key: try str(s, "key"), generation: s["generation"] as? Int ?? 1,
                 classification: try enumValue(Classification.self, s["classification"] as? String ?? "REEL_SHARE"),
-                isGroupSummary: s["isGroupSummary"] as? Bool ?? false))
+                isGroupSummary: s["isGroupSummary"] as? Bool ?? false,
+                targetId: s["targetId"] as? String ?? pkg))
         case "NOTIFICATION_REMOVED":
             return .notificationRemoved(key: try str(s, "key"), generation: s["generation"] as? Int ?? 1,
-                                        reason: try enumValue(RemovalReason.self, try str(s, "reason")))
+                                        reason: try enumValue(RemovalReason.self, try str(s, "reason")),
+                                        targetId: s["targetId"] as? String ?? "")
         case "INSTAGRAM_ENTRY_OBSERVED": return .instagramEntryObserved
         case "INSTAGRAM_EXIT_OBSERVED": return .instagramExitObserved
+        case "TARGET_ENTRY_OBSERVED":
+            return .targetEntryObserved(targetId: s["targetId"] as? String ?? s["packageName"] as? String ?? instagramTargetId)
+        case "TARGET_EXIT_OBSERVED":
+            return .targetExitObserved(targetId: s["targetId"] as? String ?? s["packageName"] as? String ?? instagramTargetId)
+        case "TARGET_NOTIFICATION_OBSERVED":
+            return .targetNotificationObserved(targetId: s["targetId"] as? String ?? s["packageName"] as? String ?? instagramTargetId)
+        case "NOTIFICATION_WINDOW_ENDED":
+            return .notificationWindowEnded(sessionId: try str(s, "session"))
         case "OTHER_APP_FOREGROUND_CONFIRMED": return .otherAppForegroundConfirmed
         case "SCREEN_LOCK_OBSERVED": return .screenLockObserved
         case "SETTINGS_CHANGED":
             return .settingsChanged(SettingsPatch(
                 enabled: s["enabled"] as? Bool, targetBrightness: try double(s["targetBrightness"]),
                 iosValidityMs: try double(s["iosValidityMs"]),
-                androidTemporaryManualConsent: s["androidTemporaryManualConsent"] as? Bool))
+                androidTemporaryManualConsent: s["androidTemporaryManualConsent"] as? Bool,
+                bannerVisibleMs: try double(s["bannerVisibleMs"]),
+                targets: (s["targets"] as? [[String: Any]]).map(targets)))
         case "CAPABILITY_CHANGED":
             return .capabilityChanged(try enumValue(Readiness.self, try str(s, "readiness")), reason: s["reason"] as? String)
         case "EXTERNAL_SETTING_CHANGE_OBSERVED": return .externalSettingChangeObserved(try observation())
@@ -139,6 +154,7 @@ public enum ScenarioRunner {
         case "OPERATION_INDETERMINATE": return .operationIndeterminate(opId: try str(s, "op"))
         case "OPERATION_ISSUED": return .operationIssued(opId: try str(s, "op"))
         case "PROCESS_RESTARTED":
+            if let fg = s["foregroundTarget"] as? String { return .processRestarted(foregroundTarget: fg) }
             let fg = s["instagramForeground"]
             return .processRestarted(instagramForeground: fg is NSNull || fg == nil ? nil : fg as? Bool)
         case "CLOCK_DISCONTINUITY": return .clockDiscontinuity
@@ -173,12 +189,20 @@ public enum ScenarioRunner {
                             targetLevel: Levels.target(s.settings, platform), startedAt: 0, trigger: "seed",
                             baseline: baseline, applied: applied,
                             own: Ownership(level: applied.level != nil, mode: applied.mode != nil), stage: nil,
-                            opId: nil, waitingDeadline: nil, cleanupRequested: false, resetRequested: false)
+                            opId: nil, waitingDeadline: nil, cleanupRequested: false, resetRequested: false,
+                            targetId: d["targetId"] as? String ?? instagramTargetId,
+                            startedBy: SessionTrigger(rawValue: d["startedBy"] as? String ?? "ENTRY") ?? .entry,
+                            notificationKey: d["notificationKey"] as? String,
+                            restoreDeadline: d["restoreDeadline"] as? Int)
         s.journal = [JournalEntry(opId: "o2", sessionId: "s1", configRevision: s.settings.revision, type: .dim,
                                   preimage: baseline, patch: applied, phase: .committed, issuedAt: 0,
                                   observed: BrightnessReading(level: applied.level ?? baseline.level, mode: applied.mode ?? baseline.mode),
                                   manual: false)]
-        s.instagramForeground = d["instagramForeground"] as? Bool
+        if let fg = d["foregroundTarget"] as? String {
+            s.foregroundTarget = fg
+        } else if let fg = d["instagramForeground"] as? Bool {
+            s.foregroundTarget = fg ? instagramTargetId : noTarget
+        }
         return s
     }
 
@@ -196,10 +220,16 @@ public enum ScenarioRunner {
         if let v = e["revision"] as? Int { eq("revision", s.settings.revision, v) }
         if let v = e["targetBrightness"] as? Double { eq("targetBrightness", s.settings.targetBrightness, v) }
         if let v = e["iosValidityMs"] as? Int { eq("iosValidityMs", s.settings.iosValidityMs, v) }
+        if let v = e["bannerVisibleMs"] as? Int { eq("bannerVisibleMs", s.settings.bannerVisibleMs, v) }
+        if let v = e["targets"] as? [String] { eq("targets", s.settings.targets.map(\.id), v) }
         if let v = e["candidates"] as? Int {
-            eq("candidates", (s.iosCandidate == nil ? 0 : 1) + s.androidCandidates.count, v)
+            eq("candidates", (s.iosCandidate == nil ? 0 : 1) + s.notificationCandidates.count, v)
         }
-        if let v = e["candidateKeys"] as? [String] { eq("candidateKeys", s.androidCandidates.map(\.key), v) }
+        if let v = e["candidateKeys"] as? [String] { eq("candidateKeys", s.notificationCandidates.map(\.key), v) }
+        if e.keys.contains("foregroundTarget") {
+            eq("foregroundTarget", s.foregroundTarget ?? "-", e["foregroundTarget"] as? String ?? "-")
+        }
+        if let v = e["sessionTargetId"] as? String { eq("sessionTargetId", s.session?.targetId ?? "-", v) }
         if e.keys.contains("baselineLevel") {
             eq("baselineLevel", s.session?.baseline?.level ?? -1, e["baselineLevel"] as? Int ?? -1)
         }
@@ -244,6 +274,16 @@ public enum ScenarioRunner {
             eq("snapshots", canon.filter { $0.hasPrefix("PERSIST_SNAPSHOT") }.count, v)
         }
         return f
+    }
+
+    static func targets(_ a: [[String: Any]]) -> [Target] {
+        a.map { t in
+            Target(id: t["id"] as? String ?? "",
+                   label: t["label"] as? String,
+                   entry: t["entry"] as? Bool ?? false,
+                   notification: t["notification"] as? Bool ?? false,
+                   verifiedWording: t["verifiedWording"] as? Bool ?? false)
+        }.sorted { $0.id < $1.id }
     }
 
     // MARK: - JSON helpers

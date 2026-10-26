@@ -3,6 +3,8 @@ public enum Classification: String, Sendable {
     case nonReel = "NON_REEL"
     case unknown = "UNKNOWN"
     case groupAmbiguous = "GROUP_AMBIGUOUS"
+    /// The target does not require wording verification; any notification counts.
+    case notRequired = "NOT_REQUIRED"
 }
 
 public enum RemovalReason: String, Sendable {
@@ -22,15 +24,17 @@ public struct NotificationInfo: Equatable, Sendable {
     public var generation: Int
     public var classification: Classification
     public var isGroupSummary: Bool
+    public var targetId: String
 
     public init(packageName: String, personalProfile: Bool, key: String, generation: Int,
-                classification: Classification, isGroupSummary: Bool) {
+                classification: Classification, isGroupSummary: Bool, targetId: String? = nil) {
         self.packageName = packageName
         self.personalProfile = personalProfile
         self.key = key
         self.generation = generation
         self.classification = classification
         self.isGroupSummary = isGroupSummary
+        self.targetId = targetId ?? packageName
     }
 }
 
@@ -40,22 +44,31 @@ public struct SettingsPatch: Equatable, Sendable {
     /// Double so that non-integer input can be rejected instead of silently truncated.
     public var iosValidityMs: Double?
     public var androidTemporaryManualConsent: Bool?
+    public var bannerVisibleMs: Double?
+    public var targets: [Target]?
 
     public init(enabled: Bool? = nil, targetBrightness: Double? = nil, iosValidityMs: Double? = nil,
-                androidTemporaryManualConsent: Bool? = nil) {
+                androidTemporaryManualConsent: Bool? = nil, bannerVisibleMs: Double? = nil,
+                targets: [Target]? = nil) {
         self.enabled = enabled
         self.targetBrightness = targetBrightness
         self.iosValidityMs = iosValidityMs
         self.androidTemporaryManualConsent = androidTemporaryManualConsent
+        self.bannerVisibleMs = bannerVisibleMs
+        self.targets = targets
     }
 }
 
 public enum EventKind: Equatable, Sendable {
     case reelCandidateObserved
     case notificationUpdated(NotificationInfo)
-    case notificationRemoved(key: String, generation: Int, reason: RemovalReason)
-    case instagramEntryObserved
-    case instagramExitObserved
+    case notificationRemoved(key: String, generation: Int, reason: RemovalReason, targetId: String)
+    case targetEntryObserved(targetId: String)
+    case targetExitObserved(targetId: String)
+    /// iOS generic notification trigger: no notification key or content is available.
+    case targetNotificationObserved(targetId: String)
+    /// iOS banner window ended; restores only if the session id still matches.
+    case notificationWindowEnded(sessionId: String)
     case otherAppForegroundConfirmed
     case screenLockObserved
     case settingsChanged(SettingsPatch)
@@ -70,21 +83,34 @@ public enum EventKind: Equatable, Sendable {
     case operationVerified(opId: String, BrightnessReading)
     case operationFailedNoEffect(opId: String, BrightnessReading?)
     case operationIndeterminate(opId: String)
-    /// instagramForeground: true / false / nil (unknown) as observed by the restarted process.
-    case processRestarted(instagramForeground: Bool?)
+    /// a target id, "" for a known non-target app, or nil when unknown.
+    case processRestarted(foregroundTarget: String?)
     case clockDiscontinuity
     case timeAdvanced
     case manualRestoreRequested
     case recoveryDismissed
     case dataResetRequested
 
+    // MARK: - v1 compatibility aliases (same reductions, Instagram-scoped)
+
+    public static var instagramEntryObserved: EventKind { .targetEntryObserved(targetId: instagramTargetId) }
+    public static var instagramExitObserved: EventKind { .targetExitObserved(targetId: instagramTargetId) }
+    public static func notificationRemoved(key: String, generation: Int, reason: RemovalReason) -> EventKind {
+        .notificationRemoved(key: key, generation: generation, reason: reason, targetId: "")
+    }
+    public static func processRestarted(instagramForeground: Bool?) -> EventKind {
+        .processRestarted(foregroundTarget: instagramForeground.map { $0 ? instagramTargetId : noTarget })
+    }
+
     public var name: String {
         switch self {
         case .reelCandidateObserved: "REEL_CANDIDATE_OBSERVED"
         case .notificationUpdated: "NOTIFICATION_UPDATED"
         case .notificationRemoved: "NOTIFICATION_REMOVED"
-        case .instagramEntryObserved: "INSTAGRAM_ENTRY_OBSERVED"
-        case .instagramExitObserved: "INSTAGRAM_EXIT_OBSERVED"
+        case .targetEntryObserved: "TARGET_ENTRY_OBSERVED"
+        case .targetExitObserved: "TARGET_EXIT_OBSERVED"
+        case .targetNotificationObserved: "TARGET_NOTIFICATION_OBSERVED"
+        case .notificationWindowEnded: "NOTIFICATION_WINDOW_ENDED"
         case .otherAppForegroundConfirmed: "OTHER_APP_FOREGROUND_CONFIRMED"
         case .screenLockObserved: "SCREEN_LOCK_OBSERVED"
         case .settingsChanged: "SETTINGS_CHANGED"

@@ -1,3 +1,4 @@
+import Darwin
 import Foundation
 import ReelDimEngine
 import Security
@@ -89,10 +90,31 @@ extension Engine {
                                                         appropriateFor: nil,
                                                         create: true)
             let storeURL = directory.appendingPathComponent("reeldim.sqlite")
-            return try Engine(storeURL: storeURL, installationId: installationId)
+            return try Engine(storeURL: storeURL, installationId: installationId,
+                              environmentId: try AutomationEnvironment.current())
         } catch {
             throw EngineInitializationError.savedStateUnavailable
         }
+    }
+}
+
+/// Current verification context only; iOS does not expose Instagram's installed version to this app.
+enum AutomationEnvironment {
+    static func current() throws -> String {
+        guard let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
+              let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String,
+              !version.isEmpty, !build.isEmpty else { throw EngineInitializationError.savedStateUnavailable }
+        var size = 0
+        guard sysctlbyname("kern.osversion", nil, &size, nil, 0) == 0, (2...1024).contains(size) else {
+            throw EngineInitializationError.savedStateUnavailable
+        }
+        var bytes = [CChar](repeating: 0, count: size)
+        guard sysctlbyname("kern.osversion", &bytes, &size, nil, 0) == 0 else {
+            throw EngineInitializationError.savedStateUnavailable
+        }
+        let os = ProcessInfo.processInfo.operatingSystemVersion
+        let osBuild = String(decoding: bytes.prefix { $0 != 0 }.map { UInt8(bitPattern: $0) }, as: UTF8.self)
+        return "ios=\(os.majorVersion).\(os.minorVersion).\(os.patchVersion)(\(osBuild))|app=\(version)(\(build))|adapter=2|shortcuts=1"
     }
 }
 

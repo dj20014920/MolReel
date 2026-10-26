@@ -82,7 +82,7 @@ private fun returnPercent(s: RuntimeState, testSnapshot: BrightnessTestSnapshot?
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun Page(title: String, onBack: (() -> Unit)?, content: @Composable () -> Unit) {
+internal fun Page(title: String, onBack: (() -> Unit)?, content: @Composable () -> Unit) {
     Scaffold(topBar = {
         TopAppBar(
             title = { Text(title, fontWeight = FontWeight.SemiBold) },
@@ -103,7 +103,7 @@ private fun Page(title: String, onBack: (() -> Unit)?, content: @Composable () -
 
 /** A grouped block: one surface, rows separated by dividers. Groups differ by content, not decoration. */
 @Composable
-private fun Group(footer: String? = null, rows: @Composable () -> Unit) {
+internal fun Group(footer: String? = null, rows: @Composable () -> Unit) {
     Column {
         Surface(
             shape = RoundedCornerShape(16.dp),
@@ -130,7 +130,7 @@ private fun Row2(label: String, value: String? = null, onClick: (() -> Unit)? = 
 }
 
 @Composable
-private fun Divider() = HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+internal fun Divider() = HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
 
 /** Readiness by shape and words, never by color alone (01 §9). */
 @Composable
@@ -190,6 +190,14 @@ fun HomeScreen(ui: UiState, actions: Actions) {
     var confirmReset by remember { mutableStateOf(false) }
     var targetSlider by remember(s.settings.targetBrightness) { mutableStateOf(targetPercent(s).toFloat()) }
     Page(stringResource(R.string.app_name), onBack = null) {
+        if (ui.persistenceUnavailable) {
+            Group {
+                Column(Modifier.padding(vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(stringResource(R.string.storage_unavailable_title), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.storage_unavailable_body), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
         if (s.session?.state == SessionState.RECOVERY_REQUIRED || ui.testSnapshot != null) {
             val restore = returnPercent(s, ui.testSnapshot)
             Group {
@@ -214,8 +222,14 @@ fun HomeScreen(ui: UiState, actions: Actions) {
         }
         Group(footer = stringResource(R.string.footer_click_signal)) {
             Row2(stringResource(R.string.auto_dim), trailing = {
-                Switch(checked = s.settings.enabled, onCheckedChange = actions::setEnabled)
+                Switch(checked = s.settings.enabled, enabled = !ui.persistenceUnavailable, onCheckedChange = actions::setEnabled)
             })
+            Divider()
+            Row2(stringResource(R.string.targets_count, s.settings.targets.size), onClick = { actions.open(Screen.TARGETS) })
+            Divider()
+            Row2(stringResource(R.string.sender_scope),
+                stringResource(if (ui.senderSelection.selectedOnly) R.string.sender_selected_only else R.string.sender_all),
+                onClick = { actions.open(Screen.SENDERS) })
             Divider()
             Row2(stringResource(R.string.setup), onClick = { actions.open(Screen.SETUP) }, trailing = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -229,10 +243,10 @@ fun HomeScreen(ui: UiState, actions: Actions) {
                 val lower = stringResource(R.string.target_lower)
                 val raise = stringResource(R.string.target_raise)
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(onClick = { actions.setTarget((targetPercent(s) - 1).coerceAtLeast(1)) },
+                    TextButton(enabled = !ui.persistenceUnavailable, onClick = { actions.setTarget((targetPercent(s) - 1).coerceAtLeast(1)) },
                         modifier = Modifier.semantics { contentDescription = lower }) { Text("−", style = MaterialTheme.typography.titleLarge) }
                     Text("${targetPercent(s)}%", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    TextButton(onClick = { actions.setTarget((targetPercent(s) + 1).coerceAtMost(100)) },
+                    TextButton(enabled = !ui.persistenceUnavailable, onClick = { actions.setTarget((targetPercent(s) + 1).coerceAtMost(100)) },
                         modifier = Modifier.semantics { contentDescription = raise }) { Text("+", style = MaterialTheme.typography.titleLarge) }
                 }
             })
@@ -243,6 +257,7 @@ fun HomeScreen(ui: UiState, actions: Actions) {
                 onValueChangeFinished = { actions.setTarget(targetSlider.roundToInt()) },
                 valueRange = 1f..100f,
                 steps = 98,
+                enabled = !ui.persistenceUnavailable,
                 modifier = Modifier.fillMaxWidth().semantics { contentDescription = targetDescription },
             )
             Divider()
@@ -250,13 +265,15 @@ fun HomeScreen(ui: UiState, actions: Actions) {
         }
         Group(footer = stringResource(R.string.footer_auto_mode)) {
             Row2(stringResource(R.string.auto_mode_consent), trailing = {
-                Switch(checked = s.settings.androidTemporaryManualConsent, onCheckedChange = actions::setAutoConsent)
+                Switch(checked = s.settings.androidTemporaryManualConsent, enabled = !ui.persistenceUnavailable,
+                    onCheckedChange = actions::setAutoConsent)
             })
         }
         Group(footer = returnPercent(s, ui.testSnapshot)?.let { stringResource(R.string.footer_saved, it) } ?: stringResource(R.string.footer_no_saved)) {
-            Row2(stringResource(if (ui.testRunning) R.string.testing else R.string.brightness_test), onClick = if (ui.testRunning) null else actions::runBrightnessTest)
+            Row2(stringResource(if (ui.testRunning) R.string.testing else R.string.brightness_test),
+                onClick = if (ui.testRunning || ui.persistenceUnavailable) null else actions::runBrightnessTest)
             Divider()
-            Row2(stringResource(R.string.manual_restore), onClick = if (returnPercent(s, ui.testSnapshot) != null) actions::manualRestore else null)
+            Row2(stringResource(R.string.manual_restore), onClick = if (!ui.persistenceUnavailable && returnPercent(s, ui.testSnapshot) != null) actions::manualRestore else null)
         }
         Group {
             Row2(stringResource(R.string.history), onClick = { actions.open(Screen.HISTORY) })
@@ -267,7 +284,7 @@ fun HomeScreen(ui: UiState, actions: Actions) {
             Row2(stringResource(R.string.support), onClick = { actions.openWebsite("support") })
         }
         Group(footer = stringResource(R.string.footer_reset)) {
-            Row2(stringResource(R.string.reset), onClick = { confirmReset = true })
+            Row2(stringResource(R.string.reset), onClick = if (ui.persistenceUnavailable) null else ({ confirmReset = true }))
         }
     }
     if (confirmReset) {
@@ -306,15 +323,54 @@ fun BrightnessPreviewDialog(show: Boolean, actions: Actions) {
 /** Setup really is a sequence, so its steps are numbered. */
 @Composable
 fun SetupScreen(ui: UiState, actions: Actions, onBack: () -> Unit) {
-    val steps = listOf(
-        Triple(Requirement.INSTAGRAM, R.string.step_instagram, R.string.step_instagram_detail),
+    val steps = buildList {
+        add(Triple(Requirement.TARGETS, R.string.step_targets, R.string.step_targets_detail))
+        addAll(listOf(
         Triple(Requirement.NOTIFICATION_ACCESS, R.string.step_notification, R.string.step_notification_detail),
         Triple(Requirement.WRITE_SETTINGS, R.string.step_write, R.string.step_write_detail),
         Triple(Requirement.USAGE_ACCESS, R.string.step_usage, R.string.step_usage_detail),
-        Triple(Requirement.REEL_WORDING, R.string.step_wording, R.string.step_wording_detail),
-        Triple(Requirement.BRIGHTNESS_TEST, R.string.brightness_test, R.string.step_test_detail),
-    )
+        ))
+        if (ui.state.settings.targets.any { it.verifiedWording }) {
+            add(Triple(Requirement.VERIFIED_WORDING, R.string.step_wording, R.string.step_wording_detail))
+        }
+        if (ui.senderSelection.selectedOnly) {
+            add(Triple(Requirement.SENDER_SELECTION, R.string.sender_scope, R.string.sender_intro))
+        }
+        add(Triple(Requirement.BRIGHTNESS_TEST, R.string.brightness_test, R.string.step_test_detail))
+        if (Requirement.ENVIRONMENT_REVALIDATION in ui.missing) {
+            add(Triple(Requirement.ENVIRONMENT_REVALIDATION, R.string.step_environment, R.string.step_environment_revalidation_detail))
+        }
+        if (Requirement.ENVIRONMENT_CONTEXT in ui.missing) {
+            add(Triple(Requirement.ENVIRONMENT_CONTEXT, R.string.step_environment, R.string.step_environment_unavailable_detail))
+        }
+    }
     Page(stringResource(R.string.setup), onBack) {
+        if (ui.persistenceUnavailable) {
+            Group {
+                Column(Modifier.padding(vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(stringResource(R.string.storage_unavailable_title), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.storage_unavailable_body), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+        if (ui.state.readinessReason == "BOOT_IDENTITY_UNAVAILABLE") {
+            Text(stringResource(R.string.boot_identity_unavailable), style = MaterialTheme.typography.bodyMedium)
+        }
+        if (ui.state.readinessReason == "INSTALL_IDENTITY_UNAVAILABLE") {
+            Text(stringResource(R.string.install_identity_unavailable), style = MaterialTheme.typography.bodyMedium)
+        }
+        if (ui.state.readinessReason == "NOTIFICATION_KEY_UNAVAILABLE") {
+            Text(stringResource(R.string.notification_key_unavailable), style = MaterialTheme.typography.bodyMedium)
+        }
+        if (ui.state.readinessReason == "USAGE_QUERY_FAILED") {
+            Text(stringResource(R.string.usage_query_failed), style = MaterialTheme.typography.bodyMedium)
+        }
+        if (ui.state.readinessReason == "ENVIRONMENT_REVALIDATION_REQUIRED") {
+            Text(stringResource(R.string.environment_revalidation_required), style = MaterialTheme.typography.bodyMedium)
+        }
+        if (ui.state.readinessReason == "ENVIRONMENT_CONTEXT_UNAVAILABLE") {
+            Text(stringResource(R.string.environment_context_unavailable), style = MaterialTheme.typography.bodyMedium)
+        }
         steps.forEachIndexed { i, (req, title, detail) ->
             val done = req !in ui.missing
             Group {
@@ -330,9 +386,12 @@ fun SetupScreen(ui: UiState, actions: Actions, onBack: () -> Unit) {
                         }
                         if (!done) {
                             when (req) {
-                                Requirement.REEL_WORDING -> OutlinedButton(onClick = { actions.open(Screen.WORDING) }) { Text(stringResource(R.string.register_wording)) }
+                                Requirement.TARGETS -> OutlinedButton(onClick = { actions.open(Screen.TARGETS) }) { Text(stringResource(R.string.targets_title)) }
+                                Requirement.SENDER_SELECTION -> OutlinedButton(onClick = { actions.open(Screen.SENDERS) }) { Text(stringResource(R.string.sender_choose)) }
+                                Requirement.VERIFIED_WORDING -> OutlinedButton(onClick = { actions.open(Screen.WORDING) }) { Text(stringResource(R.string.register_wording)) }
+                                Requirement.ENVIRONMENT_REVALIDATION -> OutlinedButton(onClick = { actions.open(Screen.WORDING) }) { Text(stringResource(R.string.register_wording)) }
                                 Requirement.BRIGHTNESS_TEST -> OutlinedButton(onClick = actions::runBrightnessTest) { Text(stringResource(R.string.check_now)) }
-                                Requirement.INSTAGRAM -> OutlinedButton(onClick = { actions.openSystemSettings(req) }) { Text(stringResource(R.string.install)) }
+                                Requirement.ENVIRONMENT_CONTEXT -> Unit
                                 else -> OutlinedButton(onClick = { actions.openSystemSettings(req) }) { Text(stringResource(R.string.open_settings)) }
                             }
                         }
@@ -340,7 +399,8 @@ fun SetupScreen(ui: UiState, actions: Actions, onBack: () -> Unit) {
                 }
             }
         }
-        if (ui.missing.isEmpty() && ui.state.readiness == Readiness.DEGRADED) {
+        if (ui.missing.isEmpty() && ui.state.readiness == Readiness.DEGRADED &&
+            ui.state.readinessReason == "LISTENER_DISCONNECTED") {
             Text(stringResource(R.string.listener_disconnected),
                 style = MaterialTheme.typography.bodyMedium)
         }
@@ -352,6 +412,10 @@ fun WordingScreen(ui: UiState, actions: Actions, onBack: () -> Unit) {
     Page(stringResource(R.string.wording_title), onBack) {
         Text(stringResource(R.string.wording_intro),
             style = MaterialTheme.typography.bodyMedium)
+        if (ui.templates.any { !it.verified }) {
+            Text(stringResource(R.string.wording_revalidation_required),
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
         Group(footer = if (ui.recent.isEmpty()) stringResource(R.string.wording_empty) else null) {
             ui.recent.forEachIndexed { i, item ->
                 if (i > 0) Divider()
@@ -375,12 +439,61 @@ fun WordingScreen(ui: UiState, actions: Actions, onBack: () -> Unit) {
             Group {
                 ui.templates.forEachIndexed { i, t ->
                     if (i > 0) Divider()
-                    Row2(t.pattern.replace("{*}", stringResource(R.string.wording_sender)), trailing = {
-                        TextButton(onClick = { actions.removeWording(t.id) }) { Text(stringResource(R.string.delete)) }
-                    })
+                    Column(Modifier.padding(vertical = 4.dp)) {
+                        Row2(t.pattern.replace("{*}", stringResource(R.string.wording_sender)), trailing = {
+                            TextButton(onClick = { actions.removeWording(t.id) }) { Text(stringResource(R.string.delete)) }
+                        })
+                        if (!t.verified) Text(stringResource(R.string.wording_needs_reverification),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
             }
         }
+    }
+}
+
+@Composable
+fun SenderScreen(ui: UiState, actions: Actions, onBack: () -> Unit) {
+    var confirm by remember { mutableStateOf<app.reeldim.notify.RecentNotifications.Item?>(null) }
+    val editable = !ui.persistenceUnavailable && !ui.testRunning && ui.testSnapshot == null && ui.state.session == null
+    val eligible = ui.recent.filter { item ->
+        item.senderIdentity != null && item.selectionGeneration == ui.senderSelection.generation &&
+            app.reeldim.core.Classifier(ui.templates.filter { it.verified }).classify(item.content) == app.reeldim.core.Classification.REEL_SHARE
+    }.distinctBy { it.senderIdentity }
+    Page(stringResource(R.string.sender_scope), onBack) {
+        Group(footer = stringResource(R.string.sender_intro)) {
+            Row2(stringResource(R.string.sender_selected_only), trailing = {
+                Switch(checked = ui.senderSelection.selectedOnly, enabled = editable, onCheckedChange = actions::setSelectedOnly)
+            })
+            Divider()
+            Row2(stringResource(R.string.sender_current_scope), stringResource(
+                if (ui.senderSelection.selectedOnly) R.string.sender_selected_only else R.string.sender_all))
+            ui.senderSelection.sender?.let { sender ->
+                Divider()
+                Row2(sender.label, sender.digest.take(8))
+                TextButton(enabled = editable, onClick = actions::removeSender) { Text(stringResource(R.string.sender_remove)) }
+            }
+        }
+        Text(stringResource(R.string.sender_limits), style = MaterialTheme.typography.bodyMedium)
+        if (!editable) Text(stringResource(R.string.sender_change_blocked), style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.sender_choose), style = MaterialTheme.typography.titleMedium)
+        if (eligible.isEmpty()) Text(stringResource(R.string.sender_empty), style = MaterialTheme.typography.bodyMedium)
+        else Group {
+            eligible.forEachIndexed { index, item ->
+                if (index > 0) Divider()
+                val sender = requireNotNull(item.senderIdentity)
+                Row2(sender.label, sender.digest.take(8), onClick = if (editable) ({ confirm = item }) else null)
+            }
+        }
+    }
+    confirm?.let { item ->
+        AlertDialog(
+            onDismissRequest = { confirm = null },
+            title = { Text(stringResource(R.string.sender_confirm, item.senderIdentity!!.label)) },
+            text = { Text(stringResource(R.string.sender_consent)) },
+            confirmButton = { TextButton(onClick = { confirm = null; actions.selectSender(item) }) { Text(stringResource(R.string.sender_use)) } },
+            dismissButton = { TextButton(onClick = { confirm = null }) { Text(stringResource(R.string.cancel)) } },
+        )
     }
 }
 
@@ -411,6 +524,11 @@ fun HistoryScreen(ui: UiState, onBack: () -> Unit) {
 fun outcomeTitle(code: String): Int? = when (code) {
     "CANDIDATE_RECORDED" -> R.string.o_candidate
     "CLICK_ACCEPTED" -> R.string.o_click
+    "ENTRY_DIM_ACCEPTED" -> R.string.o_entry
+    "NOTIFICATION_DIM_ACCEPTED" -> R.string.o_notification
+    "BANNER_HIDDEN" -> R.string.o_banner
+    "NOTIFICATION_CLICK_PROMOTED" -> R.string.o_notification_click
+    "TARGET_NOT_CONFIGURED" -> R.string.o_target_missing
     "DIM_APPLIED" -> R.string.o_dimmed
     "BYPASSED_ALREADY_AT_OR_BELOW_TARGET" -> R.string.o_bypassed
     "RESTORED" -> R.string.o_restored

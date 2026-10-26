@@ -3,12 +3,13 @@ package app.reeldim.core
 import kotlin.math.abs
 import kotlin.math.floor
 
-const val INSTAGRAM_PACKAGE = "com.instagram.android"
-
 object SettingsValidation {
     const val TARGET_MIN = 0.01
     const val TARGET_MAX = 1.0
     const val IOS_VALIDITY_MAX_MS = 300_000.0
+    const val BANNER_MIN_MS = 1_000.0
+    const val BANNER_MAX_MS = 8_000.0
+    const val MAX_TARGETS = 20
 
     /** Returns the list of invalid field names; empty means the patch is acceptable as a whole. */
     fun problems(p: SettingsPatch): List<String> {
@@ -17,7 +18,19 @@ object SettingsValidation {
         p.iosValidityMs?.let {
             if (!(it.isFinite() && it == truncate(it) && it >= 0.0 && it <= IOS_VALIDITY_MAX_MS)) bad += "iosValidityMs"
         }
-        return bad
+        p.bannerVisibleMs?.let {
+            if (!(it.isFinite() && it == truncate(it) && it >= BANNER_MIN_MS && it <= BANNER_MAX_MS)) bad += "bannerVisibleMs"
+        }
+        p.targets?.let { targets ->
+            val ids = targets.map { it.id }
+            if (targets.size > MAX_TARGETS || ids.any { it.isBlank() } || ids.toSet().size != ids.size) bad += "targets"
+            for (t in targets) {
+                // The Instagram preset is the only verified-wording target and cannot also be generic.
+                if (t.verifiedWording && (t.entry || t.notification)) bad += "targets"
+                if (t.verifiedWording && t.id != INSTAGRAM_TARGET_ID) bad += "targets"
+            }
+        }
+        return bad.distinct()
     }
 
     private fun truncate(x: Double) = if (x < 0) -floor(-x) else floor(x)
@@ -65,11 +78,13 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         s = s.copy(journal = s.journal.toMutableList().also { it[i] = it[i].f() })
     }
 
+    private fun targetOf(id: String): Target? = s.target(id)
+
     // Entry point
 
     fun handle(e: Event) {
         when (val k = e.kind) {
-            is EventKind.ProcessRestarted -> return processRestarted(e, k.instagramForeground)
+            is EventKind.ProcessRestarted -> return processRestarted(e, k.foregroundTarget)
             is EventKind.ClockDiscontinuity -> if (e.installationId == s.installationId) return clockDiscontinuity(e)
             else -> {}
         }
@@ -82,8 +97,11 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
             is EventKind.ReelCandidateObserved -> reelCandidateObserved()
             is EventKind.NotificationUpdated -> notificationUpdated(k.info)
             is EventKind.NotificationRemoved -> notificationRemoved(k.key, k.generation, k.reason)
-            is EventKind.InstagramEntryObserved -> instagramEntry()
-            is EventKind.InstagramExitObserved, is EventKind.OtherAppForegroundConfirmed -> exitObserved(lock = false)
+            is EventKind.TargetEntryObserved -> targetEntry(k.targetId)
+            is EventKind.TargetExitObserved -> targetExit(k.targetId)
+            is EventKind.TargetNotificationObserved -> targetNotificationObserved(k.targetId)
+            is EventKind.NotificationWindowEnded -> notificationWindowEnded(k.sessionId)
+            is EventKind.OtherAppForegroundConfirmed -> exitObserved(lock = false)
             is EventKind.ScreenLockObserved -> exitObserved(lock = true)
             is EventKind.SettingsChanged -> settingsChanged(k.patch)
             is EventKind.CapabilityChanged -> capabilityChanged(k.readiness, k.reason)
@@ -120,6 +138,13 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
             endSession("ENTRY_NOT_CONFIRMED")
             return
         }
+        // The heads-up banner hides itself after `bannerVisibleMs`; that is the notification-session clock.
+        val restoreAt = current.restoreDeadline
+        if (current.state == SessionState.DIMMED && restoreAt != null && at > restoreAt) {
+            diag("BANNER_HIDDEN")
+            startRestore()
+            return
+        }
         val opId = current.opId
         val i = opId?.let { opIndex(it) }
         val issuedAt = i?.let { s.journal[it].issuedAt }
@@ -135,7 +160,7 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         if (s.platform != Platform.IOS) return diag("PLATFORM_EVENT_IGNORED")
         if (!s.effectiveEnabled) return diag("CANDIDATE_IGNORED_NOT_READY")
         if (s.session != null) return diag("CANDIDATE_IGNORED_ACTIVE_SESSION")
-        if (s.instagramForeground == true) return diag("LATE_CANDIDATE")
+        if (s.foregroundTarget == INSTAGRAM_TARGET_ID) return diag("LATE_CANDIDATE")
         val id = nextId("c")
         s = s.copy(iosCandidate = IosCandidate(id, at, s.epoch, s.installationId))
         diag("CANDIDATE_RECORDED")
@@ -143,69 +168,128 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
 
     private fun notificationUpdated(n: NotificationInfo) {
         if (s.platform != Platform.ANDROID) return diag("PLATFORM_EVENT_IGNORED")
-        if (n.packageName != INSTAGRAM_PACKAGE || !n.personalProfile) return diag("NOTIFICATION_NOT_TARGET")
-        s = s.copy(androidCandidates = s.androidCandidates.filter { it.key != n.key })
+        val target = targetOf(n.targetId) ?: return diag("NOTIFICATION_NOT_TARGET")
+        if (target.verifiedWording) return legacyNotificationUpdated(n, target)
+        if (!target.notification) {
+            // The app is selected but its notification trigger is off: nothing to track.
+            return diag("NOTIFICATION_IGNORED_NOT_CONFIGURED")
+        }
+        if (!s.effectiveEnabled) return diag("CANDIDATE_IGNORED_NOT_READY")
+        if (s.session != null) return diag("NOTIFICATION_DURING_SESSION")
+        if (!noOpenOperation()) return diag("BLOCKED_BY_OPEN_OPERATION")
+        // The active notification is tracked by the session's key until the banner window ends.
+        diag("NOTIFICATION_DIM_ACCEPTED")
+        openSession(SessionState.PREPARING, target.id, SessionTrigger.NOTIFICATION, n.key)
+        beginPreparing()
+    }
+
+    /** Legacy Instagram: the notification only arms a candidate; a click plus entry dims. */
+    private fun legacyNotificationUpdated(n: NotificationInfo, target: Target) {
+        if (n.packageName != target.id || !n.personalProfile) return diag("NOTIFICATION_NOT_TARGET")
+        s = s.copy(notificationCandidates = s.notificationCandidates.filter { it.key != n.key })
         if (n.classification != Classification.REEL_SHARE || n.isGroupSummary) {
             return diag(if (n.isGroupSummary) "NOTIFICATION_GROUP_AMBIGUOUS" else "NOTIFICATION_NOT_REEL_${n.classification.name}")
         }
         if (!s.effectiveEnabled) return diag("CANDIDATE_IGNORED_NOT_READY")
-        s = s.copy(androidCandidates = (s.androidCandidates + AndroidCandidate(n.key, n.generation, at)).sortedBy { it.key })
+        s = s.copy(
+            notificationCandidates = (s.notificationCandidates + NotificationCandidate(target.id, n.key, n.generation, at))
+                .sortedWith(compareBy({ it.key }, { it.targetId })),
+        )
         diag("CANDIDATE_RECORDED")
     }
 
     private fun notificationRemoved(key: String, generation: Int, reason: RemovalReason) {
         if (s.platform != Platform.ANDROID) return diag("PLATFORM_EVENT_IGNORED")
-        val candidate = s.androidCandidates.firstOrNull { it.key == key }
-        s = s.copy(androidCandidates = s.androidCandidates.filter { it.key != key })
+        val candidate = s.notificationCandidates.firstOrNull { it.key == key }
+        s = s.copy(notificationCandidates = s.notificationCandidates.filter { it.key != key })
+
+        val current = s.session
+        if (current != null && current.startedBy == SessionTrigger.NOTIFICATION && current.notificationKey == key) {
+            if (reason == RemovalReason.CLICK) promoteNotificationSession()
+            else cleanup("NOTIFICATION_REMOVED")
+            return
+        }
         if (reason != RemovalReason.CLICK) return
         if (candidate == null || candidate.generation != generation) return diag("CLICK_NOT_REEL_CANDIDATE")
+        val target = targetOf(candidate.targetId) ?: return diag("NOTIFICATION_NOT_TARGET")
+        // Generic apps dim on entry; the click itself is not a legacy reel confirmation.
+        if (!target.verifiedWording) return diag("CLICK_WITHOUT_LEGACY_TARGET")
         if (s.session != null) return diag("CLICK_DURING_SESSION")
         if (!s.effectiveEnabled) return diag("CLICK_IGNORED_NOT_READY")
         if (!noOpenOperation()) return diag("BLOCKED_BY_OPEN_OPERATION")
-        val created = newSession(SessionState.WAITING_ENTRY, key)
-        s = s.copy(session = created)
+        openSession(SessionState.WAITING_ENTRY, target.id, SessionTrigger.LEGACY_CLICK, key)
         setSession { copy(waitingDeadline = at + tuning.entryConfirmationTimeoutMs) }
         diag("CLICK_ACCEPTED")
         val seen = s.foregroundObservedAt
-        if (s.instagramForeground == true && seen != null && at - seen <= tuning.foregroundObservationMaxAgeMs) {
+        if (s.foregroundTarget == target.id && seen != null && at - seen <= tuning.foregroundObservationMaxAgeMs) {
             beginPreparing()
         }
     }
 
-    // Foreground
+    // Entry / exit
 
-    private fun instagramEntry() {
-        s = s.copy(instagramForeground = true, foregroundObservedAt = at)
-        when (s.platform) {
-            Platform.ANDROID -> if (s.session?.state == SessionState.WAITING_ENTRY) beginPreparing()
-            Platform.IOS -> {
-                // Every candidate recorded before this entry is used up by it, whatever the outcome.
-                val candidate = s.iosCandidate
-                s = s.copy(iosCandidate = null)
-                val current = s.session
-                if (current != null) {
-                    if (current.state == SessionState.RECOVERY_REQUIRED) out += Command.ShowRecoveryStatus("PENDING_RECOVERY")
-                    return diag("ENTRY_DURING_SESSION")
-                }
-                if (candidate == null) return diag("ENTRY_WITHOUT_CANDIDATE")
-                if (candidate.installationId != s.installationId || candidate.epoch != s.epoch) return diag("CANDIDATE_FOREIGN")
-                val age = at - candidate.observedAt
-                if (age < 0) return diag("CLOCK_ORDER_ERROR")
-                if (age > s.settings.iosValidityMs) return diag("CANDIDATE_EXPIRED")
-                if (!s.effectiveEnabled) return diag("ENTRY_IGNORED_NOT_READY")
-                if (!noOpenOperation()) return diag("BLOCKED_BY_OPEN_OPERATION")
-                val created = newSession(SessionState.PREPARING, candidate.candidateId)
-                s = s.copy(session = created)
-                beginPreparing()
+    private fun targetEntry(targetId: String) {
+        val target = targetOf(targetId)
+        s = s.copy(foregroundTarget = targetId, foregroundObservedAt = at)
+        if (target == null) return diag("TARGET_NOT_CONFIGURED")
+
+        val current = s.session
+        if (current != null) {
+            if (current.targetId != targetId) return cleanup("TARGET_SWITCH")
+            // A verified iOS target consumes its candidate on entry whatever happens next.
+            if (target.verifiedWording && s.platform == Platform.IOS) s = s.copy(iosCandidate = null)
+            if (current.startedBy == SessionTrigger.NOTIFICATION) {
+                promoteNotificationSession()
+                return
             }
+            when {
+                current.state == SessionState.WAITING_ENTRY -> beginPreparing()
+                current.state == SessionState.RECOVERY_REQUIRED ->
+                    out += Command.ShowRecoveryStatus("PENDING_RECOVERY")
+                else -> diag("ENTRY_DURING_SESSION")
+            }
+            return
         }
+
+        if (target.verifiedWording) return verifiedEntry(target)
+        if (!s.effectiveEnabled) return diag("ENTRY_IGNORED_NOT_READY")
+        if (!target.entry) return diag("ENTRY_IGNORED_NOT_CONFIGURED")
+        if (!noOpenOperation()) return diag("BLOCKED_BY_OPEN_OPERATION")
+        openSession(SessionState.PREPARING, target.id, SessionTrigger.ENTRY, null)
+        diag("ENTRY_DIM_ACCEPTED")
+        beginPreparing()
+    }
+
+    private fun verifiedEntry(target: Target) {
+        if (s.platform == Platform.ANDROID) return diag("ENTRY_WITHOUT_CLICK")
+        // Every candidate recorded before this entry is used up by it, whatever the outcome.
+        val candidate = s.iosCandidate
+        s = s.copy(iosCandidate = null)
+        if (candidate == null) return diag("ENTRY_WITHOUT_CANDIDATE")
+        if (candidate.installationId != s.installationId || candidate.epoch != s.epoch) return diag("CANDIDATE_FOREIGN")
+        val age = at - candidate.observedAt
+        if (age < 0) return diag("CLOCK_ORDER_ERROR")
+        if (age > s.settings.iosValidityMs) return diag("CANDIDATE_EXPIRED")
+        if (!s.effectiveEnabled) return diag("ENTRY_IGNORED_NOT_READY")
+        if (!noOpenOperation()) return diag("BLOCKED_BY_OPEN_OPERATION")
+        openSession(SessionState.PREPARING, target.id, SessionTrigger.LEGACY_CLICK, candidate.candidateId)
+        beginPreparing()
+    }
+
+    private fun targetExit(targetId: String) {
+        val current = s.session
+        if (current != null && current.targetId != targetId) {
+            s = s.copy(foregroundTarget = NO_TARGET, foregroundObservedAt = at)
+            return diag("EXIT_OTHER_TARGET")
+        }
+        exitObserved(lock = false)
     }
 
     private fun exitObserved(lock: Boolean) {
-        s = s.copy(instagramForeground = false, foregroundObservedAt = at)
+        s = s.copy(foregroundTarget = null, foregroundObservedAt = at)
         val current = s.session ?: return
         when (current.state) {
-            // Another app is expected in front until Instagram finishes launching; only a lock cancels.
+            // Another app is expected in front until the target finishes launching; only a lock cancels.
             SessionState.WAITING_ENTRY -> if (lock) endSession("ENTRY_CANCELLED_SCREEN_LOCK")
             SessionState.PREPARING, SessionState.DIMMED, SessionState.USER_CONTROLLED, SessionState.BYPASSED ->
                 cleanup(if (lock) "SCREEN_LOCK" else "EXIT")
@@ -231,6 +315,32 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         }
     }
 
+    // Notification-only triggers
+
+    private fun targetNotificationObserved(targetId: String) {
+        val target = targetOf(targetId) ?: return diag("TARGET_NOT_CONFIGURED")
+        if (target.verifiedWording || !target.notification) return diag("NOTIFICATION_IGNORED_NOT_CONFIGURED")
+        if (!s.effectiveEnabled) return diag("CANDIDATE_IGNORED_NOT_READY")
+        if (s.session != null) return diag("NOTIFICATION_DURING_SESSION")
+        if (!noOpenOperation()) return diag("BLOCKED_BY_OPEN_OPERATION")
+        openSession(SessionState.PREPARING, target.id, SessionTrigger.NOTIFICATION, null)
+        diag("NOTIFICATION_DIM_ACCEPTED")
+        beginPreparing()
+    }
+
+    private fun notificationWindowEnded(sessionId: String) {
+        val current = s.session ?: return diag("NO_SESSION")
+        if (current.sessionId != sessionId) return diag("STALE_SESSION_TOKEN")
+        if (current.startedBy != SessionTrigger.NOTIFICATION) return diag("NOTIFICATION_WINDOW_CANCELLED")
+        cleanup("BANNER_HIDDEN")
+    }
+
+    private fun promoteNotificationSession() {
+        if (s.session?.startedBy != SessionTrigger.NOTIFICATION) return diag("NOT_NOTIFICATION_SESSION")
+        setSession { copy(startedBy = SessionTrigger.ENTRY, notificationKey = null, restoreDeadline = null) }
+        diag("NOTIFICATION_CLICK_PROMOTED")
+    }
+
     // Settings & capability
 
     private fun settingsChanged(p: SettingsPatch) {
@@ -241,13 +351,26 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         p.targetBrightness?.let { next = next.copy(targetBrightness = it) }
         p.iosValidityMs?.let { next = next.copy(iosValidityMs = it.toInt()) }
         p.androidTemporaryManualConsent?.let { next = next.copy(androidTemporaryManualConsent = it) }
+        p.bannerVisibleMs?.let { next = next.copy(bannerVisibleMs = it.toInt()) }
+        p.targets?.let { next = next.copy(targets = it.sortedBy { target -> target.id }) }
         if (next == s.settings) return
         val turnedOff = s.settings.enabled && !next.enabled
         s = s.copy(settings = next.copy(revision = s.settings.revision + 1))
         diag("SETTINGS_APPLIED")
+
+        // Drop candidates for apps the user removed.
+        s = s.copy(notificationCandidates = s.notificationCandidates.filter { c -> s.target(c.targetId) != null })
+        if (s.target(INSTAGRAM_TARGET_ID)?.verifiedWording != true) s = s.copy(iosCandidate = null)
+
         if (turnedOff) {
             clearCandidates()
             cleanup("OFF")
+            return
+        }
+        val current = s.session ?: return
+        val target = s.target(current.targetId)
+        if (target == null || (!target.entry && !target.notification && !target.verifiedWording)) {
+            cleanup("TARGET_REMOVED")
         }
     }
 
@@ -281,7 +404,9 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
             }
             if (obs.level <= current.targetLevel) {
                 setSession { copy(state = SessionState.BYPASSED, stage = null) }
-                return diag("BYPASSED_ALREADY_AT_OR_BELOW_TARGET")
+                diag("BYPASSED_ALREADY_AT_OR_BELOW_TARGET")
+                if (current.startedBy == SessionTrigger.NOTIFICATION) endSession("BYPASSED_NOTIFICATION")
+                return
             }
             val autoMode = s.platform == Platform.ANDROID && obs.mode == BrightnessMode.AUTO
             if (autoMode && !s.settings.androidTemporaryManualConsent) return endSession("AUTO_MODE_CONSENT_REQUIRED")
@@ -373,6 +498,10 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
                 else toRecovery(if (op.manual) "MANUAL_RESTORE_FAILED" else "RESTORE_FAILED")
             }
             is OpResult.Verified -> {
+                if (!Levels.isValid(result.obs, s.platform)) {
+                    setOp(i) { copy(phase = OpPhase.INDETERMINATE) }
+                    return toRecovery("OPERATION_RESULT_INVALID_OBSERVATION")
+                }
                 setOp(i) { copy(observed = result.obs) }
                 if (op.type == OpType.DIM) dimVerified(i, result.obs, current) else restoreVerified(i, result.obs, current)
             }
@@ -404,6 +533,10 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
             startRestore()
         } else {
             setSession { copy(state = SessionState.DIMMED) }
+            if (current.startedBy == SessionTrigger.NOTIFICATION) {
+                // Restore when the heads-up banner hides itself, not when the user swipes the shade entry.
+                setSession { copy(restoreDeadline = at + s.settings.bannerVisibleMs) }
+            }
             diag("DIM_APPLIED")
         }
     }
@@ -413,7 +546,7 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
     private fun startRestore() {
         val current = s.session ?: return
         if (!current.own.level && !current.own.mode) return endSession("RESTORE_SKIPPED_EXTERNAL_CHANGE")
-        setSession { copy(state = SessionState.RESTORING, stage = Stage.READING, opId = null) }
+        setSession { copy(state = SessionState.RESTORING, stage = Stage.READING, opId = null, restoreDeadline = null) }
         out += Command.ReadBrightness(current.sessionId, ReadPurpose.RESTORE)
     }
 
@@ -557,7 +690,7 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
 
     // Process & clock lifecycle
 
-    private fun processRestarted(e: Event, foreground: Boolean?) {
+    private fun processRestarted(e: Event, foreground: String?) {
         if (e.installationId != s.installationId) {
             // Runtime state restored from another device (backup/sync) is never used (FR-15).
             s = RuntimeState(
@@ -568,7 +701,7 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
             return diag("FOREIGN_RUNTIME_DISCARDED")
         }
         if (e.epoch != s.epoch) {
-            s = s.copy(epoch = e.epoch, lastAt = e.at, instagramForeground = null, foregroundObservedAt = null)
+            s = s.copy(epoch = e.epoch, lastAt = e.at, foregroundTarget = null, foregroundObservedAt = null)
             clearCandidates()
             val current = s.session ?: return diag("REBOOT_DETECTED")
             when {
@@ -584,7 +717,7 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         }
         s = s.copy(lastAt = maxOf(s.lastAt, e.at))
         advanceTime()
-        if (foreground != null) s = s.copy(instagramForeground = foreground, foregroundObservedAt = e.at)
+        if (foreground != null) s = s.copy(foregroundTarget = foreground, foregroundObservedAt = e.at)
         val current = s.session ?: return diag("PROCESS_RESTARTED")
         when (current.state) {
             SessionState.WAITING_ENTRY -> {}
@@ -599,8 +732,10 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
                     startRestore()
                 }
             SessionState.DIMMED, SessionState.USER_CONTROLLED ->
-                if (foreground == false) startRestore() else if (foreground == null) diag("RESTART_FOREGROUND_UNKNOWN")
-            SessionState.BYPASSED -> if (foreground == false) endSession("EXIT_BYPASSED")
+                if (foreground != null && foreground != current.targetId) startRestore()
+                else if (foreground == null) diag("RESTART_FOREGROUND_UNKNOWN")
+            SessionState.BYPASSED ->
+                if (foreground != null && foreground != current.targetId) endSession("EXIT_BYPASSED")
             SessionState.RECOVERY_REQUIRED -> out += Command.ShowRecoveryStatus("PENDING_RECOVERY")
         }
     }
@@ -617,11 +752,19 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
 
     // Helpers
 
-    private fun newSession(state: SessionState, trigger: String): Session = Session(
+    /** Two steps on purpose: nextId() mutates seq, and a copy receiver is evaluated before its arguments. */
+    private fun openSession(state: SessionState, targetId: String, startedBy: SessionTrigger, notificationKey: String?): Session {
+        val created = newSession(state, targetId, startedBy, notificationKey)
+        s = s.copy(session = created)
+        return created
+    }
+
+    private fun newSession(state: SessionState, targetId: String, startedBy: SessionTrigger, notificationKey: String?): Session = Session(
         sessionId = nextId("s"), state = state, configRevision = s.settings.revision,
-        targetLevel = Levels.target(s.settings, s.platform), startedAt = at, trigger = trigger,
+        targetLevel = Levels.target(s.settings, s.platform), startedAt = at, trigger = notificationKey ?: targetId,
         baseline = null, applied = Patch(), own = Ownership(level = false, mode = false), stage = null,
         opId = null, waitingDeadline = null, cleanupRequested = false, resetRequested = false,
+        targetId = targetId, startedBy = startedBy, notificationKey = notificationKey, restoreDeadline = null,
     )
 
     private fun newOp(type: OpType, preimage: BrightnessReading?, patch: Patch, manual: Boolean): String {
@@ -648,7 +791,7 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         s.journal.lastOrNull { it.sessionId == current.sessionId && it.type == OpType.DIM }?.patch ?: Patch()
 
     private fun clearCandidates() {
-        s = s.copy(iosCandidate = null, androidCandidates = emptyList())
+        s = s.copy(iosCandidate = null, notificationCandidates = emptyList())
     }
 
     private fun cancelPreparedOperation() {

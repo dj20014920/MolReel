@@ -49,6 +49,18 @@ iPhone은 단축어의 Notification 필터와 Instagram `Is Opened` / `Is Closed
 
 탈옥·루팅·비공개 API, 접근성 서비스로 DM 화면을 상시 수집하는 방식, 화면 녹화/OCR, 알림 가로채기·재게시, 임의의 Instagram PendingIntent 실행, 미디어 다운로드, 알림 전송자별 화이트리스트는 v1 범위 밖이다. 한국어·영어 알림을 1차 검증 언어로 한다. Android 개인 프로필의 기본 Instagram 설치와 iPhone 단일 기기를 기준으로 하며, 업무 프로필·보안 폴더·복제 앱·분할 화면·외부 디스플레이는 실기기 검증 전 미지원으로 표시한다.
 
+### 1.3 MVP2 개발 추가 계약 — 2026-10-26
+
+개발 버전 **1.1.0 (iOS 4 / Android 6)**만의 선택 기능이며 제출한 MVP1 바이너리와 구분한다. 기본 범위는 기존처럼 **모든 발신자**다.
+
+- Android 홈·설정에서 `모든 발신자 / 선택한 발신자만`을 명시하고, Android 11(API 30) 이상에서 최근의 검증된 1:1 릴스 알림으로 한 사람을 동의 후 선택·변경·삭제한다. 표시 이름만 입력하는 기능은 없다.
+- 선택 가능한 증거는 공개 `Notification.MessagingStyle`의 모든 메시지에 동일한 `Person.key`·이름이 있고, 명시적으로 그룹이 아니며, 대화 제목이 없고 알림 제목과 이름이 정확히 같은 경우다. 이름 자체인 key, 누락·요약·그룹·서로 다른 메시지 발신자는 제외한다. key 원문 대신 기기 전용 HMAC만 처리 후 보관한다.
+- `Person.key`는 알림 제공 앱의 로컬 식별 계약이지 Instagram 계정 ID나 계정 인증 API가 아니다. Instagram이 이 필드를 제공한다는 실기기 근거는 아직 없으며, 없는 알림에서는 지정 기능이 **이용 불가/감광 없음**이다. 같은 이름·다른 key는 불일치, 이름이나 key 변경은 재선택이 필요하다.
+- 선택 모드에서 선택 없음·미상·그룹·이전 선택 세대·일반 DM은 후보를 만들지 않는다. 기존 일반 호출도 네이티브 엔진 트랜잭션에서 재검증하므로 발신자 판정을 우회하지 못한다.
+- 발신자·범위 변경 시 선택 세대를 회전하고 기존 후보를 같은 DB 트랜잭션에서 지운다. 복구나 미리 보기 중에는 변경을 거부한다. 복구 원장·기준값·사용자 밝기는 건드리지 않으며 선택 삭제만으로 모든 발신자로 전환하지 않는다. 복구 후 확인한 초기화에서 선택 정보도 삭제한다.
+- iOS 27 공개 Shortcuts 알림 조건은 제목·부제·메시지이며 고유 Instagram 발신자 ID가 아니다. 현재 A에는 발신자 입력이 없고 동명이인·단체 대화를 안전하게 판별할 수 없어 **선택 모드는 제공하지 않는다**. 홈·설정·연결에 모든 발신자 범위와 비지원 이유를 표시한다. 제목 필터나 회전 토큰만으로 계정 신원을 검증했다고 주장하지 않는다.
+- 신규 안내는 KO/EN만 제공한다. 다른 언어의 새 문구는 영어로 명시적 대체하며 원어민 검수를 주장하지 않는다. 순수 Swift/Kotlin 코어와 정규 트레이스 형식은 그대로 유지한다.
+
 ## 2. 기능 요구사항
 
 | ID | 필수 요구사항 |
@@ -66,7 +78,7 @@ iPhone은 단축어의 Notification 필터와 Instagram `Is Opened` / `Is Closed
 | FR-11 | 사용자가 기능을 끄면 후보를 제거하고 신규 감소를 금지하며, 진행 중 세션은 안전하게 정리한다. |
 | FR-12 | OS 재부팅·기기 변경·클록 불연속 이후 오래된 후보로 실행하지 않는다. |
 | FR-13 | 권한/자동화 미완료 상태를 정상 작동 중으로 표시하지 않는다. |
-| FR-14 | 알림 원문·이름·메시지 링크·Instagram 로그인 정보를 영구 저장하거나 서버로 보내지 않는다. |
+| FR-14 | 알림 원문·메시지 링크·Instagram 로그인 정보·발신자 key 원문을 영구 저장/전송하지 않는다. MVP2 Android 선택 기능에서 사용자가 동의한 표시 이름·기기 내 HMAC 식별값만 선택 설정으로 로컬 저장하며 삭제/확인 초기화를 제공한다. 진단에는 포함하지 않는다. |
 | FR-15 | 기기 간 복구 스냅샷 공유를 금지한다. iCloud 등에서 가져온 런타임 상태는 폐기한다. |
 | FR-16 | 미동작·미복구·오인식을 별도 결과로 기록한다. 테스트 미실행을 성공으로 표시하지 않는다. |
 | FR-17 | 진입 전·종료 직전·외부 쓰기 완료 확인 시 설정 버전, 세션 ID, 명령 ID를 검증한다. |
@@ -170,6 +182,7 @@ RECOVERY_REQUIRED --관측 기반 조정, 사용자 복구, 또는 사용자의 
 | 엔터티 | 필수 필드 | 보존 정책 |
 |---|---|---|
 | `Settings` | schemaVersion, revision, enabled, targetBrightness(0.01–1.00), iosValidityMs(정수 0–300000, 설정 파일의 `ios.notificationValidityMs`), androidTemporaryManualConsent, restorePolicy | 사용자 설정. 범위를 벗어난 변경은 전체 거부. 내보내기는 명시적 조작만 |
+| `SenderSelection` (MVP2 Android 네이티브) | selectedOnly, 선택한 label/HMAC digest(선택), generation | 기본 모든 발신자. 선택 동의 때만 이름·HMAC 저장. 변경 시 세대 회전·후보 무효화. 확인 초기화 때 삭제 |
 | `CapabilityStatus` | platform, OSBuild, appVersion, adapterVersion, permissionStates, lastVerifiedAt, readiness, reason | 로컬. 지원 환경 변경 시 재점검 |
 | `ReelCandidate` | candidateId, installationId, clockEpoch, observedAtMs, classification, generation | iOS 최대 1개, 45초 판정용이며 진입 시 결과와 무관하게 소진. Android는 REEL_SHARE로 분류된 활성 알림만 |
 | `Session` | sessionId, entrySequence, startedAt, state, configRevision, platform, exitObserved, baseline, applied, fieldOwnership | 종료 검증까지 유지. 이력에는 원문 없음 |
@@ -378,7 +391,7 @@ React/Capacitor는 쓰지 않았다. 두 플랫폼 모두 네이티브 UI이며 
 | 항목 | 개발 기준 |
 |---|---|
 | 오프라인 | 설치 후 핵심 판정/밝기/복구에 네트워크 불필요 |
-| 민감 정보 | 원문·발신자·릴스 링크·알림 이미지·계정 토큰 저장/전송 금지 |
+| 민감 정보 | 원문·릴스 링크·알림 이미지·계정 토큰·발신자 key 원문 저장/전송 금지. MVP2에서 동의한 선택 이름·HMAC만 기기 내 선택 설정에 보관(§1.3), 진단/서버에는 제외 |
 | 권한 | 목적별 설명 후 시스템에서 사용자가 허용. 미허용 상태를 오인 안내하지 않음 |
 | 로그 | 최대 200건/7일, 명시적 익명 진단 내보내기만 |
 | 배터리 | 후보 대기 중 전경 폴링 0회. 활성 세션의 관측 비용을 별도 계측 |

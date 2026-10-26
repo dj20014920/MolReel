@@ -15,12 +15,19 @@ extension Event {
         switch kind {
         case .notificationUpdated(let n):
             return head + " key=\(n.key) gen=\(n.generation) class=\(n.classification.rawValue) pkg=\(n.packageName)"
-                + " personal=\(opt(n.personalProfile)) summary=\(opt(n.isGroupSummary))"
-        case .notificationRemoved(let key, let gen, let reason):
-            return head + " key=\(key) gen=\(gen) reason=\(reason.rawValue)"
+                + " tgt=\(n.targetId) personal=\(opt(n.personalProfile)) summary=\(opt(n.isGroupSummary))"
+        case .notificationRemoved(let key, let gen, let reason, let targetId):
+            return head + " key=\(key) gen=\(gen) reason=\(reason.rawValue) tgt=\(targetId.isEmpty ? "-" : targetId)"
+        case .targetEntryObserved(let id), .targetExitObserved(let id), .targetNotificationObserved(let id):
+            return head + " tgt=\(id)"
+        case .notificationWindowEnded(let sid):
+            return head + " session=\(sid)"
         case .settingsChanged(let p):
+            let targets = p.targets.map { $0.map(\.canonical).joined(separator: ",") } ?? "-"
             return head + " enabled=\(opt(p.enabled)) target=\(p.targetBrightness.map(canonicalDouble) ?? "-")"
-                + " validity=\(p.iosValidityMs.map(canonicalDouble) ?? "-") consent=\(opt(p.androidTemporaryManualConsent))"
+                + " validity=\(p.iosValidityMs.map(canonicalDouble) ?? "-")"
+                + " consent=\(opt(p.androidTemporaryManualConsent))"
+                + " banner=\(p.bannerVisibleMs.map(canonicalDouble) ?? "-") targets=\(targets)"
         case .capabilityChanged(let r, let reason):
             return head + " readiness=\(r.rawValue) reason=\(reason ?? "-")"
         case .brightnessObserved(let sid, let purpose, let o):
@@ -35,7 +42,7 @@ extension Event {
         case .operationFailedNoEffect(let op, let o):
             return head + " op=\(op) obs=\(o.map(\.canonical) ?? "-")"
         case .processRestarted(let fg):
-            return head + " fg=\(fg.map { $0 ? "1" : "0" } ?? "?")"
+            return head + " fg=\(fg.map { $0.isEmpty ? "-" : $0 } ?? "?")"
         default:
             return head
         }

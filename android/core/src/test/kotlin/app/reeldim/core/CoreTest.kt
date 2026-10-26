@@ -5,6 +5,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertThrows
 import org.junit.Test
 import java.io.File
 
@@ -114,6 +115,52 @@ class DefaultConfigTest {
     }
 }
 
+class ReducerParityRegressionTest {
+    private fun notification(generation: Int, classification: Classification) =
+        NotificationInfo(INSTAGRAM_PACKAGE, true, "candidate-key", generation, classification, false)
+
+    @Test
+    fun notificationGenerationsAreOpaqueAndLatestClassificationWins() {
+        val initial = RuntimeState(Platform.ANDROID, "device-A", "boot-1", readiness = Readiness.READY, readinessReason = null)
+        val accepted = reduce(initial, Event(EventKind.NotificationUpdated(notification(2, Classification.REEL_SHARE)), 1, "boot-1", "device-A"))
+        val nonReel = reduce(accepted.state, Event(EventKind.NotificationUpdated(notification(1, Classification.NON_REEL)), 2, "boot-1", "device-A"))
+        assertTrue(nonReel.state.androidCandidates.isEmpty())
+
+        val latest = reduce(nonReel.state, Event(EventKind.NotificationUpdated(notification(-17, Classification.REEL_SHARE)), 3, "boot-1", "device-A"))
+        assertEquals(-17, latest.state.androidCandidates.single().generation)
+        val staleClick = reduce(latest.state, Event(EventKind.NotificationRemoved("candidate-key", 2, RemovalReason.CLICK), 4, "boot-1", "device-A"))
+        assertTrue(staleClick.state.androidCandidates.isEmpty())
+        assertNull(staleClick.state.session)
+
+        val reposted = reduce(staleClick.state, Event(EventKind.NotificationUpdated(notification(-17, Classification.REEL_SHARE)), 5, "boot-1", "device-A"))
+        val clicked = reduce(reposted.state, Event(EventKind.NotificationRemoved("candidate-key", -17, RemovalReason.CLICK), 6, "boot-1", "device-A"))
+        assertEquals(SessionState.WAITING_ENTRY, clicked.state.session?.state)
+    }
+
+    @Test
+    fun invalidVerifiedObservationMovesIssuedOperationToRecoveryWithoutClaimingOwnership() {
+        val harness = Harness(
+            RuntimeState(Platform.ANDROID, "device-A", "boot-1", readiness = Readiness.READY, readinessReason = null),
+            SimDevice(153, BrightnessMode.MANUAL),
+        )
+        harness.policy.dimWrite = WriteOutcome.HOLD
+        harness.dispatch(EventKind.NotificationUpdated(notification(1, Classification.REEL_SHARE)), at = 1)
+        harness.dispatch(EventKind.NotificationRemoved("candidate-key", 1, RemovalReason.CLICK), at = 2)
+        harness.dispatch(EventKind.InstagramEntryObserved, at = 3)
+        val opId = requireNotNull(harness.state.session?.opId)
+
+        harness.dispatch(EventKind.OperationVerified(opId, BrightnessReading(256, BrightnessMode.MANUAL)), at = 4)
+
+        assertEquals(SessionState.RECOVERY_REQUIRED, harness.state.session?.state)
+        assertEquals(OpPhase.INDETERMINATE, harness.state.journal.first { it.opId == opId }.phase)
+        assertNull(harness.state.journal.first { it.opId == opId }.observed)
+        assertFalse(harness.state.session?.own?.level ?: true)
+        assertFalse(harness.state.session?.own?.mode ?: true)
+        assertTrue(harness.commands.filterIsInstance<Command.RecordDiagnostic>()
+            .any { it.code == "OPERATION_RESULT_INVALID_OBSERVATION" })
+    }
+}
+
 class ClassifierTest {
     private fun templates(verifiedOnly: Boolean): List<ReelTemplate> {
         val a = json("fixtures/notification_templates.json").getJSONArray("templates")
@@ -173,6 +220,17 @@ class StateCodecTest {
             }
         }
         assertTrue(checked > 1000)
+    }
+
+    @Test
+    fun invalidPersistedSettingsAreRejectedInsteadOfBeingClampedIntoUse() {
+        val encoded = JSONObject(StateCodec.encode(RuntimeState(Platform.ANDROID, "device-A", "boot-1")))
+        encoded.getJSONObject("settings").put("targetBrightness", 0.0)
+        assertThrows(IllegalArgumentException::class.java) { StateCodec.decode(encoded.toString()) }
+
+        encoded.getJSONObject("settings").put("targetBrightness", 0.15)
+        encoded.getJSONObject("settings").put("iosValidityMs", 45_000.5)
+        assertThrows(IllegalArgumentException::class.java) { StateCodec.decode(encoded.toString()) }
     }
 }
 

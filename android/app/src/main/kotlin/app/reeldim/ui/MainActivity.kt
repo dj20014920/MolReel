@@ -18,29 +18,44 @@ import app.reeldim.core.BrightnessMode
 import app.reeldim.core.BrightnessTestSnapshot
 import app.reeldim.core.DiagnosticRecord
 import app.reeldim.core.EventKind
+import app.reeldim.core.INSTAGRAM_TARGET
+import app.reeldim.core.INSTAGRAM_TARGET_ID
 import app.reeldim.core.Levels
+import app.reeldim.core.NO_TARGET
 import app.reeldim.core.Platform
 import app.reeldim.core.ReelTemplate
 import app.reeldim.core.RuntimeState
 import app.reeldim.core.SettingsPatch
+import app.reeldim.core.Target
 import app.reeldim.engine.Capability
+import app.reeldim.engine.AndroidEnvironmentContext
+import app.reeldim.engine.EnvironmentObservation
+import app.reeldim.engine.InstalledApp
+import app.reeldim.engine.InstalledApps
 import app.reeldim.engine.Requirement
 import app.reeldim.notify.RecentNotifications
+import app.reeldim.notify.SenderIdentity
+import app.reeldim.notify.SenderSelection
+import app.reeldim.core.Classifier
+import app.reeldim.core.Classification
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-enum class Screen { HOME, SETUP, WORDING, HISTORY }
+enum class Screen { HOME, TARGETS, SETUP, WORDING, SENDERS, HISTORY }
 
 /** Everything the screens show, rebuilt from the engine and store whenever something changes. */
 data class UiState(
     val state: RuntimeState,
     val missing: List<Requirement>,
     val templates: List<ReelTemplate>,
+    val senderSelection: SenderSelection,
+    val installedApps: List<InstalledApp>,
     val recent: List<RecentNotifications.Item>,
     val diagnostics: List<DiagnosticRecord>,
     val currentRaw: Int?,
     val testSnapshot: BrightnessTestSnapshot?,
+    val persistenceUnavailable: Boolean,
     val testRunning: Boolean,
     val confirmBrightnessPreview: Boolean,
     val message: Int?,
@@ -53,6 +68,7 @@ class MainActivity : ComponentActivity() {
     private var testRunning = false
     private var confirmBrightnessPreview = false
     private var message: Int? = null
+    private var installedApps: List<InstalledApp> = emptyList()
     private val onEngine: (RuntimeState) -> Unit = { runOnUiThread { refresh() } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -65,8 +81,10 @@ class MainActivity : ComponentActivity() {
                 BackHandler(enabled = screen != Screen.HOME) { screen = Screen.HOME }
                 when (screen) {
                     Screen.HOME -> HomeScreen(current, actions)
+                    Screen.TARGETS -> TargetsScreen(current, actions) { screen = Screen.HOME }
                     Screen.SETUP -> SetupScreen(current, actions) { screen = Screen.HOME }
                     Screen.WORDING -> WordingScreen(current, actions) { screen = Screen.SETUP }
+                    Screen.SENDERS -> SenderScreen(current, actions) { screen = Screen.HOME }
                     Screen.HISTORY -> HistoryScreen(current) { screen = Screen.HOME }
                 }
                 BrightnessPreviewDialog(current.confirmBrightnessPreview, actions)
@@ -77,8 +95,15 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         engine.addListener(onEngine)
-        if (!testRunning) undoInterruptedTest()
-        Capability.refresh(this, engine)
+        if (!testRunning) {
+            undoInterruptedTest()
+            // MolReel being in front is an exit observation even when Usage Access is unavailable.
+            engine.dispatch(EventKind.OtherAppForegroundConfirmed, foregroundTargetAtStart = NO_TARGET)
+        }
+        val environmentObservation = Capability.refresh(this, engine)
+        if (environmentObservation == EnvironmentObservation.CHANGED ||
+            environmentObservation == EnvironmentObservation.LEGACY_UNVERIFIABLE
+        ) RecentNotifications.clear()
         refresh()
     }
 
@@ -88,14 +113,24 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun refresh() {
+        val observation = Capability.refresh(this, engine)
+        if (observation == EnvironmentObservation.CHANGED || observation == EnvironmentObservation.LEGACY_UNVERIFIABLE) {
+            RecentNotifications.clear()
+        }
+        val missing = Capability.missing(this, engine)
+        val state = engine.state()
+        val environment = AndroidEnvironmentContext.capture(this, engine.installationId)
         ui = UiState(
-            state = engine.state(),
-            missing = Capability.missing(this, engine),
-            templates = engine.storage.templates(),
+            state = state,
+            missing = missing,
+            templates = engine.templates(environment),
+            senderSelection = engine.senderSelection(),
+            installedApps = installedApps,
             recent = RecentNotifications.snapshot(),
-            diagnostics = engine.storage.diagnostics(),
+            diagnostics = engine.diagnostics(),
             currentRaw = engine.readBrightness()?.level,
-            testSnapshot = engine.storage.testSnapshot(),
+            testSnapshot = engine.testSnapshot(),
+            persistenceUnavailable = engine.persistenceUnavailable,
             testRunning = testRunning,
             confirmBrightnessPreview = confirmBrightnessPreview,
             message = message,
@@ -104,20 +139,57 @@ class MainActivity : ComponentActivity() {
 
     val actions = object : Actions {
         override fun setEnabled(on: Boolean) {
+            if (engine.persistenceUnavailable) return
             engine.dispatch(EventKind.SettingsChanged(SettingsPatch(enabled = on)))
         }
 
         override fun setTarget(percent: Int) {
+            if (engine.persistenceUnavailable) return
             engine.dispatch(EventKind.SettingsChanged(SettingsPatch(targetBrightness = percent / 100.0)))
         }
 
         override fun setAutoConsent(on: Boolean) {
+            if (engine.persistenceUnavailable) return
             engine.dispatch(EventKind.SettingsChanged(SettingsPatch(androidTemporaryManualConsent = on)))
         }
 
+        override fun setSelectedOnly(on: Boolean) {
+            val selection = engine.senderSelection()
+            changeSenderSelection(on, selection.sender, selection.generation)
+        }
+
+        override fun selectSender(item: RecentNotifications.Item) {
+            val environment = AndroidEnvironmentContext.capture(this@MainActivity, engine.installationId) ?: return
+            val selection = engine.senderSelection()
+            val sender = item.senderIdentity ?: return
+            if (item !in RecentNotifications.snapshot() || item.environmentKey != environment.key() ||
+                item.proofGeneration != engine.environmentProofGeneration(environment) || item.selectionGeneration != selection.generation ||
+                Classifier(engine.templates(environment).filter { it.verified }).classify(item.content) != Classification.REEL_SHARE
+            ) {
+                message = R.string.msg_environment_changed
+                refresh()
+                return
+            }
+            changeSenderSelection(true, sender, selection.generation)
+        }
+
+        override fun removeSender() {
+            val selection = engine.senderSelection()
+            // Stay fail-closed if selected-only was active; removing a person never silently enables everyone.
+            changeSenderSelection(selection.selectedOnly, null, selection.generation)
+        }
+
         override fun manualRestore() {
-            if (engine.storage.testSnapshot() != null) {
-                if (!engine.restoreBrightnessTest(manuallyApproved = true)) message = R.string.msg_not_back
+            val preview = engine.testSnapshot()
+            if (engine.persistenceUnavailable) {
+                message = R.string.msg_storage_unavailable
+                refresh()
+                return
+            }
+            if (preview != null) {
+                if (!engine.restoreBrightnessTest(manuallyApproved = true)) {
+                    message = if (engine.persistenceUnavailable) R.string.msg_storage_unavailable else R.string.msg_not_back
+                }
                 Capability.refresh(this@MainActivity, engine)
                 refresh()
                 return
@@ -126,8 +198,14 @@ class MainActivity : ComponentActivity() {
         }
 
         override fun keepCurrent() {
-            if (engine.storage.testSnapshot() != null) {
-                engine.dismissBrightnessTest()
+            val preview = engine.testSnapshot()
+            if (engine.persistenceUnavailable) {
+                message = R.string.msg_storage_unavailable
+                refresh()
+                return
+            }
+            if (preview != null) {
+                if (!engine.dismissBrightnessTest()) message = R.string.msg_storage_unavailable
                 Capability.refresh(this@MainActivity, engine)
             } else {
                 engine.dispatch(EventKind.RecoveryDismissed)
@@ -136,11 +214,52 @@ class MainActivity : ComponentActivity() {
         }
 
         override fun resetData() {
+            val pendingPreview = engine.testSnapshot() != null
+            if (engine.persistenceUnavailable || pendingPreview) {
+                message = if (engine.persistenceUnavailable) R.string.msg_storage_unavailable else R.string.msg_not_back
+                refresh()
+                return
+            }
+            RecentNotifications.clear()
             engine.dispatch(EventKind.DataResetRequested)
+            refresh()
         }
 
         override fun open(target: Screen) {
+            if (target == Screen.TARGETS) installedApps = InstalledApps.launcherApps(this@MainActivity)
             screen = target
+            refresh()
+        }
+
+        override fun addTargets(apps: List<InstalledApp>) = updateTargets { current ->
+            val known = current.map { it.id }.toSet()
+            current + apps.filter { it.packageName !in known }.map { app ->
+                if (app.packageName == INSTAGRAM_TARGET_ID) INSTAGRAM_TARGET.copy(label = app.label)
+                else Target(app.packageName, app.label, entry = true)
+            }
+        }
+
+        override fun removeTarget(id: String) = updateTargets { list -> list.filterNot { it.id == id } }
+
+        override fun setTargetEntry(id: String, on: Boolean) = updateTargets { list ->
+            list.map { if (it.id == id) it.copy(entry = on, verifiedWording = false) else it }
+        }
+
+        override fun setTargetNotification(id: String, on: Boolean) = updateTargets { list ->
+            list.map { if (it.id == id) it.copy(notification = on, verifiedWording = false) else it }
+        }
+
+        override fun setTargetVerified(id: String, on: Boolean) = updateTargets { list ->
+            list.map {
+                if (it.id != id) it
+                else if (on) it.copy(entry = false, notification = false, verifiedWording = true)
+                else it.copy(verifiedWording = false)
+            }
+        }
+
+        override fun setBannerVisible(ms: Int) {
+            if (engine.persistenceUnavailable) return
+            engine.dispatch(EventKind.SettingsChanged(SettingsPatch(bannerVisibleMs = ms.toDouble())))
             refresh()
         }
 
@@ -149,7 +268,6 @@ class MainActivity : ComponentActivity() {
                 Requirement.NOTIFICATION_ACCESS -> Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
                 Requirement.WRITE_SETTINGS -> Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, "package:$packageName".toUri())
                 Requirement.USAGE_ACCESS -> Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
-                Requirement.INSTAGRAM -> Intent(Intent.ACTION_VIEW, "market://details?id=com.instagram.android".toUri())
                 else -> return
             }
             runCatching { startActivity(intent) }
@@ -164,15 +282,54 @@ class MainActivity : ComponentActivity() {
         }
 
         override fun registerWording(item: RecentNotifications.Item) {
+            val observation = Capability.refresh(this@MainActivity, engine)
+            if (engine.persistenceUnavailable) {
+                message = R.string.msg_storage_unavailable
+                refresh()
+                return
+            }
+            if (observation == EnvironmentObservation.CHANGED || observation == EnvironmentObservation.LEGACY_UNVERIFIABLE) {
+                RecentNotifications.clear()
+                message = R.string.msg_environment_changed
+                refresh()
+                return
+            }
+            val environment = AndroidEnvironmentContext.capture(this@MainActivity, engine.installationId)
+            if (environment == null) {
+                message = R.string.msg_environment_unavailable
+                refresh()
+                return
+            }
+            val proofGeneration = engine.environmentProofGeneration(environment)
+            if (proofGeneration == null) {
+                message = if (engine.persistenceUnavailable) R.string.msg_storage_unavailable else R.string.msg_environment_unavailable
+                refresh()
+                return
+            }
+            if (item !in RecentNotifications.snapshot() || item.environmentKey != environment.key() ||
+                item.proofGeneration != proofGeneration
+            ) {
+                message = R.string.msg_environment_changed
+                refresh()
+                return
+            }
             val pattern = RecentNotifications.template(item) ?: return
             val language = if (pattern.any { it in '가'..'힣' }) "ko" else "en"
-            engine.storage.addTemplate(ReelTemplate("user-${pattern.hashCode().toUInt()}", language, pattern, verified = true))
+            if (!engine.addTemplate(ReelTemplate("user-${pattern.hashCode().toUInt()}", language, pattern, verified = true), environment, proofGeneration)) {
+                message = if (engine.persistenceUnavailable) R.string.msg_storage_unavailable else R.string.msg_environment_changed
+                refresh()
+                return
+            }
             Capability.refresh(this@MainActivity, engine)
             refresh()
         }
 
         override fun removeWording(id: String) {
-            engine.storage.removeTemplate(id)
+            if (!engine.removeTemplate(id)) {
+                message = R.string.msg_storage_unavailable
+                refresh()
+                return
+            }
             Capability.refresh(this@MainActivity, engine)
             refresh()
         }
@@ -201,25 +358,83 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private fun updateTargets(transform: (List<Target>) -> List<Target>) {
+        if (engine.persistenceUnavailable) return
+        val next = transform(engine.state().settings.targets).sortedBy { it.id }
+        engine.dispatch(EventKind.SettingsChanged(SettingsPatch(targets = next)))
+        refresh()
+    }
+
+    private fun changeSenderSelection(selectedOnly: Boolean, sender: SenderIdentity?, generation: String) {
+        if (!engine.changeSenderSelection(selectedOnly, sender, generation)) {
+            message = if (engine.persistenceUnavailable) R.string.msg_storage_unavailable else R.string.sender_change_blocked
+        } else {
+            RecentNotifications.clear()
+        }
+        refresh()
+    }
+
     /**
      * Save the current value, request the target, put the original back and confirm by reading (01 §7.3).
      * Separate from the Instagram integration; it only proves this phone accepts the write.
      */
     private suspend fun brightnessTest() {
+        Capability.refresh(this, engine)
+        if (engine.persistenceUnavailable) {
+            message = R.string.msg_storage_unavailable
+            refresh()
+            return
+        }
+        val environmentAtStart = AndroidEnvironmentContext.capture(this, engine.installationId)
+        if (environmentAtStart == null) {
+            message = R.string.msg_environment_unavailable
+            refresh()
+            return
+        }
+        val proofGenerationAtStart = engine.environmentProofGeneration(environmentAtStart)
+        if (proofGenerationAtStart == null) {
+            message = if (engine.persistenceUnavailable) R.string.msg_storage_unavailable else R.string.msg_environment_unavailable
+            refresh()
+            return
+        }
         val access = engine.brightnessAccess()
-        val original = access.read() ?: return
+        val original = access.read()
+        if (original == null) {
+            message = R.string.msg_read_failed
+            refresh()
+            return
+        }
+        if (original.level !in 0..255 || original.mode == null) {
+            message = R.string.msg_read_failed
+            refresh()
+            return
+        }
         val state = engine.state()
         val target = minOf(original.level, Levels.target(state.settings, Platform.ANDROID))
+        if (original.level <= target) {
+            message = R.string.msg_test_too_dim
+            refresh()
+            return
+        }
         if (original.level > target && original.mode == BrightnessMode.AUTO && !state.settings.androidTemporaryManualConsent) {
             message = R.string.msg_need_consent
+            refresh()
+            return
+        }
+        if (!engine.beginBrightnessTest(original)) {
+            message = if (engine.persistenceUnavailable) R.string.msg_storage_unavailable else R.string.msg_test_busy
             refresh()
             return
         }
         testRunning = true
         refresh()
         try {
-            if (!engine.beginBrightnessTest(original)) return
             Capability.refresh(this, engine)
+            if (engine.persistenceUnavailable) {
+                message = R.string.msg_storage_unavailable
+                undoInterruptedTest()
+                return
+            }
             if (original.level > target) {
                 if (original.mode == BrightnessMode.AUTO) access.writeMode(BrightnessMode.MANUAL)
                 access.writeLevel(target)
@@ -230,9 +445,21 @@ class MainActivity : ComponentActivity() {
             refresh()
             delay(3_000)
             if (!engine.restoreBrightnessTest()) {
-                message = R.string.msg_not_back
+                message = if (engine.persistenceUnavailable) R.string.msg_storage_unavailable else R.string.msg_not_back
             } else if (dimVerified) {
-                engine.storage.recordRun(Capability.TEST_RUN, System.currentTimeMillis())
+                val environmentAtEnd = AndroidEnvironmentContext.capture(this, engine.installationId)
+                if (environmentAtEnd == null) {
+                    message = R.string.msg_environment_unavailable
+                } else {
+                    val proofGenerationAtEnd = engine.environmentProofGeneration(environmentAtEnd)
+                    if (engine.persistenceUnavailable) {
+                        message = R.string.msg_storage_unavailable
+                    } else if (environmentAtEnd != environmentAtStart || proofGenerationAtEnd != proofGenerationAtStart) {
+                        message = R.string.msg_environment_changed
+                    } else if (!engine.recordBrightnessTestRun(System.currentTimeMillis(), environmentAtStart, proofGenerationAtStart)) {
+                        message = if (engine.persistenceUnavailable) R.string.msg_storage_unavailable else R.string.msg_environment_changed
+                    }
+                }
             } else {
                 message = R.string.msg_write_failed
             }
@@ -251,7 +478,7 @@ class MainActivity : ComponentActivity() {
 
     private fun undoInterruptedTest() {
         if (runCatching { engine.restoreBrightnessTest() }.getOrDefault(false).not()) {
-            message = R.string.msg_not_back
+            message = if (engine.persistenceUnavailable) R.string.msg_storage_unavailable else R.string.msg_not_back
         }
     }
 }
@@ -260,6 +487,15 @@ interface Actions {
     fun setEnabled(on: Boolean)
     fun setTarget(percent: Int)
     fun setAutoConsent(on: Boolean)
+    fun addTargets(apps: List<InstalledApp>)
+    fun removeTarget(id: String)
+    fun setTargetEntry(id: String, on: Boolean)
+    fun setTargetNotification(id: String, on: Boolean)
+    fun setTargetVerified(id: String, on: Boolean)
+    fun setBannerVisible(ms: Int)
+    fun setSelectedOnly(on: Boolean)
+    fun selectSender(item: RecentNotifications.Item)
+    fun removeSender()
     fun manualRestore()
     fun keepCurrent()
     fun resetData()

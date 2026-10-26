@@ -24,6 +24,12 @@ extension Patch {
     public var canonical: String { "\(level.map(String.init) ?? "-")/\(mode?.rawValue ?? "-")" }
 }
 
+extension Target {
+    public var canonical: String {
+        "\(id):\(flag(entry))\(flag(notification))\(flag(verifiedWording))"
+    }
+}
+
 private func flag(_ b: Bool) -> String { b ? "1" : "0" }
 
 extension RuntimeState {
@@ -34,16 +40,20 @@ extension RuntimeState {
             "rev=\(settings.revision)",
             "enabled=\(flag(settings.enabled))",
             "epoch=\(epoch)",
-            "fg=\(instagramForeground.map(flag) ?? "?")",
+            "fg=\(foregroundTarget.map { $0.isEmpty ? "-" : $0 } ?? "?")",
+            "banner=\(settings.bannerVisibleMs)",
+            "targets=\(settings.targets.map(\.canonical).joined(separator: ","))",
             "ios_cand=\(iosCandidate.map { "\($0.candidateId)@\($0.observedAt)" } ?? "-")",
-            "and_cand=\(androidCandidates.map { "\($0.key)#\($0.generation)" }.joined(separator: ","))",
+            "cand=\(notificationCandidates.map { "\($0.targetId):\($0.key)#\($0.generation)" }.joined(separator: ","))",
         ]
         if let s = session {
             parts.append(
                 "session=\(s.sessionId):\(s.state.rawValue) stage=\(s.stage?.rawValue ?? "-") rev=\(s.configRevision) "
-                    + "target=\(s.targetLevel) base=\(s.baseline?.canonical ?? "-") applied=\(s.applied.canonical) "
-                    + "own=\(flag(s.own.level))\(flag(s.own.mode)) op=\(s.opId ?? "-") cleanup=\(flag(s.cleanupRequested)) "
-                    + "reset=\(flag(s.resetRequested))")
+                    + "target=\(s.targetLevel) tgt=\(s.targetId) by=\(s.startedBy.rawValue) "
+                    + "base=\(s.baseline?.canonical ?? "-") applied=\(s.applied.canonical) "
+                    + "own=\(flag(s.own.level))\(flag(s.own.mode)) op=\(s.opId ?? "-") "
+                    + "nkey=\(s.notificationKey ?? "-") rdeadline=\(s.restoreDeadline.map(String.init) ?? "-") "
+                    + "cleanup=\(flag(s.cleanupRequested)) reset=\(flag(s.resetRequested))")
         } else {
             parts.append("session=-")
         }

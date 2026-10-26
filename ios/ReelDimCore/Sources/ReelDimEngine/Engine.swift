@@ -48,14 +48,80 @@ public final class Engine: @unchecked Sendable {
     private var announcedProcessStart = false
 
     public init(storeURL: URL, installationId: String,
+                environmentId: String? = nil,
                 monotonicMs: @escaping () -> Int = SystemClock.monotonicMs,
                 bootEpoch: @escaping () -> String = SystemClock.bootEpoch,
                 wallMs: @escaping () -> Int64 = SystemClock.wallMs) throws {
-        store = try Store(url: storeURL)
+        store = try Store(url: storeURL, installationId: installationId)
         self.installationId = installationId
         self.monotonicMs = monotonicMs
         self.bootEpoch = bootEpoch
         self.wallMs = wallMs
+        try reconcileEnvironment(environmentId?.isEmpty == true ? nil : environmentId)
+    }
+
+    /// Verifies environment-scoped setup proof in the same transaction that invalidates it.
+    /// It only reduces readiness; initialization never executes reducer OS-write commands.
+    private func reconcileEnvironment(_ environmentId: String?) throws {
+        try store.transaction {
+            let previous = try store.environmentSignature()
+            let changed: Bool
+            if previous.exists {
+                // A nil signature after a known environment is unverifiable. Keep invalidating
+                // while unverifiable so proof recorded in that state cannot become trusted later.
+                changed = previous.value != environmentId || environmentId == nil
+            } else {
+                // Standalone callers with the default nil retain their existing test behavior.
+                // A newly supplied signature cannot trust legacy proof without a prior signature.
+                changed = environmentId != nil
+            }
+            guard changed else { return }
+
+            try store.clearAutomationRuns(for: installationId)
+            var state = try store.loadState() ?? fresh()
+            let foreignLedger = state.installationId != installationId
+            if foreignLedger {
+                let restart = Event(.processRestarted(instagramForeground: nil), at: monotonicMs(),
+                                    epoch: bootEpoch(), installationId: installationId)
+                let (restarted, commands) = reduce(state, restart)
+                try persistInitializationCommands(commands, foreignLedger: true)
+                state = restarted
+            }
+
+            let reason = (previous.value == nil || environmentId == nil)
+                ? "ENVIRONMENT_UNVERIFIED" : "ENVIRONMENT_CHANGED"
+            let event = Event(.capabilityChanged(.needsSetup, reason: reason), at: state.lastAt,
+                              epoch: state.epoch, installationId: installationId)
+            let (updated, commands) = reduce(state, event)
+            try persistInitializationCommands(commands, foreignLedger: foreignLedger)
+            try store.saveState(updated)
+            try store.setEnvironmentSignature(environmentId)
+        }
+    }
+
+    private func persistInitializationCommands(_ commands: [Command], foreignLedger: Bool) throws {
+        for command in commands {
+            switch command {
+            case .recordDiagnostic(let code, let sessionId):
+                try store.appendDiagnostic(DiagnosticRecord(code: code, sessionId: sessionId, wallClockMs: wallMs()))
+            case .wipeRuntimeData:
+                try store.clearDiagnostics()
+                try store.clearAutomationRuns()
+                if foreignLedger { try store.setTestSnapshot(nil) }
+            case .showRecoveryStatus:
+                break
+            default:
+                // Construction has no actuator and must never perform or defer a brightness action.
+                throw Store.StoreError.unexpectedInitializationCommand
+            }
+        }
+    }
+
+    /// Read and prune diagnostics using this engine's injected wall clock (FR-14, TC-SYS-004).
+    public func diagnostics() throws -> [DiagnosticRecord] {
+        lock.lock()
+        defer { lock.unlock() }
+        return try store.diagnostics(nowMs: wallMs())
     }
 
     public func currentState() -> RuntimeState {
@@ -65,13 +131,20 @@ public final class Engine: @unchecked Sendable {
     }
 
     @discardableResult
-    public func dispatch(_ kind: EventKind, actuator: Actuator, instagramForegroundAtStart: Bool? = nil) -> EngineResult {
+    public func dispatch(_ kind: EventKind, actuator: Actuator, foregroundTargetAtStart: String? = nil) -> EngineResult {
         lock.lock()
         defer { lock.unlock() }
-        return dispatchLocked(kind, actuator: actuator, foregroundAtStart: instagramForegroundAtStart)
+        return dispatchLocked(kind, actuator: actuator, foregroundAtStart: foregroundTargetAtStart)
     }
 
-    private func dispatchLocked(_ kind: EventKind, actuator: Actuator, foregroundAtStart: Bool?) -> EngineResult {
+    /// v1 compatibility for existing app tests and callers.
+    @discardableResult
+    public func dispatch(_ kind: EventKind, actuator: Actuator, instagramForegroundAtStart: Bool?) -> EngineResult {
+        dispatch(kind, actuator: actuator,
+                 foregroundTargetAtStart: instagramForegroundAtStart.map { $0 ? instagramTargetId : noTarget })
+    }
+
+    private func dispatchLocked(_ kind: EventKind, actuator: Actuator, foregroundAtStart: String?) -> EngineResult {
         var next = kind
         while true {
             let (result, writes) = step(next, actuator: actuator, foregroundAtStart: foregroundAtStart)
@@ -84,15 +157,21 @@ public final class Engine: @unchecked Sendable {
 
     /// One store transaction: reduce the event and every follow-up the engine can answer itself.
     /// OS writes are returned, never performed here, so nothing changes on screen before COMMIT (FR-06).
-    private func step(_ kind: EventKind, actuator: Actuator, foregroundAtStart: Bool?) -> (EngineResult, [(opId: String, level: Int)]) {
+    private func step(_ kind: EventKind, actuator: Actuator, foregroundAtStart: String?) -> (EngineResult, [(opId: String, level: Int)]) {
         var result = EngineResult(state: fresh(), pendingOpId: nil)
         var writes: [(opId: String, level: Int)] = []
         do {
             try store.transaction {
                 var state = try store.loadState() ?? fresh()
                 let foreignLedger = state.installationId != installationId
-                var queue: [EventKind] = announcedProcessStart ? [] : [.processRestarted(instagramForeground: foregroundAtStart)]
-                if try store.testSnapshot() != nil {
+                var queue: [EventKind] = announcedProcessStart ? [] : [.processRestarted(foregroundTarget: foregroundAtStart)]
+                var testSnapshot = try store.brightnessTestSnapshot()
+                if let owner = testSnapshot?.installationId, owner != installationId {
+                    // A test baseline from another installation is never a local restore target.
+                    try store.setTestSnapshot(nil)
+                    testSnapshot = nil
+                }
+                if testSnapshot != nil {
                     queue.append(.capabilityChanged(.needsSetup, reason: Setup.brightnessTest.rawValue))
                 }
                 queue.append(kind)
@@ -122,6 +201,7 @@ public final class Engine: @unchecked Sendable {
                             try store.appendDiagnostic(DiagnosticRecord(code: code, sessionId: sid, wallClockMs: wallMs()))
                         case .wipeRuntimeData:
                             try store.clearDiagnostics()
+                            try store.clearAutomationRuns()
                             if foreignLedger { try store.setTestSnapshot(nil) }
                         case .showRecoveryStatus:
                             break // The UI derives the recovery banner from the persisted state.
@@ -178,8 +258,13 @@ public final class Engine: @unchecked Sendable {
         guard let reading = Level.reading(observed) else { return false }
         return try store.transaction {
             let state = try store.loadState() ?? fresh()
+            var existingTest = try store.brightnessTestSnapshot()
+            if let owner = existingTest?.installationId, owner != installationId {
+                try store.setTestSnapshot(nil)
+                existingTest = nil
+            }
             guard state.installationId == installationId, state.session == nil,
-                  try store.testSnapshot() == nil else { return false }
+                  existingTest == nil else { return false }
             try store.saveState(state)
             try store.setTestSnapshot(reading.level, installationId: installationId, epoch: bootEpoch(),
                                       targetLevel: min(reading.level, Levels.target(state.settings, .ios)))
@@ -192,11 +277,17 @@ public final class Engine: @unchecked Sendable {
     public func restoreBrightnessTest(actuator: Actuator, manuallyApproved: Bool = false) throws -> Bool {
         lock.lock()
         defer { lock.unlock() }
-        guard let snapshot = try store.brightnessTestSnapshot() else { return true }
-        guard snapshot.installationId == installationId else {
-            if snapshot.installationId != nil { try store.setTestSnapshot(nil) }
-            return false
+        let (snapshot, foreign): (BrightnessTestSnapshot?, Bool) = try store.transaction {
+            guard let snapshot = try store.brightnessTestSnapshot() else { return (nil, false) }
+            if let owner = snapshot.installationId, owner != installationId {
+                try store.setTestSnapshot(nil)
+                return (snapshot, true)
+            }
+            return (snapshot, false)
         }
+        if foreign { return false }
+        guard let snapshot else { return true }
+        guard snapshot.installationId == installationId else { return false }
         guard (0...10_000).contains(snapshot.level), let write = actuator.write else { return false }
         let current = Level.reading(actuator.read())
         if !manuallyApproved {
@@ -232,10 +323,14 @@ public final class Engine: @unchecked Sendable {
     /// iOS cannot inspect Shortcuts automations, so READY means: each automation has reached the app at least once
     /// on this installation and the in-app brightness test passed (01 §3.1 — "최근 검증 상태").
     public func reevaluateReadiness() {
-        var missing = Setup.missing(runs: (try? store.automationRuns()) ?? [:])
-        if (try? store.testSnapshot()) != nil, !missing.contains(.brightnessTest) { missing.append(.brightnessTest) }
+        let targets = currentState().settings.targets
+        var missing = Setup.missing(runs: (try? store.automationRuns()) ?? [:], targets: targets)
+        if targets.isEmpty, !missing.contains("TARGETS") { missing.insert("TARGETS", at: 0) }
+        if (try? store.testSnapshot()) != nil, !missing.contains(Setup.brightnessTest.rawValue) {
+            missing.append(Setup.brightnessTest.rawValue)
+        }
         let readiness: Readiness = missing.isEmpty ? .ready : .needsSetup
-        let reason = missing.isEmpty ? nil : missing.map(\.rawValue).joined(separator: ",")
+        let reason = missing.isEmpty ? nil : missing.joined(separator: ",")
         let state = currentState()
         if state.readiness != readiness || state.readinessReason != reason {
             dispatch(.capabilityChanged(readiness, reason: reason), actuator: .shortcut(observed: nil))
@@ -259,6 +354,28 @@ public enum Setup: String, CaseIterable, Sendable {
     case brightnessTest = "TEST"
 
     public static func missing(runs: [String: Int64]) -> [Setup] { allCases.filter { runs[$0.rawValue] == nil } }
+
+    /// Per-target evidence keys. Instagram keeps the legacy A/B/C proof; generic targets prove their own
+    /// entry/exit (and notification) automations reached the app on this installation.
+    public static func requiredKeys(for targets: [Target]) -> [String] {
+        var keys = [brightnessTest.rawValue]
+        for target in targets {
+            if target.verifiedWording {
+                if target.id == instagramTargetId {
+                    keys += [automationA.rawValue, automationB.rawValue, automationC.rawValue]
+                }
+            } else {
+                if target.entry { keys += ["T:\(target.id):ENTRY", "T:\(target.id):EXIT"] }
+                if target.notification { keys += ["T:\(target.id):NOTIFICATION"] }
+            }
+        }
+        var seen = Set<String>()
+        return keys.filter { seen.insert($0).inserted }
+    }
+
+    public static func missing(runs: [String: Int64], targets: [Target]) -> [String] {
+        requiredKeys(for: targets).filter { runs[$0] == nil }
+    }
 }
 
 /// Clock inputs for the reducer (01 §4.2).

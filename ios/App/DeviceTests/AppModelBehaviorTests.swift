@@ -176,6 +176,98 @@ final class AppModelBehaviorTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: markerURL), originalBytes)
     }
 
+    func testInvalidOrUnavailableScreenReadIsNotDisplayedAsBrightness() {
+        var observed: Double? = 0.6
+        let model = AppModel(engine: engine, actuator: Actuator(read: { observed }, write: nil))
+        XCTAssertEqual(model.screenBrightness, 0.6)
+        for invalid: Double? in [nil, .nan, .infinity, -.infinity, -0.01, 1.01] {
+            observed = invalid
+            model.refresh()
+            XCTAssertNil(model.screenBrightness, "Unavailable or invalid readings must not appear as current brightness")
+        }
+        observed = 0.4
+        model.refresh()
+        XCTAssertEqual(model.screenBrightness, 0.4)
+    }
+
+    func testAutomaticRecoveryFailureIsVisibleAndSuccessfulRetryClearsError() throws {
+        engine.dispatch(.reelCandidateObserved, actuator: .shortcut(observed: nil))
+        let token = try XCTUnwrap(engine.dispatch(.instagramEntryObserved, actuator: .shortcut(observed: level)).pendingOpId)
+        _ = try XCTUnwrap(engine.validate(opId: token))
+        level = 0.15
+        engine.acknowledge(opId: token, observed: .nan)
+        var writesTakeEffect = false
+        let model = AppModel(engine: engine, actuator: Actuator(
+            read: { [unowned self] in level },
+            write: { [unowned self] value in
+                writes.append(value)
+                if writesTakeEffect { level = value }
+            }))
+        model.manualRestore()
+        XCTAssertNotNil(model.lastError)
+        XCTAssertEqual(model.state.session?.state, .recoveryRequired)
+        XCTAssertEqual(model.recoveryPercent, 60)
+        writesTakeEffect = true
+        model.manualRestore()
+        XCTAssertNil(model.lastError)
+        XCTAssertNil(model.state.session)
+        XCTAssertEqual(level, 0.6)
+    }
+
+    func testKeepCurrentClearsInterruptedPreviewErrorWithoutWriting() throws {
+        XCTAssertTrue(try engine.beginBrightnessTest(observed: level))
+        level = 0.4
+        let model = model()
+        model.becameActive()
+        XCTAssertNotNil(model.lastError)
+        XCTAssertTrue(model.testRecoveryPending)
+        model.keepCurrentBrightness()
+        XCTAssertFalse(model.testRecoveryPending)
+        XCTAssertNil(model.lastError)
+        XCTAssertNil(model.testMessage)
+        XCTAssertEqual(level, 0.4)
+        XCTAssertTrue(writes.isEmpty)
+    }
+
+    func testResetPreservesUnrestoredSessionAndExplainsNextStep() throws {
+        engine.dispatch(.settingsChanged(SettingsPatch(targetBrightness: 0.2)), actuator: .shortcut(observed: nil))
+        engine.dispatch(.reelCandidateObserved, actuator: .shortcut(observed: nil))
+        let token = try XCTUnwrap(engine.dispatch(.instagramEntryObserved, actuator: .shortcut(observed: level)).pendingOpId)
+        _ = try XCTUnwrap(engine.validate(opId: token))
+        level = 0.2
+        engine.acknowledge(opId: token, observed: level)
+        let model = AppModel(engine: engine, actuator: Actuator(read: { [unowned self] in level }, write: { _ in }))
+        model.resetData()
+        XCTAssertEqual(model.state.session?.state, .recoveryRequired)
+        XCTAssertEqual(model.recoveryPercent, 60)
+        XCTAssertEqual(model.state.settings.targetBrightness, 0.2)
+        XCTAssertNotNil(model.lastError)
+        XCTAssertEqual(level, 0.2)
+    }
+
+    func testAutomationEnvironmentRecordsStableBuildContextWithoutInstallationIdentity() throws {
+        let signature = try AutomationEnvironment.current()
+        XCTAssertEqual(signature, try AutomationEnvironment.current())
+        let os = ProcessInfo.processInfo.operatingSystemVersion
+        XCTAssertTrue(signature.hasPrefix("ios=\(os.majorVersion).\(os.minorVersion).\(os.patchVersion)("))
+        XCTAssertTrue(signature.contains("|app="))
+        XCTAssertTrue(signature.contains("|adapter=2|shortcuts=1"))
+        XCTAssertFalse(signature.contains(engine.installationId))
+        XCTAssertTrue(model().exportText.contains("currentEnvironment=\(signature)"))
+    }
+
+    func testReadinessStatusesAreDistinctFromEnabledIntent() {
+        var state = engine.currentState()
+        let readyTitle = StatusText.title(state)
+        state.readiness = .degraded
+        XCTAssertNotEqual(StatusText.title(state), readyTitle)
+        let degradedTitle = StatusText.title(state)
+        state.readiness = .unsupported
+        XCTAssertNotEqual(StatusText.title(state), degradedTitle)
+        state.readiness = .needsSetup
+        XCTAssertNotEqual(StatusText.title(state), degradedTitle)
+    }
+
     func testCancelledBeforeStartingDoesNotFlash() async {
         let model = model()
         let task = Task { await model.runBrightnessTest() }

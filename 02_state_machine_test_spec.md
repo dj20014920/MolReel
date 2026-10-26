@@ -68,7 +68,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-CFG-001 · 확정 기본 설정의 로딩
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-02, FR-03, FR-08, FR-13, FR-18  
 사전조건: 신규 설치, 설정 저장소 없음  
 입력/절차: 기본 설정을 로드한다  
@@ -77,7 +77,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-CFG-002 · 준비 미완료에서 활성화 설정 유지
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-13  
 사전조건: enabled=true, readiness=NEEDS_SETUP, brightness=0.60  
 입력/절차: 릴스 후보와 진입 이벤트를 입력한다  
@@ -86,7 +86,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-CFG-003 · 대기 중 OFF
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-11  
 사전조건: ARMED, enabled=true  
 입력/절차: 사용자가 기능을 끈 후 진입한다  
@@ -95,7 +95,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-CFG-004 · 감광 중 OFF는 정리 허용
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-08, FR-10, FR-11  
 사전조건: DIMMED, baseline=0.60, applied=current=0.15, 소유권 유지  
 입력/절차: 사용자가 OFF로 바꾼다  
@@ -104,7 +104,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-CFG-005 · 활성 세션 중 설정 변경 격리
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-07, FR-17, FR-18  
 사전조건: DIMMED, configRevision=1, baseline=0.60  
 입력/절차: 설정 revision=2를 저장한다  
@@ -113,7 +113,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-CFG-006 · 잘못된 설정 입력 원자적 거부
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-02, FR-03, FR-17  
 사전조건: 유효한 기본 설정이 저장됨  
 입력/절차: targetBrightness에 NaN, 음수, 1초과 값을 각각 입력 → 유효시간에 음수와 비정수를 각각 입력  
@@ -122,7 +122,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-CFG-007 · OFF 상태에서도 이탈 정리 액션 처리
 
-`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-08, FR-11  
 사전조건: OFF이나 이전 DIMMED 스냅샷이 남고 현재값이 적용값과 같음  
 입력/절차: 자동화 C가 실행된다  
@@ -142,7 +142,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-CLS-001 · 대상 외 앱의 동일 문구 무시
 
-`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-01, FR-04, FR-14  
 사전조건: 다른 패키지에서 릴스 공유와 같은 텍스트를 제공  
 입력/절차: onNotificationPosted를 입력한다  
@@ -151,7 +151,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-CLS-002 · 검증된 릴스 공유 fixture
 
-`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-01, FR-04  
 사전조건: 테스트에 등록된 익명화 REEL_SHARE 구조 fixture  
 입력/절차: 분류기를 실행한다  
@@ -160,7 +160,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-CLS-003 · 릴스 단어만 포함한 일반 DM
 
-`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-01, FR-04  
 사전조건: 합성 일반 DM 본문: 릴스 그만 봐  
 입력/절차: 분류기를 실행한다  
@@ -169,7 +169,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-CLS-004 · 비공개·누락 알림 내용
 
-`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-04  
 사전조건: 알림 본문/메시지 필드가 비공개 또는 누락  
 입력/절차: 분류 후 클릭을 입력한다  
@@ -178,7 +178,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-CLS-005 · 그룹 요약의 릴스 단어
 
-`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-04  
 사전조건: 요약 알림에 릴스와 일반 DM이 함께 표시됨  
 입력/절차: 요약 알림 클릭을 입력한다  
@@ -187,7 +187,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-CLS-006 · 정규화와 새로운 언어
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-04, FR-05  
 사전조건: 등록된 한국어/영어 fixture와 미등록 언어 fixture  
 입력/절차: 공백·대소문자·유니코드 변형을 입력한다  
@@ -196,7 +196,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-CLS-007 · 동일 알림 키의 최신 내용 우선
 
-`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-04, FR-07  
 사전조건: 키 K의 이전 세대/내용은 릴스  
 입력/절차: 키 K가 일반 DM 내용으로 갱신된 뒤 클릭된다  
@@ -216,7 +216,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-AND-001 · 알림 수신만으로 변경 없음
 
-`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-01  
 사전조건: IDLE, brightness=0.60  
 입력/절차: 유효 릴스 알림 K 수신 후 앱을 열지 않는다  
@@ -225,7 +225,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-AND-002 · 해당 알림 클릭과 전경 확인
 
-`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-02, FR-04, FR-06  
 사전조건: ARMED K, brightness=0.60, permissions ready  
 입력/절차: K의 REASON_CLICK → Instagram 전경 확인 → 쓰기/읽기 성공  
@@ -234,7 +234,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-AND-003 · 스와이프 제거
 
-`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-01, FR-04  
 사전조건: ARMED K  
 입력/절차: K의 REASON_CANCEL을 입력한다  
@@ -243,7 +243,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-AND-004 · 전체 지우기·앱 자체 제거
 
-`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-04  
 사전조건: ARMED K  
 입력/절차: REASON_CANCEL_ALL 및 REASON_APP_CANCEL 시나리오를 따로 실행한다  
@@ -252,7 +252,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-AND-005 · 릴스 후보 후 앱 아이콘 실행
 
-`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-04  
 사전조건: ARMED K, REASON_CLICK 없음  
 입력/절차: Instagram 전경 이벤트만 입력한다  
@@ -261,7 +261,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-AND-006 · 다른 일반 DM 알림 클릭
 
-`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-04  
 사전조건: 릴스 K와 일반 DM D가 각각 존재  
 입력/절차: D 클릭 후 Instagram 전경  
@@ -270,7 +270,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-AND-007 · 복수 릴스 중 정확한 키 매칭
 
-`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-04, FR-07  
 사전조건: 서로 다른 키 K1/K2 릴스 후보  
 입력/절차: K2만 클릭하고 전경 확인  
@@ -279,7 +279,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-AND-008 · 45초 넘은 활성 알림
 
-`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-04  
 사전조건: 5분 전 릴스 K가 아직 활성이며 분류 가능  
 입력/절차: K 클릭 후 Instagram 전경 확인  
@@ -288,7 +288,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-AND-009 · 클릭했으나 앱 진입 없음
 
-`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-04, FR-16  
 사전조건: ARMED K  
 입력/절차: K 클릭 후 10초 동안 Instagram 전경 확인 실패  
@@ -297,7 +297,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-AND-010 · 전경 이벤트가 클릭 콜백보다 먼저 도착
 
-`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-04, FR-07  
 사전조건: K 후보 있음  
 입력/절차: Instagram 전경 관측 직후 K 클릭 콜백이 늦게 도착  
@@ -315,7 +315,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-AND-012 · 이미 Instagram 전경일 때 식별 가능한 클릭
 
-`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-04  
 사전조건: Instagram 전경, 세션 없음, K 후보 있음  
 입력/절차: 실제 K 클릭 제거 이벤트 입력  
@@ -324,7 +324,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-AND-013 · 같은 Instagram 내부 Activity 전환
 
-`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-08  
 사전조건: DIMMED  
 입력/절차: Instagram Activity pause/resume가 교차하지만 다른 앱이 전경이 아님  
@@ -333,7 +333,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-AND-014 · 실제 다른 앱으로 이탈
 
-`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`ANDROID` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-08, FR-10  
 사전조건: DIMMED, baseline raw153, current raw38  
 입력/절차: 다른 일반 앱 전경이 500ms 지속됨  
@@ -398,7 +398,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-IOS-001 · A만 실행
 
-`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-01, FR-05  
 사전조건: IDLE, brightness=0.60  
 입력/절차: 릴스 필터 통과 A 실행  
@@ -407,7 +407,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-IOS-002 · 동일 시각 진입
 
-`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-02, FR-03, FR-05  
 사전조건: ARMED, 후보 시각 0ms, 밝기 0.60  
 입력/절차: 진입 시각 0ms에서 B 실행  
@@ -416,7 +416,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-IOS-003 · 44.999초 경계
 
-`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-02, FR-03, FR-05  
 사전조건: ARMED, 후보 시각 0ms, 밝기 0.60  
 입력/절차: 진입 시각 44999ms에서 B 실행  
@@ -425,7 +425,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-IOS-004 · 45.000초 포함 경계
 
-`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-02, FR-03, FR-05  
 사전조건: ARMED, 후보 시각 0ms, 밝기 0.60  
 입력/절차: 진입 시각 45000ms에서 B 실행  
@@ -434,7 +434,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-IOS-005 · 45.001초 제외 경계
 
-`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-02, FR-03, FR-05  
 사전조건: ARMED, 후보 시각 0ms, 밝기 0.60  
 입력/절차: 진입 시각 45001ms에서 B 실행  
@@ -443,7 +443,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-IOS-006 · 후보 없이 열림
 
-`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-03, FR-05  
 사전조건: IDLE, 유효 후보 없음  
 입력/절차: B 실행  
@@ -452,7 +452,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-IOS-007 · 알림 기록보다 진입 시각이 앞섬
 
-`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-03, FR-12  
 사전조건: 후보시각=1000ms  
 입력/절차: entryTime=999ms 입력  
@@ -497,7 +497,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-IOS-012 · B보다 A가 늦게 실행
 
-`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-01, FR-05, FR-16  
 사전조건: 후보 없는 상태에서 B가 먼저 진입을 기록  
 입력/절차: B 종료 → 그 후 A가 실행됨  
@@ -506,7 +506,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-IOS-013 · 중복 B로 기준값 오염 방지
 
-`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-07  
 사전조건: DIMMED baseline=0.60 applied=0.15  
 입력/절차: 동일 진입 B를 두 번 추가 실행  
@@ -515,7 +515,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-IOS-014 · 후보는 최신 한 개·진입당 한 번
 
-`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-03, FR-07  
 사전조건: A1 후 10초 뒤 A2 수신, 이후 10초 경과  
 입력/절차: B 실행 후 C 종료, 다시 B 실행  
@@ -524,7 +524,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-IOS-015 · 활성 세션 중 A가 다음 진입을 무장하지 않음
 
-`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-01, FR-07  
 사전조건: DIMMED  
 입력/절차: A 실행, C 종료, 새 알림 없이 B 실행  
@@ -533,7 +533,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-IOS-016 · C 정상 복구
 
-`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`IOS` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-08, FR-10  
 사전조건: DIMMED baseline=0.60 current=0.15  
 입력/절차: C 실행 및 복구 읽기 확인  
@@ -616,7 +616,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-REC-001 · 현재 10%는 유지
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-02, FR-08  
 사전조건: 유효 진입, 현재밝기=0.10  
 입력/절차: 감광 판정 후 Instagram 이탈  
@@ -625,7 +625,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-REC-002 · 현재 정확히 15%는 유지
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-02, FR-08  
 사전조건: 유효 진입, 현재밝기=0.15  
 입력/절차: 감광 판정 후 이탈  
@@ -634,7 +634,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-REC-003 · 알림 시점이 아닌 진입 직전 밝기 저장
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-02, FR-06, FR-08  
 사전조건: 알림 수신 시 0.80, 진입 직전 사용자가 0.40으로 변경  
 입력/절차: 유효 진입 후 이탈  
@@ -643,7 +643,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-REC-004 · 현재 밝기 읽기 실패
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-02, FR-06, FR-13  
 사전조건: 유효 진입, brightness adapter read 실패  
 입력/절차: PrepareDim 실행  
@@ -652,7 +652,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-REC-005 · 스냅샷 저장 실패
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-06  
 사전조건: 유효 진입, DB 저장 실패를 주입  
 입력/절차: PrepareDim 실행  
@@ -661,7 +661,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-REC-006 · 첫 OS 쓰기가 부작용 없이 실패
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-06, FR-10, FR-16  
 사전조건: PREPARING, 저널 저장 완료  
 입력/절차: FAILED_NO_EFFECT 결과 주입  
@@ -679,7 +679,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-REC-008 · 종료가 Prepare와 OS 쓰기 사이에 발생
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-08, FR-17  
 사전조건: PREPARING, 아직 쓰기 미발행  
 입력/절차: EXIT 입력 후 ValidateOperation 호출  
@@ -697,7 +697,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-REC-010 · 서로 다른 진입의 동시 준비
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-06, FR-07, FR-17  
 사전조건: 세션 없음, 유효한 두 Prepare 요청 경합  
 입력/절차: 두 요청을 교차 실행  
@@ -706,7 +706,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-REC-011 · 감광 중 외부 밝기 변경
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-09  
 사전조건: DIMMED baseline=0.60 applied=0.15  
 입력/절차: 외부에서 0.40으로 변경한 사실을 관측한 뒤 이탈  
@@ -805,7 +805,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-REC-022 · 유효시간 경과는 복구 트리거가 아님
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-18  
 사전조건: DIMMED, Instagram 계속 전경  
 입력/절차: 45초, 60초, 90초, 10분 경과 이벤트 입력  
@@ -814,7 +814,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-REC-023 · 중복 이탈과 중복 ACK
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-07, FR-10, FR-17  
 사전조건: DIMMED, 정상 복구 진행  
 입력/절차: EXIT 두 번과 동일 opId ACK 두 번 입력  
@@ -823,7 +823,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-REC-024 · 이전 세션 ACK가 새 세션 도착
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-17  
 사전조건: 새 DIMMED 세션 S2, 이전 세션 S1 종료  
 입력/절차: S1의 오래된 ACK 입력  
@@ -832,7 +832,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-REC-025 · 복구 스냅샷 없는 수동 복구
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-06, FR-10  
 사전조건: IDLE, baseline 없음  
 입력/절차: 사용자가 수동 복구 실행  
@@ -850,7 +850,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-REC-027 · 감광보다 더 낮은 값으로 외부 변경
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-09  
 사전조건: DIMMED applied=0.15  
 입력/절차: 외부에서 0.05로 바뀐 후 이탈  
@@ -870,7 +870,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-SYS-001 · 시계 전환/시간대 변화
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-03, FR-12  
 사전조건: ARMED, 연속 단조시계가 정상  
 입력/절차: 벽시계 변경·시간대 변경·불연속 클록 상황을 분리 입력  
@@ -897,7 +897,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-SYS-004 · 로그 보존 한도
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **NOT_RUN**  
 요구사항: FR-10, FR-14  
 사전조건: 진단 200건 및 7일 경계 데이터  
 입력/절차: 새 진단 이벤트 입력과 정리 수행  
@@ -951,7 +951,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 #### TC-SYS-010 · 상태 모델 교차 플랫폼 재생
 
-`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **PASS**  
+`BOTH` · `UNIT` · `P0` · `REQUIREMENT` · **FAIL**  
 요구사항: FR-06, FR-07, FR-10, FR-17  
 사전조건: 동일 의미의 도메인 이벤트 fixtures  
 입력/절차: Swift/Kotlin reducer에 동일 시간·관측값·명령 결과를 입력  

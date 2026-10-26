@@ -10,6 +10,11 @@
         tools:ignore="ProtectedPermissions" />
 
     <queries>
+        <!-- Launcher apps for the in-app target picker. No QUERY_ALL_PACKAGES permission is used. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
         <package android:name="com.instagram.android" />
     </queries>
 
@@ -36,7 +41,7 @@
         </activity>
 
         <service
-            android:name=".notify.ReelListener"
+            android:name=".notify.TargetNotificationListener"
             android:exported="false"
             android:label="@string/app_name"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">

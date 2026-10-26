@@ -47,14 +47,24 @@ struct HomeView: View {
                 }
             }
             Section {
+                NavigationLink { TargetsView() } label: {
+                    LabeledContent(String(localized: "감광할 앱"),
+                                   value: "\(model.state.settings.targets.count)")
+                        .frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("home.targets")
                 Toggle(String(localized: "자동으로 밝기 낮추기"), isOn: Binding(
                     get: { s.settings.enabled }, set: { model.setEnabled($0) }))
                     .disabled(model.isBusy || !model.canUseEngine)
+                LabeledContent(String(localized: "Reel notification scope"), value: String(localized: "All senders"))
+                    .accessibilityIdentifier("home.senderScope")
+                LabeledContent(String(localized: "준비 상태"), value: StatusText.readiness(s))
+                    .accessibilityIdentifier("home.readiness")
                 LightRuler(targetPercent: Int((s.settings.targetBrightness * 100).rounded()),
-                           currentPercent: Int((model.screenBrightness * 100).rounded()),
+                           currentPercent: model.screenBrightness.map { Int(($0 * 100).rounded()) },
                            returnPercent: model.recoveryPercent)
             } footer: {
-                Text(String(localized: "알림을 지워도 \(s.settings.iosValidityMs / 1000)초 안에 Instagram을 직접 열면 어두워질 수 있어요."))
+                Text(String(localized: "선택한 앱을 열거나 알림 배너가 뜨면 밝기를 낮추고, 앱을 나가거나 배너가 스스로 사라지면 되돌려요."))
                     .foregroundStyle(Color.readableSecondary)
             }
             Section {
@@ -96,15 +106,28 @@ struct RecoverySection: View {
                 .frame(minHeight: 44)
                 .accessibilityIdentifier("recovery.keep")
         }
-        .disabled(model.isBusy)
+        .disabled(model.isBusy || !model.canUseEngine)
     }
 }
 
 enum StatusText {
     static func title(_ s: RuntimeState) -> String {
         if !s.settings.enabled { return String(localized: "자동 밝기를 꺼뒀어요") }
-        if s.readiness != .ready { return String(localized: "처음 한 번만 연결해 주세요") }
-        return String(localized: "릴스 알림을 기다리고 있어요")
+        switch s.readiness {
+        case .needsSetup: return String(localized: "처음 한 번만 연결해 주세요")
+        case .degraded: return String(localized: "다시 확인 필요")
+        case .unsupported: return String(localized: "지원하지 않음")
+        case .ready: return String(localized: "선택한 앱을 기다리고 있어요")
+        }
+    }
+
+    static func readiness(_ s: RuntimeState) -> String {
+        switch s.readiness {
+        case .needsSetup: return String(localized: "확인 전")
+        case .degraded: return String(localized: "다시 확인 필요")
+        case .unsupported: return String(localized: "지원하지 않음")
+        case .ready: return String(localized: "준비됨")
+        }
     }
 
     static func sentence(_ s: RuntimeState) -> String {
@@ -114,7 +137,7 @@ enum StatusText {
         }
         if let session = s.session {
             switch session.state {
-            case .dimmed: return String(localized: "Instagram을 나오면 이전 밝기로 돌아와요.")
+            case .dimmed: return String(localized: "앱을 나가거나 알림 배너가 사라지면 이전 밝기로 돌아와요.")
             case .userControlled: return String(localized: "직접 바꾼 밝기를 그대로 둘게요.")
             case .bypassed: return String(localized: "이미 충분히 어두워서 그대로 뒀어요.")
             case .preparing, .waitingEntry: return String(localized: "밝기를 낮추고 있어요.")
@@ -123,8 +146,8 @@ enum StatusText {
             }
         }
         if s.readiness != .ready {
-            return String(localized: "단축어를 연결하면 릴스 알림 뒤에 밝기를 낮추고, Instagram을 나오면 되돌려요.")
+            return String(localized: "앱별 단축어 자동화를 연결하면 앱을 열거나 알림이 올 때 밝기를 낮추고, 나가면 되돌려요.")
         }
-        return String(localized: "릴스 알림 뒤에 Instagram을 열면 \(target)%로 낮추고, 나오면 이전 밝기로 돌아와요.")
+        return String(localized: "선택한 앱을 열거나 알림이 오면 \(target)%로 낮추고, 나가거나 배너가 사라지면 되돌려요.")
     }
 }

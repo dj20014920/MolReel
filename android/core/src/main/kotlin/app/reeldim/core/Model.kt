@@ -46,6 +46,32 @@ enum class Stage { READING, PERSISTING, AWAITING_ISSUE, ISSUED }
 
 enum class ReadPurpose { DIM, RESTORE }
 
+/** Shared preset id. Android uses it as a package name; iOS uses it as a stable target id. */
+const val INSTAGRAM_TARGET_ID = "com.instagram.android"
+
+/** v1 name kept for the Instagram classifier and existing adapters. */
+const val INSTAGRAM_PACKAGE = INSTAGRAM_TARGET_ID
+
+/** `foregroundTarget` is empty when the observed app is known not to be one of our targets. */
+const val NO_TARGET = ""
+
+/**
+ * One app the user selected. `label` is display-only and never part of the canonical trace.
+ * `verifiedWording` is the legacy Instagram reel-notification preset and is exclusive with the
+ * two generic triggers.
+ */
+data class Target(
+    val id: String,
+    val label: String = id,
+    val entry: Boolean = false,
+    val notification: Boolean = false,
+    val verifiedWording: Boolean = false,
+)
+
+val INSTAGRAM_TARGET = Target(INSTAGRAM_TARGET_ID, "Instagram", verifiedWording = true)
+
+enum class SessionTrigger { ENTRY, NOTIFICATION, LEGACY_CLICK, MANUAL }
+
 data class Session(
     val sessionId: String,
     val state: SessionState,
@@ -62,17 +88,25 @@ data class Session(
     /** Exit or OFF arrived while a dim write was in flight; restore once its result is known. */
     val cleanupRequested: Boolean,
     val resetRequested: Boolean,
+    val targetId: String = INSTAGRAM_TARGET_ID,
+    val startedBy: SessionTrigger = SessionTrigger.LEGACY_CLICK,
+    /** Notification key (HMAC) that started a NOTIFICATION session, cleared when it is promoted to ENTRY. */
+    val notificationKey: String? = null,
+    /** Observed heads-up banner duration; the session restores when it passes. */
+    val restoreDeadline: Long? = null,
 )
 
 data class IosCandidate(val candidateId: String, val observedAt: Long, val epoch: String, val installationId: String)
 
-data class AndroidCandidate(val key: String, val generation: Int, val observedAt: Long)
+data class NotificationCandidate(val targetId: String, val key: String, val generation: Int, val observedAt: Long)
 
 data class Settings(
     val enabled: Boolean = true,
     val targetBrightness: Double = 0.15,
     val iosValidityMs: Int = 45_000,
     val androidTemporaryManualConsent: Boolean = false,
+    val bannerVisibleMs: Int = 3_000,
+    val targets: List<Target> = listOf(INSTAGRAM_TARGET),
     val revision: Int = 1,
 )
 
@@ -90,11 +124,11 @@ data class RuntimeState(
     val settings: Settings = Settings(),
     val readiness: Readiness = Readiness.NEEDS_SETUP,
     val readinessReason: String? = "FIRST_RUN",
-    /** Best-effort foreground knowledge from automation/usage events. null = unknown. */
-    val instagramForeground: Boolean? = null,
+    /** Best-effort foreground knowledge. null = unknown, "" = known non-target app. */
+    val foregroundTarget: String? = null,
     val foregroundObservedAt: Long? = null,
     val iosCandidate: IosCandidate? = null,
-    val androidCandidates: List<AndroidCandidate> = emptyList(),
+    val notificationCandidates: List<NotificationCandidate> = emptyList(),
     val session: Session? = null,
     val journal: List<JournalEntry> = emptyList(),
     val seq: Int = 0,
@@ -103,8 +137,13 @@ data class RuntimeState(
     val effectiveEnabled: Boolean
         get() = settings.enabled && readiness == Readiness.READY && session?.state != SessionState.RECOVERY_REQUIRED
 
-    val hasCandidate: Boolean get() = iosCandidate != null || androidCandidates.isNotEmpty()
+    val hasCandidate: Boolean get() = iosCandidate != null || notificationCandidates.isNotEmpty()
+
+    fun target(id: String): Target? = settings.targets.firstOrNull { it.id == id }
 
     /** IDLE / ARMED are derived: they only exist while there is no session. */
     val label: String get() = session?.state?.name ?: if (hasCandidate) "ARMED" else "IDLE"
+
+    // v1 read-only compatibility for sources that only inspect candidates.
+    val androidCandidates: List<NotificationCandidate> get() = notificationCandidates
 }

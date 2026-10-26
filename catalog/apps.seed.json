@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "note": "Bundle ids verified against the App Store lookup API. build_app_catalog.py merges these with live charts.",
+  "apps": [
+    {"bundleId": "com.burbn.instagram", "name": "Instagram", "category": "social", "verified": true},
+    {"bundleId": "com.burbn.barcelona", "name": "Threads", "category": "social", "verified": true},
+    {"bundleId": "com.facebook.Facebook", "name": "Facebook", "category": "social", "verified": true},
+    {"bundleId": "com.atebits.Tweetie2", "name": "X", "category": "social", "verified": true},
+    {"bundleId": "com.zhiliaoapp.musically", "name": "TikTok", "category": "social", "verified": true},
+    {"bundleId": "com.toyopagroup.picaboo", "name": "Snapchat", "category": "social", "verified": true},
+    {"bundleId": "com.reddit.Reddit", "name": "Reddit", "category": "social", "verified": true},
+    {"bundleId": "pinterest", "name": "Pinterest", "category": "social", "verified": true},
+    {"bundleId": "com.xingin.discover", "name": "rednote", "category": "social", "verified": true},
+    {"bundleId": "com.postype.app", "name": "POSTYPE", "category": "social", "verified": true},
+    {"bundleId": "co.amo.ios.location", "name": "Bump", "category": "social", "verified": true},
+    {"bundleId": "com.newchat.hai", "name": "setlog", "category": "social", "verified": true},
+    {"bundleId": "com.dearu.bubble.starship", "name": "bubble", "category": "social", "verified": true},
+
+    {"bundleId": "com.hammerandchisel.discord", "name": "Discord", "category": "messaging", "verified": true},
+    {"bundleId": "ph.telegra.Telegraph", "name": "Telegram", "category": "messaging", "verified": true},
+    {"bundleId": "net.whatsapp.WhatsApp", "name": "WhatsApp", "category": "messaging", "verified": true},
+    {"bundleId": "jp.naver.line", "name": "LINE", "category": "messaging", "verified": true},
+    {"bundleId": "com.iwilab.KakaoTalk", "name": "KakaoTalk", "category": "messaging", "verified": true},
+    {"bundleId": "com.nhncorp.m2app", "name": "BAND", "category": "messaging", "verified": true},
+    {"bundleId": "com.nhncorp.navercafe", "name": "Naver Cafe", "category": "messaging", "verified": true},
+    {"bundleId": "com.nhncorp.NaverBlog", "name": "Naver Blog", "category": "social", "verified": true},
+
+    {"bundleId": "com.cardify.tinder", "name": "Tinder", "category": "dating", "verified": true},
+    {"bundleId": "com.moxco.bumble", "name": "Bumble", "category": "dating", "verified": true},
+    {"bundleId": "co.hinge.mobile.ios", "name": "Hinge", "category": "dating", "verified": true},
+    {"bundleId": "com.cupist.Charmy", "name": "GLAM", "category": "dating", "verified": true},
+    {"bundleId": "net.nrise.wippy", "name": "WIPPY", "category": "dating", "verified": true},
+    {"bundleId": "com.enfpy.app", "name": "케밋", "category": "dating", "verified": true},
+    {"bundleId": "com.mozzet.fbting", "name": "정오의데이트", "category": "dating", "verified": true},
+    {"bundleId": "app.dotmate.dot", "name": "도트", "category": "dating", "verified": true},
+    {"bundleId": "com.lifeoasis.willu", "name": "윌유", "category": "dating", "verified": true},
+    {"bundleId": "kr.co.teamblind.bleet", "name": "블릿", "category": "dating", "verified": true},
+    {"bundleId": "com.glidersoft.landy", "name": "라블", "category": "dating", "verified": true},
+    {"bundleId": "com.colondee.simkoong", "name": "심쿵", "category": "dating", "verified": true},
+    {"bundleId": "net.bridge8.bridge", "name": "브릿지", "category": "dating", "verified": true},
+    {"bundleId": "com.2ulip.-ULIP", "name": "튤립", "category": "dating", "verified": true}
+  ]
+}

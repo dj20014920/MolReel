@@ -34,6 +34,8 @@ object ScenarioRunner {
                 settings = settings.copy(androidTemporaryManualConsent = s.getBoolean("androidTemporaryManualConsent"))
             }
             if (s.has("targetBrightness")) settings = settings.copy(targetBrightness = s.getDouble("targetBrightness"))
+            if (s.has("bannerVisibleMs")) settings = settings.copy(bannerVisibleMs = s.getInt("bannerVisibleMs"))
+            if (s.has("targets")) settings = settings.copy(targets = targets(s.getJSONArray("targets")))
             state = state.copy(settings = settings)
         }
         val dev = initial.optJSONObject("device") ?: JSONObject()
@@ -89,20 +91,30 @@ object ScenarioRunner {
         fun bool(k: String): Boolean? = if (s.has(k) && !s.isNull(k)) s.getBoolean(k) else null
         return when (name) {
             "REEL_CANDIDATE_OBSERVED" -> EventKind.ReelCandidateObserved
-            "NOTIFICATION_UPDATED" -> EventKind.NotificationUpdated(
-                NotificationInfo(
-                    packageName = s.optString("packageName", INSTAGRAM_PACKAGE),
-                    personalProfile = s.optBoolean("personalProfile", true),
-                    key = s.getString("key"), generation = s.optInt("generation", 1),
-                    classification = Classification.valueOf(s.optString("classification", "REEL_SHARE")),
-                    isGroupSummary = s.optBoolean("isGroupSummary", false),
-                ),
-            )
+            "NOTIFICATION_UPDATED" -> {
+                val pkg = s.optString("packageName", INSTAGRAM_TARGET_ID)
+                EventKind.NotificationUpdated(
+                    NotificationInfo(
+                        packageName = pkg,
+                        personalProfile = s.optBoolean("personalProfile", true),
+                        key = s.getString("key"), generation = s.optInt("generation", 1),
+                        classification = Classification.valueOf(s.optString("classification", "REEL_SHARE")),
+                        isGroupSummary = s.optBoolean("isGroupSummary", false),
+                        targetId = s.optString("targetId", pkg),
+                    ),
+                )
+            }
             "NOTIFICATION_REMOVED" -> EventKind.NotificationRemoved(
                 s.getString("key"), s.optInt("generation", 1), RemovalReason.valueOf(s.getString("reason")),
+                s.optString("targetId", ""),
             )
-            "INSTAGRAM_ENTRY_OBSERVED" -> EventKind.InstagramEntryObserved
-            "INSTAGRAM_EXIT_OBSERVED" -> EventKind.InstagramExitObserved
+            // v1 aliases
+            "INSTAGRAM_ENTRY_OBSERVED" -> EventKind.TargetEntryObserved(INSTAGRAM_TARGET_ID)
+            "INSTAGRAM_EXIT_OBSERVED" -> EventKind.TargetExitObserved(INSTAGRAM_TARGET_ID)
+            "TARGET_ENTRY_OBSERVED" -> EventKind.TargetEntryObserved(s.optString("targetId", s.optString("packageName", INSTAGRAM_TARGET_ID)))
+            "TARGET_EXIT_OBSERVED" -> EventKind.TargetExitObserved(s.optString("targetId", s.optString("packageName", INSTAGRAM_TARGET_ID)))
+            "TARGET_NOTIFICATION_OBSERVED" -> EventKind.TargetNotificationObserved(s.optString("targetId", s.optString("packageName", INSTAGRAM_TARGET_ID)))
+            "NOTIFICATION_WINDOW_ENDED" -> EventKind.NotificationWindowEnded(s.getString("session"))
             "OTHER_APP_FOREGROUND_CONFIRMED" -> EventKind.OtherAppForegroundConfirmed
             "SCREEN_LOCK_OBSERVED" -> EventKind.ScreenLockObserved
             "SETTINGS_CHANGED" -> EventKind.SettingsChanged(
@@ -110,6 +122,8 @@ object ScenarioRunner {
                     enabled = bool("enabled"), targetBrightness = double(s.opt("targetBrightness")),
                     iosValidityMs = double(s.opt("iosValidityMs")),
                     androidTemporaryManualConsent = bool("androidTemporaryManualConsent"),
+                    bannerVisibleMs = double(s.opt("bannerVisibleMs")),
+                    targets = if (s.has("targets")) targets(s.getJSONArray("targets")) else null,
                 ),
             )
             "CAPABILITY_CHANGED" -> EventKind.CapabilityChanged(
@@ -120,7 +134,17 @@ object ScenarioRunner {
             "OPERATION_FAILED_NO_EFFECT" -> EventKind.OperationFailedNoEffect(s.getString("op"), observation())
             "OPERATION_INDETERMINATE" -> EventKind.OperationIndeterminate(s.getString("op"))
             "OPERATION_ISSUED" -> EventKind.OperationIssued(s.getString("op"))
-            "PROCESS_RESTARTED" -> EventKind.ProcessRestarted(bool("instagramForeground"))
+            "PROCESS_RESTARTED" -> {
+                val fg = s.opt("foregroundTarget")
+                EventKind.ProcessRestarted(
+                    when {
+                        fg is String -> fg
+                        s.has("instagramForeground") && !s.isNull("instagramForeground") ->
+                            if (s.getBoolean("instagramForeground")) INSTAGRAM_TARGET_ID else NO_TARGET
+                        else -> null
+                    },
+                )
+            }
             "CLOCK_DISCONTINUITY" -> EventKind.ClockDiscontinuity
             "TIME_ADVANCED" -> EventKind.TimeAdvanced
             "MANUAL_RESTORE_REQUESTED" -> EventKind.ManualRestoreRequested
@@ -148,18 +172,28 @@ object ScenarioRunner {
             if (d.has("appliedLevel")) d.getInt("appliedLevel") else null,
             optionalMode(d.opt("appliedMode"), platform, allowNull = true),
         )
+        val targetId = d.optString("targetId", INSTAGRAM_TARGET_ID)
         val session = Session(
             "s1", SessionState.DIMMED, state.settings.revision, Levels.target(state.settings, platform), 0, "seed",
             baseline, applied, Ownership(applied.level != null, applied.mode != null), null, null, null,
             cleanupRequested = false, resetRequested = false,
+            targetId = targetId,
+            startedBy = d.optString("startedBy").ifEmpty { SessionTrigger.ENTRY.name }.let(SessionTrigger::valueOf),
+            notificationKey = if (d.has("notificationKey") && !d.isNull("notificationKey")) d.getString("notificationKey") else null,
+            restoreDeadline = if (d.has("restoreDeadline")) d.getLong("restoreDeadline") else null,
         )
         val entry = JournalEntry(
             "o2", "s1", state.settings.revision, OpType.DIM, baseline, applied, OpPhase.COMMITTED, 0,
             BrightnessReading(applied.level ?: baseline.level, applied.mode ?: baseline.mode), manual = false,
         )
+        val foreground = when {
+            d.has("foregroundTarget") && !d.isNull("foregroundTarget") -> d.getString("foregroundTarget")
+            d.has("instagramForeground") && !d.isNull("instagramForeground") ->
+                if (d.getBoolean("instagramForeground")) INSTAGRAM_TARGET_ID else NO_TARGET
+            else -> null
+        }
         return state.copy(
-            seq = 2, session = session, journal = listOf(entry),
-            instagramForeground = if (d.has("instagramForeground") && !d.isNull("instagramForeground")) d.getBoolean("instagramForeground") else null,
+            seq = 2, session = session, journal = listOf(entry), foregroundTarget = foreground,
         )
     }
 
@@ -176,8 +210,14 @@ object ScenarioRunner {
         if (e.has("revision")) eq("revision", s.settings.revision, e.getInt("revision"))
         if (e.has("targetBrightness")) eq("targetBrightness", s.settings.targetBrightness, e.getDouble("targetBrightness"))
         if (e.has("iosValidityMs")) eq("iosValidityMs", s.settings.iosValidityMs, e.getInt("iosValidityMs"))
-        if (e.has("candidates")) eq("candidates", (if (s.iosCandidate == null) 0 else 1) + s.androidCandidates.size, e.getInt("candidates"))
-        if (e.has("candidateKeys")) eq("candidateKeys", s.androidCandidates.map { it.key }, strings("candidateKeys"))
+        if (e.has("bannerVisibleMs")) eq("bannerVisibleMs", s.settings.bannerVisibleMs, e.getInt("bannerVisibleMs"))
+        if (e.has("targets")) eq("targets", s.settings.targets.map { it.id }, strings("targets"))
+        if (e.has("candidates")) eq("candidates", (if (s.iosCandidate == null) 0 else 1) + s.notificationCandidates.size, e.getInt("candidates"))
+        if (e.has("candidateKeys")) eq("candidateKeys", s.notificationCandidates.map { it.key }, strings("candidateKeys"))
+        if (e.has("foregroundTarget")) {
+            eq("foregroundTarget", s.foregroundTarget ?: "-", if (e.isNull("foregroundTarget")) "-" else e.getString("foregroundTarget"))
+        }
+        if (e.has("sessionTargetId")) eq("sessionTargetId", s.session?.targetId ?: "-", e.getString("sessionTargetId"))
         if (e.has("baselineLevel")) {
             eq("baselineLevel", s.session?.baseline?.level ?: -1, if (e.isNull("baselineLevel")) -1 else e.getInt("baselineLevel"))
         }
@@ -202,6 +242,17 @@ object ScenarioRunner {
         if (e.has("snapshots")) eq("snapshots", canon.count { it.startsWith("PERSIST_SNAPSHOT") }, e.getInt("snapshots"))
         return f
     }
+
+    private fun targets(a: JSONArray): List<Target> = (0 until a.length()).map { i ->
+        val t = a.getJSONObject(i)
+        Target(
+            id = t.getString("id"),
+            label = t.optString("label", t.getString("id")),
+            entry = t.optBoolean("entry", false),
+            notification = t.optBoolean("notification", false),
+            verifiedWording = t.optBoolean("verifiedWording", false),
+        )
+    }.sortedBy { it.id }
 
     private fun double(v: Any?): Double? = when (v) {
         null, JSONObject.NULL -> null

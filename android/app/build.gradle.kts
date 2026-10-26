@@ -22,8 +22,8 @@ android {
         // Product simplification (01 §5.1); REASON_CLICK itself exists from API 26.
         minSdk = 29
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.0.1"
+        versionCode = 6
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

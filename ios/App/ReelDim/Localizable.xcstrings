@@ -1,6 +1,11 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Reel notification scope": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Reel notification scope" } }, "ko": { "stringUnit": { "state": "translated", "value": "릴스 알림 적용 범위" } } } },
+    "All senders": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "All senders" } }, "ko": { "stringUnit": { "state": "translated", "value": "모든 발신자" } } } },
+    "Selected sender only": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Selected sender only" } }, "ko": { "stringUnit": { "state": "translated", "value": "선택한 발신자만" } } } },
+    "Unavailable on iPhone": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Unavailable on iPhone" } }, "ko": { "stringUnit": { "state": "translated", "value": "iPhone에서 지원하지 않음" } } } },
+    "Shortcuts exposes notification title, subtitle and message filters, not a unique Instagram account ID. Duplicate names and groups cannot be distinguished safely, so sender selection is unavailable. All-sender mode is unchanged; a name filter alone is not sender verification.": { "comment": "MVP2: KO/EN reviewed; other new-string locales intentionally fall back to English.", "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Shortcuts exposes notification title, subtitle and message filters, not a unique Instagram account ID. Duplicate names and groups cannot be distinguished safely, so sender selection is unavailable. All-sender mode is unchanged; a name filter alone is not sender verification." } }, "ko": { "stringUnit": { "state": "translated", "value": "단축어에는 알림 제목·부제·메시지 필터가 있지만 고유한 Instagram 계정 ID는 없어요. 동명이인·그룹을 안전하게 구분할 수 없어 발신자 지정은 지원하지 않아요. 기존 모든 발신자 모드는 유지돼요. 이름 필터만으로 발신자를 검증하지 않아요." } } } },
     "개인정보 처리방침": {
       "localizations": {
         "en": {

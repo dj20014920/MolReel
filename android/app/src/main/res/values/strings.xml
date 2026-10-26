@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">MolReel</string>
     <string name="ruler_cd_target">Target brightness %1$d%%</string>
     <string name="ruler_cd_now">Now %1$d%%</string>
@@ -13,30 +13,30 @@
     <string name="readiness_recheck">Needs a recheck</string>
     <string name="readiness_unsupported">Not supported</string>
     <string name="status_off">Off. Notifications won’t change the brightness.</string>
-    <string name="status_dimmed">Leaving Instagram puts it back to %1$d%%.</string>
-    <string name="status_dimmed_unknown">Leaving Instagram puts it back.</string>
+    <string name="status_dimmed">Leaving the app puts it back to %1$d%%.</string>
+    <string name="status_dimmed_unknown">Leaving the app puts it back.</string>
     <string name="status_user_controlled">You changed the brightness yourself. Your value stays when you leave.</string>
     <string name="status_bypassed">Already at or below %1$d%%, so nothing was changed.</string>
-    <string name="status_waiting">Notification tapped. Dims once Instagram opens.</string>
+    <string name="status_waiting">Notification tapped. Dims once the app opens.</string>
     <string name="status_preparing">Dimming…</string>
     <string name="status_restoring">Putting the brightness back…</string>
     <string name="status_recovery">No new dimming until the brightness is put back.</string>
     <string name="status_not_ready">Not working yet: setup isn’t finished. See Setup for what’s left.</string>
     <string name="status_armed">A reel share is waiting. Tap it and Instagram opens at %1$d%%.</string>
-    <string name="status_idle">Tap a reel-share notification and Instagram opens at %1$d%%. Leaving puts it back.</string>
+    <string name="status_idle">Open a selected app or get its notification and it dims to %1$d%%. Leaving puts it back.</string>
     <string name="recovery_title">Couldn’t put the brightness back automatically</string>
     <string name="recovery_body">The result couldn’t be confirmed, so new dimming is paused. Restore the saved value or keep the current brightness.</string>
     <string name="recovery_restore_to">Restore to %1$d%%</string>
     <string name="recovery_keep">Keep current brightness</string>
     <string name="recovery_unavailable">This saved value has unknown or different installation ownership. Keep the current brightness to clear the unresolved preview safely.</string>
-    <string name="footer_click_signal">Works only when Android reports the notification tap. Notifications that stay after a tap can’t be detected.</string>
+    <string name="footer_click_signal">Dimming follows Android app-usage and notification callbacks. Some launchers and manufacturers report them late or not at all.</string>
     <string name="auto_dim">Dim automatically</string>
     <string name="setup">Setup</string>
     <string name="target_brightness">Target brightness</string>
     <string name="target_lower">Lower target</string>
     <string name="target_raise">Raise target</string>
     <string name="restore_when">Puts back</string>
-    <string name="restore_when_value">When you leave Instagram</string>
+    <string name="restore_when_value">When you leave the selected app</string>
     <string name="footer_auto_mode">With adaptive brightness on, it’s switched off only while dimmed and turned back on when you leave. Light-based adjustment pauses meanwhile.</string>
     <string name="auto_mode_consent">Allow pausing adaptive brightness</string>
     <string name="footer_saved">Restores the saved value, %1$d%%.</string>
@@ -65,6 +65,11 @@
     <string name="step_wording">Register reel notification wording</string>
     <string name="step_wording_detail">Pick one reel-share notification you actually received and register its wording.</string>
     <string name="step_test_detail">Starts a short preview to check that brightness can be lowered and restored.</string>
+    <string name="step_environment" translatable="false">Verify this app and device version</string>
+    <string name="step_environment_revalidation_detail" translatable="false">After an Android, MolReel or Instagram update, register each saved wording from a new reel notification or delete it, then repeat the brightness preview.</string>
+    <string name="step_environment_unavailable_detail" translatable="false">MolReel cannot verify the current system and app versions. Automatic dimming stays paused until this information is available.</string>
+    <string name="environment_revalidation_required" translatable="false">The Android, MolReel or Instagram version changed. Saved wording remains available to review and remove, but must be confirmed again from new notifications; repeat the brightness preview too.</string>
+    <string name="environment_context_unavailable" translatable="false">The current Android, MolReel or Instagram version information could not be verified. Automatic dimming stays paused.</string>
     <string name="done">Done</string>
     <string name="not_yet">Not yet</string>
     <string name="register_wording">Register wording</string>
@@ -72,6 +77,12 @@
     <string name="install">Install</string>
     <string name="open_settings">Open settings</string>
     <string name="listener_disconnected">All permissions are granted, but notification detection isn’t connected. Turn notification access off and on again.</string>
+    <string name="boot_identity_unavailable" translatable="false">This device is not providing a reliable boot identity. Automatic dimming is disabled so old notifications and brightness records cannot be reused after a restart.</string>
+    <string name="install_identity_unavailable" translatable="false">MolReel could not save a stable installation identity. Automatic dimming is disabled so recovery data cannot be mistaken for another installation.</string>
+    <string name="notification_key_unavailable" translatable="false">MolReel could not save its private notification key. Automatic dimming is disabled until local notification identity storage is available.</string>
+    <string name="usage_query_failed" translatable="false">Foreground app events could not be read. Dimming is paused; check Usage Access and reopen MolReel.</string>
+    <string name="storage_unavailable_title" translatable="false">Local safety data is unavailable</string>
+    <string name="storage_unavailable_body" translatable="false">Automatic dimming and settings changes are paused because MolReel could not safely read or save its local data. Restart the app. If this continues, contact support; don’t clear app data while a recovery may be pending.</string>
     <string name="wording_title">Reel notification wording</string>
     <string name="wording_intro">Ask a friend to send you a reel, then pick the notification below. The sender’s name in the title is not saved; names in the body are replaced. Only the reel wording you confirm is saved locally. The five most recent previews stay in memory only, not on disk or a server.</string>
     <string name="wording_empty">No Instagram notifications yet. Only ones received after notification access was allowed appear here.</string>
@@ -81,8 +92,10 @@
     <string name="wording_register">Register this wording</string>
     <string name="wording_no_sender">No supported reel wording was found in this notification. Choose a new reel-share notification.</string>
     <string name="wording_registered">Registered wording</string>
+    <string name="wording_revalidation_required" translatable="false">Some saved wording was confirmed under an earlier app or device version. It stays here so you can review or remove it, but it will not be used until confirmed again from a new notification.</string>
+    <string name="wording_needs_reverification" translatable="false">Needs confirmation for the current app and device version</string>
     <string name="delete">Delete</string>
-    <string name="history_empty">Nothing yet. Results appear here after you open Instagram from a reel notification.</string>
+    <string name="history_empty">Nothing yet. Results appear here after you open a selected app or a notification banner ends.</string>
     <string name="o_candidate">Reel notification recorded</string>
     <string name="o_click">Reel notification tapped</string>
     <string name="o_dimmed">Dimmed</string>
@@ -91,7 +104,7 @@
     <string name="o_manual_restored">Restored by you</string>
     <string name="o_user_kept">Kept the brightness you set</string>
     <string name="o_superseded">Changed right after restoring, left alone</string>
-    <string name="o_entry_missing">Not applied: tapped, but Instagram didn’t open</string>
+    <string name="o_entry_missing">Not applied: app entry was not confirmed</string>
     <string name="o_not_reel">Not applied: not a reel share</string>
     <string name="o_unknown">Undecided: wording not recognized</string>
     <string name="o_grouped">Undecided: several notifications grouped</string>
@@ -108,6 +121,12 @@
     <string name="o_dismissed">You chose to keep the current brightness</string>
     <string name="o_reset">Data reset</string>
     <string name="msg_need_consent">Adaptive brightness is on. Allow pausing it to run the check.</string>
+    <string name="msg_read_failed" translatable="false">Couldn’t read the current brightness and mode. No settings were changed.</string>
+    <string name="msg_test_too_dim" translatable="false">Brightness is already at or below the target, so the check made no changes and can’t confirm a brightness write. Raise brightness above the target and try again.</string>
+    <string name="msg_test_busy" translatable="false">The brightness check can’t start while another session or recovery is active.</string>
+    <string name="msg_storage_unavailable" translatable="false">Local safety data could not be read or saved. Automatic dimming is paused; restart the app and keep any pending recovery record.</string>
+    <string name="msg_environment_unavailable" translatable="false">The current app and device versions could not be verified. No setup evidence was saved.</string>
+    <string name="msg_environment_changed" translatable="false">The app or device version changed. Receive a new reel notification to confirm wording, then repeat the brightness preview.</string>
     <string name="msg_not_back">The saved brightness could not be restored automatically. Choose Restore or Keep current brightness.</string>
     <string name="msg_write_failed">Couldn’t change the brightness. Check that modifying system settings is allowed.</string>
     <string name="privacy_policy">Privacy policy</string>
@@ -117,4 +136,43 @@
         <item quantity="one">%1$d step left</item>
         <item quantity="other">%1$d steps left</item>
     </plurals>
+    <!-- MVP2 new copy: KO/EN only; other locales deliberately use English fallback. -->
+    <string name="sender_scope" tools:ignore="MissingTranslation">Reel notification scope</string>
+    <string name="sender_all" tools:ignore="MissingTranslation">All senders</string>
+    <string name="sender_selected_only" tools:ignore="MissingTranslation">Selected sender only</string>
+    <string name="sender_current_scope" tools:ignore="MissingTranslation">Current scope</string>
+    <string name="sender_intro" tools:ignore="MissingTranslation">Optional. Selected-only never falls back to all senders. Choose a new, recognized one-to-one Reel notification below. With no selected sender, nothing dims.</string>
+    <string name="sender_limits" tools:ignore="MissingTranslation">Requires Android 11 or later. Only a notification with an explicit non-group MessagingStyle Person.key is eligible. This is an app-provided local identity, not a verified Instagram account ID. Titles and display names alone are never enough. Different keys with the same name do not match; a changed name or key requires selection again. Groups, missing identity and ambiguous notifications are excluded.</string>
+    <string name="sender_empty" tools:ignore="MissingTranslation">No compatible Reel notification available. Ask the intended sender for a new Reel after registering its wording. If Instagram does not provide a keyed one-to-one identity, selected-only is unavailable for that notification; no brightness change will occur.</string>
+    <string name="sender_choose" tools:ignore="MissingTranslation">Choose or change sender</string>
+    <string name="sender_remove" tools:ignore="MissingTranslation">Remove selected sender</string>
+    <string name="sender_confirm" tools:ignore="MissingTranslation">Use %1$s?</string>
+    <string name="sender_consent" tools:ignore="MissingTranslation">Save this label and a device-keyed identifier locally and enable selected-only? No notification text, raw sender key, login token or name is uploaded. The short code distinguishes local identities, not verified accounts. Removal or a confirmed data reset deletes this selection.</string>
+    <string name="sender_use" tools:ignore="MissingTranslation">Save and use selected-only</string>
+    <string name="sender_change_blocked" tools:ignore="MissingTranslation">Finish the brightness preview or choose Restore / Keep before changing the sender or scope. Recovery records will not be erased.</string>
+
+    <!-- Multi-target copy: KO/EN authored; other locales deliberately use English fallback. -->
+    <string name="targets_title" tools:ignore="MissingTranslation">Apps to dim</string>
+    <string name="targets_count" tools:ignore="MissingTranslation">Dimming targets: %1$d</string>
+    <string name="targets_footer" tools:ignore="MissingTranslation">Pick any apps. MolReel dims when you open one or when its notification banner appears, then restores when you leave or the banner hides itself.</string>
+    <string name="targets_empty" tools:ignore="MissingTranslation">No apps selected yet.</string>
+    <string name="targets_add" tools:ignore="MissingTranslation">Add apps</string>
+    <string name="targets_entry" tools:ignore="MissingTranslation">Dim when opened</string>
+    <string name="targets_notification" tools:ignore="MissingTranslation">Dim when a notification arrives</string>
+    <string name="targets_verified" tools:ignore="MissingTranslation">Reel-notification preset</string>
+    <string name="targets_verified_detail" tools:ignore="MissingTranslation">Legacy mode: only a verified reel-share notification followed by opening Instagram dims. It cannot be combined with the two switches above.</string>
+    <string name="targets_banner" tools:ignore="MissingTranslation">Banner visible time</string>
+    <string name="targets_banner_value" tools:ignore="MissingTranslation">%1$d s</string>
+    <string name="targets_banner_footer" tools:ignore="MissingTranslation">How long the heads-up banner stays before hiding itself. The brightness returns when it hides. On Android, swiping the notification away restores earlier.</string>
+    <string name="targets_picker_title" tools:ignore="MissingTranslation">Choose apps</string>
+    <string name="targets_picker_search" tools:ignore="MissingTranslation">Search apps</string>
+    <string name="targets_picker_empty" tools:ignore="MissingTranslation">No launchable apps found.</string>
+    <string name="targets_picker_add" tools:ignore="MissingTranslation">Add selected</string>
+    <string name="step_targets" tools:ignore="MissingTranslation">Choose apps to dim</string>
+    <string name="step_targets_detail" tools:ignore="MissingTranslation">Select one or more installed apps. You can add or remove them at any time.</string>
+    <string name="o_entry" tools:ignore="MissingTranslation">App opened: dimmed</string>
+    <string name="o_notification" tools:ignore="MissingTranslation">Notification arrived: dimmed</string>
+    <string name="o_banner" tools:ignore="MissingTranslation">Banner hidden: brightness restored</string>
+    <string name="o_notification_click" tools:ignore="MissingTranslation">Notification tapped: keeping it dim until you leave</string>
+    <string name="o_target_missing" tools:ignore="MissingTranslation">Not applied: app is not a selected target</string>
 </resources>

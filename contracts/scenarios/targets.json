@@ -1,0 +1,295 @@
+{
+  "scenarios": [
+    {
+      "id": "TC-TGT-001@ANDROID",
+      "cases": ["TC-TGT-001"],
+      "platform": "ANDROID",
+      "initial": {
+        "settings": {
+          "targets": [{"id": "com.example.sns", "label": "SNS", "entry": true}]
+        }
+      },
+      "steps": [
+        {"at": 0, "event": "TARGET_ENTRY_OBSERVED", "targetId": "com.example.sns"},
+        {"expect": {"state": "DIMMED", "baselineLevel": 153, "sessionTargetId": "com.example.sns"}},
+        {"at": 1000, "event": "OTHER_APP_FOREGROUND_CONFIRMED"},
+        {"expect": {"state": "IDLE"}}
+      ],
+      "expect": {
+        "writes": ["BRIGHTNESS 38", "BRIGHTNESS 153"],
+        "reads": 2,
+        "journal": ["DIM:COMMITTED", "RESTORE:COMMITTED"]
+      }
+    },
+    {
+      "id": "TC-TGT-001@IOS",
+      "cases": ["TC-TGT-001"],
+      "platform": "IOS",
+      "initial": {
+        "settings": {
+          "targets": [{"id": "ios.example.sns", "label": "SNS", "entry": true}]
+        }
+      },
+      "steps": [
+        {"at": 0, "event": "TARGET_ENTRY_OBSERVED", "targetId": "ios.example.sns"},
+        {"expect": {"state": "DIMMED", "baselineLevel": 6000}},
+        {"at": 1000, "event": "TARGET_EXIT_OBSERVED", "targetId": "ios.example.sns"},
+        {"expect": {"state": "IDLE"}}
+      ],
+      "expect": {
+        "writes": ["BRIGHTNESS 1500", "BRIGHTNESS 6000"],
+        "reads": 2
+      }
+    },
+    {
+      "id": "TC-TGT-002@ANDROID",
+      "cases": ["TC-TGT-002"],
+      "platform": "ANDROID",
+      "initial": {
+        "settings": {
+          "bannerVisibleMs": 2500,
+          "targets": [{"id": "com.example.chat", "label": "Chat", "notification": true}]
+        }
+      },
+      "steps": [
+        {
+          "at": 0,
+          "event": "NOTIFICATION_UPDATED",
+          "packageName": "com.example.chat",
+          "targetId": "com.example.chat",
+          "key": "K",
+          "classification": "NOT_REQUIRED"
+        },
+        {"expect": {"state": "DIMMED", "bannerVisibleMs": 2500, "sessionTargetId": "com.example.chat"}},
+        {"at": 2501, "event": "TIME_ADVANCED"},
+        {"expect": {"state": "IDLE"}}
+      ],
+      "expect": {
+        "writes": ["BRIGHTNESS 38", "BRIGHTNESS 153"],
+        "reads": 2,
+        "diagnostics": ["BANNER_HIDDEN"]
+      }
+    },
+    {
+      "id": "TC-TGT-003@ANDROID",
+      "cases": ["TC-TGT-003"],
+      "platform": "ANDROID",
+      "initial": {
+        "settings": {
+          "bannerVisibleMs": 5000,
+          "targets": [{"id": "com.example.chat", "label": "Chat", "notification": true}]
+        }
+      },
+      "steps": [
+        {
+          "at": 0,
+          "event": "NOTIFICATION_UPDATED",
+          "packageName": "com.example.chat",
+          "targetId": "com.example.chat",
+          "key": "K",
+          "classification": "NOT_REQUIRED"
+        },
+        {"at": 500, "event": "NOTIFICATION_REMOVED", "key": "K", "generation": 1, "reason": "CANCEL"},
+        {"expect": {"state": "IDLE"}}
+      ],
+      "expect": {
+        "writes": ["BRIGHTNESS 38", "BRIGHTNESS 153"],
+        "reads": 2
+      }
+    },
+    {
+      "id": "TC-TGT-004@ANDROID",
+      "cases": ["TC-TGT-004"],
+      "platform": "ANDROID",
+      "initial": {
+        "settings": {
+          "bannerVisibleMs": 3000,
+          "targets": [{"id": "com.example.chat", "label": "Chat", "notification": true}]
+        }
+      },
+      "steps": [
+        {
+          "at": 0,
+          "event": "NOTIFICATION_UPDATED",
+          "packageName": "com.example.chat",
+          "targetId": "com.example.chat",
+          "key": "K",
+          "classification": "NOT_REQUIRED"
+        },
+        {"at": 500, "event": "NOTIFICATION_REMOVED", "key": "K", "generation": 1, "reason": "CLICK"},
+        {"expect": {"state": "DIMMED", "sessionTargetId": "com.example.chat"}},
+        {"at": 9000, "event": "TIME_ADVANCED"},
+        {"expect": {"state": "DIMMED"}},
+        {"at": 9500, "event": "TARGET_EXIT_OBSERVED", "targetId": "com.example.chat"},
+        {"expect": {"state": "IDLE"}}
+      ],
+      "expect": {
+        "writes": ["BRIGHTNESS 38", "BRIGHTNESS 153"],
+        "diagnostics": ["NOTIFICATION_CLICK_PROMOTED"]
+      }
+    },
+    {
+      "id": "TC-TGT-005@IOS",
+      "cases": ["TC-TGT-005"],
+      "platform": "IOS",
+      "initial": {
+        "settings": {
+          "bannerVisibleMs": 3000,
+          "targets": [{"id": "ios.example.chat", "label": "Chat", "notification": true}]
+        }
+      },
+      "steps": [
+        {"at": 0, "event": "TARGET_NOTIFICATION_OBSERVED", "targetId": "ios.example.chat"},
+        {"expect": {"state": "DIMMED"}},
+        {"at": 100, "event": "NOTIFICATION_WINDOW_ENDED", "session": "s9"},
+        {"expect": {"state": "DIMMED"}},
+        {"at": 200, "event": "NOTIFICATION_WINDOW_ENDED", "session": "s1"},
+        {"expect": {"state": "IDLE"}}
+      ],
+      "expect": {
+        "writes": ["BRIGHTNESS 1500", "BRIGHTNESS 6000"],
+        "diagnostics": ["STALE_SESSION_TOKEN"]
+      }
+    },
+    {
+      "id": "TC-TGT-006@ANDROID",
+      "cases": ["TC-TGT-006"],
+      "platform": "ANDROID",
+      "initial": {
+        "settings": {
+          "targets": [
+            {"id": "com.example.a", "label": "A", "entry": true},
+            {"id": "com.example.b", "label": "B", "entry": true}
+          ]
+        }
+      },
+      "steps": [
+        {"at": 0, "event": "TARGET_ENTRY_OBSERVED", "targetId": "com.example.a"},
+        {"expect": {"state": "DIMMED", "sessionTargetId": "com.example.a"}},
+        {"at": 1000, "event": "TARGET_ENTRY_OBSERVED", "targetId": "com.example.b"},
+        {"expect": {"state": "IDLE"}},
+        {"at": 2000, "event": "TARGET_ENTRY_OBSERVED", "targetId": "com.example.b"},
+        {"expect": {"state": "DIMMED", "sessionTargetId": "com.example.b"}},
+        {"at": 3000, "event": "TARGET_EXIT_OBSERVED", "targetId": "com.example.b"},
+        {"expect": {"state": "IDLE"}}
+      ],
+      "expect": {
+        "writes": ["BRIGHTNESS 38", "BRIGHTNESS 153", "BRIGHTNESS 38", "BRIGHTNESS 153"],
+        "reads": 4
+      }
+    },
+    {
+      "id": "TC-TGT-007@ANDROID",
+      "cases": ["TC-TGT-007"],
+      "platform": "ANDROID",
+      "initial": {
+        "settings": {
+          "targets": [{"id": "com.example.sns", "label": "SNS", "entry": true}]
+        }
+      },
+      "steps": [
+        {"at": 0, "event": "TARGET_ENTRY_OBSERVED", "targetId": "com.example.sns"},
+        {"expect": {"state": "DIMMED"}},
+        {"at": 1000, "event": "SETTINGS_CHANGED", "targets": []},
+        {"expect": {"state": "IDLE", "targets": []}}
+      ],
+      "expect": {
+        "writes": ["BRIGHTNESS 38", "BRIGHTNESS 153"]
+      }
+    },
+    {
+      "id": "TC-TGT-008@ANDROID",
+      "cases": ["TC-TGT-008"],
+      "platform": "ANDROID",
+      "initial": {"settings": {"targets": []}},
+      "steps": [
+        {"at": 0, "event": "TARGET_ENTRY_OBSERVED", "targetId": "com.example.unknown"},
+        {"expect": {"state": "IDLE"}}
+      ],
+      "expect": {
+        "writeCount": 0,
+        "reads": 0,
+        "diagnostics": ["TARGET_NOT_CONFIGURED"]
+      }
+    },
+    {
+      "id": "TC-TGT-009@ANDROID",
+      "cases": ["TC-TGT-009"],
+      "platform": "ANDROID",
+      "initial": {
+        "settings": {
+          "enabled": false,
+          "targets": [{"id": "com.example.chat", "label": "Chat", "notification": true}]
+        }
+      },
+      "steps": [
+        {
+          "at": 0,
+          "event": "NOTIFICATION_UPDATED",
+          "packageName": "com.example.chat",
+          "targetId": "com.example.chat",
+          "key": "K",
+          "classification": "NOT_REQUIRED"
+        },
+        {"expect": {"state": "IDLE", "candidates": 0}}
+      ],
+      "expect": {
+        "writeCount": 0,
+        "reads": 0,
+        "diagnostics": ["CANDIDATE_IGNORED_NOT_READY"]
+      }
+    },
+    {
+      "id": "TC-TGT-010@ANDROID",
+      "cases": ["TC-TGT-010"],
+      "platform": "ANDROID",
+      "initial": {
+        "device": {"level": 30, "mode": "MANUAL"},
+        "settings": {
+          "targets": [{"id": "com.example.chat", "label": "Chat", "notification": true}]
+        }
+      },
+      "steps": [
+        {
+          "at": 0,
+          "event": "NOTIFICATION_UPDATED",
+          "packageName": "com.example.chat",
+          "targetId": "com.example.chat",
+          "key": "K",
+          "classification": "NOT_REQUIRED"
+        },
+        {"expect": {"state": "IDLE"}}
+      ],
+      "expect": {
+        "writeCount": 0,
+        "reads": 1,
+        "diagnostics": ["BYPASSED_ALREADY_AT_OR_BELOW_TARGET"]
+      }
+    },
+    {
+      "id": "TC-TGT-011@ANDROID",
+      "cases": ["TC-TGT-011"],
+      "platform": "ANDROID",
+      "steps": [
+        {
+          "at": 0,
+          "event": "NOTIFICATION_UPDATED",
+          "packageName": "com.instagram.android",
+          "key": "K",
+          "classification": "REEL_SHARE"
+        },
+        {"expect": {"state": "ARMED", "candidates": 1}},
+        {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "generation": 1, "reason": "CLICK"},
+        {"expect": {"state": "WAITING_ENTRY"}},
+        {"at": 1200, "event": "INSTAGRAM_ENTRY_OBSERVED"},
+        {"expect": {"state": "DIMMED"}},
+        {"at": 5000, "event": "OTHER_APP_FOREGROUND_CONFIRMED"},
+        {"expect": {"state": "IDLE"}}
+      ],
+      "expect": {
+        "writes": ["BRIGHTNESS 38", "BRIGHTNESS 153"],
+        "diagnostics": ["CANDIDATE_RECORDED", "CLICK_ACCEPTED"]
+      }
+    }
+  ]
+}

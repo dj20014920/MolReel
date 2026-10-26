@@ -1,6 +1,6 @@
 package app.reeldim.core
 
-enum class Classification { REEL_SHARE, NON_REEL, UNKNOWN, GROUP_AMBIGUOUS }
+enum class Classification { REEL_SHARE, NON_REEL, UNKNOWN, GROUP_AMBIGUOUS, NOT_REQUIRED }
 
 enum class RemovalReason { CLICK, CANCEL, CANCEL_ALL, APP_CANCEL, GROUP_SUMMARY_CANCELED, OTHER }
 
@@ -12,6 +12,8 @@ data class NotificationInfo(
     val generation: Int,
     val classification: Classification,
     val isGroupSummary: Boolean,
+    /** Target the notification belongs to. Defaults to the package name for v1 sources. */
+    val targetId: String = packageName,
 )
 
 data class SettingsPatch(
@@ -20,14 +22,25 @@ data class SettingsPatch(
     /** Double so that non-integer input can be rejected instead of silently truncated. */
     val iosValidityMs: Double? = null,
     val androidTemporaryManualConsent: Boolean? = null,
+    val bannerVisibleMs: Double? = null,
+    val targets: List<Target>? = null,
 )
 
 sealed class EventKind(val name: String) {
     data object ReelCandidateObserved : EventKind("REEL_CANDIDATE_OBSERVED")
     data class NotificationUpdated(val info: NotificationInfo) : EventKind("NOTIFICATION_UPDATED")
-    data class NotificationRemoved(val key: String, val generation: Int, val reason: RemovalReason) : EventKind("NOTIFICATION_REMOVED")
-    data object InstagramEntryObserved : EventKind("INSTAGRAM_ENTRY_OBSERVED")
-    data object InstagramExitObserved : EventKind("INSTAGRAM_EXIT_OBSERVED")
+    data class NotificationRemoved(
+        val key: String,
+        val generation: Int,
+        val reason: RemovalReason,
+        val targetId: String = "",
+    ) : EventKind("NOTIFICATION_REMOVED")
+    data class TargetEntryObserved(val targetId: String) : EventKind("TARGET_ENTRY_OBSERVED")
+    data class TargetExitObserved(val targetId: String) : EventKind("TARGET_EXIT_OBSERVED")
+    /** iOS generic notification trigger: no notification key or content is available. */
+    data class TargetNotificationObserved(val targetId: String) : EventKind("TARGET_NOTIFICATION_OBSERVED")
+    /** iOS banner window ended; restores only if the session id still matches. */
+    data class NotificationWindowEnded(val sessionId: String) : EventKind("NOTIFICATION_WINDOW_ENDED")
     data object OtherAppForegroundConfirmed : EventKind("OTHER_APP_FOREGROUND_CONFIRMED")
     data object ScreenLockObserved : EventKind("SCREEN_LOCK_OBSERVED")
     data class SettingsChanged(val patch: SettingsPatch) : EventKind("SETTINGS_CHANGED")
@@ -42,13 +55,27 @@ sealed class EventKind(val name: String) {
     data class OperationVerified(val opId: String, val observation: BrightnessReading) : EventKind("OPERATION_VERIFIED")
     data class OperationFailedNoEffect(val opId: String, val observation: BrightnessReading?) : EventKind("OPERATION_FAILED_NO_EFFECT")
     data class OperationIndeterminate(val opId: String) : EventKind("OPERATION_INDETERMINATE")
-    /** instagramForeground: true / false / null (unknown) as observed by the restarted process. */
-    data class ProcessRestarted(val instagramForeground: Boolean?) : EventKind("PROCESS_RESTARTED")
+    /** foregroundTarget: a target id, "" for a known non-target app, or null when unknown. */
+    data class ProcessRestarted(val foregroundTarget: String?) : EventKind("PROCESS_RESTARTED")
     data object ClockDiscontinuity : EventKind("CLOCK_DISCONTINUITY")
     data object TimeAdvanced : EventKind("TIME_ADVANCED")
     data object ManualRestoreRequested : EventKind("MANUAL_RESTORE_REQUESTED")
     data object RecoveryDismissed : EventKind("RECOVERY_DISMISSED")
     data object DataResetRequested : EventKind("DATA_RESET_REQUESTED")
+
+    companion object {
+        /** v1 scenario/app compatibility aliases; they reduce to the same target-scoped events. */
+        val InstagramEntryObserved: EventKind get() = TargetEntryObserved(INSTAGRAM_TARGET_ID)
+        val InstagramExitObserved: EventKind get() = TargetExitObserved(INSTAGRAM_TARGET_ID)
+
+        fun ProcessRestarted(instagramForeground: Boolean?): EventKind = ProcessRestarted(
+            foregroundTarget = when (instagramForeground) {
+                true -> INSTAGRAM_TARGET_ID
+                false -> NO_TARGET
+                null -> null
+            },
+        )
+    }
 }
 
 /** `at` is continuous monotonic milliseconds within `epoch` (boot session). */

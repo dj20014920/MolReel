@@ -68,6 +68,9 @@ final class ReelDimUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["릴스 알림을 기다리고 있어요"].exists)
+        let readiness = app.descendants(matching: .any)["home.readiness"].firstMatch
+        XCTAssertTrue(readiness.exists)
+        XCTAssertTrue((readiness.label + " " + (readiness.value as? String ?? "")).contains("준비됨"))
         XCTAssertTrue(app.switches.firstMatch.exists)
         XCTAssertFalse(app.buttons["home.setup"].exists)
         XCTAssertFalse(app.buttons["preview.request"].exists)

@@ -14,7 +14,9 @@ struct HistoryView: View {
                 Text(String(localized: "아직 밝기를 바꾼 기록이 없어요. 릴스 알림 뒤에 Instagram을 열면 여기에 결과가 남아요."))
                     .foregroundStyle(.secondary)
             }
-            ForEach(rows, id: \.0.wallClockMs) { record, outcome in
+            // Several outcomes can share a millisecond in the same committed transaction.
+            ForEach(rows.indices, id: \.self) { index in
+                let (record, outcome) = rows[index]
                 VStack(alignment: .leading, spacing: 3) {
                     Text(outcome.title)
                     Text(Date(timeIntervalSince1970: Double(record.wallClockMs) / 1000)

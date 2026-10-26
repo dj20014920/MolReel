@@ -117,6 +117,39 @@ public enum ReadPurpose: String, Sendable, Codable {
     case restore = "RESTORE"
 }
 
+/// Shared preset id. Android uses it as a package name; iOS uses it as a stable target id.
+public let instagramTargetId = "com.instagram.android"
+/// `foregroundTarget` is empty when the observed app is known not to be one of our targets.
+public let noTarget = ""
+
+public struct Target: Equatable, Sendable, Codable, Hashable {
+    public var id: String
+    /// Display only; never part of the canonical trace.
+    public var label: String
+    public var entry: Bool
+    public var notification: Bool
+    /// Legacy Instagram reel-notification preset; exclusive with the two generic triggers.
+    public var verifiedWording: Bool
+
+    public init(id: String, label: String? = nil, entry: Bool = false, notification: Bool = false,
+                verifiedWording: Bool = false) {
+        self.id = id
+        self.label = label ?? id
+        self.entry = entry
+        self.notification = notification
+        self.verifiedWording = verifiedWording
+    }
+}
+
+public let instagramTarget = Target(id: instagramTargetId, label: "Instagram", verifiedWording: true)
+
+public enum SessionTrigger: String, Sendable, Codable {
+    case entry = "ENTRY"
+    case notification = "NOTIFICATION"
+    case legacyClick = "LEGACY_CLICK"
+    case manual = "MANUAL"
+}
+
 public struct Session: Equatable, Sendable, Codable {
     public var sessionId: String
     public var state: SessionState
@@ -133,10 +166,18 @@ public struct Session: Equatable, Sendable, Codable {
     /// Exit or OFF arrived while a dim write was in flight; restore once its result is known.
     public var cleanupRequested: Bool
     public var resetRequested: Bool
+    public var targetId: String
+    public var startedBy: SessionTrigger
+    /// Notification key (HMAC) that started a NOTIFICATION session, cleared when promoted to ENTRY.
+    public var notificationKey: String?
+    /// Observed heads-up banner duration; the session restores when it passes.
+    public var restoreDeadline: Int?
 
     public init(sessionId: String, state: SessionState, configRevision: Int, targetLevel: Int, startedAt: Int,
                 trigger: String, baseline: BrightnessReading?, applied: Patch, own: Ownership, stage: Stage?, opId: String?,
-                waitingDeadline: Int?, cleanupRequested: Bool, resetRequested: Bool) {
+                waitingDeadline: Int?, cleanupRequested: Bool, resetRequested: Bool,
+                targetId: String = instagramTargetId, startedBy: SessionTrigger = .legacyClick,
+                notificationKey: String? = nil, restoreDeadline: Int? = nil) {
         self.sessionId = sessionId
         self.state = state
         self.configRevision = configRevision
@@ -151,6 +192,37 @@ public struct Session: Equatable, Sendable, Codable {
         self.waitingDeadline = waitingDeadline
         self.cleanupRequested = cleanupRequested
         self.resetRequested = resetRequested
+        self.targetId = targetId
+        self.startedBy = startedBy
+        self.notificationKey = notificationKey
+        self.restoreDeadline = restoreDeadline
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case sessionId, state, configRevision, targetLevel, startedAt, trigger, baseline, applied, own, stage, opId
+        case waitingDeadline, cleanupRequested, resetRequested, targetId, startedBy, notificationKey, restoreDeadline
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        sessionId = try c.decode(String.self, forKey: .sessionId)
+        state = try c.decode(SessionState.self, forKey: .state)
+        configRevision = try c.decode(Int.self, forKey: .configRevision)
+        targetLevel = try c.decode(Int.self, forKey: .targetLevel)
+        startedAt = try c.decode(Int.self, forKey: .startedAt)
+        trigger = try c.decode(String.self, forKey: .trigger)
+        baseline = try c.decodeIfPresent(BrightnessReading.self, forKey: .baseline)
+        applied = try c.decode(Patch.self, forKey: .applied)
+        own = try c.decode(Ownership.self, forKey: .own)
+        stage = try c.decodeIfPresent(Stage.self, forKey: .stage)
+        opId = try c.decodeIfPresent(String.self, forKey: .opId)
+        waitingDeadline = try c.decodeIfPresent(Int.self, forKey: .waitingDeadline)
+        cleanupRequested = try c.decodeIfPresent(Bool.self, forKey: .cleanupRequested) ?? false
+        resetRequested = try c.decodeIfPresent(Bool.self, forKey: .resetRequested) ?? false
+        targetId = try c.decodeIfPresent(String.self, forKey: .targetId) ?? instagramTargetId
+        startedBy = try c.decodeIfPresent(SessionTrigger.self, forKey: .startedBy) ?? .legacyClick
+        notificationKey = try c.decodeIfPresent(String.self, forKey: .notificationKey)
+        restoreDeadline = try c.decodeIfPresent(Int.self, forKey: .restoreDeadline)
     }
 }
 
@@ -159,22 +231,57 @@ public struct IosCandidate: Equatable, Sendable, Codable {
     public var observedAt: Int
     public var epoch: String
     public var installationId: String
+
+    public init(candidateId: String, observedAt: Int, epoch: String, installationId: String) {
+        self.candidateId = candidateId
+        self.observedAt = observedAt
+        self.epoch = epoch
+        self.installationId = installationId
+    }
 }
 
-public struct AndroidCandidate: Equatable, Sendable, Codable {
+public struct NotificationCandidate: Equatable, Sendable, Codable {
+    public var targetId: String
     public var key: String
     public var generation: Int
     public var observedAt: Int
+
+    public init(targetId: String = instagramTargetId, key: String, generation: Int, observedAt: Int) {
+        self.targetId = targetId
+        self.key = key
+        self.generation = generation
+        self.observedAt = observedAt
+    }
 }
+
+/// v1 name used by older test sources.
+public typealias AndroidCandidate = NotificationCandidate
 
 public struct Settings: Equatable, Sendable, Codable {
     public var enabled = true
     public var targetBrightness = 0.15
     public var iosValidityMs = 45_000
     public var androidTemporaryManualConsent = false
+    public var bannerVisibleMs = 3_000
+    public var targets: [Target] = [instagramTarget]
     public var revision = 1
 
     public init() {}
+
+    enum CodingKeys: String, CodingKey {
+        case enabled, targetBrightness, iosValidityMs, androidTemporaryManualConsent, bannerVisibleMs, targets, revision
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        enabled = try c.decodeIfPresent(Bool.self, forKey: .enabled) ?? true
+        targetBrightness = try c.decodeIfPresent(Double.self, forKey: .targetBrightness) ?? 0.15
+        iosValidityMs = try c.decodeIfPresent(Int.self, forKey: .iosValidityMs) ?? 45_000
+        androidTemporaryManualConsent = try c.decodeIfPresent(Bool.self, forKey: .androidTemporaryManualConsent) ?? false
+        bannerVisibleMs = try c.decodeIfPresent(Int.self, forKey: .bannerVisibleMs) ?? 3_000
+        targets = try c.decodeIfPresent([Target].self, forKey: .targets) ?? [instagramTarget]
+        revision = try c.decodeIfPresent(Int.self, forKey: .revision) ?? 1
+    }
 }
 
 public struct Tuning: Equatable, Sendable {
@@ -193,11 +300,11 @@ public struct RuntimeState: Equatable, Sendable, Codable {
     public var settings = Settings()
     public var readiness = Readiness.needsSetup
     public var readinessReason: String? = "FIRST_RUN"
-    /// Best-effort foreground knowledge from automation/usage events. nil = unknown.
-    public var instagramForeground: Bool?
+    /// Best-effort foreground knowledge. nil = unknown, "" = known non-target app.
+    public var foregroundTarget: String?
     public var foregroundObservedAt: Int?
     public var iosCandidate: IosCandidate?
-    public var androidCandidates: [AndroidCandidate] = []
+    public var notificationCandidates: [NotificationCandidate] = []
     public var session: Session?
     public var journal: [JournalEntry] = []
     public var seq = 0
@@ -214,11 +321,70 @@ public struct RuntimeState: Equatable, Sendable, Codable {
         settings.enabled && readiness == .ready && session?.state != .recoveryRequired
     }
 
-    public var hasCandidate: Bool { iosCandidate != nil || !androidCandidates.isEmpty }
+    public var hasCandidate: Bool { iosCandidate != nil || !notificationCandidates.isEmpty }
+
+    public func target(_ id: String) -> Target? { settings.targets.first { $0.id == id } }
 
     /// IDLE / ARMED are derived: they only exist while there is no session.
     public var label: String {
         if let session { return session.state.rawValue }
         return hasCandidate ? "ARMED" : "IDLE"
+    }
+
+    // MARK: - v1 compatibility
+
+    public var instagramForeground: Bool? {
+        get {
+            guard let fg = foregroundTarget else { return nil }
+            return fg == instagramTargetId
+        }
+        set {
+            switch newValue {
+            case .some(true): foregroundTarget = instagramTargetId
+            case .some(false): foregroundTarget = noTarget
+            case .none: foregroundTarget = nil
+            }
+        }
+    }
+
+    public var androidCandidates: [NotificationCandidate] { notificationCandidates }
+
+    enum CodingKeys: String, CodingKey {
+        case platform, installationId, epoch, settings, readiness, readinessReason, foregroundTarget
+        case foregroundObservedAt, iosCandidate, notificationCandidates, session, journal, seq, lastAt
+    }
+
+    /// v1 keys, decoded only when the new ones are absent. Kept out of CodingKeys so encoding stays synthesized.
+    enum LegacyCodingKeys: String, CodingKey {
+        case instagramForeground, androidCandidates
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let legacy = try decoder.container(keyedBy: LegacyCodingKeys.self)
+        platform = try c.decode(Platform.self, forKey: .platform)
+        installationId = try c.decode(String.self, forKey: .installationId)
+        epoch = try c.decode(String.self, forKey: .epoch)
+        settings = try c.decodeIfPresent(Settings.self, forKey: .settings) ?? Settings()
+        readiness = try c.decodeIfPresent(Readiness.self, forKey: .readiness) ?? .needsSetup
+        readinessReason = try c.decodeIfPresent(String.self, forKey: .readinessReason)
+        if let fg = try c.decodeIfPresent(String.self, forKey: .foregroundTarget) {
+            foregroundTarget = fg
+        } else if let old = try legacy.decodeIfPresent(Bool.self, forKey: .instagramForeground) {
+            foregroundTarget = old ? instagramTargetId : noTarget
+        } else {
+            foregroundTarget = nil
+        }
+        foregroundObservedAt = try c.decodeIfPresent(Int.self, forKey: .foregroundObservedAt)
+        iosCandidate = try c.decodeIfPresent(IosCandidate.self, forKey: .iosCandidate)
+        if let candidates = try c.decodeIfPresent([NotificationCandidate].self, forKey: .notificationCandidates) {
+            notificationCandidates = candidates
+        } else {
+            notificationCandidates = try legacy.decodeIfPresent([NotificationCandidate].self, forKey: .androidCandidates) ?? []
+        }
+        session = try c.decodeIfPresent(Session.self, forKey: .session)
+        journal = try c.decodeIfPresent([JournalEntry].self, forKey: .journal) ?? []
+        seq = try c.decodeIfPresent(Int.self, forKey: .seq) ?? 0
+        lastAt = try c.decodeIfPresent(Int.self, forKey: .lastAt) ?? 0
     }
 }

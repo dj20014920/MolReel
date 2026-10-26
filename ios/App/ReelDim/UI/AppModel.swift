@@ -9,7 +9,7 @@ final class AppModel {
     private(set) var state: RuntimeState
     private(set) var diagnostics: [DiagnosticRecord] = []
     private(set) var runs: [String: Int64] = [:]
-    private(set) var screenBrightness: Double = 0
+    private(set) var screenBrightness: Double?
     private(set) var testRunning = false
     private(set) var testMessage: String?
     private(set) var testRecoveryPending = false
@@ -49,7 +49,7 @@ final class AppModel {
         } catch {
             markPersistenceFailure(error)
         }
-        screenBrightness = screenActuator.read() ?? screenBrightness
+        screenBrightness = screenActuator.read().flatMap { $0.isFinite && (0...1).contains($0) ? $0 : nil }
     }
 
     func retryEngine() {
@@ -63,12 +63,12 @@ final class AppModel {
         } catch {
             markPersistenceFailure(error)
         }
-        screenBrightness = screenActuator.read() ?? screenBrightness
+        screenBrightness = screenActuator.read().flatMap { $0.isFinite && (0...1).contains($0) ? $0 : nil }
     }
 
     private func loadSavedState(from engine: Engine) throws {
         let savedState = try engine.store.loadState()
-        let savedDiagnostics = try engine.store.diagnostics()
+        let savedDiagnostics = try engine.diagnostics()
         let savedRuns = try engine.store.automationRuns()
         let snapshot = try engine.store.brightnessTestSnapshot()
 
@@ -132,7 +132,7 @@ final class AppModel {
                 lastError = nil
                 testMessage = String(localized: "중단된 확인을 마치고 이전 밝기로 돌아왔어요.")
             }
-            guard accept(engine.dispatch(.instagramExitObserved, actuator: screenActuator, instagramForegroundAtStart: false)) else { return }
+            guard accept(engine.dispatch(.otherAppForegroundConfirmed, actuator: screenActuator, foregroundTargetAtStart: noTarget)) else { return }
             engine.reevaluateReadiness()
         } catch {
             markPersistenceFailure(error)
@@ -152,6 +152,8 @@ final class AppModel {
 
     func manualRestore() {
         guard !isBusy, canUseEngine, let engine else { return }
+        lastError = nil
+        testMessage = nil
         recovering = true
         defer { recovering = false; engine.reevaluateReadiness(); refresh() }
         do {
@@ -159,8 +161,11 @@ final class AppModel {
                 if try engine.restoreBrightnessTest(actuator: screenActuator, manuallyApproved: true) == false {
                     lastError = String(localized: "밝기를 되돌리지 못했어요. 제어 센터에서 원하는 밝기로 맞춰 주세요.")
                 }
-            } else if !accept(engine.dispatch(.manualRestoreRequested, actuator: screenActuator)) {
-                return
+            } else {
+                guard accept(engine.dispatch(.manualRestoreRequested, actuator: screenActuator)) else { return }
+                if state.session != nil {
+                    lastError = String(localized: "밝기를 되돌리지 못했어요. 아래에서 이전 밝기로 되돌리거나 지금 밝기를 유지해 주세요.")
+                }
             }
         } catch {
             markPersistenceFailure(error)
@@ -169,6 +174,8 @@ final class AppModel {
 
     func keepCurrentBrightness() {
         guard !isBusy, canUseEngine, let engine else { return }
+        lastError = nil
+        testMessage = nil
         do {
             try engine.dismissBrightnessTest()
             guard accept(engine.dispatch(.recoveryDismissed, actuator: screenActuator)) else { return }
@@ -186,7 +193,9 @@ final class AppModel {
                 refresh()
                 return
             }
-            _ = accept(engine.dispatch(.dataResetRequested, actuator: screenActuator))
+            guard accept(engine.dispatch(.dataResetRequested, actuator: screenActuator)) else { return }
+            testMessage = nil
+            lastError = state.session == nil ? nil : String(localized: "먼저 이전 밝기로 되돌리거나 지금 밝기를 유지해 주세요. 그다음 설정을 지울 수 있어요.")
         } catch {
             markPersistenceFailure(error)
         }
@@ -243,9 +252,85 @@ final class AppModel {
         let lines = diagnostics.map { r in
             "\(formatter.string(from: Date(timeIntervalSince1970: Double(r.wallClockMs) / 1000))) \(r.code) \(r.sessionId ?? "-")"
         }
-        return ([String(localized: "ReelDim 진단 기록 (알림 내용·이름·링크는 저장하지 않습니다)"), String(localized: "상태 \(state.label) \(state.readiness.rawValue)")] + lines)
+        return ([String(localized: "ReelDim 진단 기록 (알림 내용·이름·링크는 저장하지 않습니다)"),
+                 String(localized: "상태 \(state.label) \(state.readiness.rawValue)"),
+                 "currentEnvironment=\((try? AutomationEnvironment.current()) ?? "unavailable")"] + lines)
             .joined(separator: "\n")
     }
+
+    // MARK: - Targets
+
+    var catalog: [CatalogApp] { TargetCatalog.shared }
+
+    func setTargets(_ targets: [Target]) {
+        guard !isBusy, canUseEngine, let engine else { return }
+        let sorted = targets.sorted { $0.id < $1.id }
+        guard accept(engine.dispatch(.settingsChanged(SettingsPatch(targets: sorted)), actuator: screenActuator)) else { return }
+        engine.reevaluateReadiness()
+    }
+
+    func addCatalogTargets(_ apps: [CatalogApp]) {
+        var targets = state.settings.targets
+        let known = Set(targets.map(\.id))
+        for app in apps {
+            let id = TargetCatalog.targetId(for: app)
+            guard !known.contains(id) else { continue }
+            if id == instagramTargetId {
+                targets.append(Target(id: id, label: app.name, verifiedWording: true))
+            } else {
+                targets.append(Target(id: id, label: app.name, entry: true))
+            }
+        }
+        setTargets(targets)
+    }
+
+    func addCustomTarget(id: String, label: String) {
+        let trimmedId = id.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedLabel = label.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedId.isEmpty, !trimmedLabel.isEmpty else { return }
+        var targets = state.settings.targets
+        guard !targets.contains(where: { $0.id == trimmedId }) else { return }
+        targets.append(Target(id: trimmedId, label: trimmedLabel, entry: true))
+        setTargets(targets)
+    }
+
+    func removeTarget(id: String) {
+        setTargets(state.settings.targets.filter { $0.id != id })
+    }
+
+    func setTargetEntry(id: String, on: Bool) {
+        updateTarget(id) { $0.verifiedWording = false; $0.entry = on }
+    }
+
+    func setTargetNotification(id: String, on: Bool) {
+        updateTarget(id) { $0.verifiedWording = false; $0.notification = on }
+    }
+
+    func setTargetVerified(id: String, on: Bool) {
+        updateTarget(id) { target in
+            guard id == instagramTargetId else { return }
+            target.entry = false
+            target.notification = false
+            target.verifiedWording = on
+        }
+    }
+
+    func setBannerVisible(ms: Int) {
+        guard !isBusy, canUseEngine, let engine, (1_000...8_000).contains(ms) else { return }
+        _ = accept(engine.dispatch(.settingsChanged(SettingsPatch(bannerVisibleMs: Double(ms))), actuator: screenActuator))
+    }
+
+    func evidence(_ target: Target, _ kind: String) -> Bool {
+        runs["T:\(target.id):\(kind)"] != nil
+    }
+
+    private func updateTarget(_ id: String, _ change: (inout Target) -> Void) {
+        var targets = state.settings.targets
+        guard let index = targets.firstIndex(where: { $0.id == id }) else { return }
+        change(&targets[index])
+        setTargets(targets)
+    }
+
 }
 
 /// UIScreen applies changes asynchronously. Set once, then allow the readback to settle.

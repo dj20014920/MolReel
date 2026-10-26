@@ -10,10 +10,12 @@ final class Rig: @unchecked Sendable {
     var now = 1_000
     var epoch = "boot-1"
     var screen = 0.6
+    var wall: Int64 = 1_000_000
 
-    func engine(installation: String = "device-A") throws -> Engine {
+    func engine(installation: String = "device-A", environmentId: String? = nil) throws -> Engine {
         try Engine(storeURL: url, installationId: installation,
-                   monotonicMs: { [unowned self] in now }, bootEpoch: { [unowned self] in epoch }, wallMs: { 1_000_000 })
+                   environmentId: environmentId,
+                   monotonicMs: { [unowned self] in now }, bootEpoch: { [unowned self] in epoch }, wallMs: { [unowned self] in wall })
     }
 
     /// The in-app actuator (foreground screen access).
@@ -43,6 +45,44 @@ private final class GrantCounter: @unchecked Sendable {
     var value: Int { lock.lock(); defer { lock.unlock() }; return count }
 }
 
+private enum RuntimeBlobTestError: Error { case open, prepare, step }
+
+private func runtimeBlob(_ url: URL) throws -> Data {
+    var db: OpaquePointer?
+    guard sqlite3_open_v2(url.path, &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_FULLMUTEX, nil) == SQLITE_OK else {
+        if let db { sqlite3_close(db) }
+        throw RuntimeBlobTestError.open
+    }
+    defer { sqlite3_close(db) }
+    var statement: OpaquePointer?
+    guard sqlite3_prepare_v2(db, "SELECT body FROM runtime WHERE id = 1", -1, &statement, nil) == SQLITE_OK else {
+        throw RuntimeBlobTestError.prepare
+    }
+    defer { sqlite3_finalize(statement) }
+    guard sqlite3_step(statement) == SQLITE_ROW,
+          let bytes = sqlite3_column_blob(statement, 0) else { throw RuntimeBlobTestError.step }
+    return Data(bytes: bytes, count: Int(sqlite3_column_bytes(statement, 0)))
+}
+
+private func replaceRuntimeBlob(_ data: Data, in url: URL) throws {
+    var db: OpaquePointer?
+    guard sqlite3_open_v2(url.path, &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_FULLMUTEX, nil) == SQLITE_OK else {
+        if let db { sqlite3_close(db) }
+        throw RuntimeBlobTestError.open
+    }
+    defer { sqlite3_close(db) }
+    var statement: OpaquePointer?
+    guard sqlite3_prepare_v2(db, "UPDATE runtime SET body = ? WHERE id = 1", -1, &statement, nil) == SQLITE_OK else {
+        throw RuntimeBlobTestError.prepare
+    }
+    defer { sqlite3_finalize(statement) }
+    let transient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
+    let bindResult = data.withUnsafeBytes {
+        sqlite3_bind_blob(statement, 1, $0.baseAddress, Int32(data.count), transient)
+    }
+    guard bindResult == SQLITE_OK, sqlite3_step(statement) == SQLITE_DONE else { throw RuntimeBlobTestError.step }
+}
+
 @Suite struct EngineIntegration {
     @Test func readinessNeedsEverySetupStep() throws {
         let rig = Rig()
@@ -52,6 +92,141 @@ private final class GrantCounter: @unchecked Sendable {
         #expect(e.currentState().readinessReason == "B,C,TEST")
         rig.ready(e)
         #expect(e.currentState().readiness == .ready)
+    }
+
+    @Test func setupEvidenceMigratesOnlyWhenTheSavedRuntimeIdentifiesThisInstallation() throws {
+        let rig = Rig()
+        let original = try rig.engine(installation: "device-A")
+        rig.ready(original)
+        try original.store.exec("DROP TABLE automation_runs; CREATE TABLE automation_runs (name TEXT PRIMARY KEY, wall_ms INTEGER NOT NULL, ok INTEGER NOT NULL); INSERT INTO automation_runs VALUES ('A', 1, 1), ('B', 2, 1), ('C', 3, 1), ('TEST', 4, 1);")
+
+        let migratedSameInstall = try rig.engine(installation: "device-A")
+        #expect(try migratedSameInstall.store.automationRuns().count == Setup.allCases.count)
+
+        // Simulate a partial backup containing setup/test ledgers but no runtime identity row.
+        #expect(try migratedSameInstall.beginBrightnessTest(observed: 0.6))
+        try migratedSameInstall.store.exec("UPDATE automation_runs SET installation = NULL; DELETE FROM runtime;")
+        let restoredElsewhere = try rig.engine(installation: "device-B")
+        #expect(try restoredElsewhere.store.automationRuns().isEmpty)
+        #expect(try restoredElsewhere.store.brightnessTestSnapshot()?.installationId == "device-A")
+
+        _ = restoredElsewhere.dispatch(.timeAdvanced, actuator: .shortcut(observed: nil))
+        restoredElsewhere.reevaluateReadiness()
+        #expect(restoredElsewhere.currentState().readiness == .needsSetup)
+        #expect(try restoredElsewhere.store.brightnessTestSnapshot().map(\.level) == nil)
+        #expect(try restoredElsewhere.beginBrightnessTest(observed: 0.6), "A foreign test ledger must not block a local setup test")
+    }
+
+    @Test func environmentSignaturePreservesProofWhenSameAndInvalidatesOnChange() throws {
+        let rig = Rig()
+        let first = try rig.engine(environmentId: "ios-18.0|app-1|adapter-a")
+        rig.ready(first)
+        first.dispatch(.reelCandidateObserved, actuator: .shortcut(observed: nil))
+        #expect(first.currentState().hasCandidate)
+
+        let same = try rig.engine(environmentId: "ios-18.0|app-1|adapter-a")
+        #expect(same.currentState().readiness == .ready)
+        #expect(try same.store.automationRuns().count == Setup.allCases.count)
+        #expect(same.currentState().hasCandidate, "Unchanged environment must not clear valid setup or runtime state")
+
+        let changed = try rig.engine(environmentId: "ios-18.1|app-1|adapter-a")
+        #expect(changed.currentState().readiness == .needsSetup)
+        #expect(changed.currentState().readinessReason == "ENVIRONMENT_CHANGED")
+        #expect(!changed.currentState().hasCandidate)
+        #expect(try changed.store.automationRuns().isEmpty)
+
+        rig.ready(changed)
+        let sameAfterNewProof = try rig.engine(environmentId: "ios-18.1|app-1|adapter-a")
+        #expect(sameAfterNewProof.currentState().readiness == .ready)
+        #expect(try sameAfterNewProof.store.automationRuns().count == Setup.allCases.count)
+    }
+
+    @Test func missingOrUnverifiableEnvironmentInvalidatesLegacySetupProof() throws {
+        let rig = Rig()
+        let legacy = try rig.engine()
+        rig.ready(legacy)
+
+        let firstKnown = try rig.engine(environmentId: "ios-18|app-1|adapter-a")
+        #expect(firstKnown.currentState().readiness == .needsSetup)
+        #expect(firstKnown.currentState().readinessReason == "ENVIRONMENT_UNVERIFIED")
+        #expect(try firstKnown.store.automationRuns().isEmpty)
+
+        rig.ready(firstKnown)
+        let unverifiable = try rig.engine(environmentId: nil)
+        #expect(unverifiable.currentState().readiness == .needsSetup)
+        #expect(unverifiable.currentState().readinessReason == "ENVIRONMENT_UNVERIFIED")
+        #expect(try unverifiable.store.automationRuns().isEmpty)
+    }
+
+    @Test func environmentChangeKeepsActiveRecoveryAndManualTestBaseline() throws {
+        let rig = Rig()
+        let initial = try rig.engine(environmentId: "environment-a")
+        rig.ready(initial)
+        initial.dispatch(.reelCandidateObserved, actuator: .shortcut(observed: nil))
+        let op = try #require(initial.dispatch(.instagramEntryObserved, actuator: .shortcut(observed: rig.screen)).pendingOpId)
+        #expect(initial.validate(opId: op) != nil)
+        let recovery = initial.acknowledge(opId: op, observed: rig.screen).state
+        #expect(recovery.session?.state == .recoveryRequired)
+        let session = try #require(recovery.session)
+        let journal = recovery.journal
+        let settings = recovery.settings
+
+        let changed = try rig.engine(environmentId: "environment-b")
+        let after = changed.currentState()
+        #expect(after.readiness == .needsSetup)
+        #expect(after.session == session)
+        #expect(after.journal == journal)
+        #expect(after.settings == settings)
+        #expect(after.session?.baseline?.level == 6_000)
+
+        // A pending manual preview is a recovery baseline, not a setup proof; preserve it.
+        let otherRig = Rig()
+        let beforePreview = try otherRig.engine(environmentId: "environment-a")
+        #expect(try beforePreview.beginBrightnessTest(observed: 0.6))
+        let baseline = try #require(try beforePreview.store.brightnessTestSnapshot())
+        let afterChange = try otherRig.engine(environmentId: "environment-b")
+        #expect(try afterChange.store.brightnessTestSnapshot()?.level == baseline.level)
+        #expect(afterChange.currentState().readiness == .needsSetup)
+    }
+
+    @Test func failedEnvironmentStateSaveThrowsAndRollsBackProofInvalidation() throws {
+        let rig = Rig()
+        let original = try rig.engine(environmentId: "environment-a")
+        rig.ready(original)
+        let originalState = original.currentState()
+        try original.store.exec("CREATE TRIGGER fail_environment_state BEFORE INSERT ON runtime BEGIN SELECT RAISE(ABORT, 'test save failure'); END;")
+
+        #expect(throws: (any Error).self) { _ = try rig.engine(environmentId: "environment-b") }
+        #expect(try original.store.environmentSignature().value == "environment-a")
+        #expect(try original.store.automationRuns().count == Setup.allCases.count)
+        #expect(original.currentState() == originalState)
+    }
+
+    @Test func failedEnvironmentSignatureWriteRollsBackStateAndSetupProof() throws {
+        let rig = Rig()
+        let original = try rig.engine(environmentId: "environment-a")
+        rig.ready(original)
+        let originalState = original.currentState()
+        try original.store.exec("CREATE TRIGGER fail_environment_signature BEFORE INSERT ON environment_signatures BEGIN SELECT RAISE(ABORT, 'test signature failure'); END;")
+
+        #expect(throws: (any Error).self) { _ = try rig.engine(environmentId: "environment-b") }
+        #expect(try original.store.environmentSignature().value == "environment-a")
+        #expect(try original.store.automationRuns().count == Setup.allCases.count)
+        #expect(original.currentState() == originalState)
+    }
+
+    @Test func diagnosticClearPreservesSetupButDataResetInvalidatesIt() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        rig.ready(e)
+        #expect(try e.store.automationRuns().count == Setup.allCases.count)
+
+        try e.store.clearDiagnostics()
+        #expect(try e.store.automationRuns().count == Setup.allCases.count)
+
+        _ = e.dispatch(.dataResetRequested, actuator: .shortcut(observed: nil))
+        #expect(try e.store.automationRuns().isEmpty)
+        #expect(e.currentState().readiness == .needsSetup)
     }
 
     @Test func shortcutDimAndRestore() throws {
@@ -68,7 +243,7 @@ private final class GrantCounter: @unchecked Sendable {
         s = rig.runShortcut(e, .instagramExitObserved)
         #expect(s.label == "IDLE")
         #expect(rig.screen == 0.6)
-        #expect(try e.store.diagnostics().contains { $0.code == "RESTORED" })
+        #expect(try e.diagnostics().contains { $0.code == "RESTORED" })
     }
 
     /// Notification alone never writes, and an expired candidate never dims (FR-01, FR-03).
@@ -380,10 +555,121 @@ private final class GrantCounter: @unchecked Sendable {
         let rig = Rig()
         let e = try rig.engine()
         for i in 0..<250 {
-            try e.store.appendDiagnostic(DiagnosticRecord(code: "E\(i)", sessionId: nil, wallClockMs: 1_000_000))
+            try e.store.appendDiagnostic(DiagnosticRecord(code: "E\(i)", sessionId: nil, wallClockMs: rig.wall))
         }
-        let rows = try e.store.diagnostics()
+        let rows = try e.diagnostics()
         #expect(rows.count == 200)
         #expect(rows.last?.code == "E50")
+    }
+
+    @Test func diagnosticsExpireOnReadWithoutAnotherAppendAndNeverPruneRecovery() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        _ = e.dispatch(.timeAdvanced, actuator: .shortcut(observed: nil))
+        try e.store.clearDiagnostics()
+        let expiredAt = rig.wall - DiagnosticLog.maxAgeMs - 1
+        let boundaryAt = rig.wall - DiagnosticLog.maxAgeMs
+        try e.store.appendDiagnostic(DiagnosticRecord(code: "EXPIRED", sessionId: nil, wallClockMs: expiredAt))
+        try e.store.appendDiagnostic(DiagnosticRecord(code: "BOUNDARY", sessionId: nil, wallClockMs: boundaryAt))
+
+        var state = try #require(try e.store.loadState())
+        let session = Session(sessionId: "recovery", state: .recoveryRequired, configRevision: state.settings.revision,
+                              targetLevel: 1_500, startedAt: 10, trigger: "test", baseline: BrightnessReading(level: 6_000),
+                              applied: Patch(level: 1_500), own: Ownership(level: true, mode: false), stage: nil,
+                              opId: "restore-op", waitingDeadline: nil, cleanupRequested: false, resetRequested: false)
+        state.session = session
+        state.journal.append(JournalEntry(opId: "restore-op", sessionId: "recovery", configRevision: state.settings.revision,
+                                          type: .restore, preimage: BrightnessReading(level: 1_500), patch: Patch(level: 6_000),
+                                          phase: .indeterminate, issuedAt: 20, observed: nil, manual: false))
+        try e.store.saveState(state)
+
+        let rows = try e.diagnostics()
+        #expect(rows.map(\.code) == ["BOUNDARY"])
+        #expect(try e.store.diagnostics(nowMs: rig.wall).map(\.code) == ["BOUNDARY"])
+        let saved = try #require(try e.store.loadState())
+        #expect(saved.session == session)
+        #expect(saved.journal.last?.opId == "restore-op")
+        #expect(saved.journal.last?.phase == .indeterminate)
+    }
+
+    @Test func diagnosticsReadSerializesWithDispatchOnSharedEngine() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        let failures = GrantCounter()
+
+        DispatchQueue.concurrentPerform(iterations: 128) { index in
+            if index.isMultiple(of: 2) {
+                if !e.dispatch(.timeAdvanced, actuator: .shortcut(observed: nil)).didCommit {
+                    failures.increment()
+                }
+            } else {
+                do { _ = try e.diagnostics() }
+                catch { failures.increment() }
+            }
+        }
+
+        #expect(failures.value == 0)
+    }
+
+    @Test func failedStoreInitializationClosesDatabaseHandleOnce() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("reeldim-invalid-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appendingPathComponent("invalid.sqlite")
+        try Data("not a sqlite database".utf8).write(to: url)
+
+        #expect(throws: (any Error).self) { _ = try Store(url: url) }
+        try FileManager.default.removeItem(at: url)
+        let reopened = try Store(url: url)
+        #expect(try reopened.loadState() == nil)
+    }
+
+    @Test func persistedSettingsCorruptionFailsClosedAndPreservesRuntimeBytesAndBaseline() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        var valid = RuntimeState(platform: .ios, installationId: "device-A", epoch: "boot-1", at: 12)
+        valid.readiness = .ready
+        valid.session = Session(sessionId: "saved-recovery", state: .recoveryRequired, configRevision: 1,
+                                targetLevel: 1_500, startedAt: 10, trigger: "test", baseline: BrightnessReading(level: 6_000),
+                                applied: Patch(level: 1_500), own: Ownership(level: true, mode: false), stage: nil,
+                                opId: "saved-op", waitingDeadline: nil, cleanupRequested: false, resetRequested: false)
+        valid.journal = [JournalEntry(opId: "saved-op", sessionId: "saved-recovery", configRevision: 1,
+                                      type: .restore, preimage: BrightnessReading(level: 1_500), patch: Patch(level: 6_000),
+                                      phase: .indeterminate, issuedAt: 11, observed: nil, manual: false)]
+        try e.store.saveState(valid)
+        let validBytes = try runtimeBlob(rig.url)
+        let writes = GrantCounter()
+
+        let corruptions: [(String, Any)] = [
+            ("targetBrightness", 1.01),
+            ("targetBrightness", Double.greatestFiniteMagnitude),
+            ("iosValidityMs", 45_000.5),
+            ("iosValidityMs", 300_001),
+            ("revision", 0),
+        ]
+        for (key, value) in corruptions {
+            var root = try #require(JSONSerialization.jsonObject(with: validBytes) as? [String: Any])
+            var settings = try #require(root["settings"] as? [String: Any])
+            settings[key] = value
+            root["settings"] = settings
+            let corrupted = try JSONSerialization.data(withJSONObject: root, options: [.sortedKeys])
+            try replaceRuntimeBlob(corrupted, in: rig.url)
+            let persistedBytes = try runtimeBlob(rig.url)
+
+            #expect(throws: (any Error).self) { _ = try e.store.loadState() }
+            #expect(try runtimeBlob(rig.url) == persistedBytes)
+            let raw = try #require(JSONSerialization.jsonObject(with: persistedBytes) as? [String: Any])
+            let rawSession = try #require(raw["session"] as? [String: Any])
+            let rawBaseline = try #require(rawSession["baseline"] as? [String: Any])
+            let rawJournal = try #require(raw["journal"] as? [[String: Any]])
+            #expect((rawBaseline["level"] as? NSNumber)?.intValue == 6_000)
+            #expect(rawJournal.last?["phase"] as? String == "INDETERMINATE")
+
+            let result = e.dispatch(.instagramEntryObserved,
+                                    actuator: Actuator(read: { 0.6 }, write: { _ in writes.increment() }))
+            #expect(!result.didCommit)
+            #expect(writes.value == 0)
+            #expect(e.currentState().settings.targetBrightness == 0.15)
+        }
     }
 }
