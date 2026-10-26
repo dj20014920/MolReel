@@ -56,6 +56,8 @@ class Classifier(templates: List<ReelTemplate>) {
             if (notification.packageName != INSTAGRAM_PACKAGE || !notification.personalProfile || notification.isGroupSummary) return null
             val bodies = (if (notification.messages.isEmpty()) listOf(notification.bigText ?: notification.text ?: "") else notification.messages)
                 .map(::normalize)
+                // Instagram may prefix the text with an empty thumbnail; later empty/mixed messages remain ambiguous.
+                .dropWhile { it.isEmpty() }
             val body = bodies.lastOrNull()?.takeIf { it.isNotEmpty() } ?: return null
             if (bodies.any { it != body } || "{*}" in body) return null
             // Observed Galaxy notification: the sender is only in EXTRA_TITLE, not the body.
