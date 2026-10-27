@@ -141,6 +141,37 @@ private func replaceRuntimeBlob(_ data: Data, in url: URL) throws {
         #expect(try sameAfterNewProof.store.automationRuns().count == Setup.allCases.count)
     }
 
+    @Test func buildOnlyAppUpdateKeepsSetupProof() throws {
+        let rig = Rig()
+        let first = try rig.engine(environmentId: "ios=27.0(24A446)|app=1.0.1(8)|adapter=2|shortcuts=1")
+        rig.ready(first)
+
+        let updated = try rig.engine(environmentId: "ios=27.0(24A446)|app=1.0.1(9)|adapter=2|shortcuts=1")
+        #expect(updated.currentState().readiness == .ready)
+        #expect(try updated.store.automationRuns().count == Setup.allCases.count)
+    }
+
+    @Test func signatureWithoutBuildSuffixPreservesBuildProof() throws {
+        let rig = Rig()
+        let first = try rig.engine(environmentId: "ios=27.0(24A446)|app=1.0.1(9)|adapter=2|shortcuts=1")
+        rig.ready(first)
+
+        let updated = try rig.engine(environmentId: "ios=27.0(24A446)|app=1.0.1|adapter=2|shortcuts=1")
+        #expect(updated.currentState().readiness == .ready)
+        #expect(try updated.store.automationRuns().count == Setup.allCases.count)
+    }
+
+    @Test func appVersionUpdateRequiresSetupAgain() throws {
+        let rig = Rig()
+        let first = try rig.engine(environmentId: "ios=27.0(24A446)|app=1.0.1(9)|adapter=2|shortcuts=1")
+        rig.ready(first)
+
+        let updated = try rig.engine(environmentId: "ios=27.0(24A446)|app=1.0.2(1)|adapter=2|shortcuts=1")
+        #expect(updated.currentState().readiness == .needsSetup)
+        #expect(updated.currentState().readinessReason == "ENVIRONMENT_CHANGED")
+        #expect(try updated.store.automationRuns().isEmpty)
+    }
+
     @Test func missingOrUnverifiableEnvironmentInvalidatesLegacySetupProof() throws {
         let rig = Rig()
         let legacy = try rig.engine()

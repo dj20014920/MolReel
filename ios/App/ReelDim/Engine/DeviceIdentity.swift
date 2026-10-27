@@ -121,7 +121,9 @@ enum AutomationEnvironment {
         }
         let os = ProcessInfo.processInfo.operatingSystemVersion
         let osBuild = String(decoding: bytes.prefix { $0 != 0 }.map { UInt8(bitPattern: $0) }, as: UTF8.self)
-        return "ios=\(os.majorVersion).\(os.minorVersion).\(os.patchVersion)(\(osBuild))|app=\(version)(\(build))|adapter=2|shortcuts=1"
+        // Build-only store updates keep the same automation contract. The marketing version still
+        // invalidates setup proof so a narrowed or changed intent contract is re-verified once.
+        return "ios=\(os.majorVersion).\(os.minorVersion).\(os.patchVersion)(\(osBuild))|app=\(version)|adapter=2|shortcuts=1"
     }
 }
 

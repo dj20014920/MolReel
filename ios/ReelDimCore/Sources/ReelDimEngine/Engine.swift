@@ -62,6 +62,17 @@ public final class Engine: @unchecked Sendable {
         try reconcileEnvironment(environmentId?.isEmpty == true ? nil : environmentId)
     }
 
+    /// App store updates usually change only the build number. That is not a new automation
+    /// environment: the same intents, permissions, and Shortcuts filters are still in place.
+    private func normalizedEnvironment(_ signature: String) -> String {
+        signature.split(separator: "|", omittingEmptySubsequences: false).map { component -> String in
+            guard component.hasPrefix("app=") else { return String(component) }
+            let value = component.dropFirst(4)
+            guard let open = value.firstIndex(of: "("), value.hasSuffix(")") else { return String(component) }
+            return "app=" + value[..<open]
+        }.joined(separator: "|")
+    }
+
     /// Verifies environment-scoped setup proof in the same transaction that invalidates it.
     /// It only reduces readiness; initialization never executes reducer OS-write commands.
     private func reconcileEnvironment(_ environmentId: String?) throws {
@@ -71,7 +82,9 @@ public final class Engine: @unchecked Sendable {
             if previous.exists {
                 // A nil signature after a known environment is unverifiable. Keep invalidating
                 // while unverifiable so proof recorded in that state cannot become trusted later.
-                changed = previous.value != environmentId || environmentId == nil
+                let previousNormalized = previous.value.map { normalizedEnvironment($0) }
+                let currentNormalized = environmentId.map { normalizedEnvironment($0) }
+                changed = previousNormalized != currentNormalized || environmentId == nil
             } else {
                 // Standalone callers with the default nil retain their existing test behavior.
                 // A newly supplied signature cannot trust legacy proof without a prior signature.

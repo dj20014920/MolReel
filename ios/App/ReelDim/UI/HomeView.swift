@@ -15,6 +15,10 @@ struct HomeView: View {
             && model.runs["CONNECTION_V1"] == nil
         let needsConnection = needsCommon || genericKeys.contains { model.runs[$0] == nil }
         let needsRecovery = s.session?.state == .recoveryRequired || (model.testRecoveryPending && !model.testRunning)
+        // A/B/C are recorded and only the in-app brightness proof is missing. Make that one tap
+        // reachable from Home; otherwise the app looks "connected" while every event is ignored.
+        let needsTestOnly = s.readiness == .needsSetup && s.readinessReason == "TEST"
+            && !model.testRecoveryPending && !needsRecovery
         List {
             if !model.canUseEngine {
                 Section {
@@ -33,12 +37,22 @@ struct HomeView: View {
             if !needsRecovery {
                 Section {
                     VStack(alignment: .leading, spacing: 16) {
-                        Text(model.testRunning ? String(localized: "확인하는 중이에요") : needsConnection ? String(localized: "연결만 하면 끝나요") : StatusText.title(s))
+                        Text(model.testRunning ? String(localized: "확인하는 중이에요")
+                             : needsTestOnly ? String(localized: "밝기 확인")
+                             : needsConnection ? String(localized: "연결만 하면 끝나요") : StatusText.title(s))
                             .font(.title2.weight(.semibold))
                         if s.settings.targets.isEmpty {
                             NavigationLink { TargetsView() } label: {
                                 Text(String(localized: "앱 고르기")).frame(maxWidth: .infinity, minHeight: 44)
                             }.buttonStyle(.borderedProminent)
+                        } else if needsTestOnly {
+                            Button { Task { await model.runBrightnessTest() } } label: {
+                                Text(String(localized: "해보기"))
+                                    .frame(maxWidth: .infinity, minHeight: 44)
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .disabled(!model.canUseEngine || model.isBusy)
+                            .accessibilityIdentifier("home.brightnessTest")
                         } else if s.readiness != .ready || needsConnection {
                             Button { showSetup = true } label: {
                                 Text(String(localized: "연결하기"))
@@ -50,6 +64,7 @@ struct HomeView: View {
                         }
                         Text(model.testRunning
                              ? String(localized: "곧 원래 밝기로 돌아와요.")
+                             : needsTestOnly ? String(localized: "3초 동안 어두워졌다 돌아와요.")
                              : StatusText.sentence(s))
                             .fixedSize(horizontal: false, vertical: true)
                     }
