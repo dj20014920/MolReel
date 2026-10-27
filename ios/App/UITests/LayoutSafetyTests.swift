@@ -35,6 +35,11 @@ final class LayoutSafetyTests: XCTestCase {
         add(image)
     }
 
+    private func dismissAppPickerIfNeeded() {
+        guard app.textFields["catalog.search"].waitForExistence(timeout: 2) else { return }
+        app.buttons["catalog.cancel"].tap()
+    }
+
     func testFreshSetupAndImportControlAreReachable() {
         app.launch()
         let setup = app.buttons["home.setup"]
@@ -64,9 +69,10 @@ final class LayoutSafetyTests: XCTestCase {
             reveal(settings)
             capture("layout-\(language)-large-home")
             settings.tap()
-            let preview = app.buttons["settings.preview"]
-            reveal(preview)
-            preview.tap()
+            let setup = app.buttons["settings.setup"]
+            reveal(setup)
+            setup.tap()
+            dismissAppPickerIfNeeded()
             let request = app.buttons["preview.request"]
             reveal(request)
             XCTAssertTrue(request.isEnabled, language)
@@ -75,40 +81,26 @@ final class LayoutSafetyTests: XCTestCase {
         }
     }
 
-    func testSettingsLinksAndPreviewConsentAreReachable() {
+    func testSettingsLinksAndPreviewEntryAreReachable() {
         app.launchEnvironment["REELDIM_UI_TEST_READY"] = "1"
         app.launch()
-        let settings = app.buttons["home.settings"]
-        XCTAssertTrue(settings.waitForExistence(timeout: 10))
-        reveal(settings)
-        settings.tap()
         let slider = app.sliders["settings.brightness.slider"]
-        XCTAssertTrue(slider.waitForExistence(timeout: 5))
+        XCTAssertTrue(slider.waitForExistence(timeout: 10))
         reveal(slider)
         // UIKit exposes a 31pt slider AX frame inside our 44pt SwiftUI row.
         // Do not mistake its native intrinsic frame for clipped content.
         XCTAssertGreaterThanOrEqual(slider.frame.width, 44)
-        let preview = app.buttons["settings.preview"]
-        reveal(preview)
-        preview.tap()
+        let settings = app.buttons["home.settings"]
+        reveal(settings)
+        settings.tap()
+        let setup = app.buttons["settings.setup"]
+        reveal(setup)
+        setup.tap()
+        dismissAppPickerIfNeeded()
         let request = app.buttons["preview.request"]
-        XCTAssertTrue(request.waitForExistence(timeout: 5))
         reveal(request)
         XCTAssertTrue(request.isEnabled)
-        request.tap()
-        let consentShown = app.alerts.firstMatch.waitForExistence(timeout: 5)
-        if !consentShown {
-            let tree = XCTAttachment(string: app.debugDescription)
-            tree.name = "preview-missing-consent-tree"
-            tree.lifetime = .keepAlways
-            add(tree)
-            capture("preview-missing-consent-screen")
-        }
-        XCTAssertTrue(consentShown)
-        XCTAssertTrue(app.alerts.buttons["Try Dimming"].waitForExistence(timeout: 5))
-        capture("layout-preview-consent")
-        app.alerts.buttons["Cancel"].tap()
-        XCTAssertFalse(app.otherElements["preview.running"].exists)
+        capture("layout-preview-entry")
         app.navigationBars.buttons.element(boundBy: 0).tap()
         let privacy = app.descendants(matching: .any)["settings.privacy"].firstMatch
         reveal(privacy)

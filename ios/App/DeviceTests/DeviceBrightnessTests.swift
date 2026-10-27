@@ -48,7 +48,7 @@ final class DeviceBrightnessTests: XCTestCase {
             acknowledge.token = token
             acknowledge.observedBrightness = Double(original)
             let result = try await acknowledge.perform()
-            XCTAssertNil(result.value)
+            XCTAssertNil(result.value ?? nil)
         }
         XCTAssertEqual(screen.brightness, original, accuracy: 0.01)
     }

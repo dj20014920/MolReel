@@ -32,7 +32,7 @@ final class ScreenshotCaptureTests: XCTestCase {
         XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10))
         capture("molreel-\(language)-home")
         app.buttons["home.settings"].tap()
-        XCTAssertTrue(app.sliders["settings.brightness.slider"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["settings.setup"].waitForExistence(timeout: 5))
         capture("molreel-\(language)-settings")
         app.buttons["settings.setup"].tap()
         if app.textFields["catalog.search"].waitForExistence(timeout: 3) {

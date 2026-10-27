@@ -67,18 +67,18 @@ final class ReelDimUITests: XCTestCase {
     // Ask the user before running a large-text or forced-dark preview on their phone.
 
     /// READY here is an isolated layout fixture, not evidence of installed automations.
-    func testConfiguredHomeAndSettingsLayout() {
+    func testReadyFixtureHomeAndSettingsLayout() {
         app.launchEnvironment["REELDIM_UI_TEST_READY"] = "1"
         app.launch()
         XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.staticTexts["고른 앱을 기다리고 있어요"].exists)
+        XCTAssertTrue(app.staticTexts["준비됐어요"].exists)
         XCTAssertTrue(app.switches.firstMatch.exists)
-        XCTAssertFalse(app.buttons["home.setup"].exists)
-        XCTAssertFalse(app.buttons["preview.request"].exists)
-        capture("home-configured-light")
-        tap("home.settings")
         XCTAssertTrue(app.sliders["settings.brightness.slider"].exists)
         XCTAssertTrue(app.steppers["settings.brightness.stepper"].exists)
+        XCTAssertFalse(app.buttons["preview.request"].exists)
+        capture("home-ready-fixture-light")
+        tap("home.settings")
+        XCTAssertTrue(app.buttons["settings.setup"].exists)
         capture("settings-light")
     }
 
@@ -94,7 +94,7 @@ final class ReelDimUITests: XCTestCase {
         }
         capture("setup-install-buttons")
         startBrightnessTest()
-        XCTAssertTrue(app.staticTexts["확인했어요. 원래 밝기로 돌아왔어요."].waitForExistence(timeout: 12))
+        XCTAssertTrue(app.images["완료"].firstMatch.waitForExistence(timeout: 12))
         capture("brightness-preview-complete")
     }
 
