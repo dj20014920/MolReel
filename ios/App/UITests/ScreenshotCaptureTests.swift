@@ -35,7 +35,10 @@ final class ScreenshotCaptureTests: XCTestCase {
         XCTAssertTrue(app.sliders["settings.brightness.slider"].waitForExistence(timeout: 5))
         capture("molreel-\(language)-settings")
         app.buttons["settings.setup"].tap()
-        XCTAssertTrue(app.buttons["setup.expand.C"].waitForExistence(timeout: 5))
+        if app.textFields["catalog.search"].waitForExistence(timeout: 3) {
+            app.buttons["catalog.cancel"].tap()
+        }
+        XCTAssertTrue(app.buttons["setup.install.B"].waitForExistence(timeout: 5))
         capture("molreel-\(language)-setup")
     }
 

@@ -7,7 +7,6 @@ struct TargetsView: View {
     @Environment(AppModel.self) private var model
     @State private var adding = false
     @State private var pendingDelete: IndexSet?
-    @State private var connectionRequested = false
     @State private var showConnection = false
 
     var body: some View {
@@ -54,12 +53,11 @@ struct TargetsView: View {
         }
         .navigationTitle(String(localized: "앱"))
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $adding, onDismiss: {
-            if connectionRequested { showConnection = true; connectionRequested = false }
-        }) {
+        .sheet(isPresented: $adding) {
             TargetSelectionFlow(existing: Set(model.state.settings.targets.map(\.id))) { apps, mode in
                 guard model.addCatalogTargets(apps, mode: mode) else { return false }
-                connectionRequested = true
+                // Push the connection checklist before the sheet closes, so it is visible on return.
+                showConnection = true
                 return true
             }
         }
@@ -121,25 +119,29 @@ private struct TargetPolicyRows: View {
     let target: Target
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(TargetCatalog.displayName(id: target.id, fallback: target.label))
-                .font(.body.weight(.medium))
-            Picker(String(localized: "어둡게 할 때"), selection: Binding(
-                get: { TargetMode(target) },
-                set: { model.setTargetMode(id: target.id, mode: $0) }
-            )) {
-                ForEach(TargetMode.allCases.filter { $0 != .legacy || target.id == instagramTargetId }) { mode in
-                    Text(mode.title).tag(mode)
+        HStack(alignment: .top, spacing: 12) {
+            AppIconView(url: TargetCatalog.iconURL(forTargetId: target.id),
+                        name: TargetCatalog.displayName(id: target.id, fallback: target.label))
+            VStack(alignment: .leading, spacing: 8) {
+                Text(TargetCatalog.displayName(id: target.id, fallback: target.label))
+                    .font(.body.weight(.medium))
+                Picker(String(localized: "어둡게 할 때"), selection: Binding(
+                    get: { TargetMode(target) },
+                    set: { model.setTargetMode(id: target.id, mode: $0) }
+                )) {
+                    ForEach(TargetMode.allCases.filter { $0 != .legacy || target.id == instagramTargetId }) { mode in
+                        Text(mode.title).tag(mode)
+                    }
                 }
+                .accessibilityIdentifier("targets.mode.\(target.id)")
+                .disabled(model.isBusy || !model.canUseEngine)
             }
-            .accessibilityIdentifier("targets.mode.\(target.id)")
-            .disabled(model.isBusy || !model.canUseEngine)
         }
         .padding(.vertical, 4)
     }
 }
 
-private struct TargetSelectionFlow: View {
+struct TargetSelectionFlow: View {
     @Environment(\.dismiss) private var dismiss
     let existing: Set<String>
     let onApply: ([CatalogApp], TargetMode) -> Bool
@@ -168,10 +170,16 @@ private struct TargetModeSheet: View {
         NavigationStack {
             List {
                 Section(String(localized: "선택한 앱")) {
-                    Text(apps.map { $0.displayName() }.joined(separator: ", "))
-                        .font(.headline)
+                    ForEach(apps) { app in
+                        HStack(spacing: 12) {
+                            AppIconView(url: app.iconURL, name: app.displayName(), size: 36)
+                            Text(app.displayName())
+                                .font(.body.weight(.medium))
+                        }
+                        .frame(minHeight: 44)
+                    }
                 }
-                Section(String(localized: "언제 어둡게 할까요?")) {
+                Section {
                     ForEach([TargetMode.notification, .entry, .both]) { option in
                         Button { mode = option } label: {
                             HStack(spacing: 12) {
@@ -186,6 +194,10 @@ private struct TargetModeSheet: View {
                         .accessibilityAddTraits(mode == option ? .isSelected : [])
                         .accessibilityIdentifier("target.mode.\(option.rawValue)")
                     }
+                } header: {
+                    Text(String(localized: "언제 어둡게 할까요?"))
+                } footer: {
+                    Text(String(localized: "다음 화면에서 필요한 단축어를 하나씩 추가해요."))
                 }
                 Section {
                     Button(String(localized: "다음")) { onApply(mode) }
@@ -256,13 +268,15 @@ struct TargetCatalogSheet: View {
                                 if chosen.contains(app.bundleId) { chosen.remove(app.bundleId) }
                                 else { chosen.insert(app.bundleId) }
                             } label: {
-                                HStack {
+                                HStack(spacing: 12) {
+                                    AppIconView(url: app.iconURL, name: app.displayName(), size: 36)
                                     Text(app.displayName())
                                     Spacer()
                                     if chosen.contains(app.bundleId) {
                                         Image(systemName: "checkmark")
                                     }
                                 }
+                                .frame(minHeight: 44)
                             }
                             .disabled(!chosen.contains(app.bundleId) && chosen.count >= remaining)
                             .accessibilityIdentifier("catalog.\(app.bundleId)")
@@ -289,6 +303,7 @@ struct TargetCatalogSheet: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(String(localized: "취소")) { dismiss() }
+                        .accessibilityIdentifier("catalog.cancel")
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "다음")) {

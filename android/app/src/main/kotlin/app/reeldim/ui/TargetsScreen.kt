@@ -1,7 +1,6 @@
 package app.reeldim.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -9,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -26,6 +24,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -34,7 +33,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -52,10 +50,22 @@ import kotlin.math.roundToInt
  * modes are mutually exclusive because `verifiedWording` conflicts with the generic triggers.
  */
 @Composable
-fun TargetsScreen(ui: UiState, actions: Actions, onBack: () -> Unit) {
+fun TargetsScreen(
+    ui: UiState,
+    actions: Actions,
+    onBack: () -> Unit,
+    autoOpenPicker: Boolean = false,
+    onAutoPickerConsumed: () -> Unit = {},
+) {
     var picking by remember { mutableStateOf(false) }
     var selectedApps by remember { mutableStateOf<List<InstalledApp>>(emptyList()) }
     val targets = ui.state.settings.targets
+    LaunchedEffect(autoOpenPicker) {
+        if (autoOpenPicker) {
+            picking = true
+            onAutoPickerConsumed()
+        }
+    }
     Page(stringResource(R.string.targets_title), onBack) {
         Text(stringResource(R.string.targets_footer), style = MaterialTheme.typography.bodyMedium)
         Group {
@@ -99,7 +109,7 @@ private fun TargetRow(target: Target, actions: Actions) {
     var choosingMode by remember(target.id) { mutableStateOf(false) }
     Column(Modifier.padding(vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Monogram(target.label)
+            AppIcon(target.id, target.label)
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(target.label, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, maxLines = 1)
@@ -146,14 +156,6 @@ private fun ModeDialog(title: String, initial: TargetMode, modes: List<TargetMod
         confirmButton = { TextButton(onClick = { onApply(selected) }) { Text(stringResource(R.string.targets_apply_mode)) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
-}
-
-/** A letter avatar instead of shipping an icon-loading dependency for one list. */
-@Composable
-private fun Monogram(label: String) {
-    Box(Modifier.size(36.dp).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
-        Text(label.trim().take(1).uppercase().ifEmpty { "?" }, style = MaterialTheme.typography.titleMedium)
-    }
 }
 
 @Composable
@@ -241,6 +243,9 @@ private fun TargetPicker(ui: UiState, onDismiss: () -> Unit, onAdd: (List<Instal
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Checkbox(checked = checked, onCheckedChange = null, enabled = enabled)
+                                Spacer(Modifier.width(8.dp))
+                                AppIcon(app.packageName, app.label, size = 36.dp)
+                                Spacer(Modifier.width(10.dp))
                                 Column(Modifier.weight(1f)) {
                                     Text(app.label, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
                                 }

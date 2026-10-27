@@ -32,31 +32,35 @@ final class ReelDimUITests: XCTestCase {
         button.tap()
     }
 
-    private func openPreview() {
-        tap("home.settings")
-        tap("settings.preview")
-        XCTAssertTrue(app.navigationBars["밝기 미리 해보기"].waitForExistence(timeout: 5))
+    /// A fresh store opens the app picker before the Instagram checklist. Dismiss it for tests
+    /// that only need the setup rows behind it.
+    private func dismissFirstRunAppPickerIfNeeded() {
+        guard app.textFields["catalog.search"].waitForExistence(timeout: 3) else { return }
+        app.buttons["catalog.cancel"].tap()
+        XCTAssertFalse(app.textFields["catalog.search"].exists)
     }
 
-    /// No confirmation of the brightness action: safe to run without flashing the display.
-    func testPreviewRequiresConfirmationAndCancelDoesNotStart() {
+    private func openSetup() {
+        tap("home.setup")
+        dismissFirstRunAppPickerIfNeeded()
+        XCTAssertTrue(app.navigationBars["연결"].waitForExistence(timeout: 5))
+    }
+
+    /// Opening Setup never changes brightness; the explicit Setup button is the only entry point.
+    func testBrightnessPreviewStartsOnlyFromTheSetupButton() {
         app.launch()
         XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["preview.request"].exists)
         capture("home-simple-light")
-        tap("home.setup")
-        XCTAssertTrue(app.buttons["setup.install.C"].waitForExistence(timeout: 5))
+        openSetup()
+        XCTAssertTrue(app.buttons["setup.install.B"].waitForExistence(timeout: 5))
         capture("setup-next-action")
-        app.navigationBars.buttons.firstMatch.tap()
-        openPreview()
         capture("preview-explanation")
-        tap("preview.request")
-        XCTAssertTrue(app.alerts["화면을 잠깐 어둡게 할까요?"].waitForExistence(timeout: 3))
-        capture("preview-consent")
-        app.alerts.buttons["취소"].tap()
-        XCTAssertFalse(app.otherElements["preview.running"].exists)
-        XCTAssertFalse(app.staticTexts["확인했어요. 원래 밝기로 돌아왔어요."].exists)
-        XCTAssertTrue(app.buttons["preview.request"].isEnabled)
+        let preview = app.buttons["preview.request"]
+        for _ in 0..<6 where !preview.isHittable { app.swipeUp() }
+        XCTAssertTrue(preview.isHittable)
+        XCTAssertTrue(preview.isEnabled)
+        XCTAssertTrue(app.staticTexts["3초 동안 어두워졌다 돌아와요."].exists)
     }
 
     // Appearance-changing device checks are intentionally excluded from this suite.
@@ -73,7 +77,6 @@ final class ReelDimUITests: XCTestCase {
         XCTAssertFalse(app.buttons["preview.request"].exists)
         capture("home-configured-light")
         tap("home.settings")
-        XCTAssertTrue(app.buttons["settings.preview"].exists)
         XCTAssertTrue(app.sliders["settings.brightness.slider"].exists)
         XCTAssertTrue(app.steppers["settings.brightness.stepper"].exists)
         capture("settings-light")
@@ -83,15 +86,13 @@ final class ReelDimUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10))
         tap("home.setup")
-        for kind in ["C", "B", "A"] {
-            if kind != "C" { tap("setup.expand.\(kind)") }
-            let install = app.buttons["setup.install.\(kind)"]
+        dismissFirstRunAppPickerIfNeeded()
+        for id in ["setup.install.B", "setup.install.A"] {
+            let install = app.buttons[id]
             for _ in 0..<6 where !install.isHittable { app.swipeUp() }
-            XCTAssertTrue(install.isHittable)
+            XCTAssertTrue(install.isHittable, id)
         }
         capture("setup-install-buttons")
-        app.navigationBars.buttons.firstMatch.tap()
-        openPreview()
         startBrightnessTest()
         XCTAssertTrue(app.staticTexts["확인했어요. 원래 밝기로 돌아왔어요."].waitForExistence(timeout: 12))
         capture("brightness-preview-complete")
@@ -111,6 +112,7 @@ final class ReelDimUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["스레드"].exists)
         XCTAssertTrue(app.buttons["target.mode.notification"].exists)
         XCTAssertTrue(app.buttons["target.mode.entry"].exists)
+        XCTAssertTrue(app.staticTexts["다음 화면에서 필요한 단축어를 하나씩 추가해요."].exists)
         app.buttons["취소"].tap()
         XCTAssertFalse(app.descendants(matching: .any)["targets.mode.com.burbn.barcelona"].exists)
         tap("targets.add")
@@ -121,6 +123,26 @@ final class ReelDimUITests: XCTestCase {
         XCTAssertTrue(app.buttons["setup.install.com.burbn.barcelona.Notification"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["setup.install.com.burbn.barcelona.Entry"].exists)
         capture("app-then-notification-connection")
+    }
+
+    func testEntryModeShowsOpenAndLeaveShortcutsBehindTheHelper() {
+        app.launch()
+        tap("home.targets")
+        tap("targets.add")
+        tap("catalog.com.burbn.barcelona")
+        tap("catalog.next")
+        tap("target.mode.entry")
+        tap("target.mode.apply")
+        let helper = app.buttons["setup.install.common"]
+        XCTAssertTrue(helper.waitForExistence(timeout: 5))
+        let entry = app.buttons["setup.install.com.burbn.barcelona.Entry"]
+        let exit = app.buttons["setup.install.com.burbn.barcelona.Exit"]
+        XCTAssertTrue(entry.exists)
+        XCTAssertTrue(exit.exists)
+        XCTAssertFalse(entry.isEnabled)
+        XCTAssertFalse(exit.isEnabled)
+        XCTAssertTrue(app.staticTexts["‘MolReel 단축어’를 먼저 추가하고 ▶로 한 번 실행해야 열려요."].exists)
+        capture("app-then-entry-connection")
     }
 
     func testRecoveryExposesSavedValueAndKeepCurrentChoice() {
@@ -141,21 +163,18 @@ final class ReelDimUITests: XCTestCase {
 
     private func startBrightnessTest() {
         tap("preview.request")
-        XCTAssertTrue(app.alerts["화면을 잠깐 어둡게 할까요?"].waitForExistence(timeout: 3))
-        app.alerts.buttons["어둡게 해보기"].tap()
     }
 
     func testBrightnessTestSurvivesHomeAndForeground() async throws {
         app.launch()
         XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10))
         let original = ruler.label
-        openPreview()
+        openSetup()
         startBrightnessTest()
         XCUIDevice.shared.press(.home)
         try await Task.sleep(for: .seconds(4))
         app.activate()
-        XCTAssertTrue(app.buttons["preview.request"].waitForExistence(timeout: 10))
-        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["연결"].waitForExistence(timeout: 10))
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertEqual(ruler.label, original)
         XCTAssertFalse(app.buttons["recovery.keep"].exists)
@@ -165,7 +184,7 @@ final class ReelDimUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10))
         let original = ruler.label
-        openPreview()
+        openSetup()
         startBrightnessTest()
         app.terminate()
         app.launch()

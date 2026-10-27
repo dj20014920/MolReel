@@ -43,7 +43,10 @@ final class LayoutSafetyTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(setup.frame.height, 44)
         capture("layout-fresh-home")
         setup.tap()
-        let install = app.buttons["setup.install.C"]
+        if app.textFields["catalog.search"].waitForExistence(timeout: 3) {
+            app.buttons["catalog.cancel"].tap()
+        }
+        let install = app.buttons["setup.install.B"]
         XCTAssertTrue(install.waitForExistence(timeout: 5))
         reveal(install)
         XCTAssertGreaterThanOrEqual(install.frame.height, 44)

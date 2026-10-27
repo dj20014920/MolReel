@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -193,10 +194,13 @@ fun HomeScreen(ui: UiState, actions: Actions) {
     var confirmReset by remember { mutableStateOf(false) }
     var targetSlider by remember(s.settings.targetBrightness) { mutableStateOf(targetPercent(s).toFloat()) }
     Page(stringResource(R.string.app_name), onBack = null) {
-        if (s.settings.targets.isEmpty() && !ui.persistenceUnavailable) {
+        if (s.settings.targets.none { !it.verifiedWording } && !ui.persistenceUnavailable) {
             Group {
                 Text(stringResource(R.string.targets_footer), modifier = Modifier.padding(vertical = 12.dp))
-                OutlinedButton(onClick = { actions.open(Screen.TARGETS) }) { Text(stringResource(R.string.targets_picker_title)) }
+                Button(
+                    onClick = actions::openTargetPicker,
+                    modifier = Modifier.fillMaxWidth(),
+                ) { Text(stringResource(R.string.targets_picker_title)) }
             }
         }
         if (ui.persistenceUnavailable) {
@@ -379,6 +383,9 @@ fun SetupScreen(ui: UiState, actions: Actions, onBack: () -> Unit) {
         if (ui.state.readinessReason == "ENVIRONMENT_CONTEXT_UNAVAILABLE") {
             Text(stringResource(R.string.environment_context_unavailable), style = MaterialTheme.typography.bodyMedium)
         }
+        OutlinedButton(onClick = actions::openTargetPicker, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.targets_add))
+        }
         steps.forEachIndexed { i, (req, title, detail) ->
             val done = req !in ui.missing
             Group {
@@ -394,7 +401,7 @@ fun SetupScreen(ui: UiState, actions: Actions, onBack: () -> Unit) {
                         }
                         if (!done) {
                             when (req) {
-                                Requirement.TARGETS -> OutlinedButton(onClick = { actions.open(Screen.TARGETS) }) { Text(stringResource(R.string.targets_title)) }
+                                Requirement.TARGETS -> OutlinedButton(onClick = actions::openTargetPicker) { Text(stringResource(R.string.targets_title)) }
                                 Requirement.SENDER_SELECTION -> OutlinedButton(onClick = { actions.open(Screen.SENDERS) }) { Text(stringResource(R.string.sender_choose)) }
                                 Requirement.VERIFIED_WORDING -> OutlinedButton(onClick = { actions.open(Screen.WORDING) }) { Text(stringResource(R.string.register_wording)) }
                                 Requirement.ENVIRONMENT_REVALIDATION -> OutlinedButton(onClick = { actions.open(Screen.WORDING) }) { Text(stringResource(R.string.register_wording)) }

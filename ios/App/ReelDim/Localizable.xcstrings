@@ -6448,6 +6448,22 @@
         }
       }
     },
+    "‘MolReel 단축어’를 먼저 추가하고 ▶로 한 번 실행해야 열려요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the MolReel shortcut first and run it once with ▶ to unlock this."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘MolReel 단축어’를 먼저 추가하고 ▶로 한 번 실행해야 열려요."
+          }
+        }
+      }
+    },
     "‘릴스 알림 기록’ 실행": {
       "localizations": {
         "en": {
@@ -8670,6 +8686,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Son çalışma %@"
+          }
+        }
+      }
+    },
+    "모든 앱 단축어가 이 단축어를 불러요. 추가한 뒤 ▶로 한 번 실행해요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every app shortcut calls this one. Add it, then run it once with ▶."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 앱 단축어가 이 단축어를 불러요. 추가한 뒤 ▶로 한 번 실행해요."
           }
         }
       }
@@ -18532,6 +18564,22 @@
         }
       }
     },
+    "가져온 자동화의 앱이 비어 있으면 그 앱을 다시 골라요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If the imported automation has no app, choose the app again."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가져온 자동화의 앱이 비어 있으면 그 앱을 다시 골라요"
+          }
+        }
+      }
+    },
     "같은 방법으로 ‘앱을 닫을 때’ 자동화에 ‘앱을 나갔어요’를 넣어 주세요.": {
       "localizations": {
         "en": {
@@ -21503,6 +21551,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ne zaman karartılsın?"
+          }
+        }
+      }
+    },
+    "다음 화면에서 필요한 단축어를 하나씩 추가해요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the required shortcuts one by one on the next screen."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 화면에서 필요한 단축어를 하나씩 추가해요."
           }
         }
       }
@@ -27235,6 +27299,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bağlantı tamamlanınca başlar."
+          }
+        }
+      }
+    },
+    "열기와 나가기 단축어를 모두 추가해야 감광이 시작돼요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add both the open and leave shortcuts before dimming can start."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "열기와 나가기 단축어를 모두 추가해야 감광이 시작돼요."
           }
         }
       }

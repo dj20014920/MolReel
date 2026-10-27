@@ -57,30 +57,49 @@ def build(seed, apps):
             p.update(WFCondition=3 if numeric else 100, WFInput={"Type": "Variable", "Variable": value})
             if numeric: p["WFNumberValue"] = "0"
         return action("is.workflow.actions.conditional", p)
-    helper["WFWorkflowActions"] = [
-        action("is.workflow.actions.setvariable", {"WFVariableName": "Operation", "WFInput": {
-            "Value": {"Type": "ExtensionInput"}, "WFSerializationType": "WFTextTokenAttachment"}}),
-        conditional("token", token),
-        conditional("token", otherwise=True),
-        action("is.workflow.actions.getdevicedetails", {"WFDeviceDetail": "Current Brightness", "UUID": uid("connect-reading")}),
-        intent("PrepareAutomationConnectionIntent", uid("connect"), currentBrightness=attachment(uid("connect-reading"), "현재 밝기")),
-        run(attachment(uid("connect"), "연결 확인"), uid("connect-run"), self_reference=True),
-        action("is.workflow.actions.output", {"WFOutput": text("")}),
-        conditional("token", end=True),
-        intent("ValidateOperationIntent", uid("validate"), token=text(token)),
-        conditional("allowed", attachment(uid("validate"), "밝기"), numeric=True),
-        action("is.workflow.actions.setbrightness", {"WFBrightness": attachment(uid("validate"), "밝기")}),
-        action("is.workflow.actions.delay"),
-        conditional("allowed", end=True),
-        action("is.workflow.actions.getdevicedetails", {"WFDeviceDetail": "Current Brightness", "UUID": uid("readback")}),
-        intent("AcknowledgeOperationIntent", uid("ack"), token=text(token),
-               observedBrightness=attachment(uid("readback"), "현재 밝기"), brightnessUnit="fraction",
-               validatedBrightness=attachment(uid("validate"), "밝기")),
-        conditional("next-token", attachment(uid("ack"), "다음 작업")),
-        run(attachment(uid("ack"), "다음 작업"), uid("next"), self_reference=True),
-        conditional("next-token", end=True),
-        action("is.workflow.actions.output", {"WFOutput": text("")}),
-    ]
+
+    actions = []
+    def reading(key):
+        node = uid(key)
+        actions.append(action("is.workflow.actions.getdevicedetails", {"WFDeviceDetail": "Current Brightness", "UUID": node}))
+        return attachment(node, "현재 밝기")
+
+    def guarded_write(token_text, index):
+        """The seed's verified shape: validate → write → read → acknowledge, max two writes."""
+        validate_id = uid(f"validate-{index}")
+        actions.append(intent("ValidateOperationIntent", validate_id, token=token_text))
+        allowed = attachment(validate_id, "밝기")
+        actions.append(conditional(f"allowed-{index}", allowed, numeric=True))
+        actions.append(action("is.workflow.actions.setbrightness", {"WFBrightness": allowed}))
+        actions.append(action("is.workflow.actions.delay"))
+        observed = reading(f"readback-{index}")
+        ack_id = uid(f"ack-{index}")
+        actions.append(intent("AcknowledgeOperationIntent", ack_id, token=token_text,
+                              observedBrightness=observed, brightnessUnit="fraction",
+                              validatedBrightness=allowed))
+        ack_ref = attachment(ack_id, "밝기 바꾼 결과 알려주기")
+        if index == 1:
+            actions.append(conditional("next", ack_ref))
+            guarded_write(text(ack_ref), 2)
+            actions.append(conditional("next", end=True))
+        actions.append(conditional(f"allowed-{index}", end=True))
+        return ack_ref
+
+    actions.append(action("is.workflow.actions.setvariable", {"WFVariableName": "Operation", "WFInput": {
+        "Value": {"Type": "ExtensionInput"}, "WFSerializationType": "WFTextTokenAttachment"}}))
+    actions.append(conditional("token", token))
+    guarded_write(text(token), 1)
+    # With no Shortcut Input, prove the data-sharing path without changing brightness or running ourselves.
+    actions.append(conditional("token", otherwise=True))
+    setup_reading = reading("connect-reading")
+    actions.append(intent("PrepareAutomationConnectionIntent", uid("connect"), currentBrightness=setup_reading))
+    setup_observed = reading("connect-observed")
+    actions.append(intent("AcknowledgeOperationIntent", uid("connect-ack"),
+                          token=text(attachment(uid("connect"), "연결 확인")),
+                          observedBrightness=setup_observed, brightnessUnit="fraction"))
+    actions.append(conditional("token", end=True))
+    actions.append(action("is.workflow.actions.output", {"WFOutput": text("")}))
+    helper["WFWorkflowActions"] = actions
     workflows = {HELPER: helper}
     for app in apps:
         app_id = app["bundleId"]

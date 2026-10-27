@@ -25,6 +25,9 @@ struct CatalogApp: Decodable, Identifiable, Hashable {
 
     var id: String { bundleId }
 
+    /// App Store artwork is kept outside the catalog so a catalog rebuild cannot silently drop it.
+    var iconURL: URL? { TargetCatalog.iconURL(for: self) }
+
     func displayName(language: String = Locale.current.language.languageCode?.identifier ?? "en") -> String {
         language == "ko" ? (nameKo ?? name) : name
     }
@@ -47,6 +50,16 @@ struct CatalogApp: Decodable, Identifiable, Hashable {
 enum TargetCatalog {
     static let categories = ["social", "messaging", "dating"]
     static let shared: [CatalogApp] = load()
+    private static let icons: [String: URL] = loadIcons()
+
+    static func iconURL(for app: CatalogApp) -> URL? { icons[app.bundleId] }
+    static func iconURL(forTargetId id: String) -> URL? {
+        app(forTargetId: id).flatMap(iconURL(for:))
+    }
+
+    static func app(forTargetId id: String) -> CatalogApp? {
+        shared.first { targetId(for: $0) == id }
+    }
 
     static func precedes(_ first: CatalogApp, _ second: CatalogApp) -> Bool {
         let firstPriority = first.displayPriority ?? Int.max
@@ -56,16 +69,25 @@ enum TargetCatalog {
     }
 
     static func displayName(id: String, fallback: String) -> String {
-        shared.first { targetId(for: $0) == id }?.displayName() ?? fallback
+        app(forTargetId: id)?.displayName() ?? fallback
     }
 
     private struct Root: Decodable { let apps: [CatalogApp] }
+    private struct IconRoot: Decodable { let icons: [String: String] }
 
     private static func load() -> [CatalogApp] {
         let url = Bundle.main.url(forResource: "apps", withExtension: "json", subdirectory: "catalog")
             ?? Bundle.main.url(forResource: "apps", withExtension: "json")
         guard let url, let data = try? Data(contentsOf: url) else { return [] }
         return (try? JSONDecoder().decode(Root.self, from: data))?.apps ?? []
+    }
+
+    private static func loadIcons() -> [String: URL] {
+        let url = Bundle.main.url(forResource: "app_icons", withExtension: "json", subdirectory: "catalog")
+            ?? Bundle.main.url(forResource: "app_icons", withExtension: "json")
+        guard let url, let data = try? Data(contentsOf: url),
+              let root = try? JSONDecoder().decode(IconRoot.self, from: data) else { return [:] }
+        return root.icons.compactMapValues(URL.init(string:))
     }
 
     /// Instagram keeps the shared preset id so the legacy reel-wording flow stays in one place.

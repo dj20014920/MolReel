@@ -69,6 +69,7 @@ class MainActivity : ComponentActivity() {
     private val engine get() = (application as ReelDimApplication).engine
     private var ui by mutableStateOf<UiState?>(null)
     private var screen by mutableStateOf(Screen.HOME)
+    private var autoOpenTargetPicker = false
     private var testRunning = false
     private var confirmBrightnessPreview = false
     private var message: Int? = null
@@ -85,7 +86,13 @@ class MainActivity : ComponentActivity() {
                 BackHandler(enabled = screen != Screen.HOME) { screen = Screen.HOME }
                 when (screen) {
                     Screen.HOME -> HomeScreen(current, actions)
-                    Screen.TARGETS -> TargetsScreen(current, actions) { screen = Screen.HOME }
+                    Screen.TARGETS -> TargetsScreen(
+                        ui = current,
+                        actions = actions,
+                        onBack = { screen = Screen.HOME },
+                        autoOpenPicker = autoOpenTargetPicker,
+                        onAutoPickerConsumed = { autoOpenTargetPicker = false },
+                    )
                     Screen.SETUP -> SetupScreen(current, actions) { screen = Screen.HOME }
                     Screen.WORDING -> WordingScreen(current, actions) { screen = Screen.SETUP }
                     Screen.SENDERS -> SenderScreen(current, actions) { screen = Screen.HOME }
@@ -242,11 +249,22 @@ class MainActivity : ComponentActivity() {
                     refresh()
                 }
             }
+            if (target != Screen.TARGETS) autoOpenTargetPicker = false
             screen = target
             refresh()
         }
 
+        override fun openTargetPicker() {
+            lifecycleScope.launch {
+                installedApps = withContext(Dispatchers.IO) { InstalledApps.launcherApps(this@MainActivity) }
+                autoOpenTargetPicker = true
+                screen = Screen.TARGETS
+                refresh()
+            }
+        }
+
         override fun addTargets(apps: List<InstalledApp>, mode: TargetMode) {
+            autoOpenTargetPicker = false
             updateTargets { current ->
                 val known = current.map { it.id }.toSet()
                 current + apps.distinctBy { it.packageName }.filter { it.packageName !in known }
@@ -513,6 +531,7 @@ interface Actions {
     fun keepCurrent()
     fun resetData()
     fun open(target: Screen)
+    fun openTargetPicker()
     fun openSystemSettings(r: Requirement)
     fun openWebsite(section: String)
     fun registerWording(item: RecentNotifications.Item)
