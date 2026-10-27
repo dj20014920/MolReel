@@ -6448,22 +6448,6 @@
         }
       }
     },
-    "‘MolReel 단축어’를 먼저 추가하고 ▶로 한 번 실행해야 열려요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add the MolReel shortcut first and run it once with ▶ to unlock this."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‘MolReel 단축어’를 먼저 추가하고 ▶로 한 번 실행해야 열려요."
-          }
-        }
-      }
-    },
     "‘릴스 알림 기록’ 실행": {
       "localizations": {
         "en": {
@@ -8686,22 +8670,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Son çalışma %@"
-          }
-        }
-      }
-    },
-    "모든 앱 단축어가 이 단축어를 불러요. 추가한 뒤 ▶로 한 번 실행해요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Every app shortcut calls this one. Add it, then run it once with ▶."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "모든 앱 단축어가 이 단축어를 불러요. 추가한 뒤 ▶로 한 번 실행해요."
           }
         }
       }
@@ -22533,112 +22501,6 @@
         }
       }
     },
-    "MolReel 단축어": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MolReel shortcut"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MolReel 단축어"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MolReel ショートカット"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MolReel 快捷指令"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MolReel 捷徑"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Atajo de MolReel"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Atalho do MolReel"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Raccourci MolReel"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MolReel-Kurzbefehl"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comando rapido MolReel"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Команда MolReel"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pintasan MolReel"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MolReel शॉर्टकट"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أمر MolReel"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lối tắt MolReel"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ทางลัด MolReel"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MolReel kısayolu"
-          }
-        }
-      }
-    },
     "고른 앱에서 %lld%%로 낮추고, 끝나면 되돌려요.": {
       "localizations": {
         "en": {
@@ -26667,7 +26529,7 @@
         }
       }
     },
-    "어둡게 할 앱을 골라요": {
+    "어플을 골라요": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -26678,7 +26540,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "어둡게 할 앱을 골라요"
+            "value": "어플을 골라요"
           }
         },
         "ja": {

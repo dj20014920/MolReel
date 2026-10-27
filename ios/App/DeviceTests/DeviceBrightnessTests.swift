@@ -85,7 +85,6 @@ final class DeviceBrightnessTests: XCTestCase {
                 XCTAssertEqual(try Data(contentsOf: url).prefix(4), Data("AEA1".utf8), name)
             }
         }
-        XCTAssertNotNil(AutomationTemplate.common.url)
     }
 
     /// Documents the platform behavior the actuator compensates for.

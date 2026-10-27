@@ -11,9 +11,7 @@ struct HomeView: View {
         let genericKeys = Setup.requiredKeys(for: s.settings.targets)
             .filter { $0 != Setup.brightnessTest.rawValue }
             .map { $0.hasPrefix("T:") ? "C:\($0.dropFirst(2))" : $0 }
-        let needsCommon = s.settings.targets.contains { !$0.verifiedWording && ($0.entry || $0.notification) }
-            && model.runs["CONNECTION_V1"] == nil
-        let needsConnection = needsCommon || genericKeys.contains { model.runs[$0] == nil }
+        let needsConnection = genericKeys.contains { model.runs[$0] == nil }
         let needsRecovery = s.session?.state == .recoveryRequired || (model.testRecoveryPending && !model.testRunning)
         // A/B/C are recorded and only the in-app brightness proof is missing. Make that one tap
         // reachable from Home; otherwise the app looks "connected" while every event is ignored.

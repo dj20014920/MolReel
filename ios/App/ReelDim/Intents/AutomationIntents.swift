@@ -130,11 +130,6 @@ struct AcknowledgeOperationIntent: AppIntent {
     func perform() async throws -> some IntentResult & ReturnsValue<String?> {
         guard let token, !token.isEmpty else { return .result(value: nil as String?) }
         let engine = try Engine.requireShared()
-        if ["MOLREEL_CONNECTION_V1", "MolReel 연결 확인", "MolReel connection check"].contains(token) {
-            guard normalizedBrightness(observedBrightness, unit: brightnessUnit).isFinite else { return .result(value: nil as String?) }
-            engine.recordAutomationRun("CONNECTION_V1")
-            return .result(value: nil as String?)
-        }
         if let validatedBrightness, !validatedBrightness.isFinite || !(0...1).contains(validatedBrightness) {
             return .result(value: nil as String?)
         }
@@ -355,20 +350,6 @@ struct CompleteAutomationConnectionIntent: AppIntent {
     }
 }
 
-/// A harmless first run lets Shortcuts request its data-sharing permissions before any real dim.
-struct PrepareAutomationConnectionIntent: AppIntent {
-    static let title: LocalizedStringResource = "자동화 연결 확인"
-    static let openAppWhenRun = false
-    @Parameter(title: "현재 화면 밝기") var currentBrightness: Double
-    func perform() async throws -> some IntentResult & ReturnsValue<String> {
-        guard normalizedBrightness(currentBrightness).isFinite else {
-            throw NSError(domain: "ReelDim", code: 2, userInfo: [NSLocalizedDescriptionKey: "화면 밝기를 읽지 못했어요."])
-        }
-        return .result(value: Locale.current.language.languageCode?.identifier == "ko"
-                       ? "MolReel 연결 확인" : "MolReel connection check")
-    }
-}
-
 /// Publisher-provided automations carry their app binding. No second app picker or action assembly.
 struct HandleConfiguredAppIntent: AppIntent {
     static let title: LocalizedStringResource = "선택한 앱 처리"
@@ -387,7 +368,6 @@ struct HandleConfiguredAppIntent: AppIntent {
             guard let target = state.target(id),
                   !target.verifiedWording,
                   event == .entry ? target.entry : target.notification else { return .result(value: nil as String?) }
-            guard runs["CONNECTION_V1"] != nil else { return .result(value: nil as String?) }
             if runs[TargetAutomationConnection.key(id, event.rawValue)] == nil {
                 return .result(value: Optional(TargetAutomationConnection.token(id, event.rawValue)))
             }
@@ -395,7 +375,7 @@ struct HandleConfiguredAppIntent: AppIntent {
                 return .result(value: nil as String?)
             }
         } else if state.session?.targetId != id {
-            guard let target = state.target(id), !target.verifiedWording, runs["CONNECTION_V1"] != nil else {
+            guard let target = state.target(id), !target.verifiedWording else {
                 return .result(value: nil as String?)
             }
             if runs[TargetAutomationConnection.key(id, "exit")] == nil {

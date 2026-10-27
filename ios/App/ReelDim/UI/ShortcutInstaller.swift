@@ -4,7 +4,7 @@ import UIKit
 
 /// Import is a system-owned consent flow, not proof that an automation is enabled.
 enum AutomationTemplate: Identifiable {
-    case restore, entry, notification, common
+    case restore, entry, notification
     case target(bundleId: String, event: String)
 
     var id: String {
@@ -12,7 +12,6 @@ enum AutomationTemplate: Identifiable {
         case .restore: "ReelDim-C-Restore"
         case .entry: "ReelDim-B-Entry"
         case .notification: "ReelDim-A-Notification"
-        case .common: "MolReel"
         case .target(let bundleId, let event): "Target-\(bundleId)-\(event)"
         }
     }
@@ -27,7 +26,6 @@ enum AutomationTemplate: Identifiable {
                                           withExtension: "shortcut", subdirectory: "AutomationTemplates") else { return nil }
         let fileName: String
         switch self {
-        case .common: return source
         case .restore: fileName = "MolReel - " + String(localized: "앱을 나갈 때")
         case .entry: fileName = "MolReel - " + String(localized: "앱을 열 때")
         case .notification: fileName = "MolReel - " + String(localized: "릴스 알림")

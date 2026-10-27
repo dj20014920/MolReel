@@ -53,15 +53,6 @@ struct SetupView: View {
             } footer: {
                 Text(String(localized: "어둡게 할 앱을 골라요"))
             }
-            if !genericTargets.isEmpty {
-                Section {
-                    row(String(localized: "MolReel 단축어"), done: model.runs["CONNECTION_V1"] != nil,
-                        id: "setup.install.common", locked: importLocked) { requestImport(.common) }
-                } footer: {
-                    Text(String(localized: "모든 앱 단축어가 이 단축어를 불러요. 추가한 뒤 ▶로 한 번 실행해요."))
-                }
-            }
-
             ForEach(genericTargets, id: \.id) { target in
                 targetSection(target)
             }
@@ -153,9 +144,7 @@ struct SetupView: View {
         } header: {
             appHeader(id: target.id, fallback: target.label)
         } footer: {
-            if model.runs["CONNECTION_V1"] == nil {
-                Text(String(localized: "‘MolReel 단축어’를 먼저 추가하고 ▶로 한 번 실행해야 열려요."))
-            } else if target.entry && (!isConnected(target, "Entry") || !isConnected(target, "Exit")) {
+            if target.entry && (!isConnected(target, "Entry") || !isConnected(target, "Exit")) {
                 Text(String(localized: "열기와 나가기 단축어를 모두 추가해야 감광이 시작돼요."))
             }
         }
@@ -169,7 +158,7 @@ struct SetupView: View {
         let key = TargetAutomationConnection.key(TargetCatalog.targetId(for: app), event)
         return row(title, done: model.runs[key] != nil,
                    id: "setup.install.\(app.bundleId).\(event)",
-                   locked: importLocked || model.runs["CONNECTION_V1"] == nil) {
+                   locked: importLocked) {
             requestImport(.target(bundleId: app.bundleId, event: event))
         }
     }

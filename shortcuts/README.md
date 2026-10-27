@@ -1,6 +1,6 @@
 # iPhone 자동화 설치와 검증
 
-**멀티 앱 대상(2026-10-26):** Instagram 이외의 앱은 [앱별 자동화 안내](MULTI_TARGET.md)를 따른다. 연결 화면에서 **MolReel 단축어를 먼저 실행**한 뒤 앱별 열기·나가기·알림 단축어를 추가한다. 설치 앱 열거·자동화 대신 켜기·알림이 사라지는지 알아채는 것은 iOS에서 불가능하다. 가져온 자동화의 앱 결합이 비어 있으면 사용자가 그 앱을 다시 골라야 한다.
+**멀티 앱 대상(2026-10-26, 2026-10-28 인라인):** Instagram 이외의 앱은 [앱별 자동화 안내](MULTI_TARGET.md)를 따른다. 앱별 열기·나가기·알림 단축어가 검증·쓰기·되읽기·복구·연결 확인을 직접 포함하므로, 공용 helper를 먼저 설치하거나 실행할 필요가 없다. 설치 앱 열거·자동화 대신 켜기·알림이 사라지는지 알아채는 것은 iOS에서 불가능하다. 가져온 자동화의 앱 결합이 비어 있으면 사용자가 그 앱을 다시 골라야 한다.
 
 ## 사용자는 동작 블록을 만들지 않는다
 
@@ -50,7 +50,7 @@ A는 Instagram 알림의 **메시지에 `릴스를 보냈습니다` 포함** 조
 python3 tools/generate_shortcuts.py \
   --seed shortcuts/seeds/instagram-notification.wflow \
   --reel-phrase '릴스를 보냈습니다' --sign
-python3 tools/generate_target_shortcuts.py --sign
+python3 tools/generate_target_shortcuts.py --sign --force
 python3 tools/verify_automation_templates.py
 python3 -m unittest -v tools.test_generate_shortcuts tools.test_generate_target_shortcuts
 (cd ios/App && xcodegen generate)

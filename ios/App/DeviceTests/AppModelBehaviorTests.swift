@@ -384,7 +384,7 @@ final class AppModelBehaviorTests: XCTestCase {
     }
 
     func testAnOperationOrMalformedTextCannotBeMarkedAsAConnectionCheck() {
-        for value in ["", "o1", "w2", "MOLREEL_CONNECTION_V1", "MolReel 연결 확인",
+        for value in ["", "o1", "w2", "random token",
                       "인스타그램 · unknown · MolReel", "unknown app · When opened · MolReel"] {
             XCTAssertNil(TargetAutomationConnection.decode(value), value)
         }

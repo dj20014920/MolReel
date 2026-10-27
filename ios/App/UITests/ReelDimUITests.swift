@@ -122,10 +122,11 @@ final class ReelDimUITests: XCTestCase {
         tap("target.mode.apply")
         XCTAssertTrue(app.buttons["setup.install.com.burbn.barcelona.Notification"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["setup.install.com.burbn.barcelona.Entry"].exists)
+        XCTAssertFalse(app.buttons["setup.install.common"].exists)
         capture("app-then-notification-connection")
     }
 
-    func testEntryModeShowsOpenAndLeaveShortcutsBehindTheHelper() {
+    func testEntryModeShowsOpenAndLeaveShortcuts() {
         app.launch()
         tap("home.targets")
         tap("targets.add")
@@ -133,15 +134,14 @@ final class ReelDimUITests: XCTestCase {
         tap("catalog.next")
         tap("target.mode.entry")
         tap("target.mode.apply")
-        let helper = app.buttons["setup.install.common"]
-        XCTAssertTrue(helper.waitForExistence(timeout: 5))
         let entry = app.buttons["setup.install.com.burbn.barcelona.Entry"]
         let exit = app.buttons["setup.install.com.burbn.barcelona.Exit"]
-        XCTAssertTrue(entry.exists)
+        XCTAssertTrue(entry.waitForExistence(timeout: 5))
         XCTAssertTrue(exit.exists)
-        XCTAssertFalse(entry.isEnabled)
-        XCTAssertFalse(exit.isEnabled)
-        XCTAssertTrue(app.staticTexts["‘MolReel 단축어’를 먼저 추가하고 ▶로 한 번 실행해야 열려요."].exists)
+        XCTAssertTrue(entry.isEnabled)
+        XCTAssertTrue(exit.isEnabled)
+        XCTAssertFalse(app.buttons["setup.install.common"].exists)
+        XCTAssertTrue(app.staticTexts["열기와 나가기 단축어를 모두 추가해야 감광이 시작돼요."].exists)
         capture("app-then-entry-connection")
     }
 
