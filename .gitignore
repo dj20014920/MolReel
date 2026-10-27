@@ -2,6 +2,7 @@
 ios/ReelDimCore/.build/
 ios/App/build/
 ios/App/build-device/
+ios/build-device/
 ios/App/ReelDim.xcodeproj/
 android/.gradle/
 android/build/

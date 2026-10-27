@@ -229,7 +229,7 @@ fun HomeScreen(ui: UiState, actions: Actions) {
                 Text(statusSentence(s), style = MaterialTheme.typography.bodyMedium)
             }
         }
-        Group(footer = stringResource(R.string.footer_click_signal)) {
+        Group {
             Row2(stringResource(R.string.auto_dim), trailing = {
                 Switch(checked = s.settings.enabled, enabled = !ui.persistenceUnavailable, onCheckedChange = actions::setEnabled)
             })
@@ -282,7 +282,7 @@ fun HomeScreen(ui: UiState, actions: Actions) {
             Divider()
             Row2(stringResource(R.string.support), onClick = { actions.openWebsite("support") })
         }
-        Group(footer = stringResource(R.string.footer_reset)) {
+        Group {
             Row2(stringResource(R.string.reset), onClick = if (ui.persistenceUnavailable) null else ({ confirmReset = true }))
         }
     }
@@ -532,32 +532,17 @@ fun HistoryScreen(ui: UiState, onBack: () -> Unit) {
 fun outcomeTitle(code: String): Int? = when (code) {
     "CANDIDATE_RECORDED" -> R.string.o_candidate
     "CLICK_ACCEPTED" -> R.string.o_click
-    "ENTRY_DIM_ACCEPTED" -> R.string.o_entry
-    "NOTIFICATION_DIM_ACCEPTED" -> R.string.o_notification
-    "BANNER_HIDDEN" -> R.string.o_banner
-    "NOTIFICATION_CLICK_PROMOTED" -> R.string.o_notification_click
-    "TARGET_NOT_CONFIGURED" -> R.string.o_target_missing
-    "DIM_APPLIED" -> R.string.o_dimmed
-    "BYPASSED_ALREADY_AT_OR_BELOW_TARGET" -> R.string.o_bypassed
-    "RESTORED" -> R.string.o_restored
-    "MANUAL_RESTORE_DONE" -> R.string.o_manual_restored
-    "RESTORE_SKIPPED_EXTERNAL_CHANGE" -> R.string.o_user_kept
-    "RESTORE_SUPERSEDED_BY_EXTERNAL_CHANGE" -> R.string.o_superseded
-    "ENTRY_NOT_CONFIRMED" -> R.string.o_entry_missing
-    "CLICK_NOT_REEL_CANDIDATE" -> R.string.o_not_reel
-    "NOTIFICATION_NOT_REEL_UNKNOWN" -> R.string.o_unknown
-    "NOTIFICATION_GROUP_AMBIGUOUS" -> R.string.o_grouped
-    "CLICK_IGNORED_NOT_READY", "CANDIDATE_IGNORED_NOT_READY" -> R.string.o_not_ready
-    "AUTO_MODE_CONSENT_REQUIRED" -> R.string.o_consent
-    "BRIGHTNESS_READ_FAILED" -> R.string.o_read_failed
-    "SNAPSHOT_PERSIST_FAILED" -> R.string.o_persist_failed
-    "DIM_FAILED_NO_EFFECT", "DIM_NO_EFFECT_OBSERVED" -> R.string.o_dim_failed
-    "DIM_PARTIAL" -> R.string.o_partial
-    "RESTORE_FAILED", "RESTORE_NOT_EFFECTIVE" -> R.string.o_restore_failed
-    "OPERATION_INDETERMINATE", "OPERATION_RESULT_TIMEOUT" -> R.string.o_indeterminate
-    "PROCESS_RESTART_DURING_OPERATION" -> R.string.o_process_restart
-    "REBOOT_WITH_OPEN_SESSION" -> R.string.o_reboot
-    "RECOVERY_DISMISSED_BY_USER" -> R.string.o_dismissed
+    "ENTRY_DIM_ACCEPTED", "NOTIFICATION_DIM_ACCEPTED", "DIM_APPLIED" -> R.string.o_dimmed
+    "BANNER_HIDDEN", "RESTORED", "MANUAL_RESTORE_DONE" -> R.string.o_restored
+    "NOTIFICATION_CLICK_PROMOTED", "BYPASSED_ALREADY_AT_OR_BELOW_TARGET", "RESTORE_SKIPPED_EXTERNAL_CHANGE",
+    "RESTORE_SUPERSEDED_BY_EXTERNAL_CHANGE", "RECOVERY_DISMISSED_BY_USER" -> R.string.o_user_kept
+    "TARGET_NOT_CONFIGURED", "ENTRY_NOT_CONFIRMED", "CLICK_NOT_REEL_CANDIDATE", "NOTIFICATION_NOT_REEL_UNKNOWN",
+    "NOTIFICATION_GROUP_AMBIGUOUS", "CLICK_IGNORED_NOT_READY", "CANDIDATE_IGNORED_NOT_READY",
+    "AUTO_MODE_CONSENT_REQUIRED" -> R.string.o_idle
+    "BRIGHTNESS_READ_FAILED", "SNAPSHOT_PERSIST_FAILED", "DIM_FAILED_NO_EFFECT", "DIM_NO_EFFECT_OBSERVED",
+    "DIM_PARTIAL", "RESTORE_FAILED", "RESTORE_NOT_EFFECTIVE" -> R.string.o_failed
+    "OPERATION_INDETERMINATE", "OPERATION_RESULT_TIMEOUT", "PROCESS_RESTART_DURING_OPERATION",
+    "REBOOT_WITH_OPEN_SESSION" -> R.string.o_check
     "DATA_RESET_DONE" -> R.string.o_reset
     else -> null
 }

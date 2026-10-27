@@ -24,7 +24,7 @@ func normalizedBrightness(_ value: Double, unit: BrightnessInputUnit = .fraction
 private func requireCommit(_ result: EngineResult) throws {
     guard result.didCommit else {
         throw NSError(domain: "ReelDim", code: 1, userInfo: [NSLocalizedDescriptionKey:
-            String(localized: "되돌리기 기록을 저장하지 못했어요. 밝기를 바꾸지 말고 MolReel 앱에서 상태를 확인해 주세요.")])
+            String(localized: "기록을 저장하지 못했어요. MolReel 앱에서 확인해 주세요.")])
     }
 }
 
@@ -146,7 +146,7 @@ struct AcknowledgeOperationIntent: AppIntent {
 }
 
 struct GetAutomationStatusIntent: AppIntent {
-    static let title: LocalizedStringResource = "ReelDim 상태 가져오기"
+    static let title: LocalizedStringResource = "MolReel 상태 가져오기"
     static let description = IntentDescription("이 앱이 마지막으로 기록한 상태를 돌려줍니다. 단축어 앱의 자동화 설정 자체를 확인한 결과는 아닙니다.")
     static let openAppWhenRun = false
 

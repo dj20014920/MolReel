@@ -25,11 +25,18 @@ enum AutomationTemplate: Identifiable {
     var url: URL? {
         guard let source = Bundle.main.url(forResource: resourceName(language: Bundle.main.preferredLocalizations.first ?? "en"),
                                           withExtension: "shortcut", subdirectory: "AutomationTemplates") else { return nil }
-        guard case .target(let bundleId, let event) = self,
-              let app = TargetCatalog.shared.first(where: { $0.bundleId == bundleId }) else { return source }
-        let title = event == "Entry" ? String(localized: "앱을 열 때")
-            : event == "Exit" ? String(localized: "앱을 나갈 때") : String(localized: "알림이 올 때")
-        let fileName = "MolReel - \(app.displayName()) - \(title)".replacingOccurrences(of: "/", with: "-")
+        let fileName: String
+        switch self {
+        case .common: return source
+        case .restore: fileName = "MolReel - " + String(localized: "앱을 나갈 때")
+        case .entry: fileName = "MolReel - " + String(localized: "앱을 열 때")
+        case .notification: fileName = "MolReel - " + String(localized: "릴스 알림")
+        case .target(let bundleId, let event):
+            guard let app = TargetCatalog.shared.first(where: { $0.bundleId == bundleId }) else { return source }
+            let title = event == "Entry" ? String(localized: "앱을 열 때")
+                : event == "Exit" ? String(localized: "앱을 나갈 때") : String(localized: "알림이 올 때")
+            fileName = "MolReel - \(app.displayName()) - \(title)".replacingOccurrences(of: "/", with: "-")
+        }
         // A friendly import name; signed workflow bytes remain unchanged. No customer document saving.
         let directory = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("AutomationImports", isDirectory: true)
@@ -76,7 +83,7 @@ private final class DocumentHost: UIViewController, @preconcurrency UIDocumentIn
         controller.delegate = self
         document = controller
         if !controller.presentOpenInMenu(from: view.bounds, in: view, animated: true) {
-            complete(String(localized: "단축어를 열지 못했어요. iPhone에 단축어 앱이 있는지 확인해 주세요."))
+            complete(String(localized: "단축어를 열지 못했어요. 단축어 앱이 있는지 확인해 주세요."))
         }
     }
 

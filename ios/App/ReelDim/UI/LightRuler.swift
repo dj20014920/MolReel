@@ -2,17 +2,13 @@ import SwiftUI
 
 /// Plain-language brightness summary; this view never changes screen brightness.
 struct LightRuler: View {
-    var targetPercent: Int
     var currentPercent: Int?
     var returnPercent: Int?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            LabeledContent(String(localized: "낮출 밝기")) {
-                Text("\(targetPercent)%").foregroundStyle(Color.primary)
-            }
             if let currentPercent {
-                LabeledContent(String(localized: "지금 화면 밝기")) {
+                LabeledContent(String(localized: "지금 밝기")) {
                     Text("\(currentPercent)%").foregroundStyle(Color.readableSecondary)
                 }
                 .foregroundStyle(Color.readableSecondary)

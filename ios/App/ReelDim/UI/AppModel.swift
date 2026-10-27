@@ -89,10 +89,8 @@ final class AppModel {
         let message: String
         if let cause = cause as? EngineInitializationError {
             switch cause {
-            case .keychainUnlockRequired:
-                message = String(localized: "MolReel이 기기 정보에 접근할 수 없어요. iPhone 잠금을 한 번 해제한 뒤 다시 시도해 주세요.")
-            case .keychainUnavailable:
-                message = String(localized: "MolReel이 기기 정보에 접근할 수 없어요. iPhone 잠금을 한 번 해제한 뒤 다시 시도해 주세요.")
+            case .keychainUnlockRequired, .keychainUnavailable:
+                message = String(localized: "기기 정보를 읽을 수 없어요. iPhone 잠금을 풀고 다시 시도해 주세요.")
             case .savedStateUnavailable:
                 message = Self.savedStateErrorMessage
             }
@@ -104,7 +102,7 @@ final class AppModel {
     }
 
     private static var savedStateErrorMessage: String {
-        String(localized: "MolReel이 저장된 되돌리기 기록을 열지 못해서 밝기를 바꾸지 않았어요. iPhone 잠금을 풀고 다시 시도해 주세요. 계속되면 설정과 기록을 지우지 말고 지금 밝기를 그대로 두세요.")
+        String(localized: "기록을 열지 못해 밝기를 바꾸지 않았어요. 잠금을 풀고 다시 시도해 주세요.")
     }
 
     /// A view-only safe value; it is never persisted or used to construct an Engine.
@@ -131,10 +129,10 @@ final class AppModel {
         do {
             let hadInterruptedTest = try engine.store.testSnapshot() != nil
             if try engine.restoreBrightnessTest(actuator: screenActuator) == false {
-                lastError = String(localized: "밝기를 되돌리지 못했어요. 아래에서 이전 밝기로 되돌리거나 지금 밝기를 유지해 주세요.")
+                lastError = String(localized: "되돌리지 못했어요. 밝기를 골라 주세요.")
             } else if hadInterruptedTest {
                 lastError = nil
-                testMessage = String(localized: "중단된 확인을 마치고 이전 밝기로 돌아왔어요.")
+                testMessage = String(localized: "이전 밝기로 돌아왔어요.")
             }
             guard accept(engine.dispatch(.otherAppForegroundConfirmed, actuator: screenActuator, foregroundTargetAtStart: noTarget)) else { return }
             engine.reevaluateReadiness()
@@ -163,12 +161,12 @@ final class AppModel {
         do {
             if try engine.store.testSnapshot() != nil {
                 if try engine.restoreBrightnessTest(actuator: screenActuator, manuallyApproved: true) == false {
-                    lastError = String(localized: "밝기를 되돌리지 못했어요. 제어 센터에서 원하는 밝기로 맞춰 주세요.")
+                    lastError = String(localized: "되돌리지 못했어요. 제어 센터에서 밝기를 맞춰 주세요.")
                 }
             } else {
                 guard accept(engine.dispatch(.manualRestoreRequested, actuator: screenActuator)) else { return }
                 if state.session != nil {
-                    lastError = String(localized: "밝기를 되돌리지 못했어요. 아래에서 이전 밝기로 되돌리거나 지금 밝기를 유지해 주세요.")
+                    lastError = String(localized: "되돌리지 못했어요. 밝기를 골라 주세요.")
                 }
             }
         } catch {
@@ -193,13 +191,13 @@ final class AppModel {
         guard !isBusy, canUseEngine, let engine else { return }
         do {
             guard try engine.store.testSnapshot() == nil else {
-                lastError = String(localized: "먼저 이전 밝기로 되돌리거나 지금 밝기를 유지해 주세요. 그다음 설정을 지울 수 있어요.")
+                lastError = String(localized: "먼저 밝기를 골라 주세요.")
                 refresh()
                 return
             }
             guard accept(engine.dispatch(.dataResetRequested, actuator: screenActuator)) else { return }
             testMessage = nil
-            lastError = state.session == nil ? nil : String(localized: "먼저 이전 밝기로 되돌리거나 지금 밝기를 유지해 주세요. 그다음 설정을 지울 수 있어요.")
+            lastError = state.session == nil ? nil : String(localized: "먼저 밝기를 골라 주세요.")
         } catch {
             markPersistenceFailure(error)
         }
@@ -221,7 +219,7 @@ final class AppModel {
             // Already-low brightness cannot prove a dim/restore cycle; don't flash or wait in that case.
             guard original - target > 0.01 else {
                 _ = try engine.restoreBrightnessTest(actuator: screenActuator)
-                lastError = String(localized: "지금 화면이 이미 어두워요. 제어 센터에서 밝기를 조금 올린 뒤 다시 해주세요.")
+                lastError = String(localized: "이미 어두워서 확인할 수 없어요. 밝기를 조금 올려 주세요.")
                 return
             }
             write(target)
@@ -229,24 +227,24 @@ final class AppModel {
             refresh()
             try await Task.sleep(for: .seconds(3))
             guard try engine.restoreBrightnessTest(actuator: screenActuator) else {
-                lastError = String(localized: "밝기를 되돌리지 못했어요. 아래에서 이전 밝기로 되돌리거나 지금 밝기를 유지해 주세요.")
+                lastError = String(localized: "되돌리지 못했어요. 밝기를 골라 주세요.")
                 return
             }
             if dimVerified {
                 engine.recordAutomationRun(Setup.brightnessTest.rawValue)
-                testMessage = String(localized: "확인했어요. 원래 밝기로 돌아왔어요.")
+                testMessage = String(localized: "확인했어요.")
             } else {
-                lastError = String(localized: "밝기를 낮추지 못했어요. 앱을 열어 둔 상태에서 다시 해주세요.")
+                lastError = String(localized: "낮추지 못했어요. 앱을 연 채로 다시 해주세요.")
             }
         } catch is CancellationError {
-            lastError = String(localized: "확인이 중단됐어요. 앱을 열어 둔 상태에서 다시 해주세요.")
+            lastError = String(localized: "확인이 중단됐어요. 앱을 연 채로 다시 해주세요.")
             if (try? engine.restoreBrightnessTest(actuator: screenActuator)) != true {
-                lastError = String(localized: "밝기를 되돌리지 못했어요. 제어 센터에서 원하는 밝기로 맞춰 주세요.")
+                lastError = String(localized: "되돌리지 못했어요. 제어 센터에서 밝기를 맞춰 주세요.")
             }
         } catch {
             markPersistenceFailure(error)
             if (try? engine.restoreBrightnessTest(actuator: screenActuator)) != true {
-                lastError = String(localized: "밝기를 되돌리지 못했어요. 아래에서 이전 밝기로 되돌리거나 지금 밝기를 유지해 주세요.")
+                lastError = String(localized: "되돌리지 못했어요. 밝기를 골라 주세요.")
             }
         }
     }
@@ -256,7 +254,7 @@ final class AppModel {
         let lines = diagnostics.map { r in
             "\(formatter.string(from: Date(timeIntervalSince1970: Double(r.wallClockMs) / 1000))) \(r.code) \(r.sessionId ?? "-")"
         }
-        return ([String(localized: "ReelDim 진단 기록 (알림 내용·이름·링크는 저장하지 않습니다)"),
+        return ([String(localized: "MolReel 진단 기록 (알림 내용·이름·링크는 저장하지 않습니다)"),
                  String(localized: "상태 \(state.label) \(state.readiness.rawValue)"),
                  "currentEnvironment=\((try? AutomationEnvironment.current()) ?? "unavailable")"] + lines)
             .joined(separator: "\n")

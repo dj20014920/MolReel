@@ -14,13 +14,13 @@ struct TargetsView: View {
         Form {
             if !model.canUseEngine {
                 Section {
-                    Label(String(localized: "저장된 되돌리기 기록을 열 수 없어요"), systemImage: "exclamationmark.triangle")
+                    Label(String(localized: "기록을 열 수 없어요"), systemImage: "exclamationmark.triangle")
                     Text(model.persistenceError ?? "")
                 }
             }
             Section {
                 if model.state.settings.targets.isEmpty {
-                    Text(String(localized: "아직 선택한 앱이 없어요."))
+                    Text(String(localized: "선택한 앱이 없어요."))
                         .foregroundStyle(Color.readableSecondary)
                 }
                 ForEach(model.state.settings.targets, id: \.id) { target in
@@ -32,9 +32,7 @@ struct TargetsView: View {
                     .accessibilityIdentifier("targets.add")
                     .disabled(model.isBusy || !model.canUseEngine)
             } header: {
-                Text(String(localized: "어둡게 할 앱 목록"))
-            } footer: {
-                Text(String(localized: "앱을 고르고, 언제 밝기를 낮출지 선택하세요. iPhone에서는 단축어의 시스템 연결이 한 번 필요해요."))
+                Text(String(localized: "앱"))
             }
 
             if model.state.settings.targets.contains(where: { $0.notification }) {
@@ -46,25 +44,15 @@ struct TargetsView: View {
                         ),
                         in: 1...8
                     ) {
-                        LabeledContent(String(localized: "배너가 보이는 시간"),
+                        LabeledContent(String(localized: "배너 시간"),
                                        value: String(localized: "\(model.state.settings.bannerVisibleMs / 1000)초"))
                     }
                     .accessibilityIdentifier("targets.banner")
-                } footer: {
-                    Text(String(localized: "알림이 오고 나서 정한 시간이 지나면 밝기를 되돌려요. 알림이 사라지는 순간을 직접 알아보지는 못해요."))
                 }
             }
 
-            Section {
-                NavigationLink { SetupView() } label: {
-                    Text(String(localized: "iPhone 설정 마치기")).frame(minHeight: 44)
-                }
-                Link(destination: URL(string: "shortcuts://")!) {
-                    Text(String(localized: "단축어 앱 열기")).frame(minHeight: 44)
-                }
-            }
         }
-        .navigationTitle(String(localized: "어둡게 할 앱 목록"))
+        .navigationTitle(String(localized: "앱"))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $adding, onDismiss: {
             if connectionRequested { showConnection = true; connectionRequested = false }
@@ -77,7 +65,7 @@ struct TargetsView: View {
         }
         .navigationDestination(isPresented: $showConnection) { SetupView() }
         .confirmationDialog(
-            String(localized: "선택한 앱을 목록에서 뺄까요?"),
+            String(localized: "이 앱을 뺄까요?"),
             isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
             titleVisibility: .visible
         ) {
@@ -92,7 +80,7 @@ struct TargetsView: View {
             }
             Button(String(localized: "취소"), role: .cancel) { pendingDelete = nil }
         } message: {
-            Text(String(localized: "단축어 앱의 자동화는 따로 지워야 해요."))
+            Text(String(localized: "단축어의 자동화는 직접 꺼 주세요."))
         }
     }
 }
@@ -114,18 +102,8 @@ enum TargetMode: String, CaseIterable, Identifiable {
         case .notification: String(localized: "알림이 올 때")
         case .entry: String(localized: "앱을 열 때")
         case .both: String(localized: "둘 다")
-        case .legacy: String(localized: "기존 릴스 방식")
+        case .legacy: String(localized: "릴스 알림")
         case .paused: String(localized: "사용 안 함")
-        }
-    }
-
-    var detail: String {
-        switch self {
-        case .notification: String(localized: "알림이 오면 잠시 낮추고, 설정한 시간 뒤 되돌려요.")
-        case .entry: String(localized: "앱을 열면 낮추고, 나오면 되돌려요.")
-        case .both: String(localized: "앱을 열 때와 알림이 올 때 모두 낮춰요.")
-        case .legacy: String(localized: "릴스 공유 알림 뒤 인스타그램에 들어갈 때 낮춰요.")
-        case .paused: String(localized: "이 앱의 자동 밝기를 잠시 꺼요.")
         }
     }
 
@@ -156,8 +134,6 @@ private struct TargetPolicyRows: View {
             }
             .accessibilityIdentifier("targets.mode.\(target.id)")
             .disabled(model.isBusy || !model.canUseEngine)
-            Text(TargetMode(target).detail)
-                .font(.footnote).foregroundStyle(Color.readableSecondary)
         }
         .padding(.vertical, 4)
     }
@@ -199,10 +175,7 @@ private struct TargetModeSheet: View {
                     ForEach([TargetMode.notification, .entry, .both]) { option in
                         Button { mode = option } label: {
                             HStack(spacing: 12) {
-                                VStack(alignment: .leading, spacing: 6) {
-                                    Text(option.title).font(.body.weight(.medium))
-                                    Text(option.detail).font(.footnote).foregroundStyle(Color.readableSecondary)
-                                }
+                                Text(option.title).font(.body.weight(.medium))
                                 Spacer()
                                 Image(systemName: mode == option ? "checkmark.circle.fill" : "circle")
                             }
@@ -215,12 +188,10 @@ private struct TargetModeSheet: View {
                     }
                 }
                 Section {
-                    Button(String(localized: "설정하기")) { onApply(mode) }
+                    Button(String(localized: "다음")) { onApply(mode) }
                         .frame(maxWidth: .infinity, minHeight: 44)
                         .buttonStyle(.borderedProminent)
                         .accessibilityIdentifier("target.mode.apply")
-                } footer: {
-                    Text(String(localized: "다음 화면에서 필요한 iPhone 시스템 연결을 마쳐 주세요."))
                 }
             }
             .navigationTitle(String(localized: "어둡게 할 때"))

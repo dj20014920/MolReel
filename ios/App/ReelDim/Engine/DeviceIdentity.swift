@@ -12,9 +12,9 @@ enum EngineInitializationError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .keychainUnlockRequired, .keychainUnavailable:
-            return String(localized: "MolReel이 기기 정보에 접근할 수 없어요. iPhone 잠금을 한 번 해제한 뒤 다시 시도해 주세요.")
+            return String(localized: "기기 정보를 읽을 수 없어요. iPhone 잠금을 풀고 다시 시도해 주세요.")
         case .savedStateUnavailable:
-            return String(localized: "MolReel이 저장된 되돌리기 기록을 열지 못해서 밝기를 바꾸지 않았어요. iPhone 잠금을 풀고 다시 시도해 주세요. 계속되면 설정과 기록을 지우지 말고 지금 밝기를 그대로 두세요.")
+            return String(localized: "기록을 열지 못해 밝기를 바꾸지 않았어요. 잠금을 풀고 다시 시도해 주세요.")
         }
     }
 }

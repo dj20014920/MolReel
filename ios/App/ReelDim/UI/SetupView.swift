@@ -1,7 +1,10 @@
 import ReelDimCore
 import ReelDimEngine
 import SwiftUI
+import UIKit
 
+/// One checklist: add each shortcut, turn its automation on, run it once. Import and enabling belong to
+/// Shortcuts; a checkmark only means the app has seen that shortcut run, never that iOS keeps it enabled.
 struct SetupView: View {
     @Environment(AppModel.self) private var model
     @State private var selectedTemplate: AutomationTemplate?
@@ -12,75 +15,56 @@ struct SetupView: View {
         model.state.settings.targets.contains { $0.verifiedWording && $0.id == instagramTargetId }
     }
 
-    private var nextStep: Setup? {
-        if hasLegacy {
-            return [.automationC, .automationB, .automationA, .brightnessTest].first { model.runs[$0.rawValue] == nil }
-        }
-        return model.runs[Setup.brightnessTest.rawValue] == nil ? .brightnessTest : nil
+    private var genericTargets: [Target] {
+        model.state.settings.targets.filter { !$0.verifiedWording && ($0.entry || $0.notification) }
     }
 
-    /// Unlike `nextStep`, this includes each generic target's own automation evidence.
-    private var missingKeys: [String] {
-        if model.state.settings.targets.isEmpty { return ["TARGETS"] }
-        return Setup.missing(runs: model.runs, targets: model.state.settings.targets)
+    private var importLocked: Bool {
+        !model.canUseEngine || model.isBusy || model.testRecoveryPending || model.state.session != nil
     }
 
     var body: some View {
         List {
             if model.testRecoveryPending && !model.testRunning { RecoverySection() }
-            Section {
-                VStack(alignment: .leading, spacing: 12) {
-                    Text(String(localized: "마지막으로 iPhone에 연결해 주세요"))
-                        .font(.title2.weight(.semibold))
-                    Text(String(localized: "동작은 모두 준비했어요. 공통 연결을 먼저 확인한 뒤, 고른 앱의 자동화를 켜고 처음 한 번 재생해 주세요. 첫 연결 확인은 밝기를 바꾸지 않아요."))
-                }
-                .padding(.vertical, 8)
-            }
             if let importError {
                 Section { Label(importError, systemImage: "exclamationmark.triangle") }
             }
-
-            if model.state.settings.targets.contains(where: { !$0.verifiedWording && ($0.entry || $0.notification) }) {
+            Section {
+                RainbowShimmerText(String(localized: "단축어마다 이렇게 켜요"))
+                GuideStep(1, String(localized: "‘추가’ → ‘단축어’ → ‘단축어 추가’ 순서로 눌러요"), image: nil)
+                GuideStep(2, String(localized: "‘편집’ 버튼이 보이면 눌러요"), image: "guide1")
+                GuideStep(3, String(localized: "맨 위 점선 카드의 ›를 눌러요"), image: "guide2")
+                GuideStep(4, String(localized: "‘자동화’ 스위치를 켜요. 초록색이면 켜진 거예요"), image: "guide3")
+                GuideStep(5, String(localized: "▶를 눌러 한 번 실행하고, 권한은 ‘항상 허용’"), image: "guide4")
+            }
+            if !genericTargets.isEmpty {
                 Section {
-                    if model.runs["CONNECTION_V1"] != nil {
-                        Label(String(localized: "공통 연결을 확인했어요"), systemImage: "checkmark.circle")
-                    }
-                    Button(String(localized: "공통 동작 추가하기")) { requestImport(.common) }
-                        .frame(minHeight: 44)
-                        .accessibilityIdentifier("setup.install.common")
-                        .disabled(!model.canUseEngine || model.isBusy || model.testRecoveryPending || model.state.session != nil)
-                    Text(String(localized: "처음 한 번만 추가해요. 이름은 ‘MolReel’ 그대로 두세요."))
-                        .font(.footnote).foregroundStyle(Color.readableSecondary)
-                    Text(String(localized: "추가한 ‘MolReel’의 재생을 한 번 누르고, 권한은 ‘항상 허용’을 선택해 주세요. 이 연결 확인은 밝기를 바꾸지 않아요."))
-                        .font(.callout)
+                    row(String(localized: "MolReel 단축어"), done: model.runs["CONNECTION_V1"] != nil,
+                        id: "setup.install.common", locked: importLocked) { requestImport(.common) }
                 }
             }
-            TargetAutomationGuide { requestImport($0) }
 
-            if hasLegacy {
-                step(1, .automationC, template: .restore,
-                     title: String(localized: "나오면 밝기 되돌리기"),
-                     detail: String(localized: "Instagram을 나왔을 때 이전 밝기로 돌아오도록 먼저 연결해요."))
-                step(2, .automationB, template: .entry,
-                     title: String(localized: "들어가면 어둡게 하기"),
-                     detail: String(localized: "릴스 알림 뒤에 Instagram을 열면 설정한 밝기로 낮춰요."))
-                step(3, .automationA, template: .notification,
-                     title: String(localized: "릴스 알림 연결하기"),
-                     detail: String(localized: "‘릴스를 보냈습니다’라는 알림을 알아봐요. 알림이 온 것만으로 화면을 어둡게 하지는 않아요."))
+            ForEach(genericTargets, id: \.id) { target in
+                targetSection(target)
             }
 
             if hasLegacy {
-                step(4, .brightnessTest, template: nil,
-                     title: String(localized: "밝기 한 번 확인하기"),
-                     detail: String(localized: "잠깐 어두워졌다 돌아오는지 확인해요. 이후에는 다시 누르지 않아도 돼요."))
+                Section(TargetCatalog.displayName(id: instagramTargetId, fallback: "Instagram")) {
+                    pairRow(String(localized: "앱 열 때·나갈 때"),
+                            first: model.runs[Setup.automationC.rawValue] != nil, second: model.runs[Setup.automationB.rawValue] != nil,
+                            id: "setup.install.\(Setup.automationB.rawValue)", locked: importLocked,
+                            addFirst: { requestImport(.restore) }, addSecond: { requestImport(.entry) })
+                    row(String(localized: "릴스 알림"), done: model.runs[Setup.automationA.rawValue] != nil,
+                        id: "setup.install.\(Setup.automationA.rawValue)", locked: importLocked) { requestImport(.notification) }
+                }
             }
+
             Section {
-                Text(String(localized: "가져올 때 ‘단축어’를 선택하고 ‘추가’를 누르세요. 파일을 저장하거나 동작을 직접 만들 필요는 없어요."))
-                Text(String(localized: "알림은 설정한 시간이 지나면 밝기를 되돌려요. iPhone은 배너가 사라지는 순간을 알려주지 않아요."))
-                    .font(.footnote).foregroundStyle(Color.readableSecondary)
+                brightnessCheck
             }
         }
-        .navigationTitle(String(localized: "단축어 연결"))
+        .contentMargins(.top, 0, for: .scrollContent)
+        .navigationTitle(String(localized: "연결"))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $selectedTemplate) { template in
             if let url = template.url {
@@ -93,113 +77,188 @@ struct SetupView: View {
         }
     }
 
+    @ViewBuilder
+    private func targetSection(_ target: Target) -> some View {
+        let name = TargetCatalog.displayName(id: target.id, fallback: target.label)
+        Section(name) {
+            if let app = TargetCatalog.shared.first(where: { TargetCatalog.targetId(for: $0) == target.id }) {
+                if target.entry {
+                    let tid = TargetCatalog.targetId(for: app)
+                    pairRow(String(localized: "앱 열 때·나갈 때"),
+                            first: model.runs[TargetAutomationConnection.key(tid, "Exit")] != nil,
+                            second: model.runs[TargetAutomationConnection.key(tid, "Entry")] != nil,
+                            id: "setup.install.\(app.bundleId).Entry",
+                            locked: importLocked || model.runs["CONNECTION_V1"] == nil,
+                            addFirst: { requestImport(.target(bundleId: app.bundleId, event: "Exit")) },
+                            addSecond: { requestImport(.target(bundleId: app.bundleId, event: "Entry")) })
+                }
+                if target.notification {
+                    targetRow(String(localized: "알림이 올 때"), app: app, event: "Notification")
+                }
+            } else {
+                Text(String(localized: "아직 연결할 수 없는 앱이에요."))
+            }
+        }
+    }
+
+    private func targetRow(_ title: String, app: CatalogApp, event: String) -> some View {
+        let key = TargetAutomationConnection.key(TargetCatalog.targetId(for: app), event)
+        return row(title, done: model.runs[key] != nil,
+                   id: "setup.install.\(app.bundleId).\(event)",
+                   locked: importLocked || model.runs["CONNECTION_V1"] == nil) {
+            requestImport(.target(bundleId: app.bundleId, event: event))
+        }
+    }
+
+    /// Open and exit are one flow to the user; iOS needs two separate shortcuts, so one button adds whichever is still missing.
+    private func pairRow(_ title: String, first: Bool, second: Bool, id: String, locked: Bool,
+                         addFirst: @escaping () -> Void, addSecond: @escaping () -> Void) -> some View {
+        let done = first && second
+        return HStack {
+            if done {
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(Color.lamp)
+                    .accessibilityLabel(String(localized: "완료"))
+            }
+            Text(title)
+            if !done && (first || second) {
+                Text("1/2").font(.footnote.monospacedDigit()).foregroundStyle(Color.readableSecondary)
+            }
+            Spacer()
+            Button(String(localized: "추가")) { first ? addSecond() : addFirst() }
+                .buttonStyle(.bordered)
+                .tint(done ? Color.primary : Color.lamp)
+                .disabled(locked)
+                .accessibilityIdentifier(id)
+        }
+        .frame(minHeight: 44)
+    }
+
+    private func row(_ title: String, done: Bool, id: String, locked: Bool, action: @escaping () -> Void) -> some View {
+        HStack {
+            if done {
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(Color.lamp)
+                    .accessibilityLabel(String(localized: "완료"))
+            }
+            Text(title)
+            Spacer()
+            Button(String(localized: "추가"), action: action)
+                .buttonStyle(.bordered)
+                .tint(done ? Color.primary : Color.lamp)
+                .disabled(locked)
+                .accessibilityIdentifier(id)
+        }
+        .frame(minHeight: 44)
+    }
+
+    /// A tap on the button is the explicit approval for the one ~3 second dim-and-restore check.
+    private var brightnessCheck: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                if model.runs[Setup.brightnessTest.rawValue] != nil {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundStyle(Color.lamp)
+                        .accessibilityLabel(String(localized: "완료"))
+                }
+                Text(String(localized: "밝기 확인"))
+                Spacer()
+                if model.testRunning {
+                    ProgressView().accessibilityIdentifier("preview.running")
+                } else {
+                    Button(String(localized: "해보기")) { Task { await model.runBrightnessTest() } }
+                        .buttonStyle(.bordered)
+                        .tint(model.runs[Setup.brightnessTest.rawValue] != nil ? Color.primary : Color.lamp)
+                        .disabled(importLocked)
+                        .accessibilityIdentifier("preview.request")
+                }
+            }
+            .frame(minHeight: 44)
+            Text(model.testRunning ? String(localized: "곧 원래 밝기로 돌아와요.") : String(localized: "3초 동안 어두워졌다 돌아와요."))
+                .font(.footnote).foregroundStyle(Color.readableSecondary)
+        }
+    }
+
     private func requestImport(_ template: AutomationTemplate) {
         guard template.url != nil else {
-            importError = String(localized: "단축어 파일을 찾지 못했어요. 최신 버전의 앱으로 다시 시도해 주세요.")
+            importError = String(localized: "단축어 파일을 찾지 못했어요. 앱을 최신 버전으로 업데이트해 주세요.")
             return
         }
         importError = nil
         selectedTemplate = template
     }
+}
 
-    private func step(_ number: Int, _ item: Setup, template: AutomationTemplate?, title: String, detail: String) -> some View {
-        Section {
-            if nextStep == item {
-                VStack(alignment: .leading, spacing: 16) {
-                    heading(number, item, title)
-                    contents(item, template, detail, primary: true)
-                }
-                .padding(.vertical, 8)
-            } else {
-                DisclosureGroup {
-                    VStack(alignment: .leading, spacing: 16) {
-                        contents(item, template, detail, primary: false)
-                    }
-                    .padding(.vertical, 8)
-                } label: {
-                    heading(number, item, title)
-                }
-                .accessibilityIdentifier("setup.expand.\(item.rawValue)")
-            }
-        }
-    }
+/// The one instruction that matters on this screen, so it shimmers in rainbow colors (still when Reduce Motion is on).
+private struct RainbowShimmerText: View {
+    let text: String
+    @State private var phase: CGFloat = 0
+    @State private var glow = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private func heading(_ number: Int, _ item: Setup, _ title: String) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("\(number). \(title)").font(.headline)
-            Text(model.runs[item.rawValue] == nil ? String(localized: "확인 전") : String(localized: "확인했어요"))
-                .font(.subheadline).foregroundStyle(Color.readableSecondary)
-        }
-        .padding(.vertical, 4)
-    }
+    init(_ text: String) { self.text = text }
 
-    @ViewBuilder
-    private func contents(_ item: Setup, _ template: AutomationTemplate?, _ detail: String, primary: Bool) -> some View {
-        Text(detail).font(.body)
-        if let template {
-            let addButton = Button {
-                importError = nil
-                guard template.url != nil else {
-                    importError = String(localized: "단축어 파일을 찾지 못했어요. 최신 버전의 앱으로 다시 시도해 주세요.")
-                    return
-                }
-                selectedTemplate = template
-            } label: {
-                Text(String(localized: "단축어 추가하기"))
-                    .frame(maxWidth: .infinity, minHeight: 44)
+    var body: some View {
+        Text(text)
+            .font(.headline.weight(.heavy))
+            .multilineTextAlignment(.leading)
+            .foregroundStyle(LinearGradient(
+                colors: [.red, .orange, .yellow, .green, .cyan, .blue, .purple, .red],
+                startPoint: UnitPoint(x: phase - 1, y: 0), endPoint: UnitPoint(x: phase, y: 0)))
+            .opacity(glow ? 1 : 0.82)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .onAppear {
+                guard !reduceMotion else { return }
+                withAnimation(.linear(duration: 3).repeatForever(autoreverses: false)) { phase = 2 }
+                withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true)) { glow = true }
             }
-            .accessibilityIdentifier("setup.install.\(item.rawValue)")
-            .disabled(!model.canUseEngine || model.isBusy || model.testRecoveryPending || model.state.session != nil)
-            if primary {
-                addButton.buttonStyle(.borderedProminent)
-            } else {
-                addButton.buttonStyle(.bordered).tint(Color.primary)
-            }
-            Text(String(localized: "다음 화면에서 ‘단축어’를 선택하고 추가해 주세요."))
-                .font(.callout).foregroundStyle(Color.readableSecondary)
-            Text(String(localized: "추가한 단축어 맨 위에서 ‘자동화’를 켜고 한 번 실행하세요. 권한을 묻는 화면에서는 허용해 주세요."))
-                .font(.callout)
-        } else {
-            BrightnessPreviewControl()
-        }
     }
 }
 
-/// Import and enabling belong to Shortcuts. Execution history never claims OS activation.
-private struct TargetAutomationGuide: View {
-    @Environment(AppModel.self) private var model
-    let install: (AutomationTemplate) -> Void
+/// One numbered step with a small real Shortcuts screenshot. iOS only lets people turn a personal automation on themselves.
+private struct GuideStep: View {
+    let number: Int
+    let caption: String
+    let image: String?
 
-    var body: some View {
-        ForEach(model.state.settings.targets.filter { !$0.verifiedWording && ($0.entry || $0.notification) }, id: \.id) { target in
-            let name = TargetCatalog.displayName(id: target.id, fallback: target.label)
-            Section(name) {
-                if let app = TargetCatalog.shared.first(where: { TargetCatalog.targetId(for: $0) == target.id }) {
-                    if target.entry {
-                        button(String(localized: "나오면 되돌리기 연결"), app: app, event: "Exit")
-                        button(String(localized: "열 때 어둡게 하기 연결"), app: app, event: "Entry")
-                    }
-                    if target.notification {
-                        button(String(localized: "알림이 올 때 연결"), app: app, event: "Notification")
-                    }
-                } else {
-                    Text(String(localized: "이 앱의 완성된 자동화가 아직 없어요. 목록의 앱을 선택해 주세요."))
-                }
-            }
-        }
+    init(_ number: Int, _ caption: String, image: String?) {
+        self.number = number
+        self.caption = caption
+        self.image = image
     }
 
-    private func button(_ title: String, app: CatalogApp, event: String) -> some View {
-        let key = TargetAutomationConnection.key(TargetCatalog.targetId(for: app), event)
-        return Button { install(.target(bundleId: app.bundleId, event: event)) } label: {
-            HStack {
-                Text(title)
-                Spacer()
-                if model.runs[key] != nil { Image(systemName: "checkmark.circle") }
+    var body: some View {
+        HStack(spacing: 12) {
+            Text("\(number)")
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(.white)
+                .frame(width: 26, height: 26)
+                .background(Circle().fill(Color.lamp))
+                .accessibilityHidden(true)
+            Text(caption)
+                .font(.subheadline)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if let image {
+                Image(GuideImage.name(image))
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 128)
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                    .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.secondary.opacity(0.3)))
+                    .accessibilityHidden(true)
             }
         }
-            .frame(minHeight: 44)
-            .accessibilityIdentifier("setup.install.\(app.bundleId).\(event)")
-            .disabled(!model.canUseEngine || model.isBusy || model.testRecoveryPending || model.state.session != nil || model.runs["CONNECTION_V1"] == nil)
+        .padding(.vertical, 6)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Guide screenshots exist per language (`guide1_ja`, ...); Korean uses the original, anything unknown falls back to English.
+private enum GuideImage {
+    static func name(_ base: String) -> String {
+        let code = Bundle.main.preferredLocalizations.first ?? "en"
+        if code.hasPrefix("ko") { return base }
+        for candidate in ["\(base)_\(code)", "\(base)_en"] where UIImage(named: candidate) != nil { return candidate }
+        return base
     }
 }

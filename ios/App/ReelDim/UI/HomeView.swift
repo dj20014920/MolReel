@@ -18,9 +18,9 @@ struct HomeView: View {
         List {
             if !model.canUseEngine {
                 Section {
-                    Label(String(localized: "저장된 되돌리기 기록을 열 수 없어요"), systemImage: "exclamationmark.triangle")
+                    Label(String(localized: "기록을 열 수 없어요"), systemImage: "exclamationmark.triangle")
                         .font(.headline)
-                    Text(model.persistenceError ?? String(localized: "저장된 되돌리기 기록을 열 수 없어요"))
+                    Text(model.persistenceError ?? String(localized: "기록을 열 수 없어요"))
                     Button(String(localized: "다시 시도")) { model.retryEngine() }
                         .frame(minHeight: 44)
                         .accessibilityIdentifier("storage.retry")
@@ -33,15 +33,15 @@ struct HomeView: View {
             if !needsRecovery {
                 Section {
                     VStack(alignment: .leading, spacing: 16) {
-                        Text(model.testRunning ? String(localized: "밝기를 확인하고 있어요") : needsConnection ? String(localized: "iPhone 연결을 마쳐 주세요") : StatusText.title(s))
+                        Text(model.testRunning ? String(localized: "확인하는 중이에요") : needsConnection ? String(localized: "연결만 하면 끝나요") : StatusText.title(s))
                             .font(.title2.weight(.semibold))
                         if s.settings.targets.isEmpty {
                             NavigationLink { TargetsView() } label: {
-                                Text(String(localized: "앱 선택하기")).frame(maxWidth: .infinity, minHeight: 44)
+                                Text(String(localized: "앱 고르기")).frame(maxWidth: .infinity, minHeight: 44)
                             }.buttonStyle(.borderedProminent)
                         } else if s.readiness != .ready || needsConnection {
                             Button { showSetup = true } label: {
-                                Text(String(localized: "설정 이어하기"))
+                                Text(String(localized: "연결하기"))
                                     .frame(maxWidth: .infinity, minHeight: 44)
                             }
                             .buttonStyle(.borderedProminent)
@@ -49,7 +49,7 @@ struct HomeView: View {
                             .accessibilityIdentifier("home.setup")
                         }
                         Text(model.testRunning
-                             ? String(localized: "잠시 뒤 원래 밝기로 돌아와요. 앱을 열어 두세요.")
+                             ? String(localized: "곧 원래 밝기로 돌아와요.")
                              : StatusText.sentence(s))
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -58,30 +58,30 @@ struct HomeView: View {
             }
             Section {
                 NavigationLink { TargetsView() } label: {
-                    LabeledContent(String(localized: "어둡게 할 앱 목록"),
+                    LabeledContent(String(localized: "앱"),
                                    value: "\(model.state.settings.targets.count)")
                         .frame(minHeight: 44)
                 }
                 .accessibilityIdentifier("home.targets")
-                Toggle(String(localized: "자동으로 밝기 낮추기"), isOn: Binding(
+                Toggle(String(localized: "자동 밝기 낮추기"), isOn: Binding(
                     get: { s.settings.enabled }, set: { model.setEnabled($0) }))
                     .disabled(model.isBusy || !model.canUseEngine)
-                LightRuler(targetPercent: Int((s.settings.targetBrightness * 100).rounded()),
-                           currentPercent: model.screenBrightness.map { Int(($0 * 100).rounded()) },
+                BrightnessLevelControl()
+                    .disabled(model.isBusy || model.recoveryPercent != nil)
+                LightRuler(currentPercent: model.screenBrightness.map { Int(($0 * 100).rounded()) },
                            returnPercent: model.recoveryPercent)
-            } footer: {
-                Text(String(localized: "고른 방식으로 밝기를 낮춰요. 앱에서 나오거나 알림의 설정 시간이 지나면 이전 밝기로 되돌려요."))
-                    .foregroundStyle(Color.readableSecondary)
             }
             Section {
                 NavigationLink { SettingsView() } label: {
-                    Text(String(localized: "밝기·연결 설정")).frame(minHeight: 44)
+                    Text(String(localized: "설정")).frame(minHeight: 44)
                 }
                 .disabled(!model.canUseEngine)
                 .accessibilityIdentifier("home.settings")
             }
         }
         .navigationTitle("MolReel")
+        .navigationBarTitleDisplayMode(.inline)
+        .contentMargins(.top, 0, for: .scrollContent)
         .navigationDestination(isPresented: $showSetup) { SetupView() }
     }
 }
@@ -91,11 +91,11 @@ struct RecoverySection: View {
 
     var body: some View {
         Section {
-            Label(String(localized: "밝기를 어떻게 할까요?"), systemImage: "exclamationmark.triangle")
+            Label(String(localized: "밝기를 골라 주세요"), systemImage: "exclamationmark.triangle")
                 .font(.headline)
-            Text(String(localized: "이전 밝기로 돌아왔는지 확인하지 못했어요. 원하는 밝기를 선택하기 전까지 자동으로 낮추지 않아요."))
+            Text(String(localized: "원래 밝기로 돌아왔는지 알 수 없어요. 고르기 전에는 낮추지 않아요."))
             if let base = model.recoveryPercent {
-                Button(String(localized: "이전 밝기 \(base)%로 되돌리기")) { model.manualRestore() }
+                Button(String(localized: "\(base)%로 되돌리기")) { model.manualRestore() }
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
@@ -111,13 +111,13 @@ struct RecoverySection: View {
 
 enum StatusText {
     static func title(_ s: RuntimeState) -> String {
-        if s.settings.targets.isEmpty { return String(localized: "어둡게 할 앱을 골라 주세요") }
-        if !s.settings.enabled { return String(localized: "자동 밝기를 꺼뒀어요") }
+        if s.settings.targets.isEmpty { return String(localized: "어둡게 할 앱을 골라요") }
+        if !s.settings.enabled { return String(localized: "꺼져 있어요") }
         switch s.readiness {
-        case .needsSetup: return String(localized: "처음 한 번만 연결해 주세요")
+        case .needsSetup: return String(localized: "연결만 하면 끝나요")
         case .degraded: return String(localized: "다시 확인 필요")
         case .unsupported: return String(localized: "지원하지 않음")
-        case .ready: return String(localized: "선택한 앱을 기다리고 있어요")
+        case .ready: return String(localized: "준비됐어요")
         }
     }
 
@@ -133,21 +133,21 @@ enum StatusText {
     static func sentence(_ s: RuntimeState) -> String {
         let target = Int((s.settings.targetBrightness * 100).rounded())
         guard s.settings.enabled || s.session != nil else {
-            return String(localized: "다시 켜기 전까지 밝기를 그대로 둬요.")
+            return String(localized: "켜면 다시 시작해요.")
         }
         if let session = s.session {
             switch session.state {
-            case .dimmed: return String(localized: "앱에서 나오거나 알림의 설정 시간이 지나면 이전 밝기로 돌아와요.")
-            case .userControlled: return String(localized: "직접 바꾼 밝기를 그대로 둘게요.")
-            case .bypassed: return String(localized: "이미 충분히 어두워서 그대로 뒀어요.")
-            case .preparing, .waitingEntry: return String(localized: "밝기를 낮추고 있어요.")
-            case .restoring: return String(localized: "이전 밝기로 돌아가고 있어요.")
-            case .recoveryRequired: return String(localized: "위에서 사용할 밝기를 선택해 주세요.")
+            case .dimmed: return String(localized: "끝나면 이전 밝기로 돌아와요.")
+            case .userControlled: return String(localized: "직접 바꾼 밝기는 그대로 둘게요.")
+            case .bypassed: return String(localized: "이미 어두워서 그대로 뒀어요.")
+            case .preparing, .waitingEntry: return String(localized: "밝기를 낮추는 중이에요.")
+            case .restoring: return String(localized: "되돌리는 중이에요.")
+            case .recoveryRequired: return String(localized: "밝기를 골라 주세요.")
             }
         }
         if s.readiness != .ready {
-            return String(localized: "앱을 고르고 언제 어둡게 할지 선택해 주세요.")
+            return String(localized: "연결을 마치면 시작해요.")
         }
-        return String(localized: "고른 방식으로 \(target)%까지 낮추고, 앱에서 나오거나 알림의 설정 시간이 지나면 되돌려요.")
+        return String(localized: "고른 앱에서 \(target)%로 낮추고, 끝나면 되돌려요.")
     }
 }
