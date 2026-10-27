@@ -3,20 +3,42 @@ import SwiftUI
 import UIKit
 
 /// Import is a system-owned consent flow, not proof that an automation is enabled.
-enum AutomationTemplate: String, Identifiable {
-    case restore = "ReelDim-C-Restore"
-    case entry = "ReelDim-B-Entry"
-    case notification = "ReelDim-A-Notification"
+enum AutomationTemplate: Identifiable {
+    case restore, entry, notification, common
+    case target(bundleId: String, event: String)
 
-    var id: String { rawValue }
+    var id: String {
+        switch self {
+        case .restore: "ReelDim-C-Restore"
+        case .entry: "ReelDim-B-Entry"
+        case .notification: "ReelDim-A-Notification"
+        case .common: "MolReel"
+        case .target(let bundleId, let event): "Target-\(bundleId)-\(event)"
+        }
+    }
 
     func resourceName(language: String) -> String {
-        self == .notification && !language.hasPrefix("ko") ? rawValue + "-English" : rawValue
+        if case .notification = self, !language.hasPrefix("ko") { return id + "-English" }
+        return id
     }
 
     var url: URL? {
-        Bundle.main.url(forResource: resourceName(language: Bundle.main.preferredLocalizations.first ?? "en"),
-                        withExtension: "shortcut", subdirectory: "AutomationTemplates")
+        guard let source = Bundle.main.url(forResource: resourceName(language: Bundle.main.preferredLocalizations.first ?? "en"),
+                                          withExtension: "shortcut", subdirectory: "AutomationTemplates") else { return nil }
+        guard case .target(let bundleId, let event) = self,
+              let app = TargetCatalog.shared.first(where: { $0.bundleId == bundleId }) else { return source }
+        let title = event == "Entry" ? String(localized: "앱을 열 때")
+            : event == "Exit" ? String(localized: "앱을 나갈 때") : String(localized: "알림이 올 때")
+        let fileName = "MolReel - \(app.displayName()) - \(title)".replacingOccurrences(of: "/", with: "-")
+        // A friendly import name; signed workflow bytes remain unchanged. No customer document saving.
+        let directory = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("AutomationImports", isDirectory: true)
+        let destination = directory.appendingPathComponent(fileName).appendingPathExtension("shortcut")
+        do {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try Data(contentsOf: source).write(to: destination, options: .atomic)
+            return destination
+        } catch { return nil }
     }
 }
 

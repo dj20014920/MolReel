@@ -115,6 +115,7 @@ object ScenarioRunner {
             "TARGET_EXIT_OBSERVED" -> EventKind.TargetExitObserved(s.optString("targetId", s.optString("packageName", INSTAGRAM_TARGET_ID)))
             "TARGET_NOTIFICATION_OBSERVED" -> EventKind.TargetNotificationObserved(s.optString("targetId", s.optString("packageName", INSTAGRAM_TARGET_ID)))
             "NOTIFICATION_WINDOW_ENDED" -> EventKind.NotificationWindowEnded(s.getString("session"))
+            "NOTIFICATION_WINDOW_LEASE_ENDED" -> EventKind.NotificationWindowLeaseEnded(s.getString("window"))
             "OTHER_APP_FOREGROUND_CONFIRMED" -> EventKind.OtherAppForegroundConfirmed
             "SCREEN_LOCK_OBSERVED" -> EventKind.ScreenLockObserved
             "SETTINGS_CHANGED" -> EventKind.SettingsChanged(
@@ -173,14 +174,17 @@ object ScenarioRunner {
             optionalMode(d.opt("appliedMode"), platform, allowNull = true),
         )
         val targetId = d.optString("targetId", INSTAGRAM_TARGET_ID)
+        val startedBy = d.optString("startedBy").ifEmpty { SessionTrigger.ENTRY.name }.let(SessionTrigger::valueOf)
+        val windowId = "seed-window"
         val session = Session(
             "s1", SessionState.DIMMED, state.settings.revision, Levels.target(state.settings, platform), 0, "seed",
             baseline, applied, Ownership(applied.level != null, applied.mode != null), null, null, null,
             cleanupRequested = false, resetRequested = false,
             targetId = targetId,
-            startedBy = d.optString("startedBy").ifEmpty { SessionTrigger.ENTRY.name }.let(SessionTrigger::valueOf),
+            startedBy = startedBy,
             notificationKey = if (d.has("notificationKey") && !d.isNull("notificationKey")) d.getString("notificationKey") else null,
             restoreDeadline = if (d.has("restoreDeadline")) d.getLong("restoreDeadline") else null,
+            notificationWindowId = if (startedBy == SessionTrigger.NOTIFICATION) windowId else null,
         )
         val entry = JournalEntry(
             "o2", "s1", state.settings.revision, OpType.DIM, baseline, applied, OpPhase.COMMITTED, 0,
@@ -192,8 +196,16 @@ object ScenarioRunner {
                 if (d.getBoolean("instagramForeground")) INSTAGRAM_TARGET_ID else NO_TARGET
             else -> null
         }
+        val windows = if (startedBy == SessionTrigger.NOTIFICATION) listOf(
+            NotificationWindow(windowId, targetId, session.restoreDeadline ?: state.settings.bannerVisibleMs.toLong(),
+                key = session.notificationKey, operationId = "o2", legacySessionId = session.sessionId),
+        ) else emptyList()
+        val entryHold = if (startedBy == SessionTrigger.ENTRY ||
+            (startedBy == SessionTrigger.LEGACY_CLICK && foreground == targetId)
+        ) targetId else null
         return state.copy(
             seq = 2, session = session, journal = listOf(entry), foregroundTarget = foreground,
+            entryHoldTarget = entryHold, notificationWindows = windows,
         )
     }
 
@@ -218,6 +230,10 @@ object ScenarioRunner {
             eq("foregroundTarget", s.foregroundTarget ?: "-", if (e.isNull("foregroundTarget")) "-" else e.getString("foregroundTarget"))
         }
         if (e.has("sessionTargetId")) eq("sessionTargetId", s.session?.targetId ?: "-", e.getString("sessionTargetId"))
+        if (e.has("entryHoldTarget")) eq("entryHoldTarget", s.entryHoldTarget ?: "-", e.getString("entryHoldTarget"))
+        if (e.has("notificationWindowCount")) eq("notificationWindowCount", s.notificationWindows.size, e.getInt("notificationWindowCount"))
+        if (e.has("notificationWindowIds")) eq("notificationWindowIds", s.notificationWindows.map { it.windowId }, strings("notificationWindowIds"))
+        if (e.has("notificationDimSuppressed")) eq("notificationDimSuppressed", s.notificationDimSuppressed, e.getBoolean("notificationDimSuppressed"))
         if (e.has("baselineLevel")) {
             eq("baselineLevel", s.session?.baseline?.level ?: -1, if (e.isNull("baselineLevel")) -1 else e.getInt("baselineLevel"))
         }

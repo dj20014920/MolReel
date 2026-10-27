@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="MolReel setup, support, and privacy. A free brightness utility for Reels shared on Instagram.">
+<meta name="description" content="MolReel setup, support, and privacy. A free brightness utility for your chosen apps.">
 <title>MolReel — Support & Privacy</title>
 <link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css">
 </head>
@@ -10,29 +10,33 @@
 <header><img src="icon.png" width="64" height="64" alt=""><a href="#support">MolReel</a><nav aria-label="Page"><a href="#support">Support</a><a href="#privacy">Privacy</a><a href="#ko" lang="ko">한국어</a></nav></header>
 <main>
 <section id="support">
-<h1>A friend’s Reel.<br>Your brightness.</h1>
-<p>MolReel is a free utility that lowers display brightness when you enter Instagram after a matching Reel-share notification, then restores the previous level when you leave Instagram. Choose a target from 1–100%; the default is 15%.</p>
-<p>No subscription, ads, or MolReel account. English and Korean interfaces are included. Other app languages fall back to English; Instagram notification wording may require manual setup.</p>
+<h1>Your apps.<br>Your brightness.</h1>
+<p>These setup steps describe version 1.0.1. If you have 1.0.0 installed, use the existing Instagram preset until the update is available.</p>
+<p>Choose apps, then choose when to lower brightness: when an app opens, when a notification arrives, or both. MolReel restores the previous brightness on app exit or after the notification timer. Choose 1–100%; the default is 15%. A screen already below the target stays as it is.</p>
+<p>Free, with no subscription, advertising, or MolReel account. New multi-app setup is available in English and Korean, with English fallback in other locales.</p>
 <h2>Set up on iPhone</h2>
-<ol><li>Use iOS 27 or later. Open MolReel’s setup guide.</li><li>Import the restore, Instagram-entry, and notification automations into Apple Shortcuts, in that order.</li><li>Enable each automation, choose immediate execution, and grant the permissions requested by Shortcuts.</li><li>Check that the notification condition matches the wording of an actual Reel-share notification in your Instagram language. Adjust it in Shortcuts if necessary.</li><li>Use the optional, explicitly confirmed brightness preview to check dimming and restoration.</li></ol>
-<p><strong>iPhone limitation:</strong> MolReel cannot determine whether you tapped a specific notification. Opening Instagram within 45 seconds of a matching notification may dim the screen, even if you dismissed or deleted that notification. Dimming applies while Instagram is open, not only while a Reel is playing. Sender selection is not included.</p>
+<ol><li>Use iOS 27 or later and Apple Shortcuts. In MolReel, choose supported apps and a mode.</li><li>Add the supplied MolReel helper once and run it once to approve the requested permissions.</li><li>Import the ready-made automations for your chosen apps. Enable each automation and run it once, selecting Always Allow when asked. For app entry, connect Exit before Entry.</li></ol>
+<p>First connection checks do not change brightness. You do not need to save documents or assemble actions. Apple controls the import, enable switch, and permissions; these confirmations require you.</p>
+<p><strong>Notifications:</strong> the timer is configurable from 1–8 seconds. iOS does not report the exact moment a banner disappears. Entering a chosen app keeps the selected brightness until you leave. Shortcuts and system conditions can affect execution.</p>
 <h2>Set up on Android</h2>
-<p>Use Android 10 or later and install Instagram. Follow MolReel’s guide to allow notification access, usage access, and system-settings changes. Register the wording of a real Reel-share notification. Android’s notification-click and foreground events drive dimming and restoration; device background restrictions can delay or interrupt these events.</p>
-<h2>Optional sender scope — development MVP2</h2>
-<p>Submitted MVP1 versions still apply to all senders. In development version 1.1.0, Android 11 or later offers all senders or one selected sender only when a new, recognized Reel notification supplies an explicit one-to-one MessagingStyle Person.key. This is the notification provider’s local identity, not a verified Instagram account ID. A display name alone is never accepted. Groups, missing identity, changed names/keys and stale selections do not dim. Actual Instagram payload support has not yet been verified on Android hardware; incompatible notifications cannot be selected. Remove a selection or change scope in the app after resolving any recovery.</p>
-<p>Sender selection remains unavailable on iPhone: public Shortcuts title/subtitle/message filters cannot safely distinguish duplicate names and groups. Existing all-sender automations remain unchanged. New MVP2 copy is Korean/English; other locales use English fallback.</p>
+<ol><li>Use Android 10 or later. Choose from the apps installed on your phone, then choose a mode.</li><li>Allow system-settings changes and usage access, then start monitoring. Usage access observes entry and exit, including after opening a notification.</li><li>Allow notification access only if using notifications or the Instagram Reel preset. Entry-only mode does not require it.</li></ol>
+<p>Monitoring uses a foreground service. Android notification importance and system restrictions indicate whether a notification is likely to show a banner; MolReel cannot observe exact banner disappearance. Background restrictions can delay detection or restoration.</p>
+<p>Before stopping MolReel, turn automatic dimming off inside the app. Android force-stop and the system Stop control can prevent immediate restoration. Reopen MolReel to resolve recovery or adjust brightness in system settings.</p>
+<h2>Existing Instagram preset and optional sender scope</h2>
+<p>The existing Reel-notification preset is retained. On iPhone, any Instagram entry within 45 seconds of a matching Reel alert may dim, even if the notification was dismissed. It does not identify an exact tap or video playback. Sender selection is unavailable on iPhone.</p>
+<p>On Android 11 or later, selected-sender scope is offered only when a compatible one-to-one Instagram notification provides an explicit MessagingStyle Person.key. It is the notification provider's local identity, not a verified Instagram account ID. A display name alone is never accepted. Groups, missing identity, changed names/keys, and stale selections do not dim. Payload support varies; incompatible notifications cannot be selected.</p>
 <h2>If something does not work</h2>
-<ul><li>Check the automation or permission checklist and the notification’s actual wording.</li><li>Nothing dims if the screen is already at or below your target.</li><li>If recovery is required, choose whether to restore the saved brightness or keep the current brightness. Do not reset unresolved recovery records.</li><li>You can turn automatic dimming off. On iPhone, also disable or remove its Shortcuts automations if you no longer want them to run.</li><li>MolReel does not disable HDR, detect video playback, verify Instagram account identity, or guarantee health benefits. It is not affiliated with Instagram or Meta.</li></ul>
-<p>Need help? <a href="mailto:studio@cdjstudio.xyz?subject=MolReel%20support">Email studio@cdjstudio.xyz</a>. Include your OS version and what happened. Review any diagnostic report before sharing it; do not send passwords, private messages, or authentication codes.</p>
+<ul><li>Check your chosen mode and the app's system-connection checklist.</li><li>A screen already at or below your target stays as it is.</li><li>If recovery needs attention, choose to restore the saved brightness or keep the current level. Preserve unresolved recovery records.</li><li>You can turn automatic dimming off. Disable or remove iPhone Shortcuts automations separately if you no longer want them to run.</li><li>MolReel does not disable HDR, detect video playback, verify account identity, or promise health benefits. It is independent of the apps you choose, Instagram, and Meta.</li></ul>
+<p>Need help? <a href="mailto:studio@cdjstudio.xyz?subject=MolReel%20support">Email studio@cdjstudio.xyz</a>. Include your OS version and what happened. Review diagnostic reports before sharing them. Do not send passwords, private messages, or authentication codes.</p>
 </section>
 <section id="privacy">
 <h2>MolReel privacy policy</h2>
-<p>Effective October 26, 2026 (includes optional development MVP2 sender processing; submitted MVP1 versions do not store sender selections). Developer: Dongjun Choo / CDJ Studio. Applies to MolReel for iOS and Android.</p>
+<p>Effective October 27, 2026 (covers multi-app brightness and optional Android selected-sender processing). Developer: Dongjun Choo / CDJ Studio. Applies to MolReel for iOS and Android.</p>
 <h3>Processing stays on your device</h3>
 <p>MolReel does not send app usage, notifications, brightness history, or installation identifiers to our servers. It has no advertising or analytics SDK and does not require an account. It does not sell data or use it for tracking.</p>
 <h3>What the app uses locally</h3>
-<ul><li>Brightness settings, recovery records, recent operation diagnostics, and automation execution markers are stored on-device so the app can operate and recover safely.</li><li>On iOS, Apple Shortcuts checks the notification condition. MolReel’s candidate action receives an event, not the sender, message text, or Reel URL.</li><li>On Android, the notification listener ignores notifications from other apps before reading their contents. Recent Instagram notification previews are temporarily held in memory for setup. A matching phrase you confirm is stored locally with the detected sender replaced by a wildcard. Avoid putting personal information into a phrase.</li><li>Android usage access helps detect whether Instagram is in the foreground. Settings permission allows brightness changes. Notification identifiers are locally keyed hashes rather than raw account-containing notification keys.</li><li>A local installation identifier and timing information protect recovery ownership and expiry. They are not transmitted or used to track you. An iOS Keychain installation identifier may remain after uninstalling, under the operating system’s Keychain behavior.</li></ul>
-<p>Optional Android MVP2 sender selection: only after your explicit confirmation, the chosen display label and a device-keyed HMAC of the notification provider’s Person.key are saved locally, together with scope and a random selection generation. Raw Person.key values and other notification details are processed transiently, not saved. No raw notification, sender key, account/login token or selected label is uploaded. Selection information is not included in diagnostic exports. This replaces any earlier blanket claim that the app never processes or stores names; ordinary notification wording still stores no sender label.</p>
+<ul><li>Brightness settings, recovery records, recent operation diagnostics, and automation execution markers are stored on-device so the app can operate and recover safely.</li><li>On iOS, Apple Shortcuts checks the chosen app trigger or notification condition. MolReel receives a local event and current brightness, not the sender, message text, or Reel URL.</li><li>On Android, the notification listener filters to chosen apps and uses notification metadata to handle generic notification mode. The Instagram preset temporarily holds recent Instagram notification previews in memory for wording setup. A matching phrase you confirm is stored locally with the detected sender replaced by a wildcard. Avoid putting personal information into a phrase.</li><li>Android usage access helps detect whether a chosen app is in the foreground. Settings permission allows brightness changes. Notification identifiers are locally keyed hashes rather than raw account-containing notification keys.</li><li>A local installation identifier and timing information protect recovery ownership and expiry. They are not transmitted or used to track you. An iOS Keychain installation identifier may remain after uninstalling, under the operating system’s Keychain behavior.</li></ul>
+<p>Optional Android selected-sender scope: only after your explicit confirmation, the chosen display label and a device-keyed HMAC of the notification provider’s Person.key are saved locally, together with scope and a random selection generation. Raw Person.key values and other notification details are processed transiently, not saved. No raw notification, sender key, account/login token or selected label is uploaded. Selection information is not included in diagnostic exports. This replaces any earlier blanket claim that the app never processes or stores names; ordinary notification wording still stores no sender label.</p>
 <h3>Your choices and deletion</h3>
 <p>You can disable the feature and revoke system permissions. Remove the selected sender in the app to delete its label and keyed identifier; selected-only remains fail-closed with no person selected. A confirmed reset also clears sender scope/selection, but only after resolving any pending recovery or preview. Uninstalling removes app-container data; iOS Keychain behavior is described above. Remove iPhone Shortcuts automations separately. No server-side MolReel account or database exists to delete.</p>
 <h3>Optional sharing and support</h3>
@@ -43,23 +47,28 @@
 <p>Questions or privacy requests: <a href="mailto:studio@cdjstudio.xyz?subject=MolReel%20privacy">studio@cdjstudio.xyz</a>. Policy changes will be published here with an updated effective date.</p>
 </section>
 <section id="ko" lang="ko">
-<h2>MolReel 지원</h2>
-<p>친구가 보낸 릴스 알림 뒤 Instagram에 들어가면 설정한 밝기로 낮추고, Instagram에서 나가면 이전 밝기로 복원하는 무료 유틸리티입니다. 밝기는 1–100%로 선택하며 기본값은 15%입니다. 구독·광고·MolReel 계정은 없습니다.</p>
-<h3>설정</h3>
-<p>iPhone은 iOS 27 이상이 필요합니다. 앱의 안내에 따라 복원 → Instagram 진입 → 알림 자동화를 단축어에 추가하고, 각각 활성화·즉시 실행·권한 허용을 직접 완료하세요. Instagram의 실제 알림 문구와 조건이 맞는지 확인하세요. 영어·한국어 외 언어는 알림 조건을 직접 바꿔야 할 수 있습니다.</p>
-<p>Android는 Android 10 이상에서 Instagram 설치 후 알림 접근·사용정보 접근·시스템 설정 변경을 허용하고 실제 릴스 알림 문구를 등록하세요. 기기의 백그라운드 제한으로 감지나 복원이 지연·중단될 수 있습니다.</p>
-<p><strong>iPhone의 한계:</strong> 해당 알림을 직접 눌렀는지는 구분하지 않습니다. 알림 후보가 기록된 뒤 45초 안에 Instagram을 열면 알림을 지웠더라도 어두워질 수 있습니다. 릴스 재생 여부나 보낸 사람을 판별하지 않으며, Instagram에 머무는 동안 적용됩니다. HDR 차단이나 건강 효과를 보장하지 않습니다. Instagram·Meta와 제휴한 앱이 아닙니다.</p>
-<p>복구가 필요하면 이전 밝기로 되돌리거나 현재 밝기를 유지하도록 선택하세요. 해결되지 않은 복구 기록은 초기화하지 마세요. 문의: <a href="mailto:studio@cdjstudio.xyz?subject=MolReel%20문의">studio@cdjstudio.xyz</a>.</p>
-<h3>MVP2 개발 버전의 발신자 범위</h3>
-<p>제출된 MVP1은 모든 발신자 모드입니다. 개발 1.1.0의 Android 11 이상에서는 새로 받은 검증된 릴스 알림에 그룹이 아님이 명시된 MessagingStyle Person.key가 있을 때만 한 사람을 동의 후 선택·변경·삭제할 수 있습니다. 이 값은 알림 제공 앱의 로컬 식별값이지 검증된 Instagram 계정 ID가 아닙니다. 이름만으로 허용하지 않으며 그룹·누락·이름/식별값 변경·오래된 선택은 감광하지 않습니다. 실제 Instagram이 적합한 값을 주는지는 Android 실기기 미검증이며, 없는 알림은 선택할 수 없습니다. iPhone은 제목·부제·메시지로 동명이인·그룹을 안전하게 구별할 수 없어 선택 기능을 제공하지 않습니다. 새 문구는 한국어·영어이며 다른 언어는 영어로 대체합니다.</p>
+<h2>고른 앱을, 내가 정한 밝기로</h2>
+<p>아래 설정은 1.0.1 기준이에요. 1.0.0을 사용 중이라면 업데이트가 제공될 때까지 기존 Instagram 프리셋을 사용해 주세요.</p>
+<p>앱 선택 → 알림이 올 때 / 앱을 열 때 / 둘 다 선택 → 설정하기. 앱에서 나오거나 알림 시간이 지나면 이전 밝기로 되돌려요. 밝기는 1–100%로 고를 수 있고 기본값은 15%예요. 이미 더 어두우면 그대로 둬요. 광고·구독·MolReel 계정은 없어요.</p>
+<h3>iPhone 연결</h3>
+<ol><li>iOS 27 이상과 단축어 앱이 필요해요. MolReel에서 지원 앱과 방식을 골라요.</li><li>준비된 공통 MolReel 동작을 한 번 추가하고 재생해 권한을 허용해요.</li><li>고른 앱의 완성된 자동화를 가져와 각각 켜고 처음 한 번 재생해요. 권한은 ‘항상 허용’을 골라 주세요. 앱을 열 때 쓰려면 나왔을 때 되돌리는 자동화를 먼저 연결해요.</li></ol>
+<p>첫 연결 확인은 밝기를 바꾸지 않아요. 문서를 저장하거나 동작을 조립할 필요가 없어요. 단축어 추가·자동화 켜기·권한 승인은 시스템에서 직접 마쳐야 해요.</p>
+<h3>Android 연결</h3>
+<p>Android 10 이상에서 설치된 앱을 고르고 방식을 선택해요. 시스템 설정 변경과 사용정보 접근을 허용하고 앱 감시를 시작하세요. 알림 접근은 알림 방식이나 Instagram 릴스 프리셋을 사용할 때만 필요해요. 다른 앱을 쓰는 동안 포그라운드 서비스로 감시해요.</p>
+<p>앱을 중지하기 전 MolReel 안에서 자동 밝기 낮추기를 먼저 꺼 주세요. 강제 종료나 시스템의 중지 버튼은 즉시 복구를 막을 수 있어요. MolReel을 다시 열어 복구하거나 시스템 설정에서 밝기를 조절할 수 있어요.</p>
+<h3>알림 시간과 기존 프리셋</h3>
+<p>배너가 사라지는 순간을 직접 알아보지는 못해요. 1–8초 중 정한 시간 뒤에 되돌리고, 고른 앱에 들어가면 나올 때까지 선택한 밝기를 유지해요. 실행은 시스템 상태의 영향을 받아요.</p>
+<p>기존 Instagram 릴스 프리셋은 유지해요. iPhone에서는 일치하는 알림 뒤 45초 안에 Instagram을 열면 알림을 지웠더라도 어두워질 수 있어요. 정확한 알림 탭·릴스 재생·보낸 사람을 판별하지 않아요. Android 11 이상에서 한 사람을 고르는 기능은 호환되는 일대일 알림 식별값이 있을 때만 제공해요. 이름만으로 선택하지 않고 그룹·누락·바뀐 이름/식별값·오래된 선택은 어둡게 하지 않아요.</p>
+<p>되돌리기가 필요하면 이전 밝기로 되돌릴지 지금 밝기를 유지할지 선택해 주세요. 해결 전에는 되돌리기 기록을 지우지 마세요. HDR 차단이나 건강 효과를 약속하지 않으며 Instagram·Meta와 제휴한 앱이 아니에요. 새 다중 앱 설정은 한국어·영어로 제공하며 다른 언어에서는 영어로 표시될 수 있어요.</p>
+<p>문의: <a href="mailto:studio@cdjstudio.xyz?subject=MolReel%20문의">studio@cdjstudio.xyz</a>.</p>
 <h2>개인정보 처리방침</h2>
-<p>시행일: 2026년 10월 26일. 선택 정보를 저장하지 않는 제출 MVP1과 선택 기능 개발 MVP2를 구분합니다. 개발자: Dongjun Choo / CDJ Studio.</p>
-<p>앱 사용 내역, 알림, 밝기 이력, 설치 식별자를 서버로 보내지 않습니다. 광고·분석 SDK나 계정이 없으며 개인정보를 판매하거나 추적에 사용하지 않습니다.</p>
-<p>설정, 복구 기록, 진단, 자동화 실행 표시는 기기에 보관합니다. iOS에서는 단축어가 알림 조건을 확인하며 MolReel에는 이벤트만 전달됩니다. Android에서는 Instagram 알림만 처리합니다. 설정용 알림 미리보기는 메모리에 일시 보관하며, 사용자가 확정한 문구는 감지한 발신자를 와일드카드로 바꿔 기기에 저장합니다. 문구에 개인정보를 넣지 마세요. 알림 키는 원문 대신 기기 내 키로 해시 처리합니다.</p>
-<p>선택 기능을 직접 확인하면 선택한 표시 이름·Person.key의 기기 전용 HMAC·적용 범위·무작위 선택 세대만 로컬 저장합니다. Person.key 원문·다른 알림 정보는 일시 처리만 하며 저장하지 않습니다. 이름·발신자 key·로그인 토큰·알림 원문은 업로드하거나 진단에 넣지 않습니다. 과거의 ‘이름을 전혀 처리/보관하지 않음’ 문구 대신 이 예외를 고지합니다. 발신자 삭제 또는 복구 후 확인한 초기화에서 선택 정보를 지웁니다. 선택 삭제만으로 모든 발신자로 전환하지 않습니다.</p>
-<p>사용정보 접근은 Instagram 진입·이탈 감지에, 설정 변경 권한은 밝기 조절에 사용합니다. 설치 식별자와 시간 정보는 안전한 복구·만료 판단용이며 전송하지 않습니다. iOS Keychain의 설치 식별자는 운영체제 동작에 따라 앱 삭제 후에도 남을 수 있습니다.</p>
-<p>기능을 끄고 권한을 철회할 수 있습니다. 복구를 해결한 뒤 앱에서 초기화하거나 앱을 삭제해 앱 저장 데이터를 지울 수 있습니다. iPhone의 단축어 자동화는 별도로 삭제하세요. 서버 계정·데이터베이스는 없습니다.</p>
-<p>진단은 사용자가 시스템 공유 기능을 직접 선택할 때만 기기 밖으로 나갑니다. 내용과 수신자를 확인하세요. 지원 이메일은 문의 응답에 사용하며 삭제를 요청할 수 있습니다. 이메일·공유 앱에는 해당 서비스의 정책이 적용됩니다.</p>
+<p>시행일: 2026년 10월 27일. 다중 앱 밝기와 Android의 선택적 발신자 처리를 포함합니다. 개발자: Dongjun Choo / CDJ Studio.</p>
+<p>앱 사용 내역, 알림, 밝기 이력, 설치 식별자를 서버로 보내지 않습니다. 광고·분석 도구나 계정이 없으며 개인정보를 판매하거나 추적에 사용하지 않습니다.</p>
+<p>설정, 되돌리기 기록, 문제를 알려 주는 기록, 자동화 실행 표시는 기기에 보관해요. iOS에서는 단축어가 고른 앱의 트리거·알림 조건을 확인하고 MolReel에 로컬 이벤트와 현재 밝기를 전달해요. Android는 고른 앱의 알림 메타데이터를 처리하고, Instagram 프리셋의 문구 설정에 필요한 알림만 미리보기로 처리해요. 설정용 알림 미리보기는 메모리에 일시 보관하며, 사용자가 확정한 문구는 알아본 발신자를 와일드카드로 바꿔 기기에 저장해요. 문구에 개인정보를 넣지 마세요. 알림 키는 원문 대신 기기 내 키로 해시 처리합니다.</p>
+<p>선택 기능을 직접 확인하면 선택한 표시 이름·Person.key의 기기 전용 HMAC·적용 범위·무작위 선택 세대만 로컬 저장합니다. Person.key 원문·다른 알림 정보는 일시 처리만 하며 저장하지 않습니다. 이름·발신자 key·로그인 토큰·알림 원문은 업로드하거나 진단에 넣지 않습니다. 과거의 ‘이름을 전혀 처리/보관하지 않음’ 문구 대신 이 예외를 고지합니다. 발신자를 지우거나 되돌리기를 마친 뒤 기록을 지울 때 선택 정보를 함께 지워요. 선택 삭제만으로 모든 발신자로 전환하지 않습니다.</p>
+<p>사용정보 접근은 고른 앱을 열고 나가는지 알아채는 데, 설정 변경 권한은 밝기를 바꾸는 데 사용해요. 설치 식별자와 시간 정보는 안전하게 되돌릴 수 있는지, 시간이 지났는지 판단하는 데만 쓰고 전송하지 않아요. iOS Keychain의 설치 식별자는 운영체제 동작에 따라 앱 삭제 후에도 남을 수 있습니다.</p>
+<p>기능을 끄고 권한을 철회할 수 있습니다. 되돌리기를 마친 뒤 앱에서 기록을 지우거나 앱을 삭제해 앱에 저장된 기록을 지울 수 있어요. iPhone의 단축어 자동화는 별도로 삭제하세요. 서버 계정·데이터베이스는 없습니다.</p>
+<p>문제를 알려 주는 기록은 사용자가 휴대폰의 공유 기능을 직접 고를 때만 기기 밖으로 나가요. 내용과 수신자를 확인하세요. 지원 이메일은 문의 응답에 사용하며 삭제를 요청할 수 있습니다. 이메일·공유 앱에는 해당 서비스의 정책이 적용됩니다.</p>
 <p>이 정적 지원 사이트에는 분석·광고·입력 양식·앱 추적이 없습니다. 호스팅 제공자인 Cloudflare가 사이트 전달·보안을 위해 IP 주소 등 접속 정보를 처리할 수 있으며, 오프라인 앱 처리와는 별개입니다.</p>
 <p>개인정보 문의·삭제 요청: <a href="mailto:studio@cdjstudio.xyz?subject=MolReel%20개인정보">studio@cdjstudio.xyz</a>. 변경 시 이 페이지의 시행일을 갱신합니다.</p>
 </section>

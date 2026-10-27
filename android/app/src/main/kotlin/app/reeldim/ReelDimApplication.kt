@@ -2,7 +2,6 @@ package app.reeldim
 
 import android.app.Application
 import app.reeldim.engine.Engine
-import app.reeldim.engine.ForegroundWatcher
 import app.reeldim.notify.NotificationKeyMaterial
 import app.reeldim.notify.NotificationKeyStore
 
@@ -20,8 +19,5 @@ class ReelDimApplication : Application() {
         super.onCreate()
         notificationKey = NotificationKeyStore.load(noBackupFilesDir)
         engine = Engine(this)
-        val watcher = ForegroundWatcher(this, engine)
-        engine.addListener(watcher::onState)
-        watcher.onState(engine.state())
     }
 }

@@ -50,6 +50,14 @@ class Engine(context: Context) {
         if (installation.persisted) {
             try {
                 store.bindLegacyTestSnapshot(installationId)
+                if (store.loadState() == null) {
+                    store.transaction { db ->
+                        if (store.loadState(db) == null) {
+                            val initial = fresh()
+                            store.saveState(db, initial.copy(settings = initial.settings.copy(targets = emptyList())))
+                        }
+                    }
+                }
             } catch (error: Exception) {
                 noteStoreFailure(error)
             }

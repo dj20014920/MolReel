@@ -8,6 +8,8 @@
     <!-- App-level foreground/exit detection while a session is active (special access). -->
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
     <queries>
         <!-- Launcher apps for the in-app target picker. No QUERY_ALL_PACKAGES permission is used. -->
@@ -40,8 +42,13 @@
             </intent-filter>
         </activity>
 
+        <service android:name=".engine.MonitoringService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="User-enabled foreground app monitoring and restoring owned display brightness on app exit or notification timeout" />
+        </service>
+
         <service
-            android:name=".notify.TargetNotificationListener"
+            android:name=".notify.ReelListener"
             android:exported="false"
             android:label="@string/app_name"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">

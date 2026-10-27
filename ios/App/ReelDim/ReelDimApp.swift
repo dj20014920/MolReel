@@ -20,11 +20,27 @@ struct ReelDimApp: App {
             }
             .environment(model)
             .tint(.lamp)
+            .alert(String(localized: "확인을 마치지 못했어요"), isPresented: Binding(
+                get: { model.canUseEngine && model.lastError != nil },
+                set: { if !$0 { model.lastError = nil } })) {
+                Button(String(localized: "닫기"), role: .cancel) {}
+            } message: {
+                Text(model.lastError ?? "")
+            }
             #if DEBUG
             .preferredColorScheme(DebugScreen.colorScheme)
             #endif
-            .onChange(of: phase, initial: true) { _, now in
-                if now == .active { model.becameActive() }
+            .task(id: phase) {
+                guard phase == .active else { return }
+                model.becameActive()
+                // A Shortcut can finish after we return. Refresh once after
+                // activation, then only while a brightness write is pending.
+                repeat {
+                    do { try await Task.sleep(for: .seconds(1)) }
+                    catch { return }
+                    guard model.canUseEngine, !Task.isCancelled else { return }
+                    model.refresh()
+                } while model.state.session?.state == .preparing || model.state.session?.state == .restoring
             }
         }
     }

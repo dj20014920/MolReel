@@ -1,0 +1,651 @@
+{
+  "note": "한국어 탐색용 표시 이름과 주요 앱 우선 표시 순서. 통용명 또는 브랜드 음역이며 공식 스토어 제목은 apps.json의 name에 보존합니다. displayPriority는 실시간 스토어 순위가 아닙니다.",
+  "apps": {
+    "AlexisBarreyat.BeReal": {
+      "name": "비리얼",
+      "displayPriority": 22
+    },
+    "Mycoon.SpoonMe": {
+      "name": "스푼: 오디오 라이브"
+    },
+    "Norae.Spotlight": {
+      "name": "커버스타"
+    },
+    "Station.Six7": {
+      "name": "밸리드"
+    },
+    "app.arkdating": {
+      "name": "아크"
+    },
+    "app.beerbuddy.ios": {
+      "name": "비어 버디"
+    },
+    "app.dotmate.dot": {
+      "name": "도트"
+    },
+    "app.hoopin.basket": {
+      "name": "훕인"
+    },
+    "app.nicegram": {
+      "name": "나이스그램"
+    },
+    "app.wclub": {
+      "name": "더블유클럽"
+    },
+    "app.zyng": {
+      "name": "하우바웃"
+    },
+    "chat.bitchat": {
+      "name": "비트챗"
+    },
+    "co.amo.ios.location": {
+      "name": "범프",
+      "displayPriority": 20
+    },
+    "co.benx.weverse": {
+      "name": "위버스 - 아티스트와 더 가까이",
+      "displayPriority": 9
+    },
+    "co.circle.app": {
+      "name": "서클 커뮤니티"
+    },
+    "co.gamepal.app": {
+      "name": "게임팔"
+    },
+    "co.hinge.mobile.ios": {
+      "name": "힌지"
+    },
+    "co.melikey.ios": {
+      "name": "라이키"
+    },
+    "co.yellw.Yellow": {
+      "name": "유보"
+    },
+    "com.2ulip.-ULIP": {
+      "name": "튤립"
+    },
+    "com.3nder.threender": {
+      "name": "필드"
+    },
+    "com.FreedomBridgesp160.app": {
+      "name": "게팅 아웃 메신저"
+    },
+    "com.HanSJin.honest": {
+      "name": "앙팅 즐팅 동네 채팅 친구 대화"
+    },
+    "com.a2zcorp.firstclass": {
+      "name": "퍼스트클래스: 100% 프라이빗 매칭 소개팅"
+    },
+    "com.affinityapps.blk": {
+      "name": "비엘케이"
+    },
+    "com.affinityapps.chispa": {
+      "name": "치스파"
+    },
+    "com.affinityapps.twozerofour": {
+      "name": "업워드"
+    },
+    "com.ajdll5.talk": {
+      "name": "수다 - 채팅 친구 만들기"
+    },
+    "com.app.ALShoplyve": {
+      "name": "알하와 나지드"
+    },
+    "com.aron.yours": {
+      "name": "유어스"
+    },
+    "com.atebits.Tweetie2": {
+      "name": "엑스 (트위터)",
+      "displayPriority": 4
+    },
+    "com.avidlifemedia.ashleymadison": {
+      "name": "애슐리 매디슨"
+    },
+    "com.bsrykt.profileview": {
+      "name": "리포트 플러스 언팔로워"
+    },
+    "com.burbn.barcelona": {
+      "name": "스레드",
+      "aliases": [
+        "쓰레드"
+      ],
+      "displayPriority": 2
+    },
+    "com.burbn.instagram": {
+      "name": "인스타그램",
+      "aliases": [
+        "인스타"
+      ],
+      "displayPriority": 1
+    },
+    "com.burbn.moonshot": {
+      "name": "인스턴츠"
+    },
+    "com.bwf.BWF": {
+      "name": "다운"
+    },
+    "com.bytedance.snail": {
+      "name": "휘"
+    },
+    "com.carbonapp.app.debug": {
+      "name": "기후의병 탄소저금통"
+    },
+    "com.cardify.tinder": {
+      "name": "틴더"
+    },
+    "com.colondee.simkoong": {
+      "name": "심쿵"
+    },
+    "com.contigoapp.ios": {
+      "name": "콘티고"
+    },
+    "com.corsaview.app": {
+      "name": "코르사뷰"
+    },
+    "com.cuffedapp.dating": {
+      "name": "커프트"
+    },
+    "com.cupist.Charmy": {
+      "name": "글램"
+    },
+    "com.daonsoft.camp": {
+      "name": "더캠프"
+    },
+    "com.datatraces.cleartok": {
+      "name": "클리어톡"
+    },
+    "com.dateglobe.pictok": {
+      "name": "하트버스 – 일상을 나누는 대화, 쌓이는 핀"
+    },
+    "com.davidroselle.doorlistapp": {
+      "name": "도어리스트"
+    },
+    "com.dearu.bubble.actors": {
+      "name": "버블 포 액터스"
+    },
+    "com.dearu.bubble.bh": {
+      "name": "버블 포 비에이치"
+    },
+    "com.dearu.bubble.stars": {
+      "name": "버블 위드 스타즈"
+    },
+    "com.dearu.bubble.starship": {
+      "name": "버블",
+      "displayPriority": 18
+    },
+    "com.enfpy.app": {
+      "name": "케밋"
+    },
+    "com.everysing.lysn": {
+      "name": "리슨",
+      "displayPriority": 19
+    },
+    "com.facebook.Facebook": {
+      "name": "페이스북",
+      "displayPriority": 5
+    },
+    "com.facebook.Messenger": {
+      "name": "메신저",
+      "displayPriority": 6
+    },
+    "com.facebook.agora": {
+      "name": "페이스북 포럼"
+    },
+    "com.facebook.pronest": {
+      "name": "페이스북 크리에이터 스튜디오"
+    },
+    "com.facebook.talk": {
+      "name": "메신저 키즈"
+    },
+    "com.famow.flarespot": {
+      "name": "플레어스팟"
+    },
+    "com.fanding.app": {
+      "name": "팬딩 - 크리에이터와 팬이 가장 가까운 곳"
+    },
+    "com.friendscube.Somoim": {
+      "name": "소모임 - 취미모임 동호회 앱 | 우리동네 취미 모임"
+    },
+    "com.garmin.inreach": {
+      "name": "가민 메신저"
+    },
+    "com.genevachat.geneva": {
+      "name": "비에프에프"
+    },
+    "com.get.out.app": {
+      "name": "지티엘 게팅 아웃 메신저"
+    },
+    "com.glidersoft.landy": {
+      "name": "라블"
+    },
+    "com.google.Tachyon": {
+      "name": "구글 미트"
+    },
+    "com.grindrguy.grindrx": {
+      "name": "그라인더"
+    },
+    "com.groupme.iphone-app": {
+      "name": "그룹미"
+    },
+    "com.gsenc.xipassv2": {
+      "name": "자이홈패스"
+    },
+    "com.hammerandchisel.discord": {
+      "name": "디스코드",
+      "displayPriority": 4
+    },
+    "com.hily.ios": {
+      "name": "힐리"
+    },
+    "com.hiwaifu.app": {
+      "name": "하이와이푸"
+    },
+    "com.hobby.talk": {
+      "name": "도킷 – 채팅, 일본친구, 일본여자, 외국친구"
+    },
+    "com.hpcnt.azar": {
+      "name": "아자르 - 마음 맞는 친구 찾기"
+    },
+    "com.igtracker.insights": {
+      "name": "리포트 언팔로워"
+    },
+    "com.imvu.mobilecordova": {
+      "name": "아이엠뷰"
+    },
+    "com.inforex.iosRadio": {
+      "name": "달라: Live, 라이브, 방송"
+    },
+    "com.instory.reports": {
+      "name": "리포트 플러스 팔로워 트래커"
+    },
+    "com.instracker.igreports": {
+      "name": "언팔로워 트래커"
+    },
+    "com.interactive.zangi": {
+      "name": "잔기"
+    },
+    "com.isharing.iSharing-Lite": {
+      "name": "아이쉐어링: 위치추적, GPS 기기찾기, 가족 안심"
+    },
+    "com.iwilab.KakaoTalk": {
+      "name": "카카오톡",
+      "aliases": [
+        "카톡"
+      ],
+      "displayPriority": 1
+    },
+    "com.jakeherm.frontend": {
+      "name": "프렌즈 오브 프렌즈"
+    },
+    "com.jcsla.RandomTalk": {
+      "name": "핑블 - 채팅 친구 만들기"
+    },
+    "com.kakao.Story": {
+      "name": "카카오스토리: 추억과 일상",
+      "displayPriority": 7
+    },
+    "com.kakao.plusfriend": {
+      "name": "카카오비즈니스 파트너센터"
+    },
+    "com.kakaoent.berriz": {
+      "name": "베리즈"
+    },
+    "com.kilo.repov": {
+      "name": "레포브 - 일상/영화/책/음악 세상 모든 기록 & 공유"
+    },
+    "com.letterboxd.LetterboxdApp": {
+      "name": "레터박스드"
+    },
+    "com.life360.safetymap": {
+      "name": "라이프360"
+    },
+    "com.lifeoasis.willu": {
+      "name": "윌유"
+    },
+    "com.linefriendssquare.squareapp": {
+      "name": "스퀘어"
+    },
+    "com.locket.Locket": {
+      "name": "로켓 위젯"
+    },
+    "com.maker.sugo": {
+      "name": "수고"
+    },
+    "com.makesuperdream.3fun": {
+      "name": "쓰리펀"
+    },
+    "com.mangolabs.stickered": {
+      "name": "릿스틱"
+    },
+    "com.match.match.com": {
+      "name": "매치"
+    },
+    "com.meetup.iphone": {
+      "name": "밋업"
+    },
+    "com.mobions.ios.asked": {
+      "name": "에스크"
+    },
+    "com.moxco.bumble": {
+      "name": "범블"
+    },
+    "com.mozzet.fbting": {
+      "name": "정오의데이트"
+    },
+    "com.nate.nateon": {
+      "name": "네이트온"
+    },
+    "com.navercorp.article.ios": {
+      "name": "띵스북"
+    },
+    "com.newchat.hai": {
+      "name": "셋로그",
+      "displayPriority": 21
+    },
+    "com.newsclapper.video": {
+      "name": "클래퍼"
+    },
+    "com.nexon.nexonplay": {
+      "name": "넥슨플레이"
+    },
+    "com.nhncorp.NaverBlog": {
+      "name": "네이버 블로그",
+      "displayPriority": 6
+    },
+    "com.nhncorp.m2app": {
+      "name": "밴드",
+      "aliases": [
+        "네이버 밴드"
+      ],
+      "displayPriority": 5
+    },
+    "com.nhncorp.navercafe": {
+      "name": "네이버 카페",
+      "displayPriority": 10
+    },
+    "com.nouslabs.mt": {
+      "name": "엠티 - MBTI 성격유형 커뮤니티"
+    },
+    "com.noyesrun.meeff.kr": {
+      "name": "미프"
+    },
+    "com.oringcorp.oring": {
+      "name": "니쿠내쿠 - 덕질 지도 · 굿즈 구매 · 덕질 커뮤니티"
+    },
+    "com.pinger.textfreeWithVoice": {
+      "name": "텍스트프리"
+    },
+    "com.platoapp.Plato": {
+      "name": "플라토"
+    },
+    "com.pof.mobileapp.iphone": {
+      "name": "플렌티 오브 피시"
+    },
+    "com.postype.app": {
+      "name": "포스타입",
+      "displayPriority": 16
+    },
+    "com.psyda.ko": {
+      "name": "사이다"
+    },
+    "com.recoapp": {
+      "name": "레코 소셜"
+    },
+    "com.reddit.Reddit": {
+      "name": "레딧",
+      "displayPriority": 13
+    },
+    "com.reigntalk.amasia": {
+      "name": "아마시아-동네 지역 친구 찾고 인연 만들어요"
+    },
+    "com.reppley.ReppleyApp": {
+      "name": "레플리 - 캐릭터와 AI 채팅하기"
+    },
+    "com.scopely.monopolygo.companion": {
+      "name": "모노폴리 고 챗"
+    },
+    "com.seasoned.community": {
+      "name": "시즈너드"
+    },
+    "com.sina.weibo": {
+      "name": "웨이보"
+    },
+    "com.skool.skoolcommunities": {
+      "name": "스쿨 커뮤니티"
+    },
+    "com.snowcorp.stickerly": {
+      "name": "스티커리"
+    },
+    "com.studiohaeon.buddy": {
+      "name": "아챗 - 채팅 친구가 필요할 때"
+    },
+    "com.super-smash.bumpy": {
+      "name": "범피"
+    },
+    "com.taimi.ios": {
+      "name": "타이미"
+    },
+    "com.teamn.wooplus": {
+      "name": "우플러스"
+    },
+    "com.telmate.gettingoutff": {
+      "name": "마이비아패스"
+    },
+    "com.telmate.govisits": {
+      "name": "마이비아패스 비지츠"
+    },
+    "com.tencent.mqq": {
+      "name": "큐큐"
+    },
+    "com.tencent.xin": {
+      "name": "위챗",
+      "displayPriority": 8
+    },
+    "com.textmeinc.textme2": {
+      "name": "텍스트미"
+    },
+    "com.thelead.service": {
+      "name": "더리드"
+    },
+    "com.tinginteractive.usms": {
+      "name": "텍스트나우"
+    },
+    "com.towneers.www": {
+      "name": "당근",
+      "displayPriority": 8
+    },
+    "com.toyopagroup.picaboo": {
+      "name": "스냅챗",
+      "displayPriority": 12
+    },
+    "com.tripbtoz.tripbtoz": {
+      "name": "트립비토즈 - Play Share Stay"
+    },
+    "com.tumblr.tumblr": {
+      "name": "텀블러",
+      "displayPriority": 24
+    },
+    "com.valvesoftware.Steam.friendsui": {
+      "name": "스팀 챗"
+    },
+    "com.viber": {
+      "name": "바이버"
+    },
+    "com.vinetree.GameTalkTalk2": {
+      "name": "겜톡톡 - 게임친구와 리워드가 필요할 때"
+    },
+    "com.vlbapps.wizz": {
+      "name": "위즈"
+    },
+    "com.vlogitapp.Vlogit": {
+      "name": "브이로깃"
+    },
+    "com.widgetable.theme": {
+      "name": "위젯테이블"
+    },
+    "com.woosinp0313.liveon": {
+      "name": "라이브온"
+    },
+    "com.www.moji": {
+      "name": "모지: 글로벌 언어교환 영어회화 채팅"
+    },
+    "com.xingin.discover": {
+      "name": "샤오홍슈",
+      "aliases": [
+        "레드노트"
+      ],
+      "displayPriority": 10
+    },
+    "com.yangpark.connecting": {
+      "name": "커넥팅: 글로벌 통화 친구& 소셜 대화"
+    },
+    "com.yeonpickIAP.app": {
+      "name": "연픽 - 대학생 소개팅, 미팅"
+    },
+    "com.yikyak.2": {
+      "name": "익약"
+    },
+    "com.zeemee.ZeeMee": {
+      "name": "지미"
+    },
+    "com.zeloverse.vivid": {
+      "name": "비비드"
+    },
+    "com.zhiliaoapp.musically": {
+      "name": "틱톡",
+      "displayPriority": 3
+    },
+    "ee.linktr.admin": {
+      "name": "링크트리"
+    },
+    "enterprises.dating.boo": {
+      "name": "부"
+    },
+    "events.plots.ios": {
+      "name": "플롯츠"
+    },
+    "hotshot.carpum.Inpose": {
+      "name": "인포즈 - 모델, 사진작가, 뷰티 아티스트 매칭 플랫폼"
+    },
+    "im.talkme.talkmeim": {
+      "name": "토카톤"
+    },
+    "im.thebot": {
+      "name": "보팀"
+    },
+    "intocns.com.IntoPetIOS": {
+      "name": "인투펫 - 펫 AI 에이전트"
+    },
+    "io.Linehop": {
+      "name": "라인리프"
+    },
+    "io.ubble": {
+      "name": "래디에이트"
+    },
+    "jp.naver.line": {
+      "name": "라인",
+      "displayPriority": 3
+    },
+    "kr.co.kidsnote.kidsnote": {
+      "name": "키즈노트"
+    },
+    "kr.co.mountainbook.ios.alpineclub": {
+      "name": "블랙야크 알파인 클럽 BAC"
+    },
+    "kr.co.people.angtalk": {
+      "name": "앙톡 - 앙큼하고 톡톡 튀는 친구와 채팅하자"
+    },
+    "kr.co.teamblind.bleet": {
+      "name": "블릿"
+    },
+    "kr.co.vcnc.couple": {
+      "name": "비트윈 Between-커플,사진,기념일,디데이,연애"
+    },
+    "kr.go.safe.app": {
+      "name": "안전Dream - 아동·여성·장애인경찰지원센터"
+    },
+    "kr.munto": {
+      "name": "문토 - 소모임 취미 동호회 동네친구 원데이클래스"
+    },
+    "kr.thingsflow.HelloBot": {
+      "name": "헬로우봇: 2027 신년운세·사주·타로"
+    },
+    "land.lifeoasis.maum": {
+      "name": "마음 - 언어교환, 외국인 친구 만들기"
+    },
+    "me.zepeto.main": {
+      "name": "제페토",
+      "displayPriority": 14
+    },
+    "messenger.hiworks.co.kr": {
+      "name": "하이웍스 메신저"
+    },
+    "net.222studio.everytime": {
+      "name": "에브리타임",
+      "displayPriority": 15
+    },
+    "net.bridge8.bridge": {
+      "name": "브릿지"
+    },
+    "net.daum.cafe": {
+      "name": "다음 카페 - Daum Cafe"
+    },
+    "net.gntalk.oitalk": {
+      "name": "오이톡"
+    },
+    "net.nrise.wippy": {
+      "name": "위피"
+    },
+    "net.pxv.iphone": {
+      "name": "픽시브",
+      "displayPriority": 23
+    },
+    "net.securustech.videoclient": {
+      "name": "시큐러스 모바일"
+    },
+    "net.whatsapp.WhatsApp": {
+      "name": "왓츠앱",
+      "displayPriority": 7
+    },
+    "next.bondee.tech": {
+      "name": "듀엣"
+    },
+    "org.getpure.pure-iphone": {
+      "name": "퓨어"
+    },
+    "org.whispersystems.signal": {
+      "name": "시그널",
+      "displayPriority": 9
+    },
+    "ph.telegra.Telegraph": {
+      "name": "텔레그램",
+      "displayPriority": 2
+    },
+    "pinterest": {
+      "name": "핀터레스트",
+      "displayPriority": 11
+    },
+    "sg.bigo.live": {
+      "name": "비고 라이브"
+    },
+    "so.nymph.ios": {
+      "name": "님프"
+    },
+    "social.hunch.app": {
+      "name": "헌치"
+    },
+    "us.bloomi": {
+      "name": "블루미 - 나만의 AI 친구와 채팅·통화·셀카·비디오"
+    },
+    "vn.com.vng.zingalo": {
+      "name": "잘로"
+    },
+    "xyz.aspectapp.aspect": {
+      "name": "애스펙트"
+    },
+    "xyz.blueskyweb.app": {
+      "name": "블루스카이",
+      "displayPriority": 17
+    }
+  }
+}

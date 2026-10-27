@@ -58,7 +58,10 @@ import java.util.Date
 import kotlin.math.roundToInt
 
 /** Standard back arrow drawn as a path, so no icon library is pulled in for one glyph. */
-private val BackArrow = ImageVector.Builder("back", 24.dp, 24.dp, 24f, 24f).path(
+private val BackArrow = ImageVector.Builder(
+    name = "back", defaultWidth = 24.dp, defaultHeight = 24.dp,
+    viewportWidth = 24f, viewportHeight = 24f, autoMirror = true,
+).path(
     stroke = SolidColor(androidx.compose.ui.graphics.Color.Black), strokeLineWidth = 2f, strokeLineCap = StrokeCap.Round,
 ) {
     moveTo(20f, 12f); lineTo(4f, 12f)
@@ -190,6 +193,12 @@ fun HomeScreen(ui: UiState, actions: Actions) {
     var confirmReset by remember { mutableStateOf(false) }
     var targetSlider by remember(s.settings.targetBrightness) { mutableStateOf(targetPercent(s).toFloat()) }
     Page(stringResource(R.string.app_name), onBack = null) {
+        if (s.settings.targets.isEmpty() && !ui.persistenceUnavailable) {
+            Group {
+                Text(stringResource(R.string.targets_footer), modifier = Modifier.padding(vertical = 12.dp))
+                OutlinedButton(onClick = { actions.open(Screen.TARGETS) }) { Text(stringResource(R.string.targets_picker_title)) }
+            }
+        }
         if (ui.persistenceUnavailable) {
             Group {
                 Column(Modifier.padding(vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -227,10 +236,12 @@ fun HomeScreen(ui: UiState, actions: Actions) {
             Divider()
             Row2(stringResource(R.string.targets_count, s.settings.targets.size), onClick = { actions.open(Screen.TARGETS) })
             Divider()
-            Row2(stringResource(R.string.sender_scope),
-                stringResource(if (ui.senderSelection.selectedOnly) R.string.sender_selected_only else R.string.sender_all),
-                onClick = { actions.open(Screen.SENDERS) })
-            Divider()
+            if (s.settings.targets.any { it.verifiedWording }) {
+                Row2(stringResource(R.string.sender_scope),
+                    stringResource(if (ui.senderSelection.selectedOnly) R.string.sender_selected_only else R.string.sender_all),
+                    onClick = { actions.open(Screen.SENDERS) })
+                Divider()
+            }
             Row2(stringResource(R.string.setup), onClick = { actions.open(Screen.SETUP) }, trailing = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     ReadinessMark(s.readiness)
@@ -239,17 +250,7 @@ fun HomeScreen(ui: UiState, actions: Actions) {
                 }
             })
             Divider()
-            Row2(stringResource(R.string.target_brightness), trailing = {
-                val lower = stringResource(R.string.target_lower)
-                val raise = stringResource(R.string.target_raise)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(enabled = !ui.persistenceUnavailable, onClick = { actions.setTarget((targetPercent(s) - 1).coerceAtLeast(1)) },
-                        modifier = Modifier.semantics { contentDescription = lower }) { Text("−", style = MaterialTheme.typography.titleLarge) }
-                    Text("${targetPercent(s)}%", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    TextButton(enabled = !ui.persistenceUnavailable, onClick = { actions.setTarget((targetPercent(s) + 1).coerceAtMost(100)) },
-                        modifier = Modifier.semantics { contentDescription = raise }) { Text("+", style = MaterialTheme.typography.titleLarge) }
-                }
-            })
+            Row2(stringResource(R.string.target_brightness), "${targetPercent(s)}%")
             val targetDescription = stringResource(R.string.target_brightness)
             Slider(
                 value = targetSlider,
@@ -260,8 +261,6 @@ fun HomeScreen(ui: UiState, actions: Actions) {
                 enabled = !ui.persistenceUnavailable,
                 modifier = Modifier.fillMaxWidth().semantics { contentDescription = targetDescription },
             )
-            Divider()
-            Row2(stringResource(R.string.restore_when), stringResource(R.string.restore_when_value))
         }
         Group(footer = stringResource(R.string.footer_auto_mode)) {
             Row2(stringResource(R.string.auto_mode_consent), trailing = {
@@ -295,13 +294,17 @@ fun HomeScreen(ui: UiState, actions: Actions) {
             dismissButton = { TextButton(onClick = { confirmReset = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
-    ui.message?.let { text ->
-        AlertDialog(
-            onDismissRequest = actions::dismissMessage,
-            text = { Text(stringResource(text)) },
-            confirmButton = { TextButton(onClick = actions::dismissMessage) { Text(stringResource(R.string.ok)) } },
-        )
-    }
+}
+
+/** Errors belong to the activity, not one screen; otherwise a failure in Setup/Targets is invisible. */
+@Composable
+fun MessageDialog(message: Int?, onDismiss: () -> Unit) {
+    if (message == null) return
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        text = { Text(stringResource(message)) },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.ok)) } },
+    )
 }
 
 @Composable
@@ -326,17 +329,22 @@ fun SetupScreen(ui: UiState, actions: Actions, onBack: () -> Unit) {
     val steps = buildList {
         add(Triple(Requirement.TARGETS, R.string.step_targets, R.string.step_targets_detail))
         addAll(listOf(
-        Triple(Requirement.NOTIFICATION_ACCESS, R.string.step_notification, R.string.step_notification_detail),
         Triple(Requirement.WRITE_SETTINGS, R.string.step_write, R.string.step_write_detail),
         Triple(Requirement.USAGE_ACCESS, R.string.step_usage, R.string.step_usage_detail),
         ))
+        if (ui.state.settings.targets.any { it.notification || it.verifiedWording }) {
+            add(Triple(Requirement.NOTIFICATION_ACCESS, R.string.step_notification, R.string.step_notification_detail))
+        }
+        add(Triple(Requirement.MONITORING, R.string.monitoring_channel, R.string.monitoring_notification))
         if (ui.state.settings.targets.any { it.verifiedWording }) {
             add(Triple(Requirement.VERIFIED_WORDING, R.string.step_wording, R.string.step_wording_detail))
         }
         if (ui.senderSelection.selectedOnly) {
             add(Triple(Requirement.SENDER_SELECTION, R.string.sender_scope, R.string.sender_intro))
         }
-        add(Triple(Requirement.BRIGHTNESS_TEST, R.string.brightness_test, R.string.step_test_detail))
+        if (ui.state.settings.targets.any { it.verifiedWording } || ui.testSnapshot != null) {
+            add(Triple(Requirement.BRIGHTNESS_TEST, R.string.brightness_test, R.string.step_test_detail))
+        }
         if (Requirement.ENVIRONMENT_REVALIDATION in ui.missing) {
             add(Triple(Requirement.ENVIRONMENT_REVALIDATION, R.string.step_environment, R.string.step_environment_revalidation_detail))
         }

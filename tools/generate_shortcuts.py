@@ -102,7 +102,7 @@ def build(seed, phrase):
             # String parameters need attributed text; numeric attachments leave them unset.
             text_token = {"WFSerializationType": "WFTextTokenString", "Value": {
                 "string": "\ufffc", "attachmentsByRange": {"{0, 1}": token["Value"]}}}
-            target = attachment(uid(prefix + ".validate"), "밝기 변경 확인")
+            target = attachment(uid(prefix + ".validate"), "밝기 바꾸기 전에 확인")
             nodes.append(intent("ValidateOperationIntent", uid(prefix + ".validate"), token=text_token))
             condition(prefix + ".allowed", target, number=True)
             nodes.append(action("is.workflow.actions.setbrightness", {"WFBrightness": target}))
@@ -112,11 +112,11 @@ def build(seed, phrase):
             nodes.append(intent("AcknowledgeOperationIntent", uid(prefix + ".ack"), token=text_token,
                                 observedBrightness=observed, brightnessUnit="fraction"))
             if index == 1:
-                guarded_write(attachment(uid(prefix + ".ack"), "밝기 변경 결과 보고"), 2)
+                guarded_write(attachment(uid(prefix + ".ack"), "밝기 바꾼 결과 알려주기"), 2)
             condition(prefix + ".allowed", None, end=True)
             condition(prefix + ".token", None, end=True)
 
-        guarded_write(attachment(uid("begin"), "Instagram 진입 처리" if letter == "B" else "Instagram 이탈 처리"), 1)
+        guarded_write(attachment(uid("begin"), "Instagram을 열었을 때" if letter == "B" else "Instagram을 나갔을 때"), 1)
         w["WFWorkflowActions"] = nodes
         workflows[name] = w
     return workflows

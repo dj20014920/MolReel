@@ -84,7 +84,12 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
 
     fun handle(e: Event) {
         when (val k = e.kind) {
-            is EventKind.ProcessRestarted -> return processRestarted(e, k.foregroundTarget)
+            is EventKind.ProcessRestarted -> {
+                processRestarted(e, k.foregroundTarget)
+                maybeStartPendingEntry()
+                maybeStartPendingNotification()
+                return
+            }
             is EventKind.ClockDiscontinuity -> if (e.installationId == s.installationId) return clockDiscontinuity(e)
             else -> {}
         }
@@ -96,11 +101,12 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         when (val k = e.kind) {
             is EventKind.ReelCandidateObserved -> reelCandidateObserved()
             is EventKind.NotificationUpdated -> notificationUpdated(k.info)
-            is EventKind.NotificationRemoved -> notificationRemoved(k.key, k.generation, k.reason)
+            is EventKind.NotificationRemoved -> notificationRemoved(k.key, k.generation, k.reason, k.targetId)
             is EventKind.TargetEntryObserved -> targetEntry(k.targetId)
             is EventKind.TargetExitObserved -> targetExit(k.targetId)
             is EventKind.TargetNotificationObserved -> targetNotificationObserved(k.targetId)
             is EventKind.NotificationWindowEnded -> notificationWindowEnded(k.sessionId)
+            is EventKind.NotificationWindowLeaseEnded -> notificationWindowLeaseEnded(k.windowId)
             is EventKind.OtherAppForegroundConfirmed -> exitObserved(lock = false)
             is EventKind.ScreenLockObserved -> exitObserved(lock = true)
             is EventKind.SettingsChanged -> settingsChanged(k.patch)
@@ -121,6 +127,8 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
             is EventKind.DataResetRequested -> dataReset()
             is EventKind.ProcessRestarted, is EventKind.ClockDiscontinuity -> diag("FOREIGN_EVENT_IGNORED")
         }
+        maybeStartPendingEntry()
+        maybeStartPendingNotification()
     }
 
     // Time
@@ -132,17 +140,16 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
             s = s.copy(iosCandidate = null)
             diag("CANDIDATE_EXPIRED")
         }
+        val expired = s.notificationWindows.filter { at > it.deadlineAt || (it.overflow && at >= it.deadlineAt) }
+        if (expired.isNotEmpty()) {
+            s = s.copy(notificationWindows = s.notificationWindows.filterNot { it in expired })
+            diag("BANNER_HIDDEN")
+            reconcileSessionHold("BANNER_HIDDEN")
+        }
         val current = s.session ?: return
         val deadline = current.waitingDeadline
         if (current.state == SessionState.WAITING_ENTRY && deadline != null && at > deadline) {
             endSession("ENTRY_NOT_CONFIRMED")
-            return
-        }
-        // The heads-up banner hides itself after `bannerVisibleMs`; that is the notification-session clock.
-        val restoreAt = current.restoreDeadline
-        if (current.state == SessionState.DIMMED && restoreAt != null && at > restoreAt) {
-            diag("BANNER_HIDDEN")
-            startRestore()
             return
         }
         val opId = current.opId
@@ -170,17 +177,19 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         if (s.platform != Platform.ANDROID) return diag("PLATFORM_EVENT_IGNORED")
         val target = targetOf(n.targetId) ?: return diag("NOTIFICATION_NOT_TARGET")
         if (target.verifiedWording) return legacyNotificationUpdated(n, target)
+        if (n.packageName != target.id || n.key.isBlank()) return diag("NOTIFICATION_NOT_TARGET")
         if (!target.notification) {
             // The app is selected but its notification trigger is off: nothing to track.
             return diag("NOTIFICATION_IGNORED_NOT_CONFIGURED")
         }
         if (!s.effectiveEnabled) return diag("CANDIDATE_IGNORED_NOT_READY")
-        if (s.session != null) return diag("NOTIFICATION_DURING_SESSION")
-        if (!noOpenOperation()) return diag("BLOCKED_BY_OPEN_OPERATION")
-        // The active notification is tracked by the session's key until the banner window ends.
-        diag("NOTIFICATION_DIM_ACCEPTED")
-        openSession(SessionState.PREPARING, target.id, SessionTrigger.NOTIFICATION, n.key)
-        beginPreparing()
+        val windowId = upsertAndroidWindow(n)
+        attachOpenNotificationDimToWindows()
+        diag("NOTIFICATION_WINDOW_RECORDED")
+        preserveDimForNewWindow()
+        if (s.notificationDimSuppressed) return diag("NOTIFICATION_DIM_SUPPRESSED")
+        if (s.session == null) maybeStartPendingNotification(windowId)
+        else diag("NOTIFICATION_DURING_SESSION")
     }
 
     /** Legacy Instagram: the notification only arms a candidate; a click plus entry dims. */
@@ -198,17 +207,19 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         diag("CANDIDATE_RECORDED")
     }
 
-    private fun notificationRemoved(key: String, generation: Int, reason: RemovalReason) {
+    private fun notificationRemoved(key: String, generation: Int, reason: RemovalReason, targetId: String) {
         if (s.platform != Platform.ANDROID) return diag("PLATFORM_EVENT_IGNORED")
+        val targetHint = activeRemovalTarget(targetId, key, generation)
+        if (targetHint != null) {
+            removeAndroidWindow(targetHint, key, generation)
+            if (reason == RemovalReason.CLICK) promoteEntryHold(targetHint)
+            reconcileSessionHold(if (reason == RemovalReason.CLICK) "NOTIFICATION_CLICK" else "NOTIFICATION_REMOVED")
+            return
+        }
         val candidate = s.notificationCandidates.firstOrNull { it.key == key }
         s = s.copy(notificationCandidates = s.notificationCandidates.filter { it.key != key })
 
         val current = s.session
-        if (current != null && current.startedBy == SessionTrigger.NOTIFICATION && current.notificationKey == key) {
-            if (reason == RemovalReason.CLICK) promoteNotificationSession()
-            else cleanup("NOTIFICATION_REMOVED")
-            return
-        }
         if (reason != RemovalReason.CLICK) return
         if (candidate == null || candidate.generation != generation) return diag("CLICK_NOT_REEL_CANDIDATE")
         val target = targetOf(candidate.targetId) ?: return diag("NOTIFICATION_NOT_TARGET")
@@ -222,6 +233,8 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         diag("CLICK_ACCEPTED")
         val seen = s.foregroundObservedAt
         if (s.foregroundTarget == target.id && seen != null && at - seen <= tuning.foregroundObservationMaxAgeMs) {
+            s = s.copy(entryHoldTarget = target.id)
+            setSession { copy(startedBy = SessionTrigger.ENTRY, notificationKey = null) }
             beginPreparing()
         }
     }
@@ -232,16 +245,36 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         val target = targetOf(targetId)
         s = s.copy(foregroundTarget = targetId, foregroundObservedAt = at)
         if (target == null) return diag("TARGET_NOT_CONFIGURED")
+        val promotesWindow = s.notificationWindows.any { it.targetId == targetId }
+        if (!target.entry && !target.verifiedWording && !promotesWindow) return diag("ENTRY_IGNORED_NOT_CONFIGURED")
 
         val current = s.session
         if (current != null) {
-            if (current.targetId != targetId) return cleanup("TARGET_SWITCH")
+            if (current.targetId != targetId) {
+                if (s.effectiveEnabled && (target.entry || target.verifiedWording || promotesWindow)) {
+                    s = s.copy(entryHoldTarget = targetId, pendingEntryTarget = targetId)
+                } else {
+                    s = s.copy(entryHoldTarget = null, pendingEntryTarget = null)
+                }
+                return cleanup("TARGET_SWITCH")
+            }
+            s = s.copy(pendingEntryTarget = null)
+            s = s.copy(entryHoldTarget = targetId)
             // A verified iOS target consumes its candidate on entry whatever happens next.
             if (target.verifiedWording && s.platform == Platform.IOS) s = s.copy(iosCandidate = null)
             if (current.startedBy == SessionTrigger.NOTIFICATION) {
                 promoteNotificationSession()
                 return
             }
+            if (current.state == SessionState.RESTORING) {
+                if (!cancelUnissuedRestore()) {
+                    s = s.copy(pendingEntryTarget = targetId)
+                    return diag("ENTRY_QUEUED_DURING_ISSUED_RESTORE")
+                }
+                setSession { copy(startedBy = SessionTrigger.ENTRY, notificationKey = null, restoreDeadline = null) }
+                return diag("RESTORE_CANCELLED_ENTRY_RESUMED")
+            }
+            setSession { copy(startedBy = SessionTrigger.ENTRY, notificationKey = null, restoreDeadline = null) }
             when {
                 current.state == SessionState.WAITING_ENTRY -> beginPreparing()
                 current.state == SessionState.RECOVERY_REQUIRED ->
@@ -251,10 +284,12 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
             return
         }
 
+        if (s.pendingEntryTarget == targetId) s = s.copy(pendingEntryTarget = null)
         if (target.verifiedWording) return verifiedEntry(target)
         if (!s.effectiveEnabled) return diag("ENTRY_IGNORED_NOT_READY")
-        if (!target.entry) return diag("ENTRY_IGNORED_NOT_CONFIGURED")
+        if (!target.entry && !promotesWindow) return diag("ENTRY_IGNORED_NOT_CONFIGURED")
         if (!noOpenOperation()) return diag("BLOCKED_BY_OPEN_OPERATION")
+        s = s.copy(entryHoldTarget = targetId)
         openSession(SessionState.PREPARING, target.id, SessionTrigger.ENTRY, null)
         diag("ENTRY_DIM_ACCEPTED")
         beginPreparing()
@@ -272,27 +307,42 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         if (age > s.settings.iosValidityMs) return diag("CANDIDATE_EXPIRED")
         if (!s.effectiveEnabled) return diag("ENTRY_IGNORED_NOT_READY")
         if (!noOpenOperation()) return diag("BLOCKED_BY_OPEN_OPERATION")
+        s = s.copy(entryHoldTarget = target.id)
         openSession(SessionState.PREPARING, target.id, SessionTrigger.LEGACY_CLICK, candidate.candidateId)
         beginPreparing()
     }
 
     private fun targetExit(targetId: String) {
+        if (s.entryHoldTarget == targetId) s = s.copy(entryHoldTarget = null)
+        if (s.pendingEntryTarget == targetId) s = s.copy(pendingEntryTarget = null)
+        if (s.foregroundTarget == targetId) s = s.copy(foregroundTarget = NO_TARGET, foregroundObservedAt = at)
         val current = s.session
         if (current != null && current.targetId != targetId) {
-            s = s.copy(foregroundTarget = NO_TARGET, foregroundObservedAt = at)
+            reconcileSessionHold("EXIT")
             return diag("EXIT_OTHER_TARGET")
         }
-        exitObserved(lock = false)
+        if (s.session?.state == SessionState.RESTORING) return diag("DUPLICATE_EXIT")
+        reconcileSessionHold("EXIT")
     }
 
     private fun exitObserved(lock: Boolean) {
         s = s.copy(foregroundTarget = null, foregroundObservedAt = at)
+        if (lock) {
+            s = s.copy(
+                entryHoldTarget = null,
+                pendingEntryTarget = null,
+                notificationWindows = emptyList(),
+                notificationDimSuppressed = false,
+            )
+        } else {
+            s = s.copy(entryHoldTarget = null, pendingEntryTarget = null)
+        }
         val current = s.session ?: return
         when (current.state) {
             // Another app is expected in front until the target finishes launching; only a lock cancels.
             SessionState.WAITING_ENTRY -> if (lock) endSession("ENTRY_CANCELLED_SCREEN_LOCK")
             SessionState.PREPARING, SessionState.DIMMED, SessionState.USER_CONTROLLED, SessionState.BYPASSED ->
-                cleanup(if (lock) "SCREEN_LOCK" else "EXIT")
+                reconcileSessionHold(if (lock) "SCREEN_LOCK" else "EXIT")
             SessionState.RESTORING -> diag("DUPLICATE_EXIT")
             SessionState.RECOVERY_REQUIRED -> out += Command.ShowRecoveryStatus("PENDING_RECOVERY")
         }
@@ -321,24 +371,219 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         val target = targetOf(targetId) ?: return diag("TARGET_NOT_CONFIGURED")
         if (target.verifiedWording || !target.notification) return diag("NOTIFICATION_IGNORED_NOT_CONFIGURED")
         if (!s.effectiveEnabled) return diag("CANDIDATE_IGNORED_NOT_READY")
-        if (s.session != null) return diag("NOTIFICATION_DURING_SESSION")
-        if (!noOpenOperation()) return diag("BLOCKED_BY_OPEN_OPERATION")
-        openSession(SessionState.PREPARING, target.id, SessionTrigger.NOTIFICATION, null)
-        diag("NOTIFICATION_DIM_ACCEPTED")
-        beginPreparing()
+        val windowId = addIosWindow(target.id)
+        attachOpenNotificationDimToWindows()
+        diag("NOTIFICATION_WINDOW_RECORDED")
+        preserveDimForNewWindow()
+        if (s.notificationDimSuppressed) return diag("NOTIFICATION_DIM_SUPPRESSED")
+        if (s.session == null) maybeStartPendingNotification(windowId)
+        else diag("NOTIFICATION_DURING_SESSION")
     }
 
     private fun notificationWindowEnded(sessionId: String) {
+        val legacyWindow = s.notificationWindows.firstOrNull { it.legacySessionId == sessionId }
+        if (legacyWindow != null) {
+            if (legacyWindow.overflow) return diag("OVERFLOW_WINDOW_END_IGNORED")
+            s = s.copy(notificationWindows = s.notificationWindows.filterNot { it.windowId == legacyWindow.windowId })
+            reconcileSessionHold("BANNER_HIDDEN")
+            return
+        }
         val current = s.session ?: return diag("NO_SESSION")
         if (current.sessionId != sessionId) return diag("STALE_SESSION_TOKEN")
         if (current.startedBy != SessionTrigger.NOTIFICATION) return diag("NOTIFICATION_WINDOW_CANCELLED")
-        cleanup("BANNER_HIDDEN")
+        val ownedWindow = s.notificationWindows.firstOrNull { it.windowId == current.notificationWindowId }
+        if (ownedWindow?.overflow == true) return diag("OVERFLOW_WINDOW_END_IGNORED")
+        s = s.copy(notificationWindows = s.notificationWindows.filterNot { it.windowId == current.notificationWindowId })
+        reconcileSessionHold("BANNER_HIDDEN")
+    }
+
+    private fun notificationWindowLeaseEnded(windowId: String) {
+        val window = s.notificationWindows.firstOrNull { it.windowId == windowId } ?: return diag("STALE_WINDOW_TOKEN")
+        if (window.overflow) return diag("OVERFLOW_WINDOW_END_IGNORED")
+        s = s.copy(notificationWindows = s.notificationWindows.filterNot { it.windowId == windowId })
+        reconcileSessionHold("BANNER_HIDDEN")
     }
 
     private fun promoteNotificationSession() {
         if (s.session?.startedBy != SessionTrigger.NOTIFICATION) return diag("NOT_NOTIFICATION_SESSION")
+        val targetId = session.targetId
+        s = s.copy(entryHoldTarget = targetId)
+        if (session.state == SessionState.RESTORING) {
+            if (!cancelUnissuedRestore()) {
+                s = s.copy(pendingEntryTarget = targetId)
+                return diag("ENTRY_QUEUED_DURING_ISSUED_RESTORE")
+            }
+        }
         setSession { copy(startedBy = SessionTrigger.ENTRY, notificationKey = null, restoreDeadline = null) }
         diag("NOTIFICATION_CLICK_PROMOTED")
+    }
+
+    private fun addIosWindow(targetId: String): String {
+        val id = nextId("w")
+        addBoundedWindow(NotificationWindow(id, targetId, deadlineAt()))
+        return if (s.notificationWindows.any { it.windowId == id }) id else "overflow:$targetId"
+    }
+
+    private fun upsertAndroidWindow(n: NotificationInfo): String {
+        val deadline = deadlineAt()
+        val old = s.notificationWindows.firstOrNull { !it.overflow && it.targetId == n.targetId && it.key == n.key }
+        if (old != null && old.generation == n.generation) {
+            s = s.copy(notificationWindows = s.notificationWindows.map {
+                if (it.windowId == old.windowId) it.copy(deadlineAt = deadline) else it
+            })
+            return old.windowId
+        }
+        val id = nextId("w")
+        val updated = NotificationWindow(id, n.targetId, deadline, key = n.key, generation = n.generation)
+        val base = if (old == null) s.notificationWindows else s.notificationWindows.filterNot { it.windowId == old.windowId }
+        s = s.copy(notificationWindows = base)
+        addBoundedWindow(updated)
+        return if (s.notificationWindows.any { it.windowId == id }) id else "overflow:${n.targetId}"
+    }
+
+    private fun addBoundedWindow(window: NotificationWindow) {
+        if (window.overflow) return
+        val normalCount = s.notificationWindows.count { !it.overflow }
+        if (normalCount < MAX_NOTIFICATION_WINDOWS) {
+            s = s.copy(notificationWindows = s.notificationWindows + window)
+            return
+        }
+        val overflowId = "overflow:${window.targetId}"
+        val existing = s.notificationWindows.firstOrNull { it.overflow && it.targetId == window.targetId }
+        val overflow = existing?.copy(deadlineAt = maxOf(existing.deadlineAt, window.deadlineAt))
+            ?: NotificationWindow(overflowId, window.targetId, window.deadlineAt, overflow = true)
+        s = s.copy(
+            notificationWindows = s.notificationWindows.filterNot { it.windowId == overflowId } + overflow,
+        )
+    }
+
+    private fun deadlineAt(): Long {
+        val duration = s.settings.bannerVisibleMs.toLong()
+        return if (at > Long.MAX_VALUE - duration) Long.MAX_VALUE else at + duration
+    }
+
+    private fun activeRemovalTarget(targetId: String, key: String, generation: Int): String? =
+        s.notificationWindows.firstOrNull { window ->
+            !window.overflow && window.key == key && (window.generation == generation || window.generation == null) &&
+                (targetId.isEmpty() || window.targetId == targetId)
+        }?.targetId
+
+    private fun removeAndroidWindow(targetId: String, key: String, generation: Int) {
+        val matches = s.notificationWindows.filter {
+            !it.overflow && it.targetId == targetId && it.key == key && (it.generation == generation || it.generation == null)
+        }.map { it.windowId }.toSet()
+        if (matches.isNotEmpty()) s = s.copy(notificationWindows = s.notificationWindows.filterNot { it.windowId in matches })
+    }
+
+    private fun removeTargetWindows(targetId: String) {
+        s = s.copy(notificationWindows = s.notificationWindows.filterNot { it.targetId == targetId })
+    }
+
+    private fun promoteEntryHold(targetId: String) {
+        s = s.copy(entryHoldTarget = targetId, foregroundTarget = targetId, foregroundObservedAt = at)
+        val current = s.session
+        if (current == null) {
+            s = s.copy(pendingEntryTarget = targetId)
+            return
+        }
+        if (current.targetId != targetId) {
+            s = s.copy(pendingEntryTarget = targetId)
+            cleanup("TARGET_SWITCH")
+            return
+        }
+        if (current.state == SessionState.RESTORING) {
+            if (!cancelUnissuedRestore()) {
+                s = s.copy(pendingEntryTarget = targetId)
+                return diag("ENTRY_QUEUED_DURING_ISSUED_RESTORE")
+            }
+            s = s.copy(pendingEntryTarget = null)
+        }
+        s = s.copy(pendingEntryTarget = null)
+        setSession { copy(startedBy = SessionTrigger.ENTRY, notificationKey = null, restoreDeadline = null) }
+        diag("NOTIFICATION_CLICK_PROMOTED")
+    }
+
+    /** Reuse the current applied dim if restore has not crossed its write gate. */
+    private fun cancelUnissuedRestore(): Boolean {
+        val current = s.session ?: return false
+        if (current.state != SessionState.RESTORING || current.stage == Stage.ISSUED) return false
+        val index = current.opId?.let { opIndex(it) }
+        if (index != null && s.journal[index].manual) return false
+        cancelPreparedOperation()
+        setSession { copy(state = SessionState.DIMMED, stage = null, opId = null, restoreDeadline = null) }
+        return true
+    }
+
+    private fun preserveDimForNewWindow() {
+        val current = s.session ?: return
+        if (s.notificationDimSuppressed || current.state != SessionState.RESTORING) return
+        if (cancelUnissuedRestore()) diag("RESTORE_CANCELLED_NEW_NOTIFICATION")
+    }
+
+    /** Any still-live notification lease may carry the one unresolved dim operation's token. */
+    private fun attachOpenNotificationDimToWindows() {
+        val current = s.session ?: return
+        if (current.notificationWindowId == null) return
+        val opId = current.opId ?: return
+        val op = s.journal.firstOrNull { it.opId == opId } ?: return
+        if (op.type != OpType.DIM || !op.phase.isOpen) return
+        s = s.copy(notificationWindows = s.notificationWindows.map { it.copy(operationId = opId) })
+    }
+
+    private fun hasHoldFor(current: Session): Boolean {
+        if (s.pendingEntryTarget != null && s.pendingEntryTarget != current.targetId) return false
+        if (s.entryHoldTarget == current.targetId) return true
+        return s.notificationWindows.isNotEmpty()
+    }
+
+    private fun reconcileSessionHold(cause: String) {
+        val current = s.session ?: return resetSuppressionIfIdle()
+        if (current.state == SessionState.WAITING_ENTRY || current.state == SessionState.RECOVERY_REQUIRED) {
+            resetSuppressionIfIdle()
+            return
+        }
+        if (hasHoldFor(current)) return
+        when (current.state) {
+            SessionState.PREPARING -> if (current.stage == Stage.ISSUED) {
+                setSession { copy(cleanupRequested = true) }
+                diag("${cause}_DURING_ISSUED_OPERATION")
+            } else endSession("${cause}_BEFORE_DIM")
+            SessionState.DIMMED, SessionState.USER_CONTROLLED -> cleanup(cause)
+            SessionState.BYPASSED -> endSession("${cause}_BYPASSED")
+            SessionState.RESTORING -> {}
+            SessionState.WAITING_ENTRY, SessionState.RECOVERY_REQUIRED -> {}
+        }
+    }
+
+    private fun maybeStartPendingNotification(preferredWindowId: String? = null) {
+        if (s.session != null) return
+        if (s.pendingEntryTarget != null) return
+        val entry = s.entryHoldTarget
+        if (entry != null) {
+            s = s.copy(pendingEntryTarget = entry)
+            return
+        }
+        if (s.notificationDimSuppressed) {
+            resetSuppressionIfIdle()
+            if (s.notificationDimSuppressed) return
+        }
+        if (!s.effectiveEnabled || !noOpenOperation()) return
+        val active = s.notificationWindows.filter { window ->
+            at <= window.deadlineAt && s.target(window.targetId)?.let { it.notification && !it.verifiedWording } == true
+        }
+        val window = active.firstOrNull { it.windowId == preferredWindowId }
+            ?: active.minWithOrNull(compareBy<NotificationWindow>({ it.deadlineAt }, { it.windowId }))
+            ?: return
+        openSession(SessionState.PREPARING, window.targetId, SessionTrigger.NOTIFICATION, window.key)
+        setSession { copy(notificationWindowId = window.windowId, restoreDeadline = active.minOf { it.deadlineAt }) }
+        diag("NOTIFICATION_DIM_ACCEPTED")
+        beginPreparing()
+    }
+
+    private fun resetSuppressionIfIdle() {
+        if (s.notificationDimSuppressed && s.entryHoldTarget == null && s.pendingEntryTarget == null && s.notificationWindows.isEmpty()) {
+            s = s.copy(notificationDimSuppressed = false)
+        }
     }
 
     // Settings & capability
@@ -360,25 +605,67 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
 
         // Drop candidates for apps the user removed.
         s = s.copy(notificationCandidates = s.notificationCandidates.filter { c -> s.target(c.targetId) != null })
+        s = s.copy(notificationWindows = s.notificationWindows.filter { w ->
+            val configured = s.target(w.targetId)
+            configured != null && configured.notification && !configured.verifiedWording
+        })
         if (s.target(INSTAGRAM_TARGET_ID)?.verifiedWording != true) s = s.copy(iosCandidate = null)
 
         if (turnedOff) {
+            s = s.copy(
+                pendingEntryTarget = null,
+                entryHoldTarget = null,
+                notificationWindows = emptyList(),
+                notificationDimSuppressed = false,
+            )
             clearCandidates()
             cleanup("OFF")
             return
+        }
+        val pendingTarget = s.pendingEntryTarget
+        if (pendingTarget != null && s.target(pendingTarget) == null) {
+            s = s.copy(pendingEntryTarget = null)
+        }
+        val heldTarget = s.entryHoldTarget?.let(::targetOf)
+        if (s.entryHoldTarget != null && (heldTarget == null ||
+                (!heldTarget.entry && !heldTarget.notification && !heldTarget.verifiedWording))) {
+            s = s.copy(entryHoldTarget = null)
         }
         val current = s.session ?: return
         val target = s.target(current.targetId)
         if (target == null || (!target.entry && !target.notification && !target.verifiedWording)) {
             cleanup("TARGET_REMOVED")
+        } else {
+            reconcileSessionHold("TARGET_CONFIGURATION_CHANGED")
         }
     }
 
     private fun capabilityChanged(readiness: Readiness, reason: String?) {
         s = s.copy(readiness = readiness, readinessReason = reason)
+        // An entry that arrived while not ready cannot be trusted later; the user can re-enter.
+        if (readiness != Readiness.READY) s = s.copy(pendingEntryTarget = null)
         diag("READINESS_${readiness.name}")
         if (readiness == Readiness.READY) return
+        s = s.copy(
+            entryHoldTarget = null,
+            pendingEntryTarget = null,
+            notificationWindows = emptyList(),
+            notificationDimSuppressed = false,
+        )
         clearCandidates()
+        // Losing foreground observation means we can no longer promise exit restoration; release what we hold now.
+        // Legacy entry sessions can still exit through the watcher after an NLS disconnect (TC-AND-018).
+        // Banner sessions lost their leases above; release ownership now instead of losing their timer.
+        val observationLost = reason == "USAGE_ACCESS" || reason == "USAGE_QUERY_FAILED" ||
+            reason?.contains("MONITORING") == true || s.session?.startedBy == SessionTrigger.NOTIFICATION
+        val active = s.session
+        if (observationLost && active != null &&
+            (active.state == SessionState.DIMMED || active.state == SessionState.USER_CONTROLLED)
+        ) {
+            diag("NOT_READY_RESTORE")
+            startRestore()
+            return
+        }
         val current = s.session
         if (current != null && (current.state == SessionState.WAITING_ENTRY ||
                 (current.state == SessionState.PREPARING && current.stage != Stage.ISSUED))
@@ -403,9 +690,10 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
                 return endSession("BRIGHTNESS_READ_FAILED")
             }
             if (obs.level <= current.targetLevel) {
+                s = s.copy(notificationDimSuppressed = true)
                 setSession { copy(state = SessionState.BYPASSED, stage = null) }
                 diag("BYPASSED_ALREADY_AT_OR_BELOW_TARGET")
-                if (current.startedBy == SessionTrigger.NOTIFICATION) endSession("BYPASSED_NOTIFICATION")
+                if (s.entryHoldTarget == null) endSession("BYPASSED_NOTIFICATION")
                 return
             }
             val autoMode = s.platform == Platform.ANDROID && obs.mode == BrightnessMode.AUTO
@@ -526,16 +814,21 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         }
         val complete = levelTook == (patch.level != null) && modeTook == (patch.mode != null)
         if (!complete) {
+            if (current.startedBy == SessionTrigger.NOTIFICATION) {
+                // A live banner must not spin through repeated dim/restore attempts after a partial write.
+                s = s.copy(notificationDimSuppressed = true)
+            }
             diag("DIM_PARTIAL")
             startRestore()
-        } else if (current.cleanupRequested) {
+        } else if (current.cleanupRequested || !hasHoldFor(current)) {
             diag("DIM_APPLIED_AFTER_CLEANUP_REQUEST")
             startRestore()
         } else {
             setSession { copy(state = SessionState.DIMMED) }
             if (current.startedBy == SessionTrigger.NOTIFICATION) {
-                // Restore when the heads-up banner hides itself, not when the user swipes the shade entry.
-                setSession { copy(restoreDeadline = at + s.settings.bannerVisibleMs) }
+                // Kept for older adapters; active lease deadlines live on RuntimeState.
+                val deadline = s.notificationWindows.minOfOrNull { it.deadlineAt }
+                setSession { copy(restoreDeadline = deadline) }
             }
             diag("DIM_APPLIED")
         }
@@ -568,11 +861,13 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         val appliedLevel = current.applied.level
         if (current.own.level && appliedLevel != null && abs(obs.level - appliedLevel) > tol) {
             current = current.copy(own = current.own.copy(level = false))
+            s = s.copy(notificationDimSuppressed = true)
             diag("OWNERSHIP_RELEASED_LEVEL")
         }
         val appliedMode = current.applied.mode
         if (current.own.mode && appliedMode != null && obs.mode != appliedMode) {
             current = current.copy(own = current.own.copy(mode = false))
+            s = s.copy(notificationDimSuppressed = true)
             diag("OWNERSHIP_RELEASED_MODE")
         }
         if (!current.own.level && current.state == SessionState.DIMMED) current = current.copy(state = SessionState.USER_CONTROLLED)
@@ -644,6 +939,11 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
             out += Command.ShowRecoveryStatus("NO_SNAPSHOT")
             return diag("MANUAL_RESTORE_NO_SNAPSHOT")
         }
+        s = s.copy(
+            pendingEntryTarget = null,
+            notificationWindows = emptyList(),
+            notificationDimSuppressed = s.entryHoldTarget != null,
+        )
         val op = newOp(OpType.RESTORE, null, patch, manual = true)
         setSession { copy(state = SessionState.RESTORING, stage = Stage.PERSISTING, opId = op, resetRequested = reset) }
         diag("MANUAL_RESTORE_STARTED")
@@ -652,11 +952,13 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
 
     private fun recoveryDismissed() {
         if (s.session?.state != SessionState.RECOVERY_REQUIRED) return diag("NOTHING_TO_DISMISS")
+        s = s.copy(entryHoldTarget = null, pendingEntryTarget = null, notificationWindows = emptyList(), notificationDimSuppressed = false)
         endSession("RECOVERY_DISMISSED_BY_USER")
     }
 
     private fun dataReset() {
         val current = s.session ?: return wipe()
+        s = s.copy(entryHoldTarget = null, pendingEntryTarget = null, notificationWindows = emptyList(), notificationDimSuppressed = false)
         when (current.state) {
             SessionState.DIMMED, SessionState.USER_CONTROLLED -> {
                 setSession { copy(resetRequested = true) }
@@ -701,7 +1003,11 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
             return diag("FOREIGN_RUNTIME_DISCARDED")
         }
         if (e.epoch != s.epoch) {
-            s = s.copy(epoch = e.epoch, lastAt = e.at, foregroundTarget = null, foregroundObservedAt = null)
+            s = s.copy(
+                epoch = e.epoch, lastAt = e.at, foregroundTarget = null, foregroundObservedAt = null,
+                pendingEntryTarget = null, entryHoldTarget = null, notificationWindows = emptyList(),
+                notificationDimSuppressed = false,
+            )
             clearCandidates()
             val current = s.session ?: return diag("REBOOT_DETECTED")
             when {
@@ -717,7 +1023,12 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         }
         s = s.copy(lastAt = maxOf(s.lastAt, e.at))
         advanceTime()
-        if (foreground != null) s = s.copy(foregroundTarget = foreground, foregroundObservedAt = e.at)
+        if (foreground != null) {
+            s = s.copy(foregroundTarget = foreground, foregroundObservedAt = e.at)
+            if (s.entryHoldTarget != null && s.entryHoldTarget != foreground) {
+                s = s.copy(entryHoldTarget = null, pendingEntryTarget = null)
+            }
+        }
         val current = s.session ?: return diag("PROCESS_RESTARTED")
         when (current.state) {
             SessionState.WAITING_ENTRY -> {}
@@ -732,7 +1043,7 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
                     startRestore()
                 }
             SessionState.DIMMED, SessionState.USER_CONTROLLED ->
-                if (foreground != null && foreground != current.targetId) startRestore()
+                if (foreground != null && foreground != current.targetId) reconcileSessionHold("RESTART_FOREGROUND_CHANGED")
                 else if (foreground == null) diag("RESTART_FOREGROUND_UNKNOWN")
             SessionState.BYPASSED ->
                 if (foreground != null && foreground != current.targetId) endSession("EXIT_BYPASSED")
@@ -741,13 +1052,40 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
     }
 
     private fun clockDiscontinuity(e: Event) {
-        s = s.copy(epoch = e.epoch, lastAt = e.at)
+        s = s.copy(
+            epoch = e.epoch, lastAt = e.at, pendingEntryTarget = null, entryHoldTarget = null,
+            notificationWindows = emptyList(), notificationDimSuppressed = false,
+        )
         clearCandidates()
         if (s.session?.state == SessionState.WAITING_ENTRY) endSession("CLOCK_DISCONTINUITY")
         // Re-base in-flight timers on the new clock instead of comparing across epochs.
         val i = s.session?.opId?.let { opIndex(it) }
         if (i != null && s.journal[i].phase == OpPhase.ISSUED) setOp(i) { copy(issuedAt = e.at) }
+        reconcileSessionHold("CLOCK_DISCONTINUITY")
         diag("CLOCK_DISCONTINUITY")
+    }
+
+    /**
+     * A second target's entry can arrive while the first session is still restoring. Once that restore ends,
+     * start the pending target here so the core, not each adapter, owns the transition.
+     */
+    private fun maybeStartPendingEntry() {
+        val pending = s.pendingEntryTarget ?: return
+        if (s.session != null) return
+        if (s.foregroundTarget != pending) {
+            s = s.copy(pendingEntryTarget = null)
+            return
+        }
+        val target = s.target(pending)
+        if (target == null || target.verifiedWording || !(target.entry || target.notification)) {
+            s = s.copy(pendingEntryTarget = null)
+            return
+        }
+        if (!s.effectiveEnabled || !noOpenOperation()) return
+        s = s.copy(pendingEntryTarget = null)
+        openSession(SessionState.PREPARING, pending, SessionTrigger.ENTRY, null)
+        diag("PENDING_ENTRY_STARTED")
+        beginPreparing()
     }
 
     // Helpers
@@ -775,6 +1113,9 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
                 OpPhase.PREPARED, null, null, manual,
             ),
         )
+        if (type == OpType.DIM && session.notificationWindowId != null) {
+            s = s.copy(notificationWindows = s.notificationWindows.map { it.copy(operationId = id) })
+        }
         return id
     }
 
@@ -809,8 +1150,11 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         val current = s.session ?: return
         cancelPreparedOperation()
         diag(code)
+        if (current.startedBy == SessionTrigger.NOTIFICATION && s.notificationWindows.isNotEmpty() && code != "RESTORED") {
+            s = s.copy(notificationDimSuppressed = true)
+        }
         s = s.copy(session = null)
-        if (current.resetRequested) wipe()
+        if (current.resetRequested) wipe() else resetSuppressionIfIdle()
     }
 
     private fun toRecovery(code: String) {

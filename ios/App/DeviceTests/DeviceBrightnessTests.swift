@@ -48,7 +48,7 @@ final class DeviceBrightnessTests: XCTestCase {
             acknowledge.token = token
             acknowledge.observedBrightness = Double(original)
             let result = try await acknowledge.perform()
-            XCTAssertEqual(result.value, "")
+            XCTAssertNil(result.value)
         }
         XCTAssertEqual(screen.brightness, original, accuracy: 0.01)
     }
@@ -67,14 +67,25 @@ final class DeviceBrightnessTests: XCTestCase {
         let names = [
             AutomationTemplate.notification.resourceName(language: "ko"),
             AutomationTemplate.notification.resourceName(language: "en"),
-            AutomationTemplate.entry.rawValue,
-            AutomationTemplate.restore.rawValue,
+            AutomationTemplate.entry.id,
+            AutomationTemplate.restore.id,
         ]
         for name in names {
             let url = try XCTUnwrap(Bundle.main.url(forResource: name, withExtension: "shortcut", subdirectory: "AutomationTemplates"))
             let data = try Data(contentsOf: url)
             XCTAssertEqual(String(data: data.prefix(4), encoding: .ascii), "AEA1", name)
         }
+    }
+
+    func testCompleteAutomationResourcesCoverEveryCatalogApp() throws {
+        for app in TargetCatalog.shared {
+            for event in ["Entry", "Exit", "Notification"] {
+                let name = AutomationTemplate.target(bundleId: app.bundleId, event: event).id
+                let url = try XCTUnwrap(Bundle.main.url(forResource: name, withExtension: "shortcut", subdirectory: "AutomationTemplates"), name)
+                XCTAssertEqual(try Data(contentsOf: url).prefix(4), Data("AEA1".utf8), name)
+            }
+        }
+        XCTAssertNotNil(AutomationTemplate.common.url)
     }
 
     /// Documents the platform behavior the actuator compensates for.

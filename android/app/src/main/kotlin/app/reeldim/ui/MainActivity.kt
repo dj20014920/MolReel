@@ -26,10 +26,12 @@ import app.reeldim.core.Platform
 import app.reeldim.core.ReelTemplate
 import app.reeldim.core.RuntimeState
 import app.reeldim.core.SettingsPatch
+import app.reeldim.core.SettingsValidation
 import app.reeldim.core.Target
 import app.reeldim.engine.Capability
 import app.reeldim.engine.AndroidEnvironmentContext
 import app.reeldim.engine.EnvironmentObservation
+import app.reeldim.engine.MonitoringService
 import app.reeldim.engine.InstalledApp
 import app.reeldim.engine.InstalledApps
 import app.reeldim.engine.Requirement
@@ -39,8 +41,10 @@ import app.reeldim.notify.SenderSelection
 import app.reeldim.core.Classifier
 import app.reeldim.core.Classification
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 enum class Screen { HOME, TARGETS, SETUP, WORDING, SENDERS, HISTORY }
 
@@ -88,6 +92,7 @@ class MainActivity : ComponentActivity() {
                     Screen.HISTORY -> HistoryScreen(current) { screen = Screen.HOME }
                 }
                 BrightnessPreviewDialog(current.confirmBrightnessPreview, actions)
+                MessageDialog(current.message, actions::dismissMessage)
             }
         }
     }
@@ -100,11 +105,15 @@ class MainActivity : ComponentActivity() {
             // MolReel being in front is an exit observation even when Usage Access is unavailable.
             engine.dispatch(EventKind.OtherAppForegroundConfirmed, foregroundTargetAtStart = NO_TARGET)
         }
-        val environmentObservation = Capability.refresh(this, engine)
-        if (environmentObservation == EnvironmentObservation.CHANGED ||
-            environmentObservation == EnvironmentObservation.LEGACY_UNVERIFIABLE
-        ) RecentNotifications.clear()
+        startMonitoringIfWanted()
         refresh()
+    }
+
+    private fun startMonitoringIfWanted() {
+        val state = engine.state()
+        if (state.settings.enabled && state.settings.targets.any { it.entry || it.notification || it.verifiedWording }) {
+            if (!MonitoringService.start(this)) message = R.string.msg_monitoring_failed
+        }
     }
 
     override fun onPause() {
@@ -141,6 +150,7 @@ class MainActivity : ComponentActivity() {
         override fun setEnabled(on: Boolean) {
             if (engine.persistenceUnavailable) return
             engine.dispatch(EventKind.SettingsChanged(SettingsPatch(enabled = on)))
+            if (on) startMonitoringIfWanted()
         }
 
         override fun setTarget(percent: Int) {
@@ -226,35 +236,29 @@ class MainActivity : ComponentActivity() {
         }
 
         override fun open(target: Screen) {
-            if (target == Screen.TARGETS) installedApps = InstalledApps.launcherApps(this@MainActivity)
+            if (target == Screen.TARGETS) {
+                lifecycleScope.launch {
+                    installedApps = withContext(Dispatchers.IO) { InstalledApps.launcherApps(this@MainActivity) }
+                    refresh()
+                }
+            }
             screen = target
             refresh()
         }
 
-        override fun addTargets(apps: List<InstalledApp>) = updateTargets { current ->
-            val known = current.map { it.id }.toSet()
-            current + apps.filter { it.packageName !in known }.map { app ->
-                if (app.packageName == INSTAGRAM_TARGET_ID) INSTAGRAM_TARGET.copy(label = app.label)
-                else Target(app.packageName, app.label, entry = true)
+        override fun addTargets(apps: List<InstalledApp>, mode: TargetMode) {
+            updateTargets { current ->
+                val known = current.map { it.id }.toSet()
+                current + apps.distinctBy { it.packageName }.filter { it.packageName !in known }
+                    .map { mode.apply(Target(it.packageName, it.label)) }
             }
+            if (Capability.missing(this@MainActivity, engine).any { it != Requirement.MONITORING }) screen = Screen.SETUP
         }
 
         override fun removeTarget(id: String) = updateTargets { list -> list.filterNot { it.id == id } }
 
-        override fun setTargetEntry(id: String, on: Boolean) = updateTargets { list ->
-            list.map { if (it.id == id) it.copy(entry = on, verifiedWording = false) else it }
-        }
-
-        override fun setTargetNotification(id: String, on: Boolean) = updateTargets { list ->
-            list.map { if (it.id == id) it.copy(notification = on, verifiedWording = false) else it }
-        }
-
-        override fun setTargetVerified(id: String, on: Boolean) = updateTargets { list ->
-            list.map {
-                if (it.id != id) it
-                else if (on) it.copy(entry = false, notification = false, verifiedWording = true)
-                else it.copy(verifiedWording = false)
-            }
+        override fun setTargetMode(id: String, mode: TargetMode) = updateTargets { list ->
+            list.map { if (it.id == id) mode.apply(it) else it }
         }
 
         override fun setBannerVisible(ms: Int) {
@@ -268,6 +272,11 @@ class MainActivity : ComponentActivity() {
                 Requirement.NOTIFICATION_ACCESS -> Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
                 Requirement.WRITE_SETTINGS -> Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, "package:$packageName".toUri())
                 Requirement.USAGE_ACCESS -> Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
+                Requirement.MONITORING -> {
+                    if (!MonitoringService.start(this@MainActivity)) message = R.string.msg_monitoring_failed
+                    refresh()
+                    return
+                }
                 else -> return
             }
             runCatching { startActivity(intent) }
@@ -361,7 +370,13 @@ class MainActivity : ComponentActivity() {
     private fun updateTargets(transform: (List<Target>) -> List<Target>) {
         if (engine.persistenceUnavailable) return
         val next = transform(engine.state().settings.targets).sortedBy { it.id }
+        if (next.size > SettingsValidation.MAX_TARGETS) {
+            message = R.string.targets_limit
+            refresh()
+            return
+        }
         engine.dispatch(EventKind.SettingsChanged(SettingsPatch(targets = next)))
+        startMonitoringIfWanted()
         refresh()
     }
 
@@ -487,11 +502,9 @@ interface Actions {
     fun setEnabled(on: Boolean)
     fun setTarget(percent: Int)
     fun setAutoConsent(on: Boolean)
-    fun addTargets(apps: List<InstalledApp>)
+    fun addTargets(apps: List<InstalledApp>, mode: TargetMode)
     fun removeTarget(id: String)
-    fun setTargetEntry(id: String, on: Boolean)
-    fun setTargetNotification(id: String, on: Boolean)
-    fun setTargetVerified(id: String, on: Boolean)
+    fun setTargetMode(id: String, mode: TargetMode)
     fun setBannerVisible(ms: Int)
     fun setSelectedOnly(on: Boolean)
     fun selectSender(item: RecentNotifications.Item)

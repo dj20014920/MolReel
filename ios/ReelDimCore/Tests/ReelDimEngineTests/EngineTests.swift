@@ -339,6 +339,38 @@ private func replaceRuntimeBlob(_ data: Data, in url: URL) throws {
         #expect(rig.screen == 0.6)
     }
 
+    @Test func schemaTwoActiveNotificationSessionMigratesOneLegacyWindow() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        rig.ready(e)
+        var state = e.currentState()
+        state.settings.targets = [Target(id: "app.chat", notification: true)]
+        state.session = Session(sessionId: "old-notification", state: .dimmed,
+                                configRevision: state.settings.revision, targetLevel: 1_500, startedAt: 10,
+                                trigger: "hashed-key", baseline: BrightnessReading(level: 6_000),
+                                applied: Patch(level: 1_500), own: Ownership(level: true, mode: false),
+                                stage: nil, opId: nil, waitingDeadline: nil, cleanupRequested: false,
+                                resetRequested: false, targetId: "app.chat", startedBy: .notification,
+                                notificationKey: "hashed-key", restoreDeadline: 9_000)
+        try e.store.saveState(state)
+
+        var body = try #require(JSONSerialization.jsonObject(with: runtimeBlob(rig.url)) as? [String: Any])
+        body.removeValue(forKey: "notificationWindows")
+        body.removeValue(forKey: "entryHoldTarget")
+        body.removeValue(forKey: "notificationDimSuppressed")
+        var oldSession = try #require(body["session"] as? [String: Any])
+        oldSession.removeValue(forKey: "notificationWindowId")
+        body["session"] = oldSession
+        try replaceRuntimeBlob(JSONSerialization.data(withJSONObject: body), in: rig.url)
+        try e.store.exec("UPDATE runtime SET schema = 2")
+
+        let migrated = try #require(try e.store.loadState())
+        #expect(migrated.notificationWindows.count == 1)
+        #expect(migrated.notificationWindows[0].windowId == "legacy:old-notification")
+        #expect(migrated.notificationWindows[0].legacySessionId == "old-notification")
+        #expect(migrated.session?.notificationWindowId == "legacy:old-notification")
+    }
+
     /// TC-IOS-018 at the store level: a ledger copied from another installation is discarded.
     @Test func foreignLedgerIsDiscarded() throws {
         let rig = Rig()
@@ -645,7 +677,11 @@ private func replaceRuntimeBlob(_ data: Data, in url: URL) throws {
             ("targetBrightness", Double.greatestFiniteMagnitude),
             ("iosValidityMs", 45_000.5),
             ("iosValidityMs", 300_001),
+            ("bannerVisibleMs", 0),
+            ("bannerVisibleMs", 8_001),
             ("revision", 0),
+            ("targets", [["id": "dup", "label": "A", "entry": true], ["id": "dup", "label": "B", "entry": true]]),
+            ("targets", [["id": "com.example", "label": "A", "verifiedWording": true]]),
         ]
         for (key, value) in corruptions {
             var root = try #require(JSONSerialization.jsonObject(with: validBytes) as? [String: Any])
@@ -671,5 +707,208 @@ private func replaceRuntimeBlob(_ data: Data, in url: URL) throws {
             #expect(writes.value == 0)
             #expect(e.currentState().settings.targetBrightness == 0.15)
         }
+    }
+
+    @Test func firstGenericTriggerDoesNotRequireManualBrightnessTestOrPastRuns() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        _ = e.dispatch(.settingsChanged(SettingsPatch(targets: [Target(id: "app.test", label: "Test", entry: true)])),
+                       actuator: .shortcut(observed: rig.screen))
+        e.reevaluateReadiness()
+        #expect(try e.store.automationRuns().isEmpty)
+        #expect(e.currentState().readiness == .ready)
+        let state = rig.runShortcut(e, .targetEntryObserved(targetId: "app.test"))
+        #expect(state.session?.state == .dimmed)
+        #expect(abs(rig.screen - 0.15) < 0.01)
+        _ = rig.runShortcut(e, .targetExitObserved(targetId: "app.test"))
+        #expect(e.currentState().session == nil)
+        #expect(abs(rig.screen - 0.6) < 0.01)
+    }
+
+    @Test func interruptedManualTestStillBlocksGenericFirstTrigger() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        _ = e.dispatch(.settingsChanged(SettingsPatch(targets: [Target(id: "app.test", label: "Test", entry: true)])),
+                       actuator: .shortcut(observed: rig.screen))
+        #expect(try e.beginBrightnessTest(observed: rig.screen))
+        e.reevaluateReadiness()
+        #expect(e.currentState().readiness == .needsSetup)
+        let state = rig.runShortcut(e, .targetEntryObserved(targetId: "app.test"))
+        #expect(state.session == nil)
+        #expect(rig.screen == 0.6)
+    }
+
+    /// The Shortcut returns the dim operation token; the window-end action must still resolve it to its session.
+    @Test func notificationWindowEndResolvesTheOperationToken() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        _ = e.dispatch(.settingsChanged(SettingsPatch(
+            targets: [Target(id: "app.test", label: "Test", notification: true)])),
+            actuator: rig.screenActuator)
+        e.recordAutomationRun("T:app.test:NOTIFICATION")
+        e.recordAutomationRun(Setup.brightnessTest.rawValue)
+        e.reevaluateReadiness()
+        #expect(e.currentState().readiness == .ready)
+
+        let dim = e.dispatch(.targetNotificationObserved(targetId: "app.test"),
+                             actuator: .shortcut(observed: rig.screen))
+        let dimToken = try #require(dim.pendingOpId)
+        if let target = e.validate(opId: dimToken) { rig.screen = target }
+        _ = e.acknowledge(opId: dimToken, observed: rig.screen)
+        #expect(e.currentState().session?.state == .dimmed)
+
+        let restore = e.endNotificationWindow(token: dimToken, actuator: .shortcut(observed: rig.screen))
+        let restoreToken = try #require(restore.pendingOpId)
+        if let target = e.validate(opId: restoreToken) { rig.screen = target }
+        let result = e.acknowledge(opId: restoreToken, observed: rig.screen)
+        #expect(result.state.session == nil)
+        #expect(abs(rig.screen - 0.6) < 0.01)
+    }
+
+    @Test func overlappingNotificationWindowsEndIndependently() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        _ = e.dispatch(.settingsChanged(SettingsPatch(
+            targets: [Target(id: "app.test", label: "Test", notification: true)])),
+            actuator: rig.screenActuator)
+        e.recordAutomationRun("T:app.test:NOTIFICATION")
+        e.recordAutomationRun(Setup.brightnessTest.rawValue)
+        e.reevaluateReadiness()
+        #expect(e.currentState().readiness == .ready)
+
+        let first = e.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: rig.screen))
+        let firstToken = try #require(first.notificationWindowToken)
+        let firstDimOp = try #require(first.pendingOpId)
+        let dim = try #require(e.validate(token: firstToken))
+        rig.screen = dim
+        _ = e.acknowledge(token: firstToken, observed: rig.screen)
+        #expect(e.currentState().session?.state == .dimmed)
+
+        rig.now += 100
+        let second = e.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: rig.screen))
+        let secondToken = try #require(second.notificationWindowToken)
+        #expect(secondToken != firstToken)
+        #expect(second.pendingOpId == nil)
+        #expect(e.validate(token: secondToken) == nil)
+        #expect(e.currentState().notificationWindows.count == 2)
+
+        _ = e.endNotificationWindow(token: firstToken, actuator: .shortcut(observed: rig.screen))
+        #expect(e.currentState().session?.state == .dimmed)
+        #expect(e.currentState().notificationWindows.map(\.windowId) == [secondToken])
+        _ = e.endNotificationWindow(token: firstToken, actuator: .shortcut(observed: rig.screen))
+        #expect(e.currentState().session?.state == .dimmed, "A duplicate End for the first token must not end the second lease")
+
+        let restore = e.endNotificationWindow(token: secondToken, actuator: .shortcut(observed: rig.screen))
+        let restoreOp = try #require(restore.pendingOpId)
+        #expect(e.validate(opId: restoreOp) == 0.6)
+        rig.screen = 0.6
+        _ = e.acknowledge(opId: restoreOp, observed: rig.screen)
+        #expect(e.currentState().session == nil)
+        #expect(e.currentState().notificationWindows.isEmpty)
+        #expect(firstDimOp == first.state.journal.last(where: { $0.type == .dim })?.opId)
+    }
+
+    @Test func laterWindowTokenCanValidateTheSingleOpenDimOperation() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        _ = e.dispatch(.settingsChanged(SettingsPatch(
+            targets: [Target(id: "app.test", label: "Test", notification: true)])),
+            actuator: rig.screenActuator)
+        e.recordAutomationRun("T:app.test:NOTIFICATION")
+        e.recordAutomationRun(Setup.brightnessTest.rawValue)
+        e.reevaluateReadiness()
+
+        let first = e.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: rig.screen))
+        let firstToken = try #require(first.notificationWindowToken)
+        #expect(first.pendingOpId != nil)
+        #expect(e.currentState().session?.stage == .awaitingIssue)
+
+        rig.now += 1
+        let second = e.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: rig.screen))
+        let secondToken = try #require(second.notificationWindowToken)
+        #expect(second.pendingOpId == nil)
+        let dim = try #require(e.validate(token: secondToken))
+        rig.screen = dim
+        _ = e.acknowledge(token: secondToken, observed: rig.screen)
+        #expect(e.currentState().session?.state == .dimmed)
+
+        _ = e.endNotificationWindow(token: firstToken, actuator: .shortcut(observed: rig.screen))
+        #expect(e.currentState().session?.state == .dimmed)
+        #expect(e.currentState().notificationWindows.map(\.windowId) == [secondToken])
+    }
+
+    @Test func overflowTokenCanValidateDimButCannotEndAggregateLeaseEarly() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        _ = e.dispatch(.settingsChanged(SettingsPatch(
+            bannerVisibleMs: 1_000, targets: [Target(id: "app.test", label: "Test", notification: true)])),
+            actuator: rig.screenActuator)
+        e.recordAutomationRun("T:app.test:NOTIFICATION")
+        e.recordAutomationRun(Setup.brightnessTest.rawValue)
+        e.reevaluateReadiness()
+
+        var overflowToken: String?
+        for index in 0...maxNotificationWindows {
+            let result = e.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: rig.screen))
+            if index == maxNotificationWindows { overflowToken = result.notificationWindowToken }
+            rig.now += 1
+        }
+        let token = try #require(overflowToken)
+        #expect(token == "overflow:app.test")
+        #expect(e.currentState().notificationWindows.count == maxNotificationWindows + 1)
+        let dim = try #require(e.validate(token: token))
+        rig.screen = dim
+        _ = e.acknowledge(token: token, observed: rig.screen)
+        #expect(e.currentState().session?.state == .dimmed)
+
+        _ = e.endNotificationWindow(token: token, actuator: .shortcut(observed: rig.screen))
+        #expect(e.currentState().notificationWindows.contains(where: { $0.windowId == token }))
+
+        rig.now = 4_128
+        let expiry = e.dispatch(.timeAdvanced, actuator: .shortcut(observed: rig.screen))
+        #expect(e.currentState().notificationWindows.isEmpty)
+        if let restoreOp = expiry.pendingOpId, let restore = e.validate(opId: restoreOp) {
+            rig.screen = restore
+            _ = e.acknowledge(opId: restoreOp, observed: rig.screen)
+        }
+        #expect(e.currentState().session == nil)
+        #expect(abs(rig.screen - 0.6) < 0.01)
+    }
+
+    @Test func notificationDuringPreparedRestoreCancelsOnlyThatRestore() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        _ = e.dispatch(.settingsChanged(SettingsPatch(
+            targets: [Target(id: "app.test", label: "Test", notification: true)])),
+            actuator: rig.screenActuator)
+        e.recordAutomationRun("T:app.test:NOTIFICATION")
+        e.recordAutomationRun(Setup.brightnessTest.rawValue)
+        e.reevaluateReadiness()
+
+        let first = e.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: rig.screen))
+        let firstToken = try #require(first.notificationWindowToken)
+        let dim = try #require(e.validate(token: firstToken))
+        rig.screen = dim
+        _ = e.acknowledge(token: firstToken, observed: rig.screen)
+
+        let restore = e.endNotificationWindow(token: firstToken, actuator: .shortcut(observed: rig.screen))
+        let staleRestoreOp = try #require(restore.pendingOpId)
+        #expect(e.currentState().session?.state == .restoring)
+        #expect(e.currentState().journal.first(where: { $0.opId == staleRestoreOp })?.phase == .prepared)
+
+        rig.now += 1
+        let second = e.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: rig.screen))
+        let secondToken = try #require(second.notificationWindowToken)
+        #expect(e.currentState().session?.state == .dimmed)
+        #expect(e.currentState().journal.first(where: { $0.opId == staleRestoreOp })?.phase == .cancelled)
+        #expect(e.validate(opId: staleRestoreOp) == nil)
+        #expect(abs(rig.screen - 0.15) < 0.01)
+
+        let finalRestore = e.endNotificationWindow(token: secondToken, actuator: .shortcut(observed: rig.screen))
+        let finalRestoreOp = try #require(finalRestore.pendingOpId)
+        if let value = e.validate(opId: finalRestoreOp) { rig.screen = value }
+        _ = e.acknowledge(opId: finalRestoreOp, observed: rig.screen)
+        #expect(e.currentState().session == nil)
+        #expect(abs(rig.screen - 0.6) < 0.01)
     }
 }

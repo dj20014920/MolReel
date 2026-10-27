@@ -121,6 +121,7 @@ public enum ReadPurpose: String, Sendable, Codable {
 public let instagramTargetId = "com.instagram.android"
 /// `foregroundTarget` is empty when the observed app is known not to be one of our targets.
 public let noTarget = ""
+public let maxNotificationWindows = 128
 
 public struct Target: Equatable, Sendable, Codable, Hashable {
     public var id: String
@@ -172,12 +173,15 @@ public struct Session: Equatable, Sendable, Codable {
     public var notificationKey: String?
     /// Observed heads-up banner duration; the session restores when it passes.
     public var restoreDeadline: Int?
+    /// Window whose first dim operation this notification session owns.
+    public var notificationWindowId: String?
 
     public init(sessionId: String, state: SessionState, configRevision: Int, targetLevel: Int, startedAt: Int,
                 trigger: String, baseline: BrightnessReading?, applied: Patch, own: Ownership, stage: Stage?, opId: String?,
                 waitingDeadline: Int?, cleanupRequested: Bool, resetRequested: Bool,
                 targetId: String = instagramTargetId, startedBy: SessionTrigger = .legacyClick,
-                notificationKey: String? = nil, restoreDeadline: Int? = nil) {
+                notificationKey: String? = nil, restoreDeadline: Int? = nil,
+                notificationWindowId: String? = nil) {
         self.sessionId = sessionId
         self.state = state
         self.configRevision = configRevision
@@ -196,11 +200,13 @@ public struct Session: Equatable, Sendable, Codable {
         self.startedBy = startedBy
         self.notificationKey = notificationKey
         self.restoreDeadline = restoreDeadline
+        self.notificationWindowId = notificationWindowId
     }
 
     enum CodingKeys: String, CodingKey {
         case sessionId, state, configRevision, targetLevel, startedAt, trigger, baseline, applied, own, stage, opId
         case waitingDeadline, cleanupRequested, resetRequested, targetId, startedBy, notificationKey, restoreDeadline
+        case notificationWindowId
     }
 
     public init(from decoder: Decoder) throws {
@@ -223,6 +229,7 @@ public struct Session: Equatable, Sendable, Codable {
         startedBy = try c.decodeIfPresent(SessionTrigger.self, forKey: .startedBy) ?? .legacyClick
         notificationKey = try c.decodeIfPresent(String.self, forKey: .notificationKey)
         restoreDeadline = try c.decodeIfPresent(Int.self, forKey: .restoreDeadline)
+        notificationWindowId = try c.decodeIfPresent(String.self, forKey: .notificationWindowId)
     }
 }
 
@@ -252,6 +259,43 @@ public struct NotificationCandidate: Equatable, Sendable, Codable {
         self.generation = generation
         self.observedAt = observedAt
     }
+
+    enum CodingKeys: String, CodingKey { case targetId, key, generation, observedAt }
+
+    /// v1 candidates had no target id; they belong to the Instagram preset.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        targetId = try c.decodeIfPresent(String.self, forKey: .targetId) ?? instagramTargetId
+        key = try c.decode(String.self, forKey: .key)
+        generation = try c.decode(Int.self, forKey: .generation)
+        observedAt = try c.decode(Int.self, forKey: .observedAt)
+    }
+}
+
+/// A bounded, target-scoped lease for one notification banner. `key` is an HMAC, never the OS key.
+public struct NotificationWindow: Equatable, Sendable, Codable {
+    public var windowId: String
+    public var targetId: String
+    public var deadlineAt: Int
+    public var key: String?
+    public var generation: Int?
+    public var operationId: String?
+    /// Only used to migrate v1/v2 session and operation tokens.
+    public var legacySessionId: String?
+    /// Conservative overflow lease; it expires by deadline and cannot end another window early.
+    public var overflow: Bool
+
+    public init(windowId: String, targetId: String, deadlineAt: Int, key: String? = nil, generation: Int? = nil,
+                operationId: String? = nil, legacySessionId: String? = nil, overflow: Bool = false) {
+        self.windowId = windowId
+        self.targetId = targetId
+        self.deadlineAt = deadlineAt
+        self.key = key
+        self.generation = generation
+        self.operationId = operationId
+        self.legacySessionId = legacySessionId
+        self.overflow = overflow
+    }
 }
 
 /// v1 name used by older test sources.
@@ -279,7 +323,7 @@ public struct Settings: Equatable, Sendable, Codable {
         iosValidityMs = try c.decodeIfPresent(Int.self, forKey: .iosValidityMs) ?? 45_000
         androidTemporaryManualConsent = try c.decodeIfPresent(Bool.self, forKey: .androidTemporaryManualConsent) ?? false
         bannerVisibleMs = try c.decodeIfPresent(Int.self, forKey: .bannerVisibleMs) ?? 3_000
-        targets = try c.decodeIfPresent([Target].self, forKey: .targets) ?? [instagramTarget]
+        targets = (try c.decodeIfPresent([Target].self, forKey: .targets) ?? [instagramTarget]).sorted { $0.id < $1.id }
         revision = try c.decodeIfPresent(Int.self, forKey: .revision) ?? 1
     }
 }
@@ -305,6 +349,13 @@ public struct RuntimeState: Equatable, Sendable, Codable {
     public var foregroundObservedAt: Int?
     public var iosCandidate: IosCandidate?
     public var notificationCandidates: [NotificationCandidate] = []
+    /// Target whose entry arrived while another session was restoring; started once the session ends.
+    public var pendingEntryTarget: String?
+    /// App currently entered. Kept separately from the one brightness-owning session.
+    public var entryHoldTarget: String?
+    /// Prevents a live notification burst from re-dimming after an override or bypass.
+    public var notificationDimSuppressed = false
+    public var notificationWindows: [NotificationWindow] = []
     public var session: Session?
     public var journal: [JournalEntry] = []
     public var seq = 0
@@ -351,7 +402,8 @@ public struct RuntimeState: Equatable, Sendable, Codable {
 
     enum CodingKeys: String, CodingKey {
         case platform, installationId, epoch, settings, readiness, readinessReason, foregroundTarget
-        case foregroundObservedAt, iosCandidate, notificationCandidates, session, journal, seq, lastAt
+        case foregroundObservedAt, iosCandidate, notificationCandidates, pendingEntryTarget, entryHoldTarget
+        case notificationDimSuppressed, notificationWindows, session, journal, seq, lastAt
     }
 
     /// v1 keys, decoded only when the new ones are absent. Kept out of CodingKeys so encoding stays synthesized.
@@ -382,9 +434,34 @@ public struct RuntimeState: Equatable, Sendable, Codable {
         } else {
             notificationCandidates = try legacy.decodeIfPresent([NotificationCandidate].self, forKey: .androidCandidates) ?? []
         }
+        pendingEntryTarget = try c.decodeIfPresent(String.self, forKey: .pendingEntryTarget)
         session = try c.decodeIfPresent(Session.self, forKey: .session)
+        entryHoldTarget = try c.decodeIfPresent(String.self, forKey: .entryHoldTarget)
+        notificationDimSuppressed = try c.decodeIfPresent(Bool.self, forKey: .notificationDimSuppressed) ?? false
+        notificationWindows = try c.decodeIfPresent([NotificationWindow].self, forKey: .notificationWindows) ?? []
         journal = try c.decodeIfPresent([JournalEntry].self, forKey: .journal) ?? []
         seq = try c.decodeIfPresent(Int.self, forKey: .seq) ?? 0
         lastAt = try c.decodeIfPresent(Int.self, forKey: .lastAt) ?? 0
+
+    }
+
+    /// Applies only to SQLite schema v1/v2 after the row schema has been checked by Store.
+    /// Inferring these fields while decoding a schema-v3 snapshot would resurrect ended holds.
+    public mutating func migrateLegacyRuntimeState() {
+        if notificationWindows.isEmpty, let current = session, current.startedBy == .notification,
+           current.state != .restoring, current.state != .recoveryRequired, current.state != .bypassed {
+            let id = "legacy:\(current.sessionId)"
+            let dimOp = journal.last { $0.sessionId == current.sessionId && $0.type == .dim }?.opId
+            notificationWindows = [NotificationWindow(
+                windowId: id, targetId: current.targetId,
+                deadlineAt: current.restoreDeadline ?? (lastAt + settings.bannerVisibleMs),
+                key: current.notificationKey, operationId: dimOp, legacySessionId: current.sessionId)]
+            session?.notificationWindowId = id
+        }
+        if entryHoldTarget == nil, let current = session, current.state != .restoring,
+           current.state != .recoveryRequired,
+           current.startedBy == .entry || (current.startedBy == .legacyClick && foregroundTarget == current.targetId) {
+            entryHoldTarget = current.targetId
+        }
     }
 }

@@ -73,7 +73,7 @@
 						<key>Value</key>
 						<dict>
 							<key>OutputName</key>
-							<string>Instagram 이탈 처리</string>
+							<string>Instagram을 나갔을 때</string>
 							<key>OutputUUID</key>
 							<string>1938CB69-FFF8-5278-B624-E1527309C68D</string>
 							<key>Type</key>
@@ -112,7 +112,7 @@
 							<key>{0, 1}</key>
 							<dict>
 								<key>OutputName</key>
-								<string>Instagram 이탈 처리</string>
+								<string>Instagram을 나갔을 때</string>
 								<key>OutputUUID</key>
 								<string>1938CB69-FFF8-5278-B624-E1527309C68D</string>
 								<key>Type</key>
@@ -147,7 +147,7 @@
 						<key>Value</key>
 						<dict>
 							<key>OutputName</key>
-							<string>밝기 변경 확인</string>
+							<string>밝기 바꾸기 전에 확인</string>
 							<key>OutputUUID</key>
 							<string>1C9A6D13-13EE-51DC-92D4-1D2C484723C6</string>
 							<key>Type</key>
@@ -171,7 +171,7 @@
 					<key>Value</key>
 					<dict>
 						<key>OutputName</key>
-						<string>밝기 변경 확인</string>
+						<string>밝기 바꾸기 전에 확인</string>
 						<key>OutputUUID</key>
 						<string>1C9A6D13-13EE-51DC-92D4-1D2C484723C6</string>
 						<key>Type</key>
@@ -242,7 +242,7 @@
 							<key>{0, 1}</key>
 							<dict>
 								<key>OutputName</key>
-								<string>Instagram 이탈 처리</string>
+								<string>Instagram을 나갔을 때</string>
 								<key>OutputUUID</key>
 								<string>1938CB69-FFF8-5278-B624-E1527309C68D</string>
 								<key>Type</key>
@@ -277,7 +277,7 @@
 						<key>Value</key>
 						<dict>
 							<key>OutputName</key>
-							<string>밝기 변경 결과 보고</string>
+							<string>밝기 바꾼 결과 알려주기</string>
 							<key>OutputUUID</key>
 							<string>033F524D-095D-5099-BEC0-098E12ED0B93</string>
 							<key>Type</key>
@@ -316,7 +316,7 @@
 							<key>{0, 1}</key>
 							<dict>
 								<key>OutputName</key>
-								<string>밝기 변경 결과 보고</string>
+								<string>밝기 바꾼 결과 알려주기</string>
 								<key>OutputUUID</key>
 								<string>033F524D-095D-5099-BEC0-098E12ED0B93</string>
 								<key>Type</key>
@@ -351,7 +351,7 @@
 						<key>Value</key>
 						<dict>
 							<key>OutputName</key>
-							<string>밝기 변경 확인</string>
+							<string>밝기 바꾸기 전에 확인</string>
 							<key>OutputUUID</key>
 							<string>7A9A3977-E583-56A4-9142-369AFA4FEA5B</string>
 							<key>Type</key>
@@ -375,7 +375,7 @@
 					<key>Value</key>
 					<dict>
 						<key>OutputName</key>
-						<string>밝기 변경 확인</string>
+						<string>밝기 바꾸기 전에 확인</string>
 						<key>OutputUUID</key>
 						<string>7A9A3977-E583-56A4-9142-369AFA4FEA5B</string>
 						<key>Type</key>
@@ -446,7 +446,7 @@
 							<key>{0, 1}</key>
 							<dict>
 								<key>OutputName</key>
-								<string>밝기 변경 결과 보고</string>
+								<string>밝기 바꾼 결과 알려주기</string>
 								<key>OutputUUID</key>
 								<string>033F524D-095D-5099-BEC0-098E12ED0B93</string>
 								<key>Type</key>

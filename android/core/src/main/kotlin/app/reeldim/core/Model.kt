@@ -54,6 +54,7 @@ const val INSTAGRAM_PACKAGE = INSTAGRAM_TARGET_ID
 
 /** `foregroundTarget` is empty when the observed app is known not to be one of our targets. */
 const val NO_TARGET = ""
+const val MAX_NOTIFICATION_WINDOWS = 128
 
 /**
  * One app the user selected. `label` is display-only and never part of the canonical trace.
@@ -94,11 +95,27 @@ data class Session(
     val notificationKey: String? = null,
     /** Observed heads-up banner duration; the session restores when it passes. */
     val restoreDeadline: Long? = null,
+    /** Window whose first dim operation this notification session owns. */
+    val notificationWindowId: String? = null,
 )
 
 data class IosCandidate(val candidateId: String, val observedAt: Long, val epoch: String, val installationId: String)
 
 data class NotificationCandidate(val targetId: String, val key: String, val generation: Int, val observedAt: Long)
+
+/** A bounded, target-scoped lease for one notification banner. `key` is an HMAC, never the OS key. */
+data class NotificationWindow(
+    val windowId: String,
+    val targetId: String,
+    val deadlineAt: Long,
+    val key: String? = null,
+    val generation: Int? = null,
+    val operationId: String? = null,
+    /** Only used to migrate v1/v2 session and operation tokens. */
+    val legacySessionId: String? = null,
+    /** Conservative overflow lease; it expires by deadline and cannot end another window early. */
+    val overflow: Boolean = false,
+)
 
 data class Settings(
     val enabled: Boolean = true,
@@ -129,6 +146,13 @@ data class RuntimeState(
     val foregroundObservedAt: Long? = null,
     val iosCandidate: IosCandidate? = null,
     val notificationCandidates: List<NotificationCandidate> = emptyList(),
+    /** Target whose entry arrived while another session was restoring; started once the session ends. */
+    val pendingEntryTarget: String? = null,
+    /** App currently entered. Kept separately from the one brightness-owning session. */
+    val entryHoldTarget: String? = null,
+    /** Prevents a live notification burst from re-dimming after an override or bypass. */
+    val notificationDimSuppressed: Boolean = false,
+    val notificationWindows: List<NotificationWindow> = emptyList(),
     val session: Session? = null,
     val journal: List<JournalEntry> = emptyList(),
     val seq: Int = 0,

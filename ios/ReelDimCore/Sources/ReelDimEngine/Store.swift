@@ -95,20 +95,28 @@ public final class Store {
         }
     }
 
-    static let schema = 2
+    static let schema = 3
 
     public func loadState() throws -> RuntimeState? {
         try query("SELECT schema, body FROM runtime WHERE id = 1") { stmt in
             let schema = Int(sqlite3_column_int(stmt, 0))
-            guard schema == Store.schema || schema == 1 else { throw StoreError.sqlite("unknown schema \(schema)") }
+            guard [1, 2, Store.schema].contains(schema) else { throw StoreError.sqlite("unknown schema \(schema)") }
             let data = Data(bytes: sqlite3_column_blob(stmt, 1), count: Int(sqlite3_column_bytes(stmt, 1)))
-            let state = try JSONDecoder().decode(RuntimeState.self, from: data)
+            var state = try JSONDecoder().decode(RuntimeState.self, from: data)
+            if schema < Store.schema { state.migrateLegacyRuntimeState() }
             let problems = SettingsValidation.problems(SettingsPatch(
                 targetBrightness: state.settings.targetBrightness,
-                iosValidityMs: Double(state.settings.iosValidityMs)
+                iosValidityMs: Double(state.settings.iosValidityMs),
+                bannerVisibleMs: Double(state.settings.bannerVisibleMs),
+                targets: state.settings.targets
             ))
             guard state.settings.revision >= 1, problems.isEmpty else {
                 throw StoreError.sqlite("invalid persisted settings")
+            }
+            guard state.notificationWindows.count <= maxNotificationWindows + SettingsValidation.maxTargets,
+                  Set(state.notificationWindows.map(\.windowId)).count == state.notificationWindows.count,
+                  state.notificationWindows.allSatisfy({ !$0.windowId.isEmpty && !$0.targetId.isEmpty && $0.deadlineAt >= 0 }) else {
+                throw StoreError.sqlite("invalid persisted notification windows")
             }
             return state
         }.first

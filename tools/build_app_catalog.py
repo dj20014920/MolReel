@@ -15,6 +15,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import shutil
 import sys
 import urllib.error
 import urllib.parse
@@ -23,8 +24,9 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEED = os.path.join(ROOT, "catalog", "apps.seed.json")
 OUT = os.path.join(ROOT, "catalog", "apps.json")
+IOS_OUT = os.path.join(ROOT, "ios", "App", "ReelDim", "Resources", "catalog", "apps.json")
 
-CATEGORY_ORDER = {"dating": 0, "messaging": 1, "social": 2}
+CATEGORY_ORDER = {"social": 0, "messaging": 1, "dating": 2}
 DATING_TERMS = (
     "소개팅", "데이팅", "데이트", "만남", "글램", "위피", "케밋", "정오의데이트", "도트",
     "윌유", "블릿", "라블", "심쿵", "브릿지", "튤립", "아만다", "다이아", "썸데이",
@@ -127,7 +129,20 @@ def merge(seed: list[dict], fetched: list[dict]) -> list[dict]:
             "verified": False,
             "sources": [app["source"]],
         }
-    return sorted(merged.values(), key=lambda a: (CATEGORY_ORDER.get(a["category"], 9), normalized(a["name"])))
+    return localize_and_sort(list(merged.values()))
+
+
+def localize_and_sort(apps: list[dict]) -> list[dict]:
+    with open(os.path.join(ROOT, "catalog", "app_names.ko.json"), encoding="utf-8") as f:
+        korean = json.load(f)["apps"]
+    for app in apps:
+        if entry := korean.get(app["bundleId"]):
+            app["nameKo"] = entry["name"]
+            app["searchAliases"] = entry.get("aliases", [])
+            if "displayPriority" in entry:
+                app["displayPriority"] = entry["displayPriority"]
+    return sorted(apps, key=lambda a: (CATEGORY_ORDER.get(a["category"], 9),
+                                      a.get("displayPriority", 10000), normalized(a["name"])))
 
 
 def build_catalog(seed: list[dict], fetched: list[dict], generated_at: str) -> dict:
@@ -171,7 +186,8 @@ def fetch_country(country: str) -> list[dict]:
 
 
 def key_of(app: dict) -> tuple:
-    return (app["bundleId"], app["name"], app["category"], app["verified"])
+    return (app["bundleId"], app["name"], app["category"], app["verified"],
+            app.get("nameKo"), tuple(app.get("searchAliases", [])), app.get("displayPriority"))
 
 
 def check(expected: dict, actual_path: str = OUT) -> list[str]:
@@ -210,6 +226,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.check:
         problems = check(catalog, args.out)
+        if args.out == OUT:
+            problems += [f"iOS resource: {p}" for p in check(catalog, IOS_OUT)]
         if problems:
             print("CATALOG STALE")
             for p in problems[:40]:
@@ -222,6 +240,9 @@ def main(argv: list[str] | None = None) -> int:
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(catalog, f, ensure_ascii=False, indent=2)
         f.write("\n")
+    if args.out == OUT:
+        os.makedirs(os.path.dirname(IOS_OUT), exist_ok=True)
+        shutil.copyfile(args.out, IOS_OUT)
     print(f"wrote {args.out}: {len(catalog['apps'])} apps ({len(seed)} seeded)")
     return 0
 

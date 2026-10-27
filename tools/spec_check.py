@@ -151,7 +151,8 @@ def structure_checks():
 
     # Confirmed values (README) and design values.
     expect = {
-        ("enabled",): True, ("targetBrightness",): 0.15, ("restorePolicy",): "ON_INSTAGRAM_EXIT",
+        ("schemaVersion",): 2, ("enabled",): True, ("targetBrightness",): 0.15,
+        ("restorePolicy",): "ON_TARGET_EXIT", ("bannerVisibleMs",): 3000,
         ("scheduledRestoreAfterMs",): None, ("ios", "notificationValidityMs"): 45000,
         ("ios", "validityUpperBoundInclusive"): True, ("android", "systemSettingsTargetRaw"): 38,
         ("android", "entryConfirmationTimeoutMs"): 10000, ("android", "foregroundObservationMaxAgeMs"): 2000,
@@ -165,6 +166,9 @@ def structure_checks():
             problems.append(f"config {'.'.join(keys)} = {node!r}, expected {value!r}")
     if round(config["targetBrightness"] * 255) != config["android"]["systemSettingsTargetRaw"]:
         problems.append("Android target raw does not match round(target × 255)")
+    targets = config.get("targets", [])
+    if not targets or targets[0].get("id") != "com.instagram.android" or not targets[0].get("verifiedWording"):
+        problems.append("default config must keep the Instagram verified-wording preset")
 
     # Scenarios reference real cases and every UNIT case has evidence on each of its platforms.
     scenarios = all_scenarios()

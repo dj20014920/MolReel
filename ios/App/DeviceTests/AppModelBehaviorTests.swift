@@ -299,4 +299,95 @@ final class AppModelBehaviorTests: XCTestCase {
         XCTAssertTrue(model.testRecoveryPending)
         XCTAssertEqual(try engine.store.testSnapshot(), 6000)
     }
+
+    func testCatalogSupportsKoreanEnglishAndCommonSearchNames() throws {
+        let threads = try XCTUnwrap(TargetCatalog.shared.first { $0.bundleId == "com.burbn.barcelona" })
+        XCTAssertEqual(threads.displayName(language: "ko"), "스레드")
+        XCTAssertEqual(threads.displayName(language: "en"), "Threads")
+        for query in ["스레드", "쓰레드", "THREADS", "  Threads  "] {
+            XCTAssertTrue(threads.matches(query), query)
+        }
+        XCTAssertFalse(threads.matches("카카오톡"))
+        XCTAssertEqual(TargetCatalog.categories, ["social", "messaging", "dating"])
+        let social = TargetCatalog.shared.filter { $0.category == "social" }.sorted(by: TargetCatalog.precedes)
+        let messaging = TargetCatalog.shared.filter { $0.category == "messaging" }.sorted(by: TargetCatalog.precedes)
+        XCTAssertEqual(Array(social.prefix(5)).map(\.bundleId), [
+            "com.burbn.instagram", "com.burbn.barcelona", "com.zhiliaoapp.musically",
+            "com.atebits.Tweetie2", "com.facebook.Facebook",
+        ])
+        XCTAssertEqual(messaging.first?.bundleId, "com.iwilab.KakaoTalk")
+        let instagram = try XCTUnwrap(TargetCatalog.shared.first { $0.bundleId == "com.burbn.instagram" })
+        XCTAssertEqual(instagram.displayName(language: "ko"), "인스타그램")
+        XCTAssertEqual(TargetCatalog.targetId(for: instagram), instagramTargetId)
+        XCTAssertEqual(TargetCatalog.displayName(id: "custom.app", fallback: "내 앱"), "내 앱")
+    }
+
+    func testNewInstagramUsesTheChosenModeInsteadOfTheLegacyPreset() throws {
+        let model = model()
+        XCTAssertTrue(model.setTargets([]))
+        let app = try XCTUnwrap(TargetCatalog.shared.first { $0.bundleId == "com.burbn.instagram" })
+        let revision = model.state.settings.revision
+        XCTAssertTrue(model.addCatalogTargets([app], mode: .notification))
+        let target = try XCTUnwrap(model.state.settings.targets.first)
+        XCTAssertEqual(target.id, instagramTargetId)
+        XCTAssertFalse(target.entry)
+        XCTAssertTrue(target.notification)
+        XCTAssertFalse(target.verifiedWording)
+        XCTAssertEqual(model.state.settings.revision, revision + 1)
+        XCTAssertEqual(try engine.store.loadState()?.settings.targets, [target])
+        XCTAssertTrue(writes.isEmpty)
+    }
+
+    func testChangingModeIsAtomicAndKeepsTheOtherSelectedApps() throws {
+        let model = model()
+        let other = Target(id: "custom.other", label: "다른 앱", entry: true)
+        XCTAssertTrue(model.setTargets([Target(id: instagramTargetId, label: "Instagram", verifiedWording: true), other]))
+        let revision = model.state.settings.revision
+        model.setTargetMode(id: instagramTargetId, mode: .both)
+        let changed = try XCTUnwrap(model.state.target(instagramTargetId))
+        XCTAssertTrue(changed.entry)
+        XCTAssertTrue(changed.notification)
+        XCTAssertFalse(changed.verifiedWording)
+        XCTAssertEqual(model.state.settings.revision, revision + 1)
+        XCTAssertEqual(model.state.target(other.id), other)
+        XCTAssertEqual(model.state.readiness, .ready)
+        XCTAssertTrue(writes.isEmpty)
+    }
+
+    func testAnEmptyOrOverLimitAppSelectionDoesNotCommit() throws {
+        let model = model()
+        let before = model.state.settings
+        XCTAssertFalse(model.addCatalogTargets([], mode: .entry))
+        XCTAssertEqual(model.state.settings, before)
+        let full = (0..<SettingsValidation.maxTargets).map { Target(id: "custom.\($0)", label: "앱 \($0)", entry: true) }
+        XCTAssertTrue(model.setTargets(full))
+        let revision = model.state.settings.revision
+        let app = try XCTUnwrap(TargetCatalog.shared.first { $0.bundleId == "com.burbn.barcelona" })
+        XCTAssertFalse(model.addCatalogTargets([app], mode: .entry))
+        XCTAssertEqual(model.state.settings.revision, revision)
+        XCTAssertEqual(Set(model.state.settings.targets.map(\.id)), Set(full.map(\.id)))
+        XCTAssertNotNil(model.lastError)
+        XCTAssertTrue(writes.isEmpty)
+    }
+
+    func testCatalogConnectionChecksUseReadableNamesAndRoundTripEveryApp() throws {
+        for app in TargetCatalog.shared {
+            let id = TargetCatalog.targetId(for: app)
+            for event in ["entry", "exit", "notification"] {
+                let token = TargetAutomationConnection.token(id, event)
+                XCTAssertFalse(token.contains("com.instagram.android"))
+                let decoded = try XCTUnwrap(TargetAutomationConnection.decode(token), token)
+                XCTAssertEqual(decoded.id, id)
+                XCTAssertEqual(decoded.event, event)
+            }
+        }
+    }
+
+    func testAnOperationOrMalformedTextCannotBeMarkedAsAConnectionCheck() {
+        for value in ["", "o1", "w2", "MOLREEL_CONNECTION_V1", "MolReel 연결 확인",
+                      "인스타그램 · unknown · MolReel", "unknown app · When opened · MolReel"] {
+            XCTAssertNil(TargetAutomationConnection.decode(value), value)
+        }
+    }
+
 }

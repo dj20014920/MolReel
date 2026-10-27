@@ -12,1299 +12,18 @@
   ],
   "apps": [
     {
-      "bundleId": "com.makesuperdream.3fun",
-      "name": "3Fun: Couples & Singles Dating",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "app.arkdating",
-      "name": "Ark - Christian Dating App",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.affinityapps.blk",
-      "name": "BLK: Black Singles Dating App",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "enterprises.dating.boo",
-      "name": "Boo Dating App: Date & Friends",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.moxco.bumble",
-      "name": "Bumble",
-      "category": "dating",
-      "verified": true,
-      "sources": [
-        "seed",
-        "lifestyle:us"
-      ]
-    },
-    {
-      "bundleId": "com.super-smash.bumpy",
-      "name": "Bumpy – International Dating",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.affinityapps.chispa",
-      "name": "Chispa: Dating App for Latinos",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.cuffedapp.dating",
-      "name": "Cuffed: Dating & Relationships",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "lifestyle:us"
-      ]
-    },
-    {
-      "bundleId": "com.teamn.wooplus",
-      "name": "Curvy Dating App: WooPlus",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.bwf.BWF",
-      "name": "DOWN: The Casual Dating App",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "lifestyle:us"
-      ]
-    },
-    {
-      "bundleId": "next.bondee.tech",
-      "name": "Duet Dating App: Chat & Meet",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "lifestyle:us"
-      ]
-    },
-    {
-      "bundleId": "com.3nder.threender",
-      "name": "Feeld: Open & Curious Dating",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "lifestyle:us"
-      ]
-    },
-    {
-      "bundleId": "com.cupist.Charmy",
-      "name": "GLAM",
-      "category": "dating",
-      "verified": true,
-      "sources": [
-        "seed",
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.grindrguy.grindrx",
-      "name": "Grindr - Gay Dating & Chat",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.hily.ios",
-      "name": "Hily Dating App: Meet. Date.",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "lifestyle:us"
-      ]
-    },
-    {
-      "bundleId": "co.hinge.mobile.ios",
-      "name": "Hinge",
-      "category": "dating",
-      "verified": true,
-      "sources": [
-        "seed",
-        "lifestyle:us"
-      ]
-    },
-    {
-      "bundleId": "social.hunch.app",
-      "name": "Hunch Dating App: Vibe & Meet",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.match.match.com",
-      "name": "Match Dating App: Chat & Meet",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "so.nymph.ios",
-      "name": "Nymph: Open-Minded Dating App",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "lifestyle:us"
-      ]
-    },
-    {
-      "bundleId": "com.pof.mobileapp.iphone",
-      "name": "Plenty of Fish : Dating App",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.psyda.ko",
-      "name": "Psyda 사이다 - 심리 기반 소개팅",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "org.getpure.pure-iphone",
-      "name": "PURE: Open-Minded Dating App",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "lifestyle:us"
-      ]
-    },
-    {
-      "bundleId": "com.taimi.ios",
-      "name": "Taimi LGBTQ+ Dating & Chat App",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.cardify.tinder",
-      "name": "Tinder",
-      "category": "dating",
-      "verified": true,
-      "sources": [
-        "seed",
-        "lifestyle:kr",
-        "lifestyle:us"
-      ]
-    },
-    {
-      "bundleId": "com.affinityapps.twozerofour",
-      "name": "Upward Dating: Meet Singles",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "net.nrise.wippy",
-      "name": "WIPPY",
-      "category": "dating",
-      "verified": true,
-      "sources": [
-        "seed",
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "app.wclub",
-      "name": "W클럽(더블유클럽) : 국내 1위 만남보장 소개팅어플",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "app.dotmate.dot",
-      "name": "도트",
-      "category": "dating",
-      "verified": true,
-      "sources": [
-        "seed",
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.glidersoft.landy",
-      "name": "라블",
-      "category": "dating",
-      "verified": true,
-      "sources": [
-        "seed"
-      ]
-    },
-    {
-      "bundleId": "net.bridge8.bridge",
-      "name": "브릿지",
-      "category": "dating",
-      "verified": true,
-      "sources": [
-        "seed"
-      ]
-    },
-    {
-      "bundleId": "kr.co.teamblind.bleet",
-      "name": "블릿",
-      "category": "dating",
-      "verified": true,
-      "sources": [
-        "seed",
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.colondee.simkoong",
-      "name": "심쿵",
-      "category": "dating",
-      "verified": true,
-      "sources": [
-        "seed",
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.some-in-univ",
-      "name": "썸타임: 대학생 소개팅·캠퍼스 미팅",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.lifeoasis.willu",
-      "name": "윌유",
-      "category": "dating",
-      "verified": true,
-      "sources": [
-        "seed",
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.mozzet.fbting",
-      "name": "정오의데이트",
-      "category": "dating",
-      "verified": true,
-      "sources": [
-        "seed",
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.enfpy.app",
-      "name": "케밋",
-      "category": "dating",
-      "verified": true,
-      "sources": [
-        "seed",
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.2ulip.-ULIP",
-      "name": "튤립",
-      "category": "dating",
-      "verified": true,
-      "sources": [
-        "seed"
-      ]
-    },
-    {
-      "bundleId": "com.a2zcorp.firstclass",
-      "name": "퍼스트클래스: 100% 프라이빗 매칭 소개팅",
-      "category": "dating",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.nhncorp.m2app",
-      "name": "BAND",
-      "category": "messaging",
-      "verified": true,
-      "sources": [
-        "seed",
-        "social:kr",
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.hammerandchisel.discord",
-      "name": "Discord",
-      "category": "messaging",
-      "verified": true,
-      "sources": [
-        "seed",
-        "topfree:kr",
-        "social:kr",
-        "topfree:us",
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.garmin.inreach",
-      "name": "Garmin Messenger™",
-      "category": "messaging",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.iwilab.KakaoTalk",
-      "name": "KakaoTalk",
-      "category": "messaging",
-      "verified": true,
-      "sources": [
-        "seed",
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "jp.naver.line",
-      "name": "LINE",
-      "category": "messaging",
-      "verified": true,
-      "sources": [
-        "seed",
-        "social:kr",
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "io.Linehop",
-      "name": "LineLeap",
-      "category": "messaging",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.facebook.Messenger",
-      "name": "Messenger",
-      "category": "messaging",
-      "verified": false,
-      "sources": [
-        "social:kr",
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.facebook.talk",
-      "name": "Messenger Kids",
-      "category": "messaging",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.nhncorp.navercafe",
-      "name": "Naver Cafe",
-      "category": "messaging",
-      "verified": true,
-      "sources": [
-        "seed",
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "app.nicegram",
-      "name": "Nicegram: Dual Telegram x AI",
-      "category": "messaging",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.viber",
-      "name": "Rakuten Viber Messenger",
-      "category": "messaging",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "org.whispersystems.signal",
-      "name": "Signal - 안전한 메신저",
-      "category": "messaging",
-      "verified": false,
-      "sources": [
-        "social:kr",
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.maker.sugo",
-      "name": "SUGO-Online Chat Party",
-      "category": "messaging",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "ph.telegra.Telegraph",
-      "name": "Telegram",
-      "category": "messaging",
-      "verified": true,
-      "sources": [
-        "seed",
-        "topfree:kr",
-        "social:kr",
-        "topfree:us",
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.tencent.xin",
-      "name": "WeChat",
-      "category": "messaging",
-      "verified": false,
-      "sources": [
-        "topfree:kr",
-        "social:kr",
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "net.whatsapp.WhatsApp",
-      "name": "WhatsApp",
-      "category": "messaging",
-      "verified": true,
-      "sources": [
-        "seed",
-        "topfree:kr",
-        "social:kr",
-        "topfree:us",
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.interactive.zangi",
-      "name": "Zangi - Private Messenger",
-      "category": "messaging",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "messenger.hiworks.co.kr",
-      "name": "하이웍스 메신저",
-      "category": "messaging",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.app.ALShoplyve",
-      "name": "AlHawa Najd",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.mobions.ios.asked",
-      "name": "asked 에스크",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "xyz.aspectapp.aspect",
-      "name": "Aspect: AI 전용 소셜 미디어",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "app.beerbuddy.ios",
-      "name": "Beer Buddy - Friends Alerts",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "AlexisBarreyat.BeReal",
-      "name": "BeReal. Real한 당신의 친구들",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr",
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.kakaoent.berriz",
-      "name": "Berriz 베리즈",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.genevachat.geneva",
-      "name": "BFF: Make friends & meet up",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "sg.bigo.live",
-      "name": "BIGO LIVE-Live Stream, Go Live",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "chat.bitchat",
-      "name": "bitchat mesh",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "xyz.blueskyweb.app",
-      "name": "Bluesky Social",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr",
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.dearu.bubble.starship",
-      "name": "bubble",
-      "category": "social",
-      "verified": true,
-      "sources": [
-        "seed",
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.dearu.bubble.actors",
-      "name": "bubble for ACTORS",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.dearu.bubble.bh",
-      "name": "bubble for BHEnt.",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.dearu.bubble.stars",
-      "name": "bubble with STARS",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "co.amo.ios.location",
-      "name": "Bump",
-      "category": "social",
-      "verified": true,
-      "sources": [
-        "seed",
-        "topfree:kr",
-        "social:kr",
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "co.circle.app",
-      "name": "Circle Communities",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.newsclapper.video",
-      "name": "Clapper: Video, Live, Chat",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.datatraces.cleartok",
-      "name": "ClearTok: Repost Remover",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.contigoapp.ios",
-      "name": "Contigo: Conversation & Share",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.corsaview.app",
-      "name": "CorsaView",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "Norae.Spotlight",
-      "name": "Coverstar - Positive Social",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.davidroselle.doorlistapp",
-      "name": "Doorlist - Events & Invites",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.facebook.Facebook",
-      "name": "Facebook",
-      "category": "social",
-      "verified": true,
-      "sources": [
-        "seed",
-        "social:kr",
-        "topfree:us",
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.facebook.pronest",
-      "name": "Facebook Creator Studio",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.famow.flarespot",
-      "name": "FlareSpot",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.facebook.agora",
-      "name": "Forum, a Facebook app",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.jakeherm.frontend",
-      "name": "Frnds of Frnds",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "co.gamepal.app",
-      "name": "GamePal: 나만의 겜사친 찾기",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.FreedomBridgesp160.app",
-      "name": "Getting out Messaging",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.google.Tachyon",
-      "name": "Google Meet",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr",
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.groupme.iphone-app",
-      "name": "GroupMe",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.get.out.app",
-      "name": "GТL: Gеtting Оut Messaging",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.hiwaifu.app",
-      "name": "HiWaifu: AI Character Chat",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "app.hoopin.basket",
-      "name": "HOOP IN",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "app.zyng",
-      "name": "Howbout: shared calendar",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.imvu.mobilecordova",
-      "name": "IMVU: Fun 3D Avatar Chat Game",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
       "bundleId": "com.burbn.instagram",
       "name": "Instagram",
       "category": "social",
       "verified": true,
       "sources": [
         "seed"
-      ]
-    },
-    {
-      "bundleId": "com.burbn.moonshot",
-      "name": "Instants, an Instagram app",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.letterboxd.LetterboxdApp",
-      "name": "Letterboxd",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.life360.safetymap",
-      "name": "Life360의 위치 공유",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr",
-        "topfree:us",
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "co.melikey.ios",
-      "name": "Likey 라이키 - 크리에이터와 만나는 최적의 공간",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "ee.linktr.admin",
-      "name": "Linktree: Link in Bio Creator",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.mangolabs.stickered",
-      "name": "Litstick - Best Stickers App",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.woosinp0313.liveon",
-      "name": "LiveOn 라이브온 - 실시간 영상통화",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.locket.Locket",
-      "name": "Locket Widget",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.everysing.lysn",
-      "name": "Lysn",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.noyesrun.meeff.kr",
-      "name": "MEEFF 미프 - 전 세계 외국인 친구 사귀기",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.meetup.iphone",
-      "name": "Meetup: Social Events & Groups",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.scopely.monopolygo.companion",
-      "name": "MONOPOLY GO!Chat",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.telmate.gettingoutff",
-      "name": "myViaPath",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.telmate.govisits",
-      "name": "myViaPath Visits",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.nhncorp.NaverBlog",
-      "name": "Naver Blog",
-      "category": "social",
-      "verified": true,
-      "sources": [
-        "seed",
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "net.gntalk.oitalk",
-      "name": "oitalk",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.yinxue.ScreenPhotoAlbum",
-      "name": "Photo Widget-Live Pic Sharing",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "pinterest",
-      "name": "Pinterest",
-      "category": "social",
-      "verified": true,
-      "sources": [
-        "seed"
-      ]
-    },
-    {
-      "bundleId": "net.pxv.iphone",
-      "name": "pixiv",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.platoapp.Plato",
-      "name": "Plato: Fun Multiplayer Games",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "events.plots.ios",
-      "name": "Plots - Host & Find Events",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.postype.app",
-      "name": "POSTYPE",
-      "category": "social",
-      "verified": true,
-      "sources": [
-        "seed",
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.tencent.mqq",
-      "name": "QQ",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "io.ubble",
-      "name": "Radiate",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.recoapp",
-      "name": "Reco Social",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.reddit.Reddit",
-      "name": "Reddit",
-      "category": "social",
-      "verified": true,
-      "sources": [
-        "seed"
-      ]
-    },
-    {
-      "bundleId": "com.xingin.discover",
-      "name": "rednote",
-      "category": "social",
-      "verified": true,
-      "sources": [
-        "seed",
-        "social:kr",
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.igtracker.insights",
-      "name": "Reports Followers+ Tracker",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr",
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.instory.reports",
-      "name": "Reports+ for Followers Tracker",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.bsrykt.profileview",
-      "name": "Reports+ Unfollowers Follower",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.seasoned.community",
-      "name": "Seasoned: Jobs & Community",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "net.securustech.videoclient",
-      "name": "Securus Mobile",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.newchat.hai",
-      "name": "setlog",
-      "category": "social",
-      "verified": true,
-      "sources": [
-        "seed",
-        "social:kr",
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.skool.skoolcommunities",
-      "name": "Skool Communities",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.toyopagroup.picaboo",
-      "name": "Snapchat",
-      "category": "social",
-      "verified": true,
-      "sources": [
-        "seed"
-      ]
-    },
-    {
-      "bundleId": "com.linefriendssquare.squareapp",
-      "name": "SQUARE : 스퀘어 - 캐릭터부터 K-POP까지",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.valvesoftware.Steam.friendsui",
-      "name": "Steam Chat",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.snowcorp.stickerly",
-      "name": "Sticker.ly - WASticker",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "im.talkme.talkmeim",
-      "name": "Talkatone: WiFi Text & Calls",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.pinger.textfreeWithVoice",
-      "name": "Text Free: Second Phone Number",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.textmeinc.textme2",
-      "name": "Text Me - Phone Call + Texting",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.tinginteractive.usms",
-      "name": "TextNow: Call + Text Unlimited",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.daonsoft.camp",
-      "name": "THE CAMP",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.thelead.service",
-      "name": "THE LEAD",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.navercorp.article.ios",
-      "name": "ThingsBook",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
+      ],
+      "nameKo": "인스타그램",
+      "searchAliases": [
+        "인스타"
+      ],
+      "displayPriority": 1
     },
     {
       "bundleId": "com.burbn.barcelona",
@@ -1317,7 +36,12 @@
         "social:kr",
         "topfree:us",
         "social:us"
-      ]
+      ],
+      "nameKo": "스레드",
+      "searchAliases": [
+        "쓰레드"
+      ],
+      "displayPriority": 2
     },
     {
       "bundleId": "com.zhiliaoapp.musically",
@@ -1326,79 +50,10 @@
       "verified": true,
       "sources": [
         "seed"
-      ]
-    },
-    {
-      "bundleId": "com.tumblr.tumblr",
-      "name": "Tumblr: Social Media & Art",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.instracker.igreports",
-      "name": "Unfollowers: Followers Tracker",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "Station.Six7",
-      "name": "Valid - Compliment Classmates",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.zeloverse.vivid",
-      "name": "VIVID 비비드 - 선명한 연결, 실시간 영상통화",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.vlogitapp.Vlogit",
-      "name": "Vlogit: Vlogs With Friends",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.bytedance.snail",
-      "name": "Whee - TikTok Chat",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.widgetable.theme",
-      "name": "Widgetable: Besties & Couples",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.vlbapps.wizz",
-      "name": "Wizz App - chat now",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
+      ],
+      "nameKo": "틱톡",
+      "searchAliases": [],
+      "displayPriority": 3
     },
     {
       "bundleId": "com.atebits.Tweetie2",
@@ -1407,143 +62,50 @@
       "verified": true,
       "sources": [
         "seed"
-      ]
+      ],
+      "nameKo": "엑스 (트위터)",
+      "searchAliases": [],
+      "displayPriority": 4
     },
     {
-      "bundleId": "com.yikyak.2",
-      "name": "Yik Yak",
+      "bundleId": "com.facebook.Facebook",
+      "name": "Facebook",
       "category": "social",
-      "verified": false,
+      "verified": true,
       "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.aron.yours",
-      "name": "Yours - 마음이 담긴 손편지",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "co.yellw.Yellow",
-      "name": "Yubo: Chat Meet & Make Friends",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "vn.com.vng.zingalo",
-      "name": "Zalo",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.zeemee.ZeeMee",
-      "name": "ZeeMee: Meet College Friends",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "me.zepeto.main",
-      "name": "ZEPETO: 아바타, 채팅, 라이브",
-      "category": "social",
-      "verified": false,
-      "sources": [
+        "seed",
         "social:kr",
+        "topfree:us",
         "social:us"
-      ]
+      ],
+      "nameKo": "페이스북",
+      "searchAliases": [],
+      "displayPriority": 5
     },
     {
-      "bundleId": "com.sina.weibo",
-      "name": "微博",
+      "bundleId": "com.nhncorp.NaverBlog",
+      "name": "Naver Blog",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed",
+        "social:kr"
+      ],
+      "nameKo": "네이버 블로그",
+      "searchAliases": [],
+      "displayPriority": 6
+    },
+    {
+      "bundleId": "com.kakao.Story",
+      "name": "카카오스토리: 추억과 일상",
       "category": "social",
       "verified": false,
       "sources": [
         "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.emotionaloranges",
-      "name": "감정적인 오렌지들",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.vinetree.GameTalkTalk2",
-      "name": "겜톡톡 - 게임친구와 리워드가 필요할 때",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.carbonapp.app.debug",
-      "name": "기후의병 탄소저금통",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.nate.nateon",
-      "name": "네이트온",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.nexon.nexonplay",
-      "name": "넥슨플레이",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.oringcorp.oring",
-      "name": "니쿠내쿠 - 덕질 지도 · 굿즈 구매 · 덕질 커뮤니티",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "net.daum.cafe",
-      "name": "다음 카페 - Daum Cafe",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.inforex.iosRadio",
-      "name": "달라: Live, 라이브, 방송",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
+      ],
+      "nameKo": "카카오스토리: 추억과 일상",
+      "searchAliases": [],
+      "displayPriority": 7
     },
     {
       "bundleId": "com.towneers.www",
@@ -1553,188 +115,10 @@
       "sources": [
         "topfree:kr",
         "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.hobby.talk",
-      "name": "도킷 – 채팅, 일본친구, 일본여자, 외국친구",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.kilo.repov",
-      "name": "레포브 - 일상/영화/책/음악 세상 모든 기록 & 공유",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.reppley.ReppleyApp",
-      "name": "레플리 - 캐릭터와 AI 채팅하기",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "land.lifeoasis.maum",
-      "name": "마음 - 언어교환, 외국인 친구 만들기",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.www.moji",
-      "name": "모지: 글로벌 언어교환 영어회화 채팅",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "kr.munto",
-      "name": "문토 - 소모임 취미 동호회 동네친구 원데이클래스",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "kr.co.mountainbook.ios.alpineclub",
-      "name": "블랙야크 알파인 클럽 BAC",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "us.bloomi",
-      "name": "블루미 - 나만의 AI 친구와 채팅·통화·셀카·비디오",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.friendscube.Somoim",
-      "name": "소모임 - 취미모임 동호회 앱 | 우리동네 취미 모임",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.ajdll5.talk",
-      "name": "수다 - 채팅 친구 만들기",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "Mycoon.SpoonMe",
-      "name": "스푼: 오디오 라이브",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.reigntalk.amasia",
-      "name": "아마시아-동네 지역 친구 찾고 인연 만들어요",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.isharing.iSharing-Lite",
-      "name": "아이쉐어링: 위치추적, GPS 기기찾기, 가족 안심",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.hpcnt.azar",
-      "name": "아자르 - 마음 맞는 친구 찾기",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr",
-        "social:us"
-      ]
-    },
-    {
-      "bundleId": "com.agenda.agendabook",
-      "name": "아젠다북&리얼미터 - 모두의 리서치 쉽게 모으는 습관",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.studiohaeon.buddy",
-      "name": "아챗 - 채팅 친구가 필요할 때",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "kr.co.people.angtalk",
-      "name": "앙톡 - 앙큼하고 톡톡 튀는 친구와 채팅하자",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.HanSJin.honest",
-      "name": "앙팅 즐팅 동네 채팅 친구 대화",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "net.222studio.everytime",
-      "name": "에브리타임",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.nouslabs.mt",
-      "name": "엠티 - MBTI 성격유형 커뮤니티",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
+      ],
+      "nameKo": "당근",
+      "searchAliases": [],
+      "displayPriority": 8
     },
     {
       "bundleId": "co.benx.weverse",
@@ -1744,7 +128,1385 @@
       "sources": [
         "social:kr",
         "social:us"
-      ]
+      ],
+      "nameKo": "위버스 - 아티스트와 더 가까이",
+      "searchAliases": [],
+      "displayPriority": 9
+    },
+    {
+      "bundleId": "com.xingin.discover",
+      "name": "rednote",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed",
+        "social:kr",
+        "social:us"
+      ],
+      "nameKo": "샤오홍슈",
+      "searchAliases": [
+        "레드노트"
+      ],
+      "displayPriority": 10
+    },
+    {
+      "bundleId": "pinterest",
+      "name": "Pinterest",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "핀터레스트",
+      "searchAliases": [],
+      "displayPriority": 11
+    },
+    {
+      "bundleId": "com.toyopagroup.picaboo",
+      "name": "Snapchat",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "스냅챗",
+      "searchAliases": [],
+      "displayPriority": 12
+    },
+    {
+      "bundleId": "com.reddit.Reddit",
+      "name": "Reddit",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "레딧",
+      "searchAliases": [],
+      "displayPriority": 13
+    },
+    {
+      "bundleId": "me.zepeto.main",
+      "name": "ZEPETO: 아바타, 채팅, 라이브",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr",
+        "social:us"
+      ],
+      "nameKo": "제페토",
+      "searchAliases": [],
+      "displayPriority": 14
+    },
+    {
+      "bundleId": "net.222studio.everytime",
+      "name": "에브리타임",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "에브리타임",
+      "searchAliases": [],
+      "displayPriority": 15
+    },
+    {
+      "bundleId": "com.postype.app",
+      "name": "POSTYPE",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed",
+        "social:kr"
+      ],
+      "nameKo": "포스타입",
+      "searchAliases": [],
+      "displayPriority": 16
+    },
+    {
+      "bundleId": "xyz.blueskyweb.app",
+      "name": "Bluesky Social",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr",
+        "social:us"
+      ],
+      "nameKo": "블루스카이",
+      "searchAliases": [],
+      "displayPriority": 17
+    },
+    {
+      "bundleId": "com.dearu.bubble.starship",
+      "name": "bubble",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed",
+        "social:kr"
+      ],
+      "nameKo": "버블",
+      "searchAliases": [],
+      "displayPriority": 18
+    },
+    {
+      "bundleId": "com.everysing.lysn",
+      "name": "Lysn",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "리슨",
+      "searchAliases": [],
+      "displayPriority": 19
+    },
+    {
+      "bundleId": "co.amo.ios.location",
+      "name": "Bump",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed",
+        "topfree:kr",
+        "social:kr",
+        "social:us"
+      ],
+      "nameKo": "범프",
+      "searchAliases": [],
+      "displayPriority": 20
+    },
+    {
+      "bundleId": "com.newchat.hai",
+      "name": "setlog",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed",
+        "social:kr",
+        "social:us"
+      ],
+      "nameKo": "셋로그",
+      "searchAliases": [],
+      "displayPriority": 21
+    },
+    {
+      "bundleId": "AlexisBarreyat.BeReal",
+      "name": "BeReal. Real한 당신의 친구들",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr",
+        "social:us"
+      ],
+      "nameKo": "비리얼",
+      "searchAliases": [],
+      "displayPriority": 22
+    },
+    {
+      "bundleId": "net.pxv.iphone",
+      "name": "pixiv",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "픽시브",
+      "searchAliases": [],
+      "displayPriority": 23
+    },
+    {
+      "bundleId": "com.tumblr.tumblr",
+      "name": "Tumblr: Social Media & Art",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "텀블러",
+      "searchAliases": [],
+      "displayPriority": 24
+    },
+    {
+      "bundleId": "com.app.ALShoplyve",
+      "name": "AlHawa Najd",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "알하와 나지드",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.mobions.ios.asked",
+      "name": "asked 에스크",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "에스크",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "xyz.aspectapp.aspect",
+      "name": "Aspect: AI 전용 소셜 미디어",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "애스펙트",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "app.beerbuddy.ios",
+      "name": "Beer Buddy - Friends Alerts",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "비어 버디",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.kakaoent.berriz",
+      "name": "Berriz 베리즈",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "베리즈",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.genevachat.geneva",
+      "name": "BFF: Make friends & meet up",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "비에프에프",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "sg.bigo.live",
+      "name": "BIGO LIVE-Live Stream, Go Live",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "비고 라이브",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "chat.bitchat",
+      "name": "bitchat mesh",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "비트챗",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "im.thebot",
+      "name": "botim",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "보팀",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.dearu.bubble.actors",
+      "name": "bubble for ACTORS",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "버블 포 액터스",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.dearu.bubble.bh",
+      "name": "bubble for BHEnt.",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "버블 포 비에이치",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.dearu.bubble.stars",
+      "name": "bubble with STARS",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "버블 위드 스타즈",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "co.circle.app",
+      "name": "Circle Communities",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "서클 커뮤니티",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.newsclapper.video",
+      "name": "Clapper: Video, Live, Chat",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "클래퍼",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.datatraces.cleartok",
+      "name": "ClearTok: Repost Remover",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "클리어톡",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.contigoapp.ios",
+      "name": "Contigo: Conversation & Share",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "콘티고",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.corsaview.app",
+      "name": "CorsaView",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "코르사뷰",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "Norae.Spotlight",
+      "name": "Coverstar - Positive Social",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "커버스타",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.davidroselle.doorlistapp",
+      "name": "Doorlist - Events & Invites",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "도어리스트",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.facebook.pronest",
+      "name": "Facebook Creator Studio",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "페이스북 크리에이터 스튜디오",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.famow.flarespot",
+      "name": "FlareSpot",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "플레어스팟",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.facebook.agora",
+      "name": "Forum, a Facebook app",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "페이스북 포럼",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.jakeherm.frontend",
+      "name": "Frnds of Frnds",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "프렌즈 오브 프렌즈",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "co.gamepal.app",
+      "name": "GamePal: 나만의 겜사친 찾기",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "게임팔",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.FreedomBridgesp160.app",
+      "name": "Getting out Messaging",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "게팅 아웃 메신저",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.google.Tachyon",
+      "name": "Google Meet",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr",
+        "social:us"
+      ],
+      "nameKo": "구글 미트",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.groupme.iphone-app",
+      "name": "GroupMe",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "그룹미",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.get.out.app",
+      "name": "GТL: Gеtting Оut Messaging",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "지티엘 게팅 아웃 메신저",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.hiwaifu.app",
+      "name": "HiWaifu: AI Character Chat",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "하이와이푸",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "app.hoopin.basket",
+      "name": "HOOP IN",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "훕인",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "app.zyng",
+      "name": "Howbout: shared calendar",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "하우바웃",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.imvu.mobilecordova",
+      "name": "IMVU: Fun 3D Avatar Chat Game",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "아이엠뷰",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.burbn.moonshot",
+      "name": "Instants, an Instagram app",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "인스턴츠",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.letterboxd.LetterboxdApp",
+      "name": "Letterboxd",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "레터박스드",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.life360.safetymap",
+      "name": "Life360의 위치 공유",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr",
+        "topfree:us",
+        "social:us"
+      ],
+      "nameKo": "라이프360",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "co.melikey.ios",
+      "name": "Likey 라이키 - 크리에이터와 만나는 최적의 공간",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "라이키",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "ee.linktr.admin",
+      "name": "Linktree: Link in Bio Creator",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "링크트리",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.mangolabs.stickered",
+      "name": "Litstick - Best Stickers App",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "릿스틱",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.woosinp0313.liveon",
+      "name": "LiveOn 라이브온 - 실시간 영상통화",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "라이브온",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.locket.Locket",
+      "name": "Locket Widget",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "로켓 위젯",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.noyesrun.meeff.kr",
+      "name": "MEEFF 미프 - 전 세계 외국인 친구 사귀기",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "미프",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.meetup.iphone",
+      "name": "Meetup: Social Events & Groups",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "밋업",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.scopely.monopolygo.companion",
+      "name": "MONOPOLY GO!Chat",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "모노폴리 고 챗",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.telmate.gettingoutff",
+      "name": "myViaPath",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "마이비아패스",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.telmate.govisits",
+      "name": "myViaPath Visits",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "마이비아패스 비지츠",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "net.gntalk.oitalk",
+      "name": "oitalk",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "오이톡",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.platoapp.Plato",
+      "name": "Plato: Fun Multiplayer Games",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "플라토",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "events.plots.ios",
+      "name": "Plots - Host & Find Events",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "플롯츠",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.tencent.mqq",
+      "name": "QQ",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "큐큐",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "io.ubble",
+      "name": "Radiate",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "래디에이트",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.recoapp",
+      "name": "Reco Social",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "레코 소셜",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.igtracker.insights",
+      "name": "Reports Unfollowers Followers+",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "리포트 언팔로워",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.instory.reports",
+      "name": "Reports+ for Followers Tracker",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "리포트 플러스 팔로워 트래커",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.bsrykt.profileview",
+      "name": "Reports+ Unfollowers Follower",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "리포트 플러스 언팔로워",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.seasoned.community",
+      "name": "Seasoned: Jobs & Community",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "시즈너드",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "net.securustech.videoclient",
+      "name": "Securus Mobile",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "시큐러스 모바일",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.skool.skoolcommunities",
+      "name": "Skool Communities",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "스쿨 커뮤니티",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.linefriendssquare.squareapp",
+      "name": "SQUARE : 스퀘어 - 캐릭터부터 K-POP까지",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "스퀘어",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.valvesoftware.Steam.friendsui",
+      "name": "Steam Chat",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "스팀 챗",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.snowcorp.stickerly",
+      "name": "Sticker.ly - WASticker",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "스티커리",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "im.talkme.talkmeim",
+      "name": "Talkatone: WiFi Text & Calls",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "토카톤",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.pinger.textfreeWithVoice",
+      "name": "Text Free: Second Phone Number",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "텍스트프리",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.textmeinc.textme2",
+      "name": "Text Me - Phone Call + Texting",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "텍스트미",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.tinginteractive.usms",
+      "name": "TextNow: Call + Text Unlimited",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "텍스트나우",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.daonsoft.camp",
+      "name": "THE CAMP",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "더캠프",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.thelead.service",
+      "name": "THE LEAD",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "더리드",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.navercorp.article.ios",
+      "name": "ThingsBook",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "띵스북",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.instracker.igreports",
+      "name": "Unfollowers: Followers Tracker",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "언팔로워 트래커",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "Station.Six7",
+      "name": "Valid - Compliment Classmates",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "밸리드",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.zeloverse.vivid",
+      "name": "VIVID 비비드 - 선명한 연결, 실시간 영상통화",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "비비드",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.vlogitapp.Vlogit",
+      "name": "Vlogit: Vlogs With Friends",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "브이로깃",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.bytedance.snail",
+      "name": "Whee - TikTok Chat",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "휘",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.widgetable.theme",
+      "name": "Widgetable: Besties & Couples",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "위젯테이블",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.vlbapps.wizz",
+      "name": "Wizz App - chat now",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "위즈",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.yikyak.2",
+      "name": "Yik Yak",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "익약",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.aron.yours",
+      "name": "Yours - 마음이 담긴 손편지",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "유어스",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "co.yellw.Yellow",
+      "name": "Yubo: Chat Meet & Make Friends",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "유보",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "vn.com.vng.zingalo",
+      "name": "Zalo",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "잘로",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.zeemee.ZeeMee",
+      "name": "ZeeMee: Meet College Friends",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "지미",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.sina.weibo",
+      "name": "微博",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "웨이보",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.vinetree.GameTalkTalk2",
+      "name": "겜톡톡 - 게임친구와 리워드가 필요할 때",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "겜톡톡 - 게임친구와 리워드가 필요할 때",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.carbonapp.app.debug",
+      "name": "기후의병 탄소저금통",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "기후의병 탄소저금통",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.nate.nateon",
+      "name": "네이트온",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "네이트온",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.nexon.nexonplay",
+      "name": "넥슨플레이",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "넥슨플레이",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.oringcorp.oring",
+      "name": "니쿠내쿠 - 덕질 지도 · 굿즈 구매 · 덕질 커뮤니티",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "니쿠내쿠 - 덕질 지도 · 굿즈 구매 · 덕질 커뮤니티",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "net.daum.cafe",
+      "name": "다음 카페 - Daum Cafe",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "다음 카페 - Daum Cafe",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.inforex.iosRadio",
+      "name": "달라: Live, 라이브, 방송",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "달라: Live, 라이브, 방송",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.hobby.talk",
+      "name": "도킷 – 채팅, 일본친구, 일본여자, 외국친구",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "도킷 – 채팅, 일본친구, 일본여자, 외국친구",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.kilo.repov",
+      "name": "레포브 - 일상/영화/책/음악 세상 모든 기록 & 공유",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "레포브 - 일상/영화/책/음악 세상 모든 기록 & 공유",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.reppley.ReppleyApp",
+      "name": "레플리 - 캐릭터와 AI 채팅하기",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "레플리 - 캐릭터와 AI 채팅하기",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "land.lifeoasis.maum",
+      "name": "마음 - 언어교환, 외국인 친구 만들기",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "마음 - 언어교환, 외국인 친구 만들기",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.www.moji",
+      "name": "모지: 글로벌 언어교환 영어회화 채팅",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "모지: 글로벌 언어교환 영어회화 채팅",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "kr.munto",
+      "name": "문토 - 소모임 취미 동호회 동네친구 원데이클래스",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "문토 - 소모임 취미 동호회 동네친구 원데이클래스",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "kr.co.mountainbook.ios.alpineclub",
+      "name": "블랙야크 알파인 클럽 BAC",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "블랙야크 알파인 클럽 BAC",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "us.bloomi",
+      "name": "블루미 - 나만의 AI 친구와 채팅·통화·셀카·비디오",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "블루미 - 나만의 AI 친구와 채팅·통화·셀카·비디오",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "kr.co.vcnc.couple",
+      "name": "비트윈 Between-커플,사진,기념일,디데이,연애",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "비트윈 Between-커플,사진,기념일,디데이,연애",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.friendscube.Somoim",
+      "name": "소모임 - 취미모임 동호회 앱 | 우리동네 취미 모임",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "소모임 - 취미모임 동호회 앱 | 우리동네 취미 모임",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.ajdll5.talk",
+      "name": "수다 - 채팅 친구 만들기",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "수다 - 채팅 친구 만들기",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "Mycoon.SpoonMe",
+      "name": "스푼: 오디오 라이브",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "스푼: 오디오 라이브",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.reigntalk.amasia",
+      "name": "아마시아-동네 지역 친구 찾고 인연 만들어요",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "아마시아-동네 지역 친구 찾고 인연 만들어요",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.isharing.iSharing-Lite",
+      "name": "아이쉐어링: 위치추적, GPS 기기찾기, 가족 안심",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "아이쉐어링: 위치추적, GPS 기기찾기, 가족 안심",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.hpcnt.azar",
+      "name": "아자르 - 마음 맞는 친구 찾기",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr",
+        "social:us"
+      ],
+      "nameKo": "아자르 - 마음 맞는 친구 찾기",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.studiohaeon.buddy",
+      "name": "아챗 - 채팅 친구가 필요할 때",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "아챗 - 채팅 친구가 필요할 때",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "kr.go.safe.app",
+      "name": "안전Dream - 아동·여성·장애인경찰지원센터",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "안전Dream - 아동·여성·장애인경찰지원센터",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "kr.co.people.angtalk",
+      "name": "앙톡 - 앙큼하고 톡톡 튀는 친구와 채팅하자",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "앙톡 - 앙큼하고 톡톡 튀는 친구와 채팅하자",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.HanSJin.honest",
+      "name": "앙팅 즐팅 동네 채팅 친구 대화",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "앙팅 즐팅 동네 채팅 친구 대화",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.nouslabs.mt",
+      "name": "엠티 - MBTI 성격유형 커뮤니티",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "엠티 - MBTI 성격유형 커뮤니티",
+      "searchAliases": []
     },
     {
       "bundleId": "intocns.com.IntoPetIOS",
@@ -1753,7 +1515,9 @@
       "verified": false,
       "sources": [
         "social:kr"
-      ]
+      ],
+      "nameKo": "인투펫 - 펫 AI 에이전트",
+      "searchAliases": []
     },
     {
       "bundleId": "hotshot.carpum.Inpose",
@@ -1762,7 +1526,20 @@
       "verified": false,
       "sources": [
         "social:kr"
-      ]
+      ],
+      "nameKo": "인포즈 - 모델, 사진작가, 뷰티 아티스트 매칭 플랫폼",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.gsenc.xipassv2",
+      "name": "자이홈패스",
+      "category": "social",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "자이홈패스",
+      "searchAliases": []
     },
     {
       "bundleId": "com.kakao.plusfriend",
@@ -1771,16 +1548,9 @@
       "verified": false,
       "sources": [
         "social:kr"
-      ]
-    },
-    {
-      "bundleId": "com.kakao.Story",
-      "name": "카카오스토리: 추억과 일상",
-      "category": "social",
-      "verified": false,
-      "sources": [
-        "social:kr"
-      ]
+      ],
+      "nameKo": "카카오비즈니스 파트너센터",
+      "searchAliases": []
     },
     {
       "bundleId": "com.yangpark.connecting",
@@ -1789,7 +1559,9 @@
       "verified": false,
       "sources": [
         "social:kr"
-      ]
+      ],
+      "nameKo": "커넥팅: 글로벌 통화 친구& 소셜 대화",
+      "searchAliases": []
     },
     {
       "bundleId": "kr.co.kidsnote.kidsnote",
@@ -1798,7 +1570,9 @@
       "verified": false,
       "sources": [
         "social:kr"
-      ]
+      ],
+      "nameKo": "키즈노트",
+      "searchAliases": []
     },
     {
       "bundleId": "com.tripbtoz.tripbtoz",
@@ -1807,7 +1581,9 @@
       "verified": false,
       "sources": [
         "social:kr"
-      ]
+      ],
+      "nameKo": "트립비토즈 - Play Share Stay",
+      "searchAliases": []
     },
     {
       "bundleId": "com.fanding.app",
@@ -1816,7 +1592,9 @@
       "verified": false,
       "sources": [
         "social:kr"
-      ]
+      ],
+      "nameKo": "팬딩 - 크리에이터와 팬이 가장 가까운 곳",
+      "searchAliases": []
     },
     {
       "bundleId": "com.jcsla.RandomTalk",
@@ -1825,7 +1603,9 @@
       "verified": false,
       "sources": [
         "social:kr"
-      ]
+      ],
+      "nameKo": "핑블 - 채팅 친구 만들기",
+      "searchAliases": []
     },
     {
       "bundleId": "com.dateglobe.pictok",
@@ -1834,7 +1614,9 @@
       "verified": false,
       "sources": [
         "social:kr"
-      ]
+      ],
+      "nameKo": "하트버스 – 일상을 나누는 대화, 쌓이는 핀",
+      "searchAliases": []
     },
     {
       "bundleId": "kr.thingsflow.HelloBot",
@@ -1843,7 +1625,684 @@
       "verified": false,
       "sources": [
         "social:kr"
-      ]
+      ],
+      "nameKo": "헬로우봇: 2027 신년운세·사주·타로",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.iwilab.KakaoTalk",
+      "name": "KakaoTalk",
+      "category": "messaging",
+      "verified": true,
+      "sources": [
+        "seed",
+        "social:kr"
+      ],
+      "nameKo": "카카오톡",
+      "searchAliases": [
+        "카톡"
+      ],
+      "displayPriority": 1
+    },
+    {
+      "bundleId": "ph.telegra.Telegraph",
+      "name": "Telegram",
+      "category": "messaging",
+      "verified": true,
+      "sources": [
+        "seed",
+        "topfree:kr",
+        "social:kr",
+        "topfree:us",
+        "social:us"
+      ],
+      "nameKo": "텔레그램",
+      "searchAliases": [],
+      "displayPriority": 2
+    },
+    {
+      "bundleId": "jp.naver.line",
+      "name": "LINE",
+      "category": "messaging",
+      "verified": true,
+      "sources": [
+        "seed",
+        "social:kr",
+        "social:us"
+      ],
+      "nameKo": "라인",
+      "searchAliases": [],
+      "displayPriority": 3
+    },
+    {
+      "bundleId": "com.hammerandchisel.discord",
+      "name": "Discord",
+      "category": "messaging",
+      "verified": true,
+      "sources": [
+        "seed",
+        "topfree:kr",
+        "social:kr",
+        "topfree:us",
+        "social:us"
+      ],
+      "nameKo": "디스코드",
+      "searchAliases": [],
+      "displayPriority": 4
+    },
+    {
+      "bundleId": "com.nhncorp.m2app",
+      "name": "BAND",
+      "category": "messaging",
+      "verified": true,
+      "sources": [
+        "seed",
+        "social:kr",
+        "social:us"
+      ],
+      "nameKo": "밴드",
+      "searchAliases": [
+        "네이버 밴드"
+      ],
+      "displayPriority": 5
+    },
+    {
+      "bundleId": "com.facebook.Messenger",
+      "name": "Messenger",
+      "category": "messaging",
+      "verified": false,
+      "sources": [
+        "social:kr",
+        "social:us"
+      ],
+      "nameKo": "메신저",
+      "searchAliases": [],
+      "displayPriority": 6
+    },
+    {
+      "bundleId": "net.whatsapp.WhatsApp",
+      "name": "WhatsApp",
+      "category": "messaging",
+      "verified": true,
+      "sources": [
+        "seed",
+        "topfree:kr",
+        "social:kr",
+        "topfree:us",
+        "social:us"
+      ],
+      "nameKo": "왓츠앱",
+      "searchAliases": [],
+      "displayPriority": 7
+    },
+    {
+      "bundleId": "com.tencent.xin",
+      "name": "WeChat",
+      "category": "messaging",
+      "verified": false,
+      "sources": [
+        "topfree:kr",
+        "social:kr",
+        "social:us"
+      ],
+      "nameKo": "위챗",
+      "searchAliases": [],
+      "displayPriority": 8
+    },
+    {
+      "bundleId": "org.whispersystems.signal",
+      "name": "Signal - 안전한 메신저",
+      "category": "messaging",
+      "verified": false,
+      "sources": [
+        "social:kr",
+        "social:us"
+      ],
+      "nameKo": "시그널",
+      "searchAliases": [],
+      "displayPriority": 9
+    },
+    {
+      "bundleId": "com.nhncorp.navercafe",
+      "name": "Naver Cafe",
+      "category": "messaging",
+      "verified": true,
+      "sources": [
+        "seed",
+        "social:kr"
+      ],
+      "nameKo": "네이버 카페",
+      "searchAliases": [],
+      "displayPriority": 10
+    },
+    {
+      "bundleId": "com.garmin.inreach",
+      "name": "Garmin Messenger™",
+      "category": "messaging",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "가민 메신저",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "io.Linehop",
+      "name": "LineLeap",
+      "category": "messaging",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "라인리프",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.facebook.talk",
+      "name": "Messenger Kids",
+      "category": "messaging",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "메신저 키즈",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "app.nicegram",
+      "name": "Nicegram: Dual Telegram x AI",
+      "category": "messaging",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "나이스그램",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.viber",
+      "name": "Rakuten Viber Messenger",
+      "category": "messaging",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "바이버",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.maker.sugo",
+      "name": "SUGO-Online Chat Party",
+      "category": "messaging",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "수고",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.interactive.zangi",
+      "name": "Zangi - Private Messenger",
+      "category": "messaging",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "잔기",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "messenger.hiworks.co.kr",
+      "name": "하이웍스 메신저",
+      "category": "messaging",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "하이웍스 메신저",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.makesuperdream.3fun",
+      "name": "3Fun: Couples & Singles Dating",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "쓰리펀",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "app.arkdating",
+      "name": "Ark - Christian Dating App",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "아크",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.avidlifemedia.ashleymadison",
+      "name": "Ashley Madison Discreet Dating",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "애슐리 매디슨",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.affinityapps.blk",
+      "name": "BLK: Black Singles Dating App",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "비엘케이",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "enterprises.dating.boo",
+      "name": "Boo Dating App: Date & Friends",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "부",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.moxco.bumble",
+      "name": "Bumble",
+      "category": "dating",
+      "verified": true,
+      "sources": [
+        "seed",
+        "lifestyle:us"
+      ],
+      "nameKo": "범블",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.super-smash.bumpy",
+      "name": "Bumpy – International Dating",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "범피",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.affinityapps.chispa",
+      "name": "Chispa: Dating App for Latinos",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "치스파",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.cuffedapp.dating",
+      "name": "Cuffed: Dating & Relationships",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "lifestyle:us"
+      ],
+      "nameKo": "커프트",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.teamn.wooplus",
+      "name": "Curvy Dating App: WooPlus",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "우플러스",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.bwf.BWF",
+      "name": "DOWN: The Casual Dating App",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "lifestyle:us"
+      ],
+      "nameKo": "다운",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "next.bondee.tech",
+      "name": "Duet Dating App: Chat & Meet",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "lifestyle:us"
+      ],
+      "nameKo": "듀엣",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.3nder.threender",
+      "name": "Feeld: Open & Curious Dating",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "lifestyle:us"
+      ],
+      "nameKo": "필드",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.cupist.Charmy",
+      "name": "GLAM",
+      "category": "dating",
+      "verified": true,
+      "sources": [
+        "seed",
+        "social:kr"
+      ],
+      "nameKo": "글램",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.grindrguy.grindrx",
+      "name": "Grindr - Gay Dating & Chat",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "그라인더",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.hily.ios",
+      "name": "Hily Dating App: Meet. Date.",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "lifestyle:us"
+      ],
+      "nameKo": "힐리",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "co.hinge.mobile.ios",
+      "name": "Hinge",
+      "category": "dating",
+      "verified": true,
+      "sources": [
+        "seed",
+        "lifestyle:us"
+      ],
+      "nameKo": "힌지",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "social.hunch.app",
+      "name": "Hunch Dating App: Vibe & Meet",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "헌치",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.match.match.com",
+      "name": "Match Dating App: Chat & Meet",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "매치",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "so.nymph.ios",
+      "name": "Nymph: Open-Minded Dating App",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "lifestyle:us"
+      ],
+      "nameKo": "님프",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.pof.mobileapp.iphone",
+      "name": "Plenty of Fish : Dating App",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "플렌티 오브 피시",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.psyda.ko",
+      "name": "Psyda 사이다 - 심리 기반 소개팅",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "사이다",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "org.getpure.pure-iphone",
+      "name": "PURE: Open-Minded Dating App",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "lifestyle:us"
+      ],
+      "nameKo": "퓨어",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.taimi.ios",
+      "name": "Taimi LGBTQ+ Dating & Chat App",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "타이미",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.cardify.tinder",
+      "name": "Tinder",
+      "category": "dating",
+      "verified": true,
+      "sources": [
+        "seed",
+        "lifestyle:kr",
+        "lifestyle:us"
+      ],
+      "nameKo": "틴더",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.affinityapps.twozerofour",
+      "name": "Upward Dating: Meet Singles",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "social:us"
+      ],
+      "nameKo": "업워드",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "net.nrise.wippy",
+      "name": "WIPPY",
+      "category": "dating",
+      "verified": true,
+      "sources": [
+        "seed",
+        "social:kr"
+      ],
+      "nameKo": "위피",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "app.wclub",
+      "name": "W클럽(더블유클럽) : 국내 1위 만남보장 소개팅어플",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "더블유클럽",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "app.dotmate.dot",
+      "name": "도트",
+      "category": "dating",
+      "verified": true,
+      "sources": [
+        "seed",
+        "social:kr"
+      ],
+      "nameKo": "도트",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.glidersoft.landy",
+      "name": "라블",
+      "category": "dating",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "라블",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "net.bridge8.bridge",
+      "name": "브릿지",
+      "category": "dating",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "브릿지",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "kr.co.teamblind.bleet",
+      "name": "블릿",
+      "category": "dating",
+      "verified": true,
+      "sources": [
+        "seed",
+        "social:kr"
+      ],
+      "nameKo": "블릿",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.colondee.simkoong",
+      "name": "심쿵",
+      "category": "dating",
+      "verified": true,
+      "sources": [
+        "seed",
+        "social:kr"
+      ],
+      "nameKo": "심쿵",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.yeonpickIAP.app",
+      "name": "연픽 - 대학생 소개팅, 미팅",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "연픽 - 대학생 소개팅, 미팅",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.lifeoasis.willu",
+      "name": "윌유",
+      "category": "dating",
+      "verified": true,
+      "sources": [
+        "seed",
+        "social:kr"
+      ],
+      "nameKo": "윌유",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.mozzet.fbting",
+      "name": "정오의데이트",
+      "category": "dating",
+      "verified": true,
+      "sources": [
+        "seed",
+        "social:kr"
+      ],
+      "nameKo": "정오의데이트",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.enfpy.app",
+      "name": "케밋",
+      "category": "dating",
+      "verified": true,
+      "sources": [
+        "seed",
+        "social:kr"
+      ],
+      "nameKo": "케밋",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.2ulip.-ULIP",
+      "name": "튤립",
+      "category": "dating",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "튤립",
+      "searchAliases": []
+    },
+    {
+      "bundleId": "com.a2zcorp.firstclass",
+      "name": "퍼스트클래스: 100% 프라이빗 매칭 소개팅",
+      "category": "dating",
+      "verified": false,
+      "sources": [
+        "social:kr"
+      ],
+      "nameKo": "퍼스트클래스: 100% 프라이빗 매칭 소개팅",
+      "searchAliases": []
     }
   ]
 }

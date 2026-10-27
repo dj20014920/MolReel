@@ -10,12 +10,14 @@ import android.provider.Settings
 import app.reeldim.ReelDimApplication
 import app.reeldim.core.EventKind
 import app.reeldim.core.Readiness
+import app.reeldim.notify.ReelListener
 import app.reeldim.notify.TargetNotificationListener
 
 /** What has to be true before automatic dimming is offered as working (01 §3.1, §5.2). In order. */
 enum class Requirement(val code: String) {
     TARGETS("TARGETS"),
     NOTIFICATION_ACCESS("NOTIFICATION_ACCESS"),
+    MONITORING("MONITORING"),
     WRITE_SETTINGS("WRITE_SETTINGS"),
     USAGE_ACCESS("USAGE_ACCESS"),
     VERIFIED_WORDING("VERIFIED_WORDING"),
@@ -38,12 +40,15 @@ object Capability {
     }
 
     private fun missing(context: Context, engine: Engine, environment: EnvironmentCheck): List<Requirement> = buildList {
-        val targets = engine.state().settings.targets
+        val state = engine.state()
+        val targets = state.settings.targets.filter { it.entry || it.notification || it.verifiedWording }
         val verified = targets.any { it.verifiedWording }
         if (targets.isEmpty()) add(Requirement.TARGETS)
-        if (!notificationAccess(context)) add(Requirement.NOTIFICATION_ACCESS)
-        if (!Settings.System.canWrite(context)) add(Requirement.WRITE_SETTINGS)
-        if (!usageAccess(context)) add(Requirement.USAGE_ACCESS)
+        if (targets.any { it.notification || it.verifiedWording } && !notificationAccess(context)) add(Requirement.NOTIFICATION_ACCESS)
+        if (targets.isNotEmpty() && !MonitoringService.connected) add(Requirement.MONITORING)
+        if ((targets.isNotEmpty() || state.session != null || engine.testSnapshot() != null) && !Settings.System.canWrite(context)) add(Requirement.WRITE_SETTINGS)
+        // Even notification-only sessions need exit observation after a notification tap.
+        if (targets.isNotEmpty() && !usageAccess(context)) add(Requirement.USAGE_ACCESS)
         val current = environment.context
         if (current == null || environment.observation == EnvironmentObservation.UNAVAILABLE) {
             add(Requirement.ENVIRONMENT_CONTEXT)
@@ -54,10 +59,10 @@ object Capability {
             val selection = engine.senderSelection()
             if (selection.selectedOnly && selection.sender == null) add(Requirement.SENDER_SELECTION)
         }
-        if (current == null || !engine.hasBrightnessTestRun(current) || engine.testSnapshot() != null) {
+        if ((verified && (current == null || !engine.hasBrightnessTestRun(current))) || engine.testSnapshot() != null) {
             add(Requirement.BRIGHTNESS_TEST)
         }
-        // Generic-only setups recover through a fresh brightness test; the wording revalidation step is Instagram-only.
+        // Generic writes verify themselves; manual wording/test evidence belongs to the legacy preset.
         if (verified && environment.observation in REVALIDATION_OBSERVATIONS) add(Requirement.ENVIRONMENT_REVALIDATION)
     }
 
@@ -91,7 +96,8 @@ object Capability {
                 Readiness.NEEDS_SETUP to "ENVIRONMENT_REVALIDATION_REQUIRED"
             missing.isNotEmpty() -> Readiness.NEEDS_SETUP to missing.joinToString(",") { it.code }
             !usageQueryWorks(context) -> Readiness.DEGRADED to "USAGE_QUERY_FAILED"
-            !TargetNotificationListener.connected -> Readiness.DEGRADED to "LISTENER_DISCONNECTED"
+            engine.state().settings.targets.any { it.notification || it.verifiedWording } &&
+                !TargetNotificationListener.connected -> Readiness.DEGRADED to "LISTENER_DISCONNECTED"
             else -> Readiness.READY to null
         }
         val current = engine.state()
@@ -119,7 +125,7 @@ object Capability {
 
     private fun notificationAccess(context: Context): Boolean =
         context.getSystemService(NotificationManager::class.java)
-            .isNotificationListenerAccessGranted(ComponentName(context, TargetNotificationListener::class.java))
+            .isNotificationListenerAccessGranted(ComponentName(context, ReelListener::class.java))
 
     fun usageAccess(context: Context): Boolean {
         return try {

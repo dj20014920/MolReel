@@ -75,9 +75,14 @@ class DefaultConfigTest {
         val tuning = Tuning()
         assertEquals(c.getBoolean("enabled"), settings.enabled)
         assertEquals(c.getDouble("targetBrightness"), settings.targetBrightness, 0.0)
-        assertEquals("ON_INSTAGRAM_EXIT", c.getString("restorePolicy"))
+        assertEquals("ON_TARGET_EXIT", c.getString("restorePolicy"))
         assertTrue(c.isNull("scheduledRestoreAfterMs"))
         assertEquals(ios.getInt("notificationValidityMs"), settings.iosValidityMs)
+        assertEquals(c.getInt("bannerVisibleMs"), settings.bannerVisibleMs)
+        val configuredTargets = c.getJSONArray("targets")
+        assertEquals(configuredTargets.length(), settings.targets.size)
+        assertEquals(configuredTargets.getJSONObject(0).getString("id"), settings.targets[0].id)
+        assertEquals(configuredTargets.getJSONObject(0).getBoolean("verifiedWording"), settings.targets[0].verifiedWording)
         assertEquals(android.getLong("entryConfirmationTimeoutMs"), tuning.entryConfirmationTimeoutMs)
         assertEquals(android.getLong("foregroundObservationMaxAgeMs"), tuning.foregroundObservationMaxAgeMs)
         assertEquals(c.getLong("operationResultTimeoutMs"), tuning.operationResultTimeoutMs)
@@ -90,6 +95,9 @@ class DefaultConfigTest {
         assertEquals(v.getDouble("targetBrightnessMin"), SettingsValidation.TARGET_MIN, 0.0)
         assertEquals(v.getDouble("targetBrightnessMax"), SettingsValidation.TARGET_MAX, 0.0)
         assertEquals(v.getDouble("iosValidityMsMax"), SettingsValidation.IOS_VALIDITY_MAX_MS, 0.0)
+        assertEquals(v.getDouble("bannerVisibleMsMin"), SettingsValidation.BANNER_MIN_MS, 0.0)
+        assertEquals(v.getDouble("bannerVisibleMsMax"), SettingsValidation.BANNER_MAX_MS, 0.0)
+        assertEquals(v.getInt("maxTargets"), SettingsValidation.MAX_TARGETS)
         val fresh = RuntimeState(Platform.ANDROID, "i", "e")
         assertEquals(Readiness.NEEDS_SETUP, fresh.readiness)
         assertFalse(fresh.effectiveEnabled)
@@ -158,6 +166,132 @@ class ReducerParityRegressionTest {
         assertFalse(harness.state.session?.own?.mode ?: true)
         assertTrue(harness.commands.filterIsInstance<Command.RecordDiagnostic>()
             .any { it.code == "OPERATION_RESULT_INVALID_OBSERVATION" })
+    }
+
+    @Test
+    fun genericNotificationWindowsUseExactGenerationsAndEndIndependently() {
+        val target = Target("app.chat", label = "Chat", notification = true)
+        val harness = Harness(
+            RuntimeState(Platform.ANDROID, "device-A", "boot-1", readiness = Readiness.READY, readinessReason = null)
+                .copy(settings = Settings(targets = listOf(target), bannerVisibleMs = 1_000)),
+            SimDevice(153, BrightnessMode.MANUAL),
+        )
+        fun posted(key: String, generation: Int) = EventKind.NotificationUpdated(
+            NotificationInfo("app.chat", true, key, generation, Classification.NOT_REQUIRED, false, "app.chat"),
+        )
+
+        harness.dispatch(posted("k1", 4), at = 0)
+        val firstId = harness.state.notificationWindows.single().windowId
+        harness.dispatch(posted("k2", 9), at = 100)
+        val secondId = harness.state.notificationWindows.last().windowId
+        assertEquals(2, harness.state.notificationWindows.size)
+        assertEquals(SessionState.DIMMED, harness.state.session?.state)
+
+        harness.dispatch(EventKind.NotificationRemoved("k1", 3, RemovalReason.CANCEL, "app.chat"), at = 200)
+        assertEquals(setOf(firstId, secondId), harness.state.notificationWindows.map { it.windowId }.toSet())
+        harness.dispatch(EventKind.NotificationRemoved("k1", 4, RemovalReason.CANCEL, "app.chat"), at = 300)
+        assertEquals(listOf(secondId), harness.state.notificationWindows.map { it.windowId })
+        assertEquals(SessionState.DIMMED, harness.state.session?.state)
+
+        harness.dispatch(EventKind.TimeAdvanced, at = 1_101)
+        assertNull(harness.state.session)
+        assertTrue(harness.state.notificationWindows.isEmpty())
+        assertEquals(listOf("BRIGHTNESS 38", "BRIGHTNESS 153"), harness.writes)
+    }
+
+    @Test
+    fun overlappingWindowTokenSharesTheOpenDimOperation() {
+        val target = Target("app.chat", label = "Chat", notification = true)
+        val harness = Harness(
+            RuntimeState(Platform.ANDROID, "device-A", "boot-1", readiness = Readiness.READY, readinessReason = null)
+                .copy(settings = Settings(targets = listOf(target))),
+            SimDevice(153, BrightnessMode.MANUAL),
+        )
+        harness.policy.dimWrite = WriteOutcome.HOLD_BEFORE_ISSUE
+        fun posted(key: String) = EventKind.NotificationUpdated(
+            NotificationInfo("app.chat", true, key, 1, Classification.NOT_REQUIRED, false, "app.chat"),
+        )
+
+        harness.dispatch(posted("first"), at = 0)
+        assertEquals(SessionState.PREPARING, harness.state.session?.state)
+        assertTrue(harness.hasHeldOperation)
+        harness.dispatch(posted("second"), at = 100)
+        val opIds = harness.state.notificationWindows.map { it.operationId }.toSet()
+        assertEquals(1, opIds.size)
+        assertTrue(opIds.single() != null)
+
+        harness.release(WriteOutcome.NORMAL)
+        assertEquals(SessionState.DIMMED, harness.state.session?.state)
+        assertEquals(listOf("BRIGHTNESS 38"), harness.writes)
+    }
+
+    @Test
+    fun notificationWindowOverflowIsBoundedAndCannotBeEndedEarly() {
+        val target = Target("app.chat", label = "Chat", notification = true)
+        val harness = Harness(
+            RuntimeState(Platform.ANDROID, "device-A", "boot-1", readiness = Readiness.READY, readinessReason = null)
+                .copy(settings = Settings(targets = listOf(target), bannerVisibleMs = 1_000)),
+            SimDevice(153, BrightnessMode.MANUAL),
+        )
+        fun posted(index: Int) = EventKind.NotificationUpdated(
+            NotificationInfo("app.chat", true, "k-$index", index, Classification.NOT_REQUIRED, false, "app.chat"),
+        )
+
+        repeat(MAX_NOTIFICATION_WINDOWS + 1) { index -> harness.dispatch(posted(index), at = index.toLong()) }
+
+        assertEquals(MAX_NOTIFICATION_WINDOWS + 1, harness.state.notificationWindows.size)
+        assertEquals(MAX_NOTIFICATION_WINDOWS, harness.state.notificationWindows.count { !it.overflow })
+        val overflow = harness.state.notificationWindows.single { it.overflow }
+        assertEquals("overflow:app.chat", overflow.windowId)
+        assertEquals(1_128L, overflow.deadlineAt)
+
+        // Overflow deliberately does not retain per-notification keys, so a removal cannot end it early.
+        harness.dispatch(EventKind.NotificationRemoved("k-$MAX_NOTIFICATION_WINDOWS", MAX_NOTIFICATION_WINDOWS,
+            RemovalReason.CANCEL, "app.chat"), at = 500)
+        assertTrue(harness.state.notificationWindows.any { it.windowId == overflow.windowId })
+
+        harness.dispatch(EventKind.TimeAdvanced, at = overflow.deadlineAt)
+        assertTrue(harness.state.notificationWindows.isEmpty())
+    }
+
+    @Test
+    fun partialNotificationDimRestoresOnceWithoutRetryingTheLiveWindow() {
+        val target = Target("app.chat", label = "Chat", notification = true)
+        val state = RuntimeState(Platform.ANDROID, "device-A", "boot-1", readiness = Readiness.READY, readinessReason = null)
+            .copy(settings = Settings(targets = listOf(target), androidTemporaryManualConsent = true))
+        val harness = Harness(state, SimDevice(153, BrightnessMode.AUTO))
+        harness.policy.dimWrite = WriteOutcome.MODE_ONLY
+
+        harness.dispatch(EventKind.NotificationUpdated(
+            NotificationInfo("app.chat", true, "k1", 1, Classification.NOT_REQUIRED, false, "app.chat"),
+        ), at = 0)
+
+        assertNull(harness.state.session)
+        assertEquals(1, harness.state.notificationWindows.size)
+        assertTrue(harness.state.notificationDimSuppressed)
+        assertEquals(listOf("MODE MANUAL", "MODE AUTO"), harness.writes)
+    }
+
+    @Test
+    fun entryHoldOutlivesTheNotificationWindow() {
+        val target = Target("ios.chat", label = "Chat", entry = true, notification = true)
+        val harness = Harness(
+            RuntimeState(Platform.IOS, "device-A", "boot-1", readiness = Readiness.READY, readinessReason = null)
+                .copy(settings = Settings(targets = listOf(target), bannerVisibleMs = 1_000)),
+            SimDevice(6_000, null),
+        )
+        harness.dispatch(EventKind.TargetNotificationObserved("ios.chat"), at = 0)
+        val windowId = harness.state.notificationWindows.single().windowId
+        harness.dispatch(EventKind.TargetEntryObserved("ios.chat"), at = 100)
+        assertEquals("ios.chat", harness.state.entryHoldTarget)
+        assertEquals(SessionTrigger.ENTRY, harness.state.session?.startedBy)
+
+        harness.dispatch(EventKind.NotificationWindowLeaseEnded(windowId), at = 200)
+        assertEquals(SessionState.DIMMED, harness.state.session?.state)
+        assertTrue(harness.state.notificationWindows.isEmpty())
+        harness.dispatch(EventKind.TargetExitObserved("ios.chat"), at = 300)
+        assertNull(harness.state.session)
+        assertEquals(listOf("BRIGHTNESS 1500", "BRIGHTNESS 6000"), harness.writes)
     }
 }
 
@@ -231,6 +365,53 @@ class StateCodecTest {
         encoded.getJSONObject("settings").put("targetBrightness", 0.15)
         encoded.getJSONObject("settings").put("iosValidityMs", 45_000.5)
         assertThrows(IllegalArgumentException::class.java) { StateCodec.decode(encoded.toString()) }
+    }
+
+    @Test
+    fun schemaThreeMigratesAnActiveSchemaTwoNotificationSessionToOneLease() {
+        val target = Target("app.chat", label = "Chat", notification = true)
+        val state = RuntimeState(Platform.ANDROID, "device-A", "boot-1", readiness = Readiness.READY, readinessReason = null)
+            .copy(settings = Settings(targets = listOf(target)), session = Session(
+                sessionId = "old-session", state = SessionState.DIMMED, configRevision = 1, targetLevel = 38,
+                startedAt = 0, trigger = "hmac-key", baseline = BrightnessReading(153, BrightnessMode.MANUAL),
+                applied = Patch(level = 38), own = Ownership(level = true, mode = false), stage = null, opId = null,
+                waitingDeadline = null, cleanupRequested = false, resetRequested = false,
+                targetId = "app.chat", startedBy = SessionTrigger.NOTIFICATION,
+                notificationKey = "hmac-key", restoreDeadline = 3_000,
+            ))
+        val oldBody = JSONObject(StateCodec.encode(state))
+        oldBody.remove("notificationWindows")
+        oldBody.remove("entryHoldTarget")
+        oldBody.remove("notificationDimSuppressed")
+        oldBody.getJSONObject("session").remove("notificationWindowId")
+
+        val migrated = StateCodec.decode(oldBody.toString(), schema = 2)
+        assertEquals(listOf("legacy:old-session"), migrated.notificationWindows.map { it.windowId })
+        assertEquals("app.chat", migrated.notificationWindows.single().targetId)
+        assertNull(migrated.notificationWindows.single().generation)
+        assertEquals("old-session", migrated.notificationWindows.single().legacySessionId)
+        assertEquals("legacy:old-session", migrated.session?.notificationWindowId)
+        assertTrue(StateCodec.accepts(1))
+        assertTrue(StateCodec.accepts(2))
+        assertTrue(StateCodec.accepts(3))
+        assertFalse(StateCodec.accepts(4))
+    }
+
+    @Test
+    fun schemaThreeDoesNotResurrectAnEndedEntryHold() {
+        val target = Target("app.chat", label = "Chat", notification = true)
+        val current = RuntimeState(Platform.ANDROID, "device-A", "boot-1", readiness = Readiness.READY,
+            readinessReason = null, foregroundTarget = "app.chat", foregroundObservedAt = 100)
+            .copy(settings = Settings(targets = listOf(target)), session = Session(
+                sessionId = "legacy-click", state = SessionState.PREPARING, configRevision = 1, targetLevel = 38,
+                startedAt = 100, trigger = "old-click", baseline = null, applied = Patch(),
+                own = Ownership(level = false, mode = false), stage = Stage.READING, opId = null,
+                waitingDeadline = null, cleanupRequested = false, resetRequested = false,
+                targetId = "app.chat", startedBy = SessionTrigger.LEGACY_CLICK,
+            ))
+        val roundTrip = StateCodec.decode(StateCodec.encode(current), schema = 3)
+        assertNull(roundTrip.entryHoldTarget)
+        assertTrue(roundTrip.notificationWindows.isEmpty())
     }
 }
 

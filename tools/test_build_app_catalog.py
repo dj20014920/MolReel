@@ -71,7 +71,7 @@ class MergeTests(unittest.TestCase):
             {"bundleId": "m", "name": "Messenger", "category": "messaging", "verified": True},
         ]
         apps = catalog.merge(seed, [])
-        self.assertEqual([a["category"] for a in apps], ["dating", "messaging", "social"])
+        self.assertEqual([a["category"] for a in apps], ["social", "messaging", "dating"])
 
 
 class CatalogBuildTests(unittest.TestCase):
@@ -82,6 +82,29 @@ class CatalogBuildTests(unittest.TestCase):
         self.assertEqual(a, b)
         self.assertEqual(len(a["apps"]), len(seed))
         self.assertIn("seed", a["sources"])
+
+    def test_ios_resource_matches_the_committed_catalog(self):
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        ios_path = os.path.join(here, "ios", "App", "ReelDim", "Resources", "catalog", "apps.json")
+        with open(os.path.join(here, "catalog", "apps.json"), encoding="utf-8") as f:
+            expected = json.load(f)
+        with open(ios_path, encoding="utf-8") as f:
+            actual = json.load(f)
+        self.assertEqual(expected, actual)
+
+    def test_korean_names_cover_the_shipped_catalog_and_survive_rebuilds(self):
+        with open(catalog.OUT, encoding="utf-8") as f:
+            apps = json.load(f)["apps"]
+        self.assertTrue(all(a.get("nameKo", "").strip() for a in apps))
+        self.assertTrue(all(any("가" <= ch <= "힣" for ch in a["nameKo"]) for a in apps))
+        self.assertEqual(apps, catalog.localize_and_sort(apps))
+        rebuilt = {a["bundleId"]: a for a in catalog.merge(catalog.load_seed(), [])}
+        self.assertEqual(rebuilt["com.burbn.instagram"]["nameKo"], "인스타그램")
+        self.assertEqual(rebuilt["com.burbn.barcelona"]["searchAliases"], ["쓰레드"])
+        social = [a for a in apps if a["category"] == "social"]
+        messaging = [a for a in apps if a["category"] == "messaging"]
+        self.assertEqual(social[0]["bundleId"], "com.burbn.instagram")
+        self.assertEqual(messaging[0]["bundleId"], "com.iwilab.KakaoTalk")
 
     def test_check_reports_stale_catalog(self):
         expected = catalog.build_catalog(catalog.load_seed(), [], "2026-10-26")

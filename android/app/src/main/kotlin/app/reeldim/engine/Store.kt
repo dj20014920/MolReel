@@ -126,7 +126,7 @@ class Store(context: Context) : SQLiteOpenHelper(context, "reeldim.db", null, 5)
             if (!c.moveToFirst()) return null
             val schema = c.getInt(0)
             if (!StateCodec.accepts(schema)) throw UnknownSchema(schema)
-            StateCodec.decode(c.getString(1))
+            StateCodec.decode(c.getString(1), schema = schema)
         }
 
     fun saveState(db: SQLiteDatabase, state: RuntimeState) {

@@ -52,9 +52,14 @@ nonisolated(unsafe) let scenarios: [[String: Any]] = (try? ScenarioRunner.loadAl
         let tuning = Tuning()
         #expect(c["enabled"] as? Bool == settings.enabled)
         #expect(c["targetBrightness"] as? Double == settings.targetBrightness)
-        #expect(c["restorePolicy"] as? String == "ON_INSTAGRAM_EXIT")
+        #expect(c["restorePolicy"] as? String == "ON_TARGET_EXIT")
         #expect(c["scheduledRestoreAfterMs"] is NSNull)
         #expect(ios["notificationValidityMs"] as? Int == settings.iosValidityMs)
+        #expect(c["bannerVisibleMs"] as? Int == settings.bannerVisibleMs)
+        let configuredTargets = c["targets"] as? [[String: Any]] ?? []
+        #expect(configuredTargets.count == settings.targets.count)
+        #expect(configuredTargets.first?["id"] as? String == settings.targets.first?.id)
+        #expect(configuredTargets.first?["verifiedWording"] as? Bool == settings.targets.first?.verifiedWording)
         #expect(ios["validityUpperBoundInclusive"] as? Bool == true)
         #expect(ios["maxPendingCandidates"] as? Int == 1)
         #expect(android["entryConfirmationTimeoutMs"] as? Int == tuning.entryConfirmationTimeoutMs)
@@ -70,6 +75,9 @@ nonisolated(unsafe) let scenarios: [[String: Any]] = (try? ScenarioRunner.loadAl
         #expect(v["targetBrightnessMax"] as? Double == SettingsValidation.targetRange.upperBound)
         #expect((v["iosValidityMsMin"] as? NSNumber)?.doubleValue == SettingsValidation.iosValidityRangeMs.lowerBound)
         #expect((v["iosValidityMsMax"] as? NSNumber)?.doubleValue == SettingsValidation.iosValidityRangeMs.upperBound)
+        #expect((v["bannerVisibleMsMin"] as? NSNumber)?.doubleValue == SettingsValidation.bannerRangeMs.lowerBound)
+        #expect((v["bannerVisibleMsMax"] as? NSNumber)?.doubleValue == SettingsValidation.bannerRangeMs.upperBound)
+        #expect(v["maxTargets"] as? Int == SettingsValidation.maxTargets)
         let fresh = RuntimeState(platform: .ios, installationId: "i", epoch: "e")
         #expect(fresh.readiness == .needsSetup)
         #expect(!fresh.effectiveEnabled)
@@ -140,6 +148,75 @@ nonisolated(unsafe) let scenarios: [[String: Any]] = (try? ScenarioRunner.loadAl
         #expect(state.session?.state == .recoveryRequired)
         #expect(state.session?.own == Ownership(level: false, mode: false))
         #expect(state.journal.first?.phase == .indeterminate)
+    }
+
+    @Test func overlappingAndroidNotificationWindowsShareTheOpenDimOperation() {
+        var state = RuntimeState(platform: .android, installationId: "device-A", epoch: "boot-1")
+        state.readiness = .ready
+        state.readinessReason = nil
+        state.settings.targets = [Target(id: "app.chat", label: "Chat", notification: true)]
+        let harness = Harness(state: state, device: SimDevice(level: 153, mode: .manual))
+        harness.policy.dimWrite = .holdBeforeIssue
+        func posted(_ key: String) -> EventKind {
+            .notificationUpdated(NotificationInfo(packageName: "app.chat", personalProfile: true,
+                key: key, generation: 1, classification: .notRequired, isGroupSummary: false, targetId: "app.chat"))
+        }
+
+        harness.dispatch(posted("first"), at: 0)
+        #expect(harness.state.session?.state == .preparing)
+        #expect(harness.hasHeldOperation)
+        harness.dispatch(posted("second"), at: 100)
+        let operationIds = Set(harness.state.notificationWindows.map(\.operationId))
+        #expect(operationIds.count == 1)
+        #expect(operationIds.first! != nil)
+
+        harness.release(.normal)
+        #expect(harness.state.session?.state == .dimmed)
+        #expect(harness.writes == ["BRIGHTNESS 38"])
+    }
+
+    @Test func notificationWindowOverflowIsBoundedAndLeaseEndIsConservative() {
+        var state = RuntimeState(platform: .ios, installationId: "device-A", epoch: "boot-1")
+        state.readiness = .ready
+        state.readinessReason = nil
+        var settings = Settings()
+        settings.bannerVisibleMs = 1_000
+        settings.targets = [Target(id: "app.chat", label: "Chat", notification: true)]
+        state.settings = settings
+
+        func apply(_ kind: EventKind, _ at: Int) {
+            state = reduce(state, Event(kind, at: at, epoch: "boot-1", installationId: "device-A")).0
+        }
+        for at in 0...maxNotificationWindows { apply(.targetNotificationObserved(targetId: "app.chat"), at) }
+
+        #expect(state.notificationWindows.count == maxNotificationWindows + 1)
+        #expect(state.notificationWindows.filter { !$0.overflow }.count == maxNotificationWindows)
+        let overflow = state.notificationWindows.first { $0.overflow }!
+        #expect(overflow.windowId == "overflow:app.chat")
+        #expect(overflow.deadlineAt == 1_128)
+
+        // The aggregate token cannot end another live banner early; its latest deadline is conservative.
+        apply(.notificationWindowLeaseEnded(windowId: overflow.windowId), 500)
+        #expect(state.notificationWindows.contains(where: { $0.windowId == overflow.windowId }))
+        apply(.timeAdvanced, overflow.deadlineAt)
+        #expect(state.notificationWindows.isEmpty)
+    }
+
+    @Test func partialNotificationDimRestoresOnceWithoutRetryingTheLiveWindow() {
+        var state = RuntimeState(platform: .android, installationId: "device-A", epoch: "boot-1")
+        state.readiness = .ready
+        state.readinessReason = nil
+        state.settings.androidTemporaryManualConsent = true
+        state.settings.targets = [Target(id: "app.chat", label: "Chat", notification: true)]
+        let harness = Harness(state: state, device: SimDevice(level: 153, mode: .auto))
+        harness.policy.dimWrite = .modeOnly
+        harness.dispatch(.notificationUpdated(NotificationInfo(packageName: "app.chat", personalProfile: true,
+            key: "k1", generation: 1, classification: .notRequired, isGroupSummary: false, targetId: "app.chat")), at: 0)
+
+        #expect(harness.state.session == nil)
+        #expect(harness.state.notificationWindows.count == 1)
+        #expect(harness.state.notificationDimSuppressed)
+        #expect(harness.writes == ["MODE MANUAL", "MODE AUTO"])
     }
 }
 
@@ -215,5 +292,35 @@ nonisolated(unsafe) let scenarios: [[String: Any]] = (try? ScenarioRunner.loadAl
     @Test(arguments: [-1.0, 1.5, 300_001.0, .nan])
     func rejectsValidity(_ v: Double) {
         #expect(!SettingsValidation.problems(SettingsPatch(iosValidityMs: v)).isEmpty)
+    }
+}
+
+@Suite struct MigrationTests {
+    @Test func v1CandidatesWithoutTargetIdBecomeTheInstagramPreset() throws {
+        let json = """
+        {"platform":"IOS","installationId":"i","epoch":"e",
+         "androidCandidates":[{"key":"k","generation":1,"observedAt":2}]}
+        """
+        let state = try JSONDecoder().decode(RuntimeState.self, from: Data(json.utf8))
+        #expect(state.notificationCandidates == [NotificationCandidate(key: "k", generation: 1, observedAt: 2)])
+        #expect(state.notificationCandidates.first?.targetId == instagramTargetId)
+        #expect(state.settings.targets == [instagramTarget])
+        #expect(state.pendingEntryTarget == nil)
+    }
+
+    @Test func schemaThreeDecodeDoesNotInferAnEntryHold() throws {
+        var state = RuntimeState(platform: .ios, installationId: "device-A", epoch: "boot-1", at: 100)
+        state.settings.targets = [Target(id: "app.chat", notification: true)]
+        state.foregroundTarget = "app.chat"
+        state.foregroundObservedAt = 100
+        state.session = Session(sessionId: "legacy-click", state: .preparing, configRevision: 1,
+                                targetLevel: 1_500, startedAt: 100, trigger: "legacy-click", baseline: nil,
+                                applied: Patch(), own: Ownership(level: false, mode: false), stage: .reading,
+                                opId: nil, waitingDeadline: nil, cleanupRequested: false, resetRequested: false,
+                                targetId: "app.chat", startedBy: .legacyClick)
+        let bytes = try JSONEncoder().encode(state)
+        let decoded = try JSONDecoder().decode(RuntimeState.self, from: bytes)
+        #expect(decoded.entryHoldTarget == nil)
+        #expect(decoded.notificationWindows.isEmpty)
     }
 }

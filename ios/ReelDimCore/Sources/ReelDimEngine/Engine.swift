@@ -22,6 +22,8 @@ public struct EngineResult {
     public var state: RuntimeState
     /// Set when an operation passed persistence and waits for the Shortcut to write.
     public var pendingOpId: String?
+    /// Exact banner lease token for notification automations; Validate/Acknowledge can resolve it to its dim op.
+    public var notificationWindowToken: String? = nil
     public var didCommit = false
 }
 
@@ -229,6 +231,76 @@ public final class Engine: @unchecked Sendable {
         return writes.first(where: { $0.opId == opId }).map { Level.fraction($0.level) }
     }
 
+    /// Starts one independent notification lease and returns its exact End token.
+    @discardableResult
+    public func beginNotificationWindow(targetId: String, actuator: Actuator) -> EngineResult {
+        lock.lock()
+        defer { lock.unlock() }
+        let before = (try? store.loadState()) ?? fresh()
+        var result = dispatchLocked(.targetNotificationObserved(targetId: targetId), actuator: actuator,
+                                    foregroundAtStart: nil)
+        let previous = Set(before.notificationWindows.map(\.windowId))
+        result.notificationWindowToken = result.state.notificationWindows.first {
+            $0.targetId == targetId && !previous.contains($0.windowId) && !$0.overflow
+        }?.windowId ?? result.state.notificationWindows.first {
+            $0.targetId == targetId && $0.overflow
+        }?.windowId
+        return result
+    }
+
+    /// Resolves a window token (or a legacy op/session token) at the same durable validation gate.
+    public func validate(token: String) -> Double? {
+        lock.lock()
+        defer { lock.unlock() }
+        guard let opId = operationId(for: token, state: (try? store.loadState()) ?? fresh()) else { return nil }
+        let (_, writes) = step(.operationIssued(opId: opId), actuator: .shortcut(observed: nil), foregroundAtStart: nil)
+        return writes.first(where: { $0.opId == opId }).map { Level.fraction($0.level) }
+    }
+
+    /// An exact window token ends only its own lease. Legacy operation/session tokens keep their old behavior.
+    public func endNotificationWindow(token: String, actuator: Actuator) -> EngineResult {
+        lock.lock()
+        defer { lock.unlock() }
+        let state = (try? store.loadState()) ?? fresh()
+        if let window = state.notificationWindows.first(where: {
+            $0.windowId == token || $0.operationId == token || $0.legacySessionId == token
+        }) {
+            return dispatchLocked(.notificationWindowLeaseEnded(windowId: window.windowId), actuator: actuator,
+                                  foregroundAtStart: nil)
+        }
+        let sessionId = state.journal.first { $0.opId == token }?.sessionId
+            ?? (state.session?.sessionId == token ? token : nil)
+        guard let sessionId else { return EngineResult(state: state, pendingOpId: nil, didCommit: true) }
+        return dispatchLocked(.notificationWindowEnded(sessionId: sessionId), actuator: actuator, foregroundAtStart: nil)
+    }
+
+    /// A Shortcut's report accepts the exact window token as well as legacy operation tokens.
+    @discardableResult
+    public func acknowledge(token: String, observed: Double) -> EngineResult {
+        lock.lock()
+        defer { lock.unlock() }
+        let state = (try? store.loadState()) ?? fresh()
+        guard let opId = operationId(for: token, state: state) else {
+            return EngineResult(state: state, pendingOpId: nil, didCommit: true)
+        }
+        return dispatchLocked(verification(opId: opId, observed: observed),
+                              actuator: .shortcut(observed: observed), foregroundAtStart: nil)
+    }
+
+    private func operationId(for token: String, state: RuntimeState) -> String? {
+        if let window = state.notificationWindows.first(where: { $0.windowId == token }) {
+            return window.operationId
+        }
+        if let op = state.journal.first(where: { $0.opId == token }) { return op.opId }
+        if let window = state.notificationWindows.first(where: { $0.legacySessionId == token }) {
+            return window.operationId
+        }
+        if let session = state.session, session.sessionId == token {
+            return state.journal.last { $0.sessionId == session.sessionId && $0.type == .dim }?.opId
+        }
+        return nil
+    }
+
     /// A Shortcut's report after "Set Brightness". iOS applies brightness asynchronously, so a read-back that still
     /// shows the pre-write value cannot tell "did nothing" from "not applied yet"; it is reported as unknown
     /// (→ RECOVERY_REQUIRED), never as no effect, so a late-landing write is never left without a ledger.
@@ -324,7 +396,10 @@ public final class Engine: @unchecked Sendable {
     /// on this installation and the in-app brightness test passed (01 §3.1 — "최근 검증 상태").
     public func reevaluateReadiness() {
         let targets = currentState().settings.targets
-        var missing = Setup.missing(runs: (try? store.automationRuns()) ?? [:], targets: targets)
+        // Generic automations verify every brightness write themselves. Their first real trigger must
+        // be allowed to run; historical evidence cannot prove whether an OS automation is enabled.
+        let hasGeneric = targets.contains { !$0.verifiedWording && ($0.entry || $0.notification) }
+        var missing = hasGeneric ? [] : Setup.missing(runs: (try? store.automationRuns()) ?? [:], targets: targets)
         if targets.isEmpty, !missing.contains("TARGETS") { missing.insert("TARGETS", at: 0) }
         if (try? store.testSnapshot()) != nil, !missing.contains(Setup.brightnessTest.rawValue) {
             missing.append(Setup.brightnessTest.rawValue)
@@ -358,7 +433,7 @@ public enum Setup: String, CaseIterable, Sendable {
     /// Per-target evidence keys. Instagram keeps the legacy A/B/C proof; generic targets prove their own
     /// entry/exit (and notification) automations reached the app on this installation.
     public static func requiredKeys(for targets: [Target]) -> [String] {
-        var keys = [brightnessTest.rawValue]
+        var keys: [String] = []
         for target in targets {
             if target.verifiedWording {
                 if target.id == instagramTargetId {
@@ -369,6 +444,7 @@ public enum Setup: String, CaseIterable, Sendable {
                 if target.notification { keys += ["T:\(target.id):NOTIFICATION"] }
             }
         }
+        keys.append(brightnessTest.rawValue)
         var seen = Set<String>()
         return keys.filter { seen.insert($0).inserted }
     }

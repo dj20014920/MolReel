@@ -25,14 +25,10 @@ targets:
         basedOnDependencyAnalysis: false
         inputFiles:
           - $(SRCROOT)/ReelDim/Resources/AutomationTemplates
+          - $(SRCROOT)/../../catalog/apps.json
+          - $(SRCROOT)/../../tools/verify_automation_templates.py
         script: |
-          for name in A-Notification A-Notification-English B-Entry C-Restore; do
-            file="$SRCROOT/ReelDim/Resources/AutomationTemplates/ReelDim-$name.shortcut"
-            if [ "$(head -c 4 "$file" 2>/dev/null)" != "AEA1" ]; then
-              echo "error: Missing signed automation template: $file. Run tools/generate_shortcuts.py with --sign."
-              exit 1
-            fi
-          done
+          python3 "$SRCROOT/../../tools/verify_automation_templates.py"
     dependencies:
       - package: ReelDimCore
         product: ReelDimCore
@@ -41,8 +37,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.reeldim.ios
-        MARKETING_VERSION: "1.1.0"
-        CURRENT_PROJECT_VERSION: "4"
+        MARKETING_VERSION: "1.0.1"
+        CURRENT_PROJECT_VERSION: "8"
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: MolReel

@@ -1,6 +1,7 @@
 package app.reeldim.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,6 +13,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
@@ -19,7 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
-import androidx.compose.material3.Switch
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -30,21 +33,28 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.reeldim.R
 import app.reeldim.core.INSTAGRAM_TARGET_ID
+import app.reeldim.core.SettingsValidation
 import app.reeldim.core.Target
 import app.reeldim.engine.InstalledApp
 import kotlin.math.roundToInt
 
 /**
- * One list, two switches per app. Instagram additionally exposes the legacy reel-wording preset; the three
+ * One list, one mode choice per app. Instagram additionally exposes the legacy reel-wording preset; the
  * modes are mutually exclusive because `verifiedWording` conflicts with the generic triggers.
  */
 @Composable
 fun TargetsScreen(ui: UiState, actions: Actions, onBack: () -> Unit) {
     var picking by remember { mutableStateOf(false) }
+    var selectedApps by remember { mutableStateOf<List<InstalledApp>>(emptyList()) }
     val targets = ui.state.settings.targets
     Page(stringResource(R.string.targets_title), onBack) {
         Text(stringResource(R.string.targets_footer), style = MaterialTheme.typography.bodyMedium)
@@ -58,94 +68,115 @@ fun TargetsScreen(ui: UiState, actions: Actions, onBack: () -> Unit) {
             }
             targets.forEachIndexed { index, target ->
                 if (index > 0) HorizontalDivider()
-                TargetRow(target, actions)
+                val label = ui.installedApps.firstOrNull { it.packageName == target.id }?.label ?: target.label
+                TargetRow(target.copy(label = label), actions)
             }
         }
-        OutlinedButton(onClick = { picking = true }) {
-            Text(stringResource(R.string.targets_add))
-        }
+        OutlinedButton(onClick = { picking = true }) { Text(stringResource(R.string.targets_add)) }
         if (targets.any { it.notification }) {
             BannerWindow(ui.state.settings.bannerVisibleMs, actions)
         }
     }
     if (picking) {
         TargetPicker(ui, onDismiss = { picking = false }, onAdd = { apps ->
-            actions.addTargets(apps)
+            selectedApps = apps
             picking = false
         })
+    }
+    if (selectedApps.isNotEmpty()) {
+        ModeDialog(
+            title = selectedApps.joinToString(", ") { it.label },
+            initial = TargetMode.ENTRY,
+            modes = listOf(TargetMode.NOTIFICATION, TargetMode.ENTRY, TargetMode.BOTH),
+            onDismiss = { selectedApps = emptyList() },
+            onApply = { mode -> actions.addTargets(selectedApps, mode); selectedApps = emptyList() },
+        )
     }
 }
 
 @Composable
 private fun TargetRow(target: Target, actions: Actions) {
+    var choosingMode by remember(target.id) { mutableStateOf(false) }
     Column(Modifier.padding(vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Monogram(target.label)
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
-                Text(target.label, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-                Text(target.id, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(target.label, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, maxLines = 1)
+                Text(modeSummary(target), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            TextButton(onClick = { actions.removeTarget(target.id) }) {
-                Text(stringResource(R.string.delete))
-            }
+            val removeLabel = stringResource(R.string.targets_remove_app, target.label)
+            TextButton(
+                onClick = { actions.removeTarget(target.id) },
+                modifier = Modifier.semantics { contentDescription = removeLabel },
+            ) { Text(stringResource(R.string.delete)) }
         }
-        ToggleRow(stringResource(R.string.targets_entry), target.entry) {
-            actions.setTargetEntry(target.id, it)
-        }
-        ToggleRow(stringResource(R.string.targets_notification), target.notification) {
-            actions.setTargetNotification(target.id, it)
-        }
-        if (target.id == INSTAGRAM_TARGET_ID) {
-            ToggleRow(stringResource(R.string.targets_verified), target.verifiedWording) {
-                actions.setTargetVerified(target.id, it)
-            }
-            Text(
-                stringResource(R.string.targets_verified_detail),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+        TextButton(onClick = { choosingMode = true }) { Text(stringResource(TargetMode.of(target).title)) }
+    }
+    if (choosingMode) {
+        ModeDialog(target.label, TargetMode.of(target),
+            TargetMode.entries.filter { it != TargetMode.LEGACY || target.id == INSTAGRAM_TARGET_ID },
+            onDismiss = { choosingMode = false },
+            onApply = { actions.setTargetMode(target.id, it); choosingMode = false })
     }
 }
 
 @Composable
-private fun ToggleRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-        Switch(checked = checked, onCheckedChange = onChange)
-    }
+private fun modeSummary(target: Target): String = stringResource(TargetMode.of(target).title)
+
+@Composable
+private fun ModeDialog(title: String, initial: TargetMode, modes: List<TargetMode>, onDismiss: () -> Unit, onApply: (TargetMode) -> Unit) {
+    var selected by remember(initial) { mutableStateOf(initial) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = {
+            Column {
+                Text(stringResource(R.string.targets_choose_when), style = MaterialTheme.typography.titleMedium)
+                modes.forEach { mode ->
+                    Row(Modifier.fillMaxWidth().heightIn(min = 52.dp)
+                        .selectable(selected == mode, role = Role.RadioButton, onClick = { selected = mode }),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        RadioButton(selected = selected == mode, onClick = null)
+                        Text(stringResource(mode.title))
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { onApply(selected) }) { Text(stringResource(R.string.targets_apply_mode)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
 }
 
 /** A letter avatar instead of shipping an icon-loading dependency for one list. */
 @Composable
 private fun Monogram(label: String) {
-    Text(
-        label.trim().take(1).uppercase().ifEmpty { "?" },
-        style = MaterialTheme.typography.titleMedium,
-        modifier = Modifier.size(36.dp),
-    )
+    Box(Modifier.size(36.dp).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
+        Text(label.trim().take(1).uppercase().ifEmpty { "?" }, style = MaterialTheme.typography.titleMedium)
+    }
 }
 
 @Composable
 private fun BannerWindow(currentMs: Int, actions: Actions) {
     var value by remember(currentMs) { mutableStateOf((currentMs / 1000f).coerceIn(1f, 8f)) }
+    val label = stringResource(R.string.targets_banner)
+    val current = stringResource(R.string.targets_banner_value, value.roundToInt())
     Group(footer = stringResource(R.string.targets_banner_footer)) {
         Column(Modifier.padding(vertical = 8.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(R.string.targets_banner),
-                    style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(stringResource(R.string.targets_banner_value, value.roundToInt()), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                Text(current, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Slider(
                 value = value,
                 onValueChange = { value = it },
                 onValueChangeFinished = { actions.setBannerVisible((value * 1000).roundToInt()) },
                 valueRange = 1f..8f,
-                steps = 27,
+                steps = 6,
+                modifier = Modifier.fillMaxWidth().semantics {
+                    contentDescription = label
+                    stateDescription = current
+                },
             )
         }
     }
@@ -157,6 +188,7 @@ private fun TargetPicker(ui: UiState, onDismiss: () -> Unit, onAdd: (List<Instal
     val available = remember(ui.installedApps, selectedIds) {
         ui.installedApps.filter { it.packageName !in selectedIds }
     }
+    val remaining = (SettingsValidation.MAX_TARGETS - selectedIds.size).coerceAtLeast(0)
     var query by remember { mutableStateOf("") }
     var chosen by remember { mutableStateOf(setOf<String>()) }
     val shown = remember(available, query) {
@@ -177,9 +209,16 @@ private fun TargetPicker(ui: UiState, onDismiss: () -> Unit, onAdd: (List<Instal
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Spacer(Modifier.height(8.dp))
+                if (remaining == 0) {
+                    Text(
+                        stringResource(R.string.targets_limit),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(vertical = 8.dp),
+                    )
+                }
                 if (shown.isEmpty()) {
                     Text(
-                        stringResource(R.string.targets_picker_empty),
+                        stringResource(if (query.isBlank()) R.string.targets_picker_empty else R.string.targets_no_results),
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.padding(vertical = 16.dp),
                     )
@@ -187,23 +226,23 @@ private fun TargetPicker(ui: UiState, onDismiss: () -> Unit, onAdd: (List<Instal
                     LazyColumn(Modifier.heightIn(max = 360.dp)) {
                         items(shown, key = { it.packageName }) { app ->
                             val checked = app.packageName in chosen
+                            val enabled = checked || chosen.size < remaining
                             Row(
-                                Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                                Modifier.fillMaxWidth()
+                                    .toggleable(
+                                        value = checked,
+                                        enabled = enabled,
+                                        role = Role.Checkbox,
+                                        onValueChange = { on ->
+                                            chosen = if (on) chosen + app.packageName else chosen - app.packageName
+                                        },
+                                    )
+                                    .padding(vertical = 2.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Checkbox(
-                                    checked = checked,
-                                    onCheckedChange = { on ->
-                                        chosen = if (on) chosen + app.packageName else chosen - app.packageName
-                                    },
-                                )
+                                Checkbox(checked = checked, onCheckedChange = null, enabled = enabled)
                                 Column(Modifier.weight(1f)) {
-                                    Text(app.label, style = MaterialTheme.typography.bodyLarge)
-                                    Text(
-                                        app.packageName,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
+                                    Text(app.label, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
                                 }
                             }
                         }
@@ -213,7 +252,7 @@ private fun TargetPicker(ui: UiState, onDismiss: () -> Unit, onAdd: (List<Instal
         },
         confirmButton = {
             TextButton(
-                onClick = { onAdd(shown.filter { it.packageName in chosen }) },
+                onClick = { onAdd(available.filter { it.packageName in chosen }) },
                 enabled = chosen.isNotEmpty(),
             ) { Text(stringResource(R.string.targets_picker_add)) }
         },

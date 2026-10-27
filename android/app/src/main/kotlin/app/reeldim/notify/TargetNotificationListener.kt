@@ -1,7 +1,10 @@
 package app.reeldim.notify
 
 import android.app.Notification
+import android.content.ComponentName
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.Parcelable
 import android.os.PowerManager
 import android.os.Process
@@ -29,8 +32,9 @@ import javax.crypto.spec.SecretKeySpec
  * to classify a reel share. Generic targets contribute only package name, key, and generation; their notification
  * text is never read. See 01 §5.3–5.4 and 03 §notification triggers.
  */
-class TargetNotificationListener : NotificationListenerService() {
+open class TargetNotificationListener : NotificationListenerService() {
     private val app get() = application as ReelDimApplication
+    private val handler = Handler(Looper.getMainLooper())
 
     override fun onListenerConnected() {
         connected = true
@@ -46,15 +50,20 @@ class TargetNotificationListener : NotificationListenerService() {
     override fun onListenerDisconnected() {
         connected = false
         Capability.refresh(this, app.engine)
+        // The system does not always rebind on its own; retry once, then let the setup screen guide the user.
+        handler.postDelayed({
+            runCatching { requestRebind(ComponentName(this, ReelListener::class.java)) }
+        }, 1_000)
     }
 
     override fun onDestroy() {
         connected = false
+        handler.removeCallbacksAndMessages(null)
         Capability.refresh(this, app.engine)
         super.onDestroy()
     }
 
-    override fun onNotificationPosted(sbn: StatusBarNotification) = posted(sbn)
+    override fun onNotificationPosted(sbn: StatusBarNotification, rankingMap: RankingMap?) = posted(sbn, rankingMap)
 
     override fun onNotificationRemoved(sbn: StatusBarNotification, rankingMap: RankingMap?, reason: Int) {
         val target = app.engine.state().settings.targets.firstOrNull { it.id == sbn.packageName } ?: return
@@ -65,15 +74,16 @@ class TargetNotificationListener : NotificationListenerService() {
         )
     }
 
-    private fun posted(sbn: StatusBarNotification, fromActiveList: Boolean = false) {
+    private fun posted(sbn: StatusBarNotification, rankingMap: RankingMap? = null, fromActiveList: Boolean = false) {
         val target = app.engine.state().settings.targets.firstOrNull { it.id == sbn.packageName } ?: return
-        if (target.verifiedWording) postedVerified(sbn, target, fromActiveList) else postedGeneric(sbn, fromActiveList)
+        if (target.verifiedWording) postedVerified(sbn, target, fromActiveList) else postedGeneric(sbn, rankingMap, fromActiveList)
     }
 
-    /** Any notification from the selected app starts a banner-window dim; content is not inspected. */
-    private fun postedGeneric(sbn: StatusBarNotification, fromActiveList: Boolean) {
+    /** Any heads-up notification from the selected app starts a banner-window dim; content is not inspected. */
+    private fun postedGeneric(sbn: StatusBarNotification, rankingMap: RankingMap?, fromActiveList: Boolean) {
         if (fromActiveList) return
         if (!isInteractive()) return
+        if (!showsHeadsUp(sbn, rankingMap)) return
         if (app.engine.persistenceUnavailable) return
         if (app.engine.state().readiness != Readiness.READY) {
             Capability.refresh(this, app.engine)
@@ -83,7 +93,7 @@ class TargetNotificationListener : NotificationListenerService() {
             EventKind.NotificationUpdated(
                 NotificationInfo(
                     packageName = sbn.packageName,
-                    personalProfile = true,
+                    personalProfile = sbn.user == Process.myUserHandle(),
                     key = keyOf(sbn),
                     generation = generationOf(sbn),
                     classification = Classification.NOT_REQUIRED,
@@ -136,6 +146,25 @@ class TargetNotificationListener : NotificationListenerService() {
 
     private fun isInteractive(): Boolean =
         getSystemService(PowerManager::class.java)?.isInteractive ?: true
+
+    /**
+     * The trigger is "a banner appears". Android exposes no banner callback, so require a channel that can show a
+     * heads-up notification and exclude ongoing/foreground-service/group-summary notifications. Ranking belongs
+     * to the posting package; NotificationManager.getNotificationChannel would query our own package instead.
+     * Unknown rankings fail closed. Even a permitted ranking is only a banner eligibility estimate.
+     */
+    private fun showsHeadsUp(sbn: StatusBarNotification, rankingMap: RankingMap?): Boolean {
+        if (sbn.isOngoing) return false
+        val flags = sbn.notification.flags
+        if (flags and Notification.FLAG_FOREGROUND_SERVICE != 0) return false
+        if (flags and Notification.FLAG_GROUP_SUMMARY != 0) return false
+        val ranking = Ranking()
+        if (rankingMap?.getRanking(sbn.key, ranking) != true) return false
+        return BannerPolicy.allows(
+            ranking.importance, ranking.matchesInterruptionFilter(), ranking.suppressedVisualEffects,
+            ranking.isAmbient, ranking.isSuspended,
+        )
+    }
 
     private fun senderOf(sbn: StatusBarNotification): SenderIdentity? =
         notificationSender(sbn.notification, sbn.user == Process.myUserHandle(), app.hmacKey)

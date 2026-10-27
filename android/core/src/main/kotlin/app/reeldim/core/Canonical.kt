@@ -47,6 +47,13 @@ val RuntimeState.canonical: String
             "targets=${settings.targets.joinToString(",") { it.canonical }}",
             "ios_cand=${iosCandidate?.let { "${it.candidateId}@${it.observedAt}" } ?: "-"}",
             "cand=${notificationCandidates.joinToString(",") { "${it.targetId}:${it.key}#${it.generation}" }}",
+            "pending=${pendingEntryTarget ?: "-"}",
+            "entry=${entryHoldTarget ?: "-"}",
+            "suppressed=${flag(notificationDimSuppressed)}",
+            "windows=${notificationWindows.joinToString(",") { w ->
+                "${w.windowId}:${w.targetId}:${w.key ?: "-"}#${w.generation?.toString() ?: "-"}@${w.deadlineAt}:op=${w.operationId ?: "-"}" +
+                    if (w.overflow) ":overflow" else ""
+            }}",
         )
         val s = session
         parts += if (s != null) {
@@ -54,7 +61,7 @@ val RuntimeState.canonical: String
                 "target=${s.targetLevel} tgt=${s.targetId} by=${s.startedBy.name} " +
                 "base=${s.baseline?.canonical ?: "-"} applied=${s.applied.canonical} " +
                 "own=${flag(s.own.level)}${flag(s.own.mode)} op=${s.opId ?: "-"} " +
-                "nkey=${s.notificationKey ?: "-"} rdeadline=${s.restoreDeadline ?: "-"} " +
+                "nkey=${s.notificationKey ?: "-"} rdeadline=${s.restoreDeadline ?: "-"} nwindow=${s.notificationWindowId ?: "-"} " +
                 "cleanup=${flag(s.cleanupRequested)} reset=${flag(s.resetRequested)}"
         } else {
             "session=-"
@@ -76,6 +83,7 @@ val Event.canonical: String
             is EventKind.TargetExitObserved -> head + " tgt=${k.targetId}"
             is EventKind.TargetNotificationObserved -> head + " tgt=${k.targetId}"
             is EventKind.NotificationWindowEnded -> head + " session=${k.sessionId}"
+            is EventKind.NotificationWindowLeaseEnded -> head + " window=${k.windowId}"
             is EventKind.SettingsChanged -> head + " enabled=${opt(k.patch.enabled)} " +
                 "target=${k.patch.targetBrightness?.let(::canonicalDouble) ?: "-"} " +
                 "validity=${k.patch.iosValidityMs?.let(::canonicalDouble) ?: "-"} " +

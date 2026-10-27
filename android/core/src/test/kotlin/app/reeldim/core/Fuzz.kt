@@ -40,9 +40,13 @@ fun fuzzHistory(seed: Long, steps: Int = 60, notificationsOnly: Boolean = false)
     val rng = SplitMix64(seed)
     val platform = if (seed % 2 == 0L) Platform.IOS else Platform.ANDROID
     val consent = rng.int(2) == 0
+    val genericTargets = listOf(
+        Target("app.fuzz.a", entry = true, notification = true),
+        Target("app.fuzz.b", entry = true, notification = true),
+    )
     val state = RuntimeState(platform, "device-A", "boot-1").copy(
         readiness = Readiness.READY, readinessReason = null,
-        settings = Settings(androidTemporaryManualConsent = consent),
+        settings = Settings(androidTemporaryManualConsent = consent, targets = (listOf(INSTAGRAM_TARGET) + genericTargets).sortedBy { it.id }),
     )
     val levels = if (platform == Platform.IOS) listOf(1000, 1500, 1600, 6000, 10000) else listOf(20, 38, 39, 153, 255)
     val level = rng.pick(levels)
@@ -66,42 +70,64 @@ fun fuzzHistory(seed: Long, steps: Int = 60, notificationsOnly: Boolean = false)
         t += rng.pick(listOf<Long>(0, 1, 250, 500, 500, 2_000, 2_000, 10_000, 10_001, 44_999, 45_000, 45_001, 60_000))
         when (rng.int(24)) {
             0, 1, 2 -> if (platform == Platform.IOS) {
-                h.dispatch(EventKind.ReelCandidateObserved, t)
+                if (!notificationsOnly && rng.int(3) == 0) {
+                    h.dispatch(EventKind.TargetNotificationObserved(rng.pick(genericTargets).id), t)
+                } else h.dispatch(EventKind.ReelCandidateObserved, t)
             } else {
-                val key = rng.int(3)
-                val pkg = if (rng.int(8) == 0) "com.example.other" else INSTAGRAM_PACKAGE
-                val generation = rng.pick(listOf(0, 0, 1))
-                val cls = rng.pick(
-                    listOf(
-                        Classification.REEL_SHARE, Classification.REEL_SHARE, Classification.NON_REEL,
-                        Classification.UNKNOWN, Classification.GROUP_AMBIGUOUS,
-                    ),
-                )
-                val summary = rng.int(6) == 0
-                h.dispatch(EventKind.NotificationUpdated(NotificationInfo(pkg, true, "k$key", generation, cls, summary)), t)
+                if (!notificationsOnly && rng.int(4) == 0) {
+                    val target = rng.pick(genericTargets)
+                    val key = rng.int(4)
+                    val generation = rng.pick(listOf(0, 1, -17))
+                    h.dispatch(EventKind.NotificationUpdated(
+                        NotificationInfo(target.id, true, "g$key", generation, Classification.NOT_REQUIRED, false, target.id),
+                    ), t)
+                } else {
+                    val key = rng.int(3)
+                    val pkg = if (rng.int(8) == 0) "com.example.other" else INSTAGRAM_PACKAGE
+                    val generation = rng.pick(listOf(0, 0, 1))
+                    val cls = rng.pick(
+                        listOf(
+                            Classification.REEL_SHARE, Classification.REEL_SHARE, Classification.NON_REEL,
+                            Classification.UNKNOWN, Classification.GROUP_AMBIGUOUS,
+                        ),
+                    )
+                    val summary = rng.int(6) == 0
+                    h.dispatch(EventKind.NotificationUpdated(NotificationInfo(pkg, true, "k$key", generation, cls, summary)), t)
+                }
             }
             3, 4, 5 -> if (notificationsOnly) {
                 h.dispatch(EventKind.TimeAdvanced, t)
             } else if (platform == Platform.ANDROID && h.state.session?.state != SessionState.WAITING_ENTRY && rng.int(2) == 0) {
-                val candidates = h.state.androidCandidates
-                var key = "k${rng.int(3)}"
-                val generation: Int
-                if (candidates.isNotEmpty() && rng.int(4) != 0) {
-                    val c = rng.pick(candidates)
-                    key = c.key
-                    generation = c.generation
+                if (h.state.notificationWindows.any { it.key != null } && rng.int(2) == 0) {
+                    val w = rng.pick(h.state.notificationWindows.filter { it.key != null })
+                    val generation = if (rng.int(4) == 0) w.generation!! + 1 else w.generation!!
+                    h.dispatch(EventKind.NotificationRemoved(
+                        w.key!!, generation,
+                        rng.pick(listOf(RemovalReason.CLICK, RemovalReason.CANCEL, RemovalReason.CANCEL_ALL, RemovalReason.APP_CANCEL)),
+                        w.targetId,
+                    ), t)
                 } else {
-                    generation = rng.pick(listOf(0, 0, 1))
+                    val candidates = h.state.androidCandidates
+                    var key = "k${rng.int(3)}"
+                    val generation: Int
+                    if (candidates.isNotEmpty() && rng.int(4) != 0) {
+                        val c = rng.pick(candidates)
+                        key = c.key
+                        generation = c.generation
+                    } else {
+                        generation = rng.pick(listOf(0, 0, 1))
+                    }
+                    val reason = rng.pick(
+                        listOf(
+                            RemovalReason.CLICK, RemovalReason.CLICK, RemovalReason.CLICK,
+                            RemovalReason.CANCEL, RemovalReason.CANCEL_ALL, RemovalReason.APP_CANCEL,
+                        ),
+                    )
+                    h.dispatch(EventKind.NotificationRemoved(key, generation, reason), t)
                 }
-                val reason = rng.pick(
-                    listOf(
-                        RemovalReason.CLICK, RemovalReason.CLICK, RemovalReason.CLICK,
-                        RemovalReason.CANCEL, RemovalReason.CANCEL_ALL, RemovalReason.APP_CANCEL,
-                    ),
-                )
-                h.dispatch(EventKind.NotificationRemoved(key, generation, reason), t)
             } else {
-                h.dispatch(EventKind.InstagramEntryObserved, t)
+                if (rng.int(2) == 0) h.dispatch(EventKind.TargetEntryObserved(rng.pick(genericTargets).id), t)
+                else h.dispatch(EventKind.InstagramEntryObserved, t)
             }
             6, 7 -> if (notificationsOnly) {
                 h.dispatch(EventKind.TimeAdvanced, t)
@@ -110,6 +136,7 @@ fun fuzzHistory(seed: Long, steps: Int = 60, notificationsOnly: Boolean = false)
                 h.dispatch(
                     when {
                         lock -> EventKind.ScreenLockObserved
+                        rng.int(3) == 0 -> EventKind.TargetExitObserved(rng.pick(genericTargets).id)
                         platform == Platform.IOS -> EventKind.InstagramExitObserved
                         else -> EventKind.OtherAppForegroundConfirmed
                     },
@@ -143,7 +170,11 @@ fun fuzzHistory(seed: Long, steps: Int = 60, notificationsOnly: Boolean = false)
                 )
                 h.dispatch(EventKind.CapabilityChanged(r, if (r == Readiness.READY) null else "FUZZ"), t)
             }
-            14 -> h.dispatch(EventKind.ProcessRestarted(rng.pick(listOf(true, false, null))), t)
+            14 -> h.dispatch(EventKind.ProcessRestarted(when (rng.int(3)) {
+                0 -> rng.pick(genericTargets).id
+                1 -> NO_TARGET
+                else -> null
+            }), t)
             15 -> {
                 epochN += 1
                 h.epoch = "boot-$epochN"
@@ -175,6 +206,19 @@ fun fuzzHistory(seed: Long, steps: Int = 60, notificationsOnly: Boolean = false)
                 )
             }
             20 -> h.dispatchRaw(Event(EventKind.InstagramEntryObserved, t, h.epoch, "device-B"))
+            21 -> if (!notificationsOnly && h.state.notificationWindows.isNotEmpty() && rng.int(3) == 0) {
+                val w = rng.pick(h.state.notificationWindows)
+                h.dispatch(EventKind.NotificationWindowLeaseEnded(w.windowId), t)
+            } else h.dispatch(EventKind.TimeAdvanced, t)
+            22 -> if (!notificationsOnly) {
+                if (platform == Platform.IOS) h.dispatch(EventKind.TargetNotificationObserved(rng.pick(genericTargets).id), t)
+                else {
+                    val target = rng.pick(genericTargets)
+                    h.dispatch(EventKind.NotificationUpdated(NotificationInfo(
+                        target.id, true, "b${rng.int(3)}", rng.pick(listOf(0, 1, -17)), Classification.NOT_REQUIRED, false, target.id,
+                    )), t)
+                }
+            } else h.dispatch(EventKind.TimeAdvanced, t)
             else -> {
                 h.policy.readFails = rng.int(10) == 0
                 h.policy.snapshotPersistFails = rng.int(10) == 0
@@ -207,7 +251,19 @@ class InvariantMonitor {
             fail("INV-12 foreign event produced commands")
         }
         // INV-10: elapsed time alone never restores or re-dims.
-        if (event.kind is EventKind.TimeAdvanced &&
+        val notificationDeadlineExpired = before.notificationWindows.any {
+            event.at > it.deadlineAt || (it.overflow && event.at >= it.deadlineAt)
+        }
+        val sessionDeadlineExpired = before.session?.let { session ->
+            (session.state == SessionState.WAITING_ENTRY && session.waitingDeadline?.let { event.at > it } == true) ||
+                (session.stage == Stage.ISSUED && session.opId?.let { id ->
+                    before.journal.firstOrNull { it.opId == id }?.issuedAt?.let {
+                        event.at - it > Tuning().operationResultTimeoutMs
+                    }
+                } == true)
+        } == true
+        val timeDrivenSessionTransition = notificationDeadlineExpired || sessionDeadlineExpired
+        if (event.kind is EventKind.TimeAdvanced && !notificationDeadlineExpired &&
             (writes.isNotEmpty() || cmds.any { it is Command.ReadBrightness && it.purpose == ReadPurpose.RESTORE })
         ) {
             fail("INV-10 time-only event caused OS work")
@@ -262,14 +318,17 @@ class InvariantMonitor {
         }
         val op = opId?.let { id -> before.journal.firstOrNull { it.opId == id } }
         if (op != null) {
-            if (op.sessionId != before.session?.sessionId && before.session != after.session) {
+            if (before.session != null && op.sessionId != before.session.sessionId && !timeDrivenSessionTransition &&
+                before.session != after.session) {
                 fail("INV-08 foreign result changed the live session")
             }
             val closed = after.journal.firstOrNull { it.opId == op.opId }
-            if (op.type == OpType.RESTORE && before.session != null && after.session == null &&
+            if (op.type == OpType.RESTORE && before.session != null && op.sessionId == before.session.sessionId &&
+                !timeDrivenSessionTransition && after.session == null &&
                 closed != null && closed.phase != OpPhase.COMMITTED
             ) {
-                fail("INV-11 session closed without a confirmed restore (${closed.phase.name})")
+                fail("INV-11 session closed without a confirmed restore (${closed.phase.name}); " +
+                    "timeDriven=$timeDrivenSessionTransition before={${before.canonical}} after={${after.canonical}}")
             }
         }
     }

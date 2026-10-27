@@ -22,6 +22,8 @@ extension Event {
             return head + " tgt=\(id)"
         case .notificationWindowEnded(let sid):
             return head + " session=\(sid)"
+        case .notificationWindowLeaseEnded(let windowId):
+            return head + " window=\(windowId)"
         case .settingsChanged(let p):
             let targets = p.targets.map { $0.map(\.canonical).joined(separator: ",") } ?? "-"
             return head + " enabled=\(opt(p.enabled)) target=\(p.targetBrightness.map(canonicalDouble) ?? "-")"

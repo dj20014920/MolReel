@@ -137,6 +137,8 @@ public enum ScenarioRunner {
             return .targetNotificationObserved(targetId: s["targetId"] as? String ?? s["packageName"] as? String ?? instagramTargetId)
         case "NOTIFICATION_WINDOW_ENDED":
             return .notificationWindowEnded(sessionId: try str(s, "session"))
+        case "NOTIFICATION_WINDOW_LEASE_ENDED":
+            return .notificationWindowLeaseEnded(windowId: try str(s, "window"))
         case "OTHER_APP_FOREGROUND_CONFIRMED": return .otherAppForegroundConfirmed
         case "SCREEN_LOCK_OBSERVED": return .screenLockObserved
         case "SETTINGS_CHANGED":
@@ -184,16 +186,20 @@ public enum ScenarioRunner {
         let baseline = BrightnessReading(level: d["baselineLevel"] as! Int, mode: try optionalMode(d["baselineMode"], platform: platform))
         let applied = Patch(level: d["appliedLevel"] as? Int,
                             mode: try optionalMode(d["appliedMode"], platform: platform, allowNil: true))
+        let targetId = d["targetId"] as? String ?? instagramTargetId
+        let startedBy = SessionTrigger(rawValue: d["startedBy"] as? String ?? "ENTRY") ?? .entry
+        let windowId = "seed-window"
         s.seq = 2
         s.session = Session(sessionId: "s1", state: .dimmed, configRevision: s.settings.revision,
                             targetLevel: Levels.target(s.settings, platform), startedAt: 0, trigger: "seed",
                             baseline: baseline, applied: applied,
                             own: Ownership(level: applied.level != nil, mode: applied.mode != nil), stage: nil,
                             opId: nil, waitingDeadline: nil, cleanupRequested: false, resetRequested: false,
-                            targetId: d["targetId"] as? String ?? instagramTargetId,
-                            startedBy: SessionTrigger(rawValue: d["startedBy"] as? String ?? "ENTRY") ?? .entry,
+                            targetId: targetId,
+                            startedBy: startedBy,
                             notificationKey: d["notificationKey"] as? String,
-                            restoreDeadline: d["restoreDeadline"] as? Int)
+                            restoreDeadline: d["restoreDeadline"] as? Int,
+                            notificationWindowId: startedBy == .notification ? windowId : nil)
         s.journal = [JournalEntry(opId: "o2", sessionId: "s1", configRevision: s.settings.revision, type: .dim,
                                   preimage: baseline, patch: applied, phase: .committed, issuedAt: 0,
                                   observed: BrightnessReading(level: applied.level ?? baseline.level, mode: applied.mode ?? baseline.mode),
@@ -202,6 +208,14 @@ public enum ScenarioRunner {
             s.foregroundTarget = fg
         } else if let fg = d["instagramForeground"] as? Bool {
             s.foregroundTarget = fg ? instagramTargetId : noTarget
+        }
+        if startedBy == .notification {
+            s.notificationWindows = [NotificationWindow(windowId: windowId, targetId: targetId,
+                deadlineAt: s.session?.restoreDeadline ?? s.settings.bannerVisibleMs,
+                key: s.session?.notificationKey, operationId: "o2", legacySessionId: "s1")]
+        }
+        if startedBy == .entry || (startedBy == .legacyClick && s.foregroundTarget == targetId) {
+            s.entryHoldTarget = targetId
         }
         return s
     }
@@ -230,6 +244,10 @@ public enum ScenarioRunner {
             eq("foregroundTarget", s.foregroundTarget ?? "-", e["foregroundTarget"] as? String ?? "-")
         }
         if let v = e["sessionTargetId"] as? String { eq("sessionTargetId", s.session?.targetId ?? "-", v) }
+        if let v = e["entryHoldTarget"] as? String { eq("entryHoldTarget", s.entryHoldTarget ?? "-", v) }
+        if let v = e["notificationWindowCount"] as? Int { eq("notificationWindowCount", s.notificationWindows.count, v) }
+        if let v = e["notificationWindowIds"] as? [String] { eq("notificationWindowIds", s.notificationWindows.map(\.windowId), v) }
+        if let v = e["notificationDimSuppressed"] as? Bool { eq("notificationDimSuppressed", s.notificationDimSuppressed, v) }
         if e.keys.contains("baselineLevel") {
             eq("baselineLevel", s.session?.baseline?.level ?? -1, e["baselineLevel"] as? Int ?? -1)
         }

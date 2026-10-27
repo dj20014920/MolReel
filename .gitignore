@@ -43,3 +43,11 @@ signing.env
 /reports/**
 !/reports/**/
 !/reports/**/*.md
+
+# Local agent/tool state
+.opencode/
+.commandcode/
+
+# Large promo media (keep documents only)
+/promo/*.mp4
+/promo/*.jpg

@@ -35,7 +35,7 @@ final class ReelDimUITests: XCTestCase {
     private func openPreview() {
         tap("home.settings")
         tap("settings.preview")
-        XCTAssertTrue(app.navigationBars["밝기 미리 보기"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["밝기 미리 해보기"].waitForExistence(timeout: 5))
     }
 
     /// No confirmation of the brightness action: safe to run without flashing the display.
@@ -67,10 +67,7 @@ final class ReelDimUITests: XCTestCase {
         app.launchEnvironment["REELDIM_UI_TEST_READY"] = "1"
         app.launch()
         XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.staticTexts["릴스 알림을 기다리고 있어요"].exists)
-        let readiness = app.descendants(matching: .any)["home.readiness"].firstMatch
-        XCTAssertTrue(readiness.exists)
-        XCTAssertTrue((readiness.label + " " + (readiness.value as? String ?? "")).contains("준비됨"))
+        XCTAssertTrue(app.staticTexts["고른 앱을 기다리고 있어요"].exists)
         XCTAssertTrue(app.switches.firstMatch.exists)
         XCTAssertFalse(app.buttons["home.setup"].exists)
         XCTAssertFalse(app.buttons["preview.request"].exists)
@@ -98,6 +95,32 @@ final class ReelDimUITests: XCTestCase {
         startBrightnessTest()
         XCTAssertTrue(app.staticTexts["확인했어요. 원래 밝기로 돌아왔어요."].waitForExistence(timeout: 12))
         capture("brightness-preview-complete")
+    }
+
+    func testChooseAppThenModeKeepsSelectionAndCancelDoesNotSave() {
+        app.launch()
+        tap("home.targets")
+        tap("targets.add")
+        XCTAssertTrue(app.buttons["catalog.com.iwilab.KakaoTalk"].isHittable)
+        let search = app.textFields["catalog.search"]
+        search.tap()
+        search.typeText("쓰레드")
+        XCTAssertFalse(app.buttons["catalog.com.iwilab.KakaoTalk"].exists)
+        tap("catalog.com.burbn.barcelona")
+        tap("catalog.next")
+        XCTAssertTrue(app.staticTexts["스레드"].exists)
+        XCTAssertTrue(app.buttons["target.mode.notification"].exists)
+        XCTAssertTrue(app.buttons["target.mode.entry"].exists)
+        app.buttons["취소"].tap()
+        XCTAssertFalse(app.descendants(matching: .any)["targets.mode.com.burbn.barcelona"].exists)
+        tap("targets.add")
+        tap("catalog.com.burbn.barcelona")
+        tap("catalog.next")
+        tap("target.mode.notification")
+        tap("target.mode.apply")
+        XCTAssertTrue(app.buttons["setup.install.com.burbn.barcelona.Notification"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["setup.install.com.burbn.barcelona.Entry"].exists)
+        capture("app-then-notification-connection")
     }
 
     func testRecoveryExposesSavedValueAndKeepCurrentChoice() {

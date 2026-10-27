@@ -6,7 +6,6 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
-            SenderScopeSection()
             Section {
                 BrightnessLevelControl()
                     .disabled(model.isBusy || model.recoveryPercent != nil)
@@ -14,7 +13,7 @@ struct SettingsView: View {
                 Text(String(localized: "선택한 앱에서 사용할 밝기예요. 이미 이보다 어두우면 그대로 둬요."))
             }
             Section {
-                NavigationLink(String(localized: "감광할 앱")) { TargetsView() }
+                NavigationLink(String(localized: "어둡게 할 앱 목록")) { TargetsView() }
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("settings.targets")
                 NavigationLink(String(localized: "단축어 연결 확인")) { SetupView() }
@@ -55,18 +54,6 @@ struct SettingsView: View {
     }
 }
 
-/// Public Notification filters expose text, not a unique Instagram sender identity.
-struct SenderScopeSection: View {
-    var body: some View {
-        Section {
-            LabeledContent(String(localized: "Reel notification scope"), value: String(localized: "All senders"))
-                .accessibilityIdentifier("sender.scope")
-            LabeledContent(String(localized: "Selected sender only"), value: String(localized: "Unavailable on iPhone"))
-        } footer: {
-            Text(String(localized: "Shortcuts exposes notification title, subtitle and message filters, not a unique Instagram account ID. Duplicate names and groups cannot be distinguished safely, so sender selection is unavailable. All-sender mode is unchanged; a name filter alone is not sender verification."))
-        }
-    }
-}
 
 /// Drag to choose quickly; use the native stepper for exact one-percent adjustments.
 private struct BrightnessLevelControl: View {

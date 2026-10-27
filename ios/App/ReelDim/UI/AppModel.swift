@@ -49,7 +49,8 @@ final class AppModel {
         } catch {
             markPersistenceFailure(error)
         }
-        screenBrightness = screenActuator.read().flatMap { $0.isFinite && (0...1).contains($0) ? $0 : nil }
+        let brightness = screenActuator.read().flatMap { $0.isFinite && (0...1).contains($0) ? $0 : nil }
+        if screenBrightness != brightness { screenBrightness = brightness }
     }
 
     func retryEngine() {
@@ -72,13 +73,16 @@ final class AppModel {
         let savedRuns = try engine.store.automationRuns()
         let snapshot = try engine.store.brightnessTestSnapshot()
 
-        state = savedState ?? Self.emptyState(installationId: engine.installationId)
-        diagnostics = savedDiagnostics
-        runs = savedRuns
-        testRecoveryPending = snapshot != nil
-        testRecoveryLevel = snapshot.flatMap {
+        let nextState = savedState ?? Self.emptyState(installationId: engine.installationId)
+        if state != nextState { state = nextState }
+        if diagnostics != savedDiagnostics { diagnostics = savedDiagnostics }
+        if runs != savedRuns { runs = savedRuns }
+        let pending = snapshot != nil
+        if testRecoveryPending != pending { testRecoveryPending = pending }
+        let recoveryLevel = snapshot.flatMap {
             $0.installationId == engine.installationId && (0...10_000).contains($0.level) ? $0.level : nil
         }
+        if testRecoveryLevel != recoveryLevel { testRecoveryLevel = recoveryLevel }
     }
 
     private func markPersistenceFailure(_ cause: Error) {
@@ -100,7 +104,7 @@ final class AppModel {
     }
 
     private static var savedStateErrorMessage: String {
-        String(localized: "MolReel이 저장된 복구 기록을 열지 못해 밝기를 변경하지 않았어요. iPhone 잠금을 해제한 뒤 다시 시도해 주세요. 계속되면 데이터를 지우지 말고 현재 밝기를 유지해 주세요.")
+        String(localized: "MolReel이 저장된 되돌리기 기록을 열지 못해서 밝기를 바꾸지 않았어요. iPhone 잠금을 풀고 다시 시도해 주세요. 계속되면 설정과 기록을 지우지 말고 지금 밝기를 그대로 두세요.")
     }
 
     /// A view-only safe value; it is never persisted or used to construct an Engine.
@@ -262,26 +266,37 @@ final class AppModel {
 
     var catalog: [CatalogApp] { TargetCatalog.shared }
 
-    func setTargets(_ targets: [Target]) {
-        guard !isBusy, canUseEngine, let engine else { return }
+    @discardableResult
+    func setTargets(_ targets: [Target]) -> Bool {
+        guard !isBusy, canUseEngine, let engine else { return false }
         let sorted = targets.sorted { $0.id < $1.id }
-        guard accept(engine.dispatch(.settingsChanged(SettingsPatch(targets: sorted)), actuator: screenActuator)) else { return }
+        guard accept(engine.dispatch(.settingsChanged(SettingsPatch(targets: sorted)), actuator: screenActuator)) else { return false }
         engine.reevaluateReadiness()
+        refresh()
+        return state.settings.targets == sorted
     }
 
-    func addCatalogTargets(_ apps: [CatalogApp]) {
+    @discardableResult
+    func addCatalogTargets(_ apps: [CatalogApp], mode: TargetMode = .entry) -> Bool {
+        guard !apps.isEmpty, mode != .legacy && mode != .paused else { return false }
         var targets = state.settings.targets
-        let known = Set(targets.map(\.id))
+        var known = Set(targets.map(\.id))
+        let incoming = Set(apps.map { TargetCatalog.targetId(for: $0) }).subtracting(known)
+        guard targets.count + incoming.count <= SettingsValidation.maxTargets else {
+            lastError = String(localized: "앱은 최대 20개까지 선택할 수 있어요.")
+            return false
+        }
         for app in apps {
             let id = TargetCatalog.targetId(for: app)
-            guard !known.contains(id) else { continue }
-            if id == instagramTargetId {
-                targets.append(Target(id: id, label: app.name, verifiedWording: true))
-            } else {
-                targets.append(Target(id: id, label: app.name, entry: true))
-            }
+            guard known.insert(id).inserted else { continue }
+            targets.append(mode.applying(to: Target(id: id, label: app.name)))
         }
-        setTargets(targets)
+        return setTargets(targets)
+    }
+
+    func setTargetMode(id: String, mode: TargetMode) {
+        guard mode != .legacy || id == instagramTargetId else { return }
+        updateTarget(id) { $0 = mode.applying(to: $0) }
     }
 
     func addCustomTarget(id: String, label: String) {

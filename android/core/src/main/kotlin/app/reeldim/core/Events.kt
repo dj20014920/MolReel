@@ -41,6 +41,8 @@ sealed class EventKind(val name: String) {
     data class TargetNotificationObserved(val targetId: String) : EventKind("TARGET_NOTIFICATION_OBSERVED")
     /** iOS banner window ended; restores only if the session id still matches. */
     data class NotificationWindowEnded(val sessionId: String) : EventKind("NOTIFICATION_WINDOW_ENDED")
+    /** End exactly one iOS banner lease. Delayed tokens cannot end a newer window. */
+    data class NotificationWindowLeaseEnded(val windowId: String) : EventKind("NOTIFICATION_WINDOW_LEASE_ENDED")
     data object OtherAppForegroundConfirmed : EventKind("OTHER_APP_FOREGROUND_CONFIRMED")
     data object ScreenLockObserved : EventKind("SCREEN_LOCK_OBSERVED")
     data class SettingsChanged(val patch: SettingsPatch) : EventKind("SETTINGS_CHANGED")

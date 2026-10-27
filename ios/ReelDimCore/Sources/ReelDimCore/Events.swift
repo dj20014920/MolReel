@@ -69,6 +69,8 @@ public enum EventKind: Equatable, Sendable {
     case targetNotificationObserved(targetId: String)
     /// iOS banner window ended; restores only if the session id still matches.
     case notificationWindowEnded(sessionId: String)
+    /// End exactly one iOS banner lease. Delayed tokens cannot end a newer window.
+    case notificationWindowLeaseEnded(windowId: String)
     case otherAppForegroundConfirmed
     case screenLockObserved
     case settingsChanged(SettingsPatch)
@@ -111,6 +113,7 @@ public enum EventKind: Equatable, Sendable {
         case .targetExitObserved: "TARGET_EXIT_OBSERVED"
         case .targetNotificationObserved: "TARGET_NOTIFICATION_OBSERVED"
         case .notificationWindowEnded: "NOTIFICATION_WINDOW_ENDED"
+        case .notificationWindowLeaseEnded: "NOTIFICATION_WINDOW_LEASE_ENDED"
         case .otherAppForegroundConfirmed: "OTHER_APP_FOREGROUND_CONFIRMED"
         case .screenLockObserved: "SCREEN_LOCK_OBSERVED"
         case .settingsChanged: "SETTINGS_CHANGED"

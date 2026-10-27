@@ -9,7 +9,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.database.ContentObserver
 import android.os.Handler
-import android.os.Looper
+import android.os.HandlerThread
 import android.os.PowerManager
 import android.os.SystemClock
 import android.provider.Settings
@@ -27,10 +27,11 @@ import app.reeldim.core.Tuning
  * feature is enabled (1 s idle, 250 ms during a session) instead of only during a session. Polling stops when the
  * feature is off, no target is selected, the screen is off, or readiness is not READY.
  *
- * Runs inside the notification-listener process; no foreground service is assumed (01 §5.5, TC-AND-017).
+ * Owned by the user-started MonitoringService, independently of notification access.
  */
 class ForegroundWatcher(private val context: Context, private val engine: Engine) {
-    private val handler = Handler(Looper.getMainLooper())
+    private val thread = HandlerThread("reeldim-foreground").apply { start() }
+    private val handler = Handler(thread.looper)
     private val usage = context.getSystemService(UsageStatsManager::class.java)
     private val keyguard = context.getSystemService(KeyguardManager::class.java)
     private val power = context.getSystemService(PowerManager::class.java)
@@ -44,7 +45,6 @@ class ForegroundWatcher(private val context: Context, private val engine: Engine
     private var foreground: String? = null
     private var foregroundSince = 0L
     private var reported: String? = null
-    private var pendingEntry: String? = null
     private var usageUnavailable = false
     @Volatile private var lastState: RuntimeState? = null
 
@@ -67,20 +67,23 @@ class ForegroundWatcher(private val context: Context, private val engine: Engine
         }
     }
 
+    private var receiverRegistered = false
+
     private val screenReceiver = object : BroadcastReceiver() {
         override fun onReceive(c: Context, intent: Intent) {
             when (intent.action) {
                 Intent.ACTION_SCREEN_OFF -> {
                     screenOn = false
-                    handler.removeCallbacks(tick)
+                    stopPolling()
                     engine.dispatch(EventKind.ScreenLockObserved)
                     lockReported = true
                 }
                 Intent.ACTION_SCREEN_ON -> {
                     screenOn = true
-                    if (running) {
+                    lockReported = false
+                    if (wanted(lastState)) {
                         resetTracking()
-                        handler.post(tick)
+                        startPolling()
                     }
                 }
             }
@@ -89,19 +92,54 @@ class ForegroundWatcher(private val context: Context, private val engine: Engine
 
     fun onState(state: RuntimeState) {
         lastState = state
-        val session = state.session
-        val hasSession = session != null && session.state != SessionState.RECOVERY_REQUIRED
-        val wants = state.settings.enabled && state.settings.targets.isNotEmpty() &&
-            (hasSession || state.readiness == Readiness.READY)
+        val wants = wanted(state)
         handler.post {
-            if (wants && screenOn) start() else stop()
-            replayPendingEntry()
+            if (wants) {
+                ensureReceiver()
+                if (power?.isInteractive != false) startPolling() else stopPolling()
+            } else {
+                stopPolling()
+                releaseReceiver()
+            }
         }
     }
 
-    private fun start() {
+    fun close() {
+        handler.post {
+            stopPolling()
+            releaseReceiver()
+            thread.quitSafely()
+        }
+    }
+
+    private fun wanted(state: RuntimeState?): Boolean {
+        state ?: return false
+        val session = state.session
+        val hasSession = session != null && session.state != SessionState.RECOVERY_REQUIRED
+        return state.settings.enabled && state.settings.targets.isNotEmpty() &&
+            (hasSession || state.readiness == Readiness.READY)
+    }
+
+    /** The receiver must stay registered while the feature is enabled so screen-on can resume polling. */
+    private fun ensureReceiver() {
+        if (receiverRegistered) return
+        receiverRegistered = true
+        context.registerReceiver(screenReceiver, IntentFilter().apply {
+            addAction(Intent.ACTION_SCREEN_OFF)
+            addAction(Intent.ACTION_SCREEN_ON)
+        })
+    }
+
+    private fun releaseReceiver() {
+        if (!receiverRegistered) return
+        receiverRegistered = false
+        runCatching { context.unregisterReceiver(screenReceiver) }
+    }
+
+    private fun startPolling() {
         if (running) return
         running = true
+        screenOn = true
         lockReported = false
         resetTracking()
         context.contentResolver.registerContentObserver(
@@ -110,21 +148,15 @@ class ForegroundWatcher(private val context: Context, private val engine: Engine
         context.contentResolver.registerContentObserver(
             Settings.System.getUriFor(Settings.System.SCREEN_BRIGHTNESS_MODE), false, brightnessObserver,
         )
-        context.registerReceiver(screenReceiver, IntentFilter().apply {
-            addAction(Intent.ACTION_SCREEN_OFF)
-            addAction(Intent.ACTION_SCREEN_ON)
-        })
         handler.post(tick)
     }
 
-    private fun stop() {
+    private fun stopPolling() {
         if (!running) return
         running = false
         handler.removeCallbacks(tick)
-        context.contentResolver.unregisterContentObserver(brightnessObserver)
-        runCatching { context.unregisterReceiver(screenReceiver) }
+        runCatching { context.contentResolver.unregisterContentObserver(brightnessObserver) }
         reported = null
-        pendingEntry = null
     }
 
     private fun resetTracking() {
@@ -134,7 +166,6 @@ class ForegroundWatcher(private val context: Context, private val engine: Engine
         foreground = null
         foregroundSince = liveEventsFrom
         reported = null
-        pendingEntry = null
     }
 
     private fun poll() {
@@ -172,9 +203,12 @@ class ForegroundWatcher(private val context: Context, private val engine: Engine
         while (events.hasNextEvent()) {
             events.getNextEvent(e)
             when (e.eventType) {
-                UsageEvents.Event.ACTIVITY_RESUMED -> if (e.packageName !in transient && e.packageName != foreground) {
-                    foreground = e.packageName
-                    foregroundSince = e.timeStamp
+                UsageEvents.Event.ACTIVITY_RESUMED -> {
+                    val packageName = e.packageName
+                    if (!packageName.isNullOrEmpty() && packageName !in transient && packageName != foreground) {
+                        foreground = packageName
+                        foregroundSince = e.timeStamp
+                    }
                 }
                 // Lookback is for foreground reconstruction, not replaying old locks into a new session.
                 UsageEvents.Event.KEYGUARD_SHOWN -> if (isLiveLockEvent(e.timeStamp, liveEventsFrom) && !lockReported) {
@@ -188,17 +222,13 @@ class ForegroundWatcher(private val context: Context, private val engine: Engine
         val targetIds = state.settings.targets.map { it.id }.toSet()
         val transition = ForegroundPolicy.transitions(
             reported = reported,
-            pendingEntry = pendingEntry,
             front = foreground,
             frontSince = foregroundSince,
             now = now,
             targets = targetIds,
-            sessionTarget = state.session?.targetId,
-            hasSession = state.session != null,
             exitConfirmMs = EXIT_CONFIRM_MS,
         )
         reported = transition.reported
-        pendingEntry = transition.pendingEntry
         if (transition.events.isNotEmpty()) {
             for (item in transition.events) {
                 when (item) {
@@ -212,26 +242,17 @@ class ForegroundWatcher(private val context: Context, private val engine: Engine
                     )
                 }
             }
-            replayPendingEntry()
         }
 
         // Deadlines are evaluated lazily by the reducer; nudge it only when one has actually passed.
         val elapsed = SystemClock.elapsedRealtime()
-        val s = (lastState ?: engine.state()).session ?: return
+        val current = lastState ?: engine.state()
+        val s = current.session ?: return
         val deadlinePassed = s.waitingDeadline?.let { elapsed > it } ?: false
-        val bannerPassed = s.restoreDeadline?.let { elapsed > it } ?: false
+        val bannerPassed = current.notificationWindows.minOfOrNull { it.deadlineAt }?.let { elapsed > it } ?: false
         val issued = s.opId?.let { id -> (lastState ?: engine.state()).journal.firstOrNull { it.opId == id }?.issuedAt }
         val resultOverdue = issued != null && elapsed - issued > tuning.operationResultTimeoutMs
         if (deadlinePassed || bannerPassed || resultOverdue) engine.dispatch(EventKind.TimeAdvanced)
-    }
-
-    /** After a target switch, restore the previous session first, then enter the new target once. */
-    private fun replayPendingEntry() {
-        val pending = pendingEntry ?: return
-        val state = engine.state()
-        if (state.session != null || foreground != pending) return
-        pendingEntry = null
-        engine.dispatch(EventKind.TargetEntryObserved(pending), foregroundTargetAtStart = pending)
     }
 
     private fun markUsageUnavailable(now: Long, readiness: Readiness, reason: String) {
@@ -241,7 +262,6 @@ class ForegroundWatcher(private val context: Context, private val engine: Engine
         lastQuery = now
         foreground = null
         reported = null
-        pendingEntry = null
         engine.dispatch(EventKind.CapabilityChanged(readiness, reason))
     }
 

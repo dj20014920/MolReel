@@ -7,40 +7,33 @@ sealed class ForegroundEvent {
 
 data class ForegroundTransition(
     val reported: String?,
-    val pendingEntry: String?,
     val events: List<ForegroundEvent>,
 )
 
 /**
- * Pure foreground transition policy. One active session is the invariant, so entering a second target asks the
- * reducer to restore the first, then replays the new target's entry once the restore has finished.
+ * Pure foreground transition policy. The reducer owns target-switch ordering (restore, then start the new target),
+ * so this layer only reports "a selected app came to the front" and "another app stayed in front".
  */
 object ForegroundPolicy {
     fun transitions(
         reported: String?,
-        pendingEntry: String?,
         front: String?,
         frontSince: Long,
         now: Long,
         targets: Set<String>,
-        sessionTarget: String?,
-        hasSession: Boolean,
         exitConfirmMs: Long,
     ): ForegroundTransition {
         if (front != null && front in targets) {
-            if (reported != front) {
-                val pending = if (hasSession && sessionTarget != null && sessionTarget != front) front else pendingEntry
-                return ForegroundTransition(front, pending, listOf(ForegroundEvent.TargetEntry(front)))
+            return if (reported != front) {
+                ForegroundTransition(front, listOf(ForegroundEvent.TargetEntry(front)))
+            } else {
+                ForegroundTransition(reported, emptyList())
             }
-            if (pendingEntry == front && !hasSession) {
-                return ForegroundTransition(front, null, listOf(ForegroundEvent.TargetEntry(front)))
-            }
-            return ForegroundTransition(reported, pendingEntry, emptyList())
         }
         // The shade comes and goes above an app without meaning "left"; systemui is filtered by the caller.
         if (front != null && front != reported && now - frontSince >= exitConfirmMs) {
-            return ForegroundTransition(front, null, listOf(ForegroundEvent.OtherApp))
+            return ForegroundTransition(front, listOf(ForegroundEvent.OtherApp))
         }
-        return ForegroundTransition(reported, pendingEntry, emptyList())
+        return ForegroundTransition(reported, emptyList())
     }
 }

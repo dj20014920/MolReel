@@ -3,23 +3,24 @@
   "validationScope": "DOCUMENT_AND_JSON_STRUCTURE",
   "structureValidation": "PASS",
   "problems": [],
-  "testCases": 98,
-  "requirementsCoveredByDesignedCases": 18,
+  "testCases": 114,
+  "requirementsCoveredByDesignedCases": 24,
   "caseCountByGroup": {
     "AND": 20,
     "CFG": 8,
     "CLS": 8,
     "IOS": 24,
     "REC": 28,
-    "SYS": 10
+    "SYS": 10,
+    "TGT": 16
   },
   "caseCountByLayer": {
-    "UNIT": 57,
-    "INTEGRATION": 22,
+    "UNIT": 71,
+    "INTEGRATION": 24,
     "DEVICE": 19
   },
   "knownLimitationCases": 9,
-  "sharedScenarios": 122,
-  "functionalResults": "SEE_04_AND_REPORT",
+  "sharedScenarios": 136,
+  "functionalResults": "NOT_COLLECTED",
   "note": "구조 검사 결과다. 기능 결과는 04_test_case_catalog.json의 executionStatus와 reports/verification_report.md에 따로 있다."
 }

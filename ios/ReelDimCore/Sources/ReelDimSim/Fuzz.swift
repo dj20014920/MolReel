@@ -50,6 +50,9 @@ public func fuzzHistory(seed: UInt64, steps: Int = 60, notificationsOnly: Bool =
     state.readiness = .ready
     state.readinessReason = nil
     state.settings.androidTemporaryManualConsent = rng.int(2) == 0
+    let genericTargets = [Target(id: "app.fuzz.a", entry: true, notification: true),
+                          Target(id: "app.fuzz.b", entry: true, notification: true)]
+    state.settings.targets = ([instagramTarget] + genericTargets).sorted { $0.id < $1.id }
     let levels = platform == .ios ? [1000, 1500, 1600, 6000, 10000] : [20, 38, 39, 153, 255]
     let device = SimDevice(level: rng.pick(levels), mode: platform == .ios ? nil : rng.pick([.auto, .manual]))
     let h = Harness(state: state, device: device)
@@ -70,39 +73,61 @@ public func fuzzHistory(seed: UInt64, steps: Int = 60, notificationsOnly: Bool =
         switch rng.int(24) {
         case 0, 1, 2:
             if platform == .ios {
-                h.dispatch(.reelCandidateObserved, at: t)
+                if !notificationsOnly && rng.int(3) == 0 {
+                    h.dispatch(.targetNotificationObserved(targetId: rng.pick(genericTargets).id), at: t)
+                } else {
+                    h.dispatch(.reelCandidateObserved, at: t)
+                }
             } else {
-                key = rng.int(3)
-                h.dispatch(.notificationUpdated(NotificationInfo(
-                    packageName: rng.int(8) == 0 ? "com.example.other" : instagramPackage, personalProfile: true,
-                    key: "k\(key)", generation: rng.pick([0, 0, 1]),
-                    classification: rng.pick([.reelShare, .reelShare, .nonReel, .unknown, .groupAmbiguous]),
-                    isGroupSummary: rng.int(6) == 0)), at: t)
+                if !notificationsOnly && rng.int(4) == 0 {
+                    let target = rng.pick(genericTargets)
+                    let key = rng.int(4)
+                    let generation = rng.pick([0, 1, -17])
+                    h.dispatch(.notificationUpdated(NotificationInfo(
+                        packageName: target.id, personalProfile: true, key: "g\(key)", generation: generation,
+                        classification: .notRequired, isGroupSummary: false, targetId: target.id)), at: t)
+                } else {
+                    key = rng.int(3)
+                    h.dispatch(.notificationUpdated(NotificationInfo(
+                        packageName: rng.int(8) == 0 ? "com.example.other" : instagramPackage, personalProfile: true,
+                        key: "k\(key)", generation: rng.pick([0, 0, 1]),
+                        classification: rng.pick([.reelShare, .reelShare, .nonReel, .unknown, .groupAmbiguous]),
+                        isGroupSummary: rng.int(6) == 0)), at: t)
+                }
             }
         case 3, 4, 5:
             if notificationsOnly {
                 h.dispatch(.timeAdvanced, at: t)
             } else if platform == .android && h.state.session?.state != .waitingEntry && rng.int(2) == 0 {
-                let candidates = h.state.androidCandidates
-                var key = "k\(rng.int(3))", generation = 0
-                if !candidates.isEmpty && rng.int(4) != 0 {
-                    let c = rng.pick(candidates)
-                    key = c.key
-                    generation = c.generation
+                if h.state.notificationWindows.contains(where: { $0.key != nil }) && rng.int(2) == 0 {
+                    let w = rng.pick(h.state.notificationWindows.filter { $0.key != nil })
+                    let generation = rng.int(4) == 0 ? (w.generation ?? 0) + 1 : (w.generation ?? 0)
+                    h.dispatch(.notificationRemoved(key: w.key!, generation: generation,
+                        reason: rng.pick([.click, .cancel, .cancelAll, .appCancel]), targetId: w.targetId), at: t)
                 } else {
-                    generation = rng.pick([0, 0, 1])
+                    let candidates = h.state.androidCandidates
+                    var key = "k\(rng.int(3))", generation = 0
+                    if !candidates.isEmpty && rng.int(4) != 0 {
+                        let c = rng.pick(candidates)
+                        key = c.key
+                        generation = c.generation
+                    } else {
+                        generation = rng.pick([0, 0, 1])
+                    }
+                    h.dispatch(.notificationRemoved(key: key, generation: generation,
+                        reason: rng.pick([.click, .click, .click, .cancel, .cancelAll, .appCancel])), at: t)
                 }
-                h.dispatch(.notificationRemoved(key: key, generation: generation,
-                                                reason: rng.pick([.click, .click, .click, .cancel, .cancelAll, .appCancel])), at: t)
             } else {
-                h.dispatch(.instagramEntryObserved, at: t)
+                if rng.int(2) == 0 { h.dispatch(.targetEntryObserved(targetId: rng.pick(genericTargets).id), at: t) }
+                else { h.dispatch(.instagramEntryObserved, at: t) }
             }
         case 6, 7:
             if notificationsOnly {
                 h.dispatch(.timeAdvanced, at: t)
             } else {
-                h.dispatch(rng.int(5) == 0 ? .screenLockObserved
-                           : platform == .ios ? .instagramExitObserved : .otherAppForegroundConfirmed, at: t)
+                if rng.int(5) == 0 { h.dispatch(.screenLockObserved, at: t) }
+                else if rng.int(3) == 0 { h.dispatch(.targetExitObserved(targetId: rng.pick(genericTargets).id), at: t) }
+                else { h.dispatch(platform == .ios ? .instagramExitObserved : .otherAppForegroundConfirmed, at: t) }
             }
         case 8:
             h.dispatch(.timeAdvanced, at: t)
@@ -124,7 +149,12 @@ public func fuzzHistory(seed: UInt64, steps: Int = 60, notificationsOnly: Bool =
             let r: Readiness = rng.pick([.ready, .ready, .ready, .ready, .degraded, .needsSetup])
             h.dispatch(.capabilityChanged(r, reason: r == .ready ? nil : "FUZZ"), at: t)
         case 14:
-            h.dispatch(.processRestarted(instagramForeground: rng.pick([true, false, nil])), at: t)
+            let fg: String? = switch rng.int(3) {
+            case 0: rng.pick(genericTargets).id
+            case 1: noTarget
+            default: nil
+            }
+            h.dispatch(.processRestarted(foregroundTarget: fg), at: t)
         case 15:
             epochN += 1
             h.epoch = "boot-\(epochN)"
@@ -148,6 +178,27 @@ public func fuzzHistory(seed: UInt64, steps: Int = 60, notificationsOnly: Bool =
                                  .operationIndeterminate(opId: op), .operationIssued(opId: op)]), at: t)
         case 20:
             h.dispatchRaw(Event(.instagramEntryObserved, at: t, epoch: h.epoch, installationId: "device-B"))
+        case 21:
+            if !notificationsOnly && !h.state.notificationWindows.isEmpty && rng.int(3) == 0 {
+                let w = rng.pick(h.state.notificationWindows)
+                h.dispatch(.notificationWindowLeaseEnded(windowId: w.windowId), at: t)
+            } else {
+                h.dispatch(.timeAdvanced, at: t)
+            }
+        case 22:
+            if !notificationsOnly {
+                if platform == .ios {
+                    h.dispatch(.targetNotificationObserved(targetId: rng.pick(genericTargets).id), at: t)
+                } else {
+                    let target = rng.pick(genericTargets)
+                    h.dispatch(.notificationUpdated(NotificationInfo(
+                        packageName: target.id, personalProfile: true, key: "b\(rng.int(3))",
+                        generation: rng.pick([0, 1, -17]), classification: .notRequired,
+                        isGroupSummary: false, targetId: target.id)), at: t)
+                }
+            } else {
+                h.dispatch(.timeAdvanced, at: t)
+            }
         default:
             h.policy.readFails = rng.int(10) == 0
             h.policy.snapshotPersistFails = rng.int(10) == 0
@@ -177,7 +228,18 @@ final class InvariantMonitor {
             fail("INV-12 foreign event produced commands")
         }
         // INV-10: elapsed time alone never restores or re-dims.
-        if case .timeAdvanced = event.kind, !writes.isEmpty || cmds.contains(where: isReadForRestore) {
+        let notificationDeadlineExpired = before.notificationWindows.contains {
+            event.at > $0.deadlineAt || ($0.overflow && event.at >= $0.deadlineAt)
+        }
+        let sessionDeadlineExpired: Bool = before.session.map { session in
+            (session.state == .waitingEntry && session.waitingDeadline.map { event.at > $0 } == true) ||
+                (session.stage == .issued && session.opId.flatMap { id in
+                    before.journal.first(where: { $0.opId == id })?.issuedAt
+                }.map { event.at - $0 > Tuning().operationResultTimeoutMs } == true)
+        } ?? false
+        let timeDrivenSessionTransition = notificationDeadlineExpired || sessionDeadlineExpired
+        if case .timeAdvanced = event.kind, !notificationDeadlineExpired,
+           !writes.isEmpty || cmds.contains(where: isReadForRestore) {
             fail("INV-10 time-only event caused OS work")
         }
         // INV-03: one session (by construction) and at most one unresolved operation.
@@ -219,12 +281,15 @@ final class InvariantMonitor {
 
         // INV-08 / INV-11: results for operations.
         if let opId = resultOpId(event), let op = before.journal.first(where: { $0.opId == opId }) {
-            if op.sessionId != before.session?.sessionId, before.session != after.session {
+            if let liveBefore = before.session, op.sessionId != liveBefore.sessionId, !timeDrivenSessionTransition,
+               before.session != after.session {
                 fail("INV-08 foreign result changed the live session")
             }
-            if op.type == .restore, before.session != nil, after.session == nil,
+            if op.type == .restore, let liveBefore = before.session,
+               op.sessionId == liveBefore.sessionId, !timeDrivenSessionTransition, after.session == nil,
                let closed = after.journal.first(where: { $0.opId == opId }), closed.phase != .committed {
-                fail("INV-11 session closed without a confirmed restore (\(closed.phase.rawValue))")
+                fail("INV-11 session closed without a confirmed restore (\(closed.phase.rawValue)); " +
+                     "timeDriven=\(timeDrivenSessionTransition) before={\(before.canonical)} after={\(after.canonical)}")
             }
         }
     }

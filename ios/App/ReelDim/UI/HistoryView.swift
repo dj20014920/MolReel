@@ -11,7 +11,7 @@ struct HistoryView: View {
         let rows = model.diagnostics.compactMap { r in Outcome.describe(r.code).map { (r, $0) } }
         List {
             if rows.isEmpty {
-                Text(String(localized: "아직 밝기를 바꾼 기록이 없어요. 릴스 알림 뒤에 Instagram을 열면 여기에 결과가 남아요."))
+                Text(String(localized: "아직 밝기를 바꾼 기록이 없어요. 선택한 앱을 열거나 알림 배너가 사라지면 여기에 결과가 남아요."))
                     .foregroundStyle(.secondary)
             }
             // Several outcomes can share a millisecond in the same committed transaction.
@@ -42,6 +42,13 @@ struct Outcome {
     static func describe(_ code: String) -> Outcome? {
         let table: [String: String] = [
             "CANDIDATE_RECORDED": String(localized: "릴스 알림 기록"),
+            "ENTRY_DIM_ACCEPTED": String(localized: "앱을 열어서 어둡게 함"),
+            "NOTIFICATION_DIM_ACCEPTED": String(localized: "알림 도착: 어둡게 함"),
+            "BANNER_HIDDEN": String(localized: "알림이 사라져서 밝기 되돌림"),
+            "NOTIFICATION_CLICK_PROMOTED": String(localized: "알림 탭: 나갈 때까지 유지"),
+            "TARGET_NOT_CONFIGURED": String(localized: "동작 안 함: 선택한 대상 앱이 아님"),
+            "PENDING_ENTRY_STARTED": String(localized: "앱 전환: 새 대상 어둡게 함"),
+            "NOT_READY_RESTORE": String(localized: "설정이 풀려서 밝기 되돌림"),
             "DIM_APPLIED": String(localized: "어둡게 함"),
             "BYPASSED_ALREADY_AT_OR_BELOW_TARGET": String(localized: "이미 어두워서 그대로 둠"),
             "RESTORED": String(localized: "원래 밝기로 되돌림"),
@@ -65,9 +72,9 @@ struct Outcome {
             "OPERATION_INDETERMINATE": String(localized: "밝기를 되돌렸는지 확인이 필요해요"),
             "OPERATION_RESULT_TIMEOUT": String(localized: "밝기를 되돌렸는지 확인이 필요해요"),
             "PROCESS_RESTART_DURING_OPERATION": String(localized: "앱이 종료되어 결과 확인 불가"),
-            "REBOOT_WITH_OPEN_SESSION": String(localized: "재시동 후 자동 복구하지 않음"),
+            "REBOOT_WITH_OPEN_SESSION": String(localized: "다시 시작한 뒤 자동으로 되돌리지 않음"),
             "RECOVERY_DISMISSED_BY_USER": String(localized: "지금 밝기를 유지하기로 함"),
-            "DATA_RESET_DONE": String(localized: "데이터 초기화"),
+            "DATA_RESET_DONE": String(localized: "설정과 기록을 지움"),
         ]
         return table[code].map(Outcome.init)
     }

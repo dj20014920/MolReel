@@ -1,12 +1,22 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "enabled": true,
   "targetBrightness": 0.15,
   "neverIncreaseOnEntry": true,
-  "restorePolicy": "ON_INSTAGRAM_EXIT",
+  "restorePolicy": "ON_TARGET_EXIT",
+  "bannerVisibleMs": 3000,
   "scheduledRestoreAfterMs": null,
   "preserveObservedExternalBrightnessChanges": true,
   "operationResultTimeoutMs": 15000,
+  "targets": [
+    {
+      "id": "com.instagram.android",
+      "label": "Instagram",
+      "entry": false,
+      "notification": false,
+      "verifiedWording": true
+    }
+  ],
   "ios": {
     "triggerMode": "RECENT_REEL_CANDIDATE_THEN_INSTAGRAM_OPEN",
     "notificationValidityMs": 45000,
@@ -19,7 +29,9 @@
     "brightnessExecutor": "SHORTCUTS_BUILTIN_ACTION_PENDING_DEVICE_VALIDATION",
     "autoBrightnessPolicy": "LEAVE_SYSTEM_SETTING_UNCHANGED",
     "runtimeStorage": "DEVICE_LOCAL_TRANSACTIONAL_STORE",
-    "ownershipToleranceNormalized": 0.01
+    "ownershipToleranceNormalized": 0.01,
+    "genericAutomationMode": "PER_TARGET_USER_CREATED",
+    "notificationRestoreMode": "BANNER_DURATION_THEN_RESTORE"
   },
   "android": {
     "triggerMode": "CLASSIFIED_NOTIFICATION_REMOVED_REASON_CLICK",
@@ -27,9 +39,10 @@
     "applyIosCandidateExpiry": false,
     "entryConfirmationTimeoutMs": 10000,
     "foregroundPollIntervalMsWhileActive": 250,
+    "foregroundPollIntervalMsWhileIdle": 1000,
     "foregroundObservationMaxAgeMs": 2000,
     "exitConfirmationMs": 500,
-    "pollForegroundWhileIdle": false,
+    "pollForegroundWhileIdle": true,
     "unknownOrGroupAmbiguousPolicy": "DO_NOT_DIM",
     "autoBrightnessPolicy": "TEMPORARY_MANUAL_ONLY_WITH_EXPLICIT_CONSENT_AND_VALIDATED_ADAPTER",
     "ownershipToleranceNativeSteps": 1,
@@ -48,6 +61,10 @@
     "iosValidityMsMin": 0,
     "iosValidityMsMax": 300000,
     "iosValidityMsInteger": true,
+    "bannerVisibleMsMin": 1000,
+    "bannerVisibleMsMax": 8000,
+    "bannerVisibleMsInteger": true,
+    "maxTargets": 20,
     "rejectWholeChangeOnAnyInvalidField": true
   },
   "runtimeStateNotIncluded": true
