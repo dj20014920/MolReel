@@ -42,16 +42,11 @@ final class LayoutSafetyTests: XCTestCase {
 
     func testFreshSetupAndImportControlAreReachable() {
         app.launch()
-        let setup = app.buttons["home.setup"]
-        XCTAssertTrue(setup.waitForExistence(timeout: 10))
-        reveal(setup)
-        XCTAssertGreaterThanOrEqual(setup.frame.height, 44)
+        let menu = app.buttons["targets.mode.com.instagram.android"]
+        XCTAssertTrue(menu.waitForExistence(timeout: 10))
+        XCTAssertGreaterThanOrEqual(menu.frame.height, 44)
         capture("layout-fresh-home")
-        setup.tap()
-        if app.textFields["catalog.search"].waitForExistence(timeout: 3) {
-            app.buttons["catalog.cancel"].tap()
-        }
-        let install = app.buttons["setup.install.B"]
+        let install = app.buttons["setup.install.com.burbn.instagram.App"]
         XCTAssertTrue(install.waitForExistence(timeout: 5))
         reveal(install)
         XCTAssertGreaterThanOrEqual(install.frame.height, 44)
@@ -73,9 +68,9 @@ final class LayoutSafetyTests: XCTestCase {
             reveal(setup)
             setup.tap()
             dismissAppPickerIfNeeded()
-            let request = app.buttons["preview.request"]
-            reveal(request)
-            XCTAssertTrue(request.isEnabled, language)
+            let add = app.buttons["targets.add"]
+            reveal(add)
+            XCTAssertTrue(add.isEnabled, language)
             capture("layout-\(language)-large-preview")
             app.terminate()
         }
@@ -97,9 +92,9 @@ final class LayoutSafetyTests: XCTestCase {
         reveal(setup)
         setup.tap()
         dismissAppPickerIfNeeded()
-        let request = app.buttons["preview.request"]
-        reveal(request)
-        XCTAssertTrue(request.isEnabled)
+        let add = app.buttons["targets.add"]
+        reveal(add)
+        XCTAssertTrue(add.isEnabled)
         capture("layout-preview-entry")
         app.navigationBars.buttons.element(boundBy: 0).tap()
         let privacy = app.descendants(matching: .any)["settings.privacy"].firstMatch

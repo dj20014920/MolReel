@@ -8,6 +8,17 @@
 	<array>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.date</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>UUID</key>
+				<string>9B59FB1F-B8F8-59AE-9C92-F882081EFF92</string>
+				<key>WFDateActionMode</key>
+				<string>Current Date</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
 			<string>is.workflow.actions.getdevicedetails</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
@@ -53,6 +64,28 @@
 				</dict>
 				<key>event</key>
 				<string>notification</string>
+				<key>startedAt</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>OutputName</key>
+								<string>날짜</string>
+								<key>OutputUUID</key>
+								<string>9B59FB1F-B8F8-59AE-9C92-F882081EFF92</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
 			</dict>
 		</dict>
 		<dict>
@@ -186,23 +219,6 @@
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.delay</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict/>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.getdevicedetails</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>E4A4547D-1CDE-5149-8A13-2DE5B755CA3A</string>
-				<key>WFDeviceDetail</key>
-				<string>Current Brightness</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
 			<string>app.reeldim.ios.AcknowledgeOperationIntent</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
@@ -219,22 +235,6 @@
 				</dict>
 				<key>UUID</key>
 				<string>CFC11889-163C-5AC8-B635-0469EE46F8D1</string>
-				<key>brightnessUnit</key>
-				<string>fraction</string>
-				<key>observedBrightness</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputName</key>
-						<string>현재 밝기</string>
-						<key>OutputUUID</key>
-						<string>E4A4547D-1CDE-5149-8A13-2DE5B755CA3A</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
 				<key>token</key>
 				<dict>
 					<key>Value</key>
@@ -404,23 +404,6 @@
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.delay</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict/>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.getdevicedetails</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>1B033850-B382-53A2-9077-A6DED9AB9AE3</string>
-				<key>WFDeviceDetail</key>
-				<string>Current Brightness</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
 			<string>app.reeldim.ios.AcknowledgeOperationIntent</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
@@ -437,22 +420,6 @@
 				</dict>
 				<key>UUID</key>
 				<string>58C7860A-9EE9-56F3-9CEB-B81576D7C816</string>
-				<key>brightnessUnit</key>
-				<string>fraction</string>
-				<key>observedBrightness</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputName</key>
-						<string>현재 밝기</string>
-						<key>OutputUUID</key>
-						<string>1B033850-B382-53A2-9077-A6DED9AB9AE3</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
 				<key>token</key>
 				<dict>
 					<key>Value</key>
@@ -520,597 +487,6 @@
 			<dict>
 				<key>GroupingIdentifier</key>
 				<string>EF9DD3C5-E734-5510-92E3-9D70F1141B22</string>
-				<key>WFControlFlowMode</key>
-				<integer>2</integer>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>app.reeldim.ios.WaitForNotificationWindowIntent</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>AppIntentDescriptor</key>
-				<dict>
-					<key>AppIntentIdentifier</key>
-					<string>WaitForNotificationWindowIntent</string>
-					<key>BundleIdentifier</key>
-					<string>app.reeldim.ios</string>
-					<key>Name</key>
-					<string>ReelDim</string>
-					<key>TeamIdentifier</key>
-					<string>D4P5YAD8CF</string>
-				</dict>
-				<key>UUID</key>
-				<string>16D9FEA8-8E6E-5383-A1A3-4485E343A542</string>
-				<key>token</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>attachmentsByRange</key>
-						<dict>
-							<key>{0, 1}</key>
-							<dict>
-								<key>OutputName</key>
-								<string>알림 작업</string>
-								<key>OutputUUID</key>
-								<string>8E1869DD-707F-5C3B-97E1-F864AD14E1CC</string>
-								<key>Type</key>
-								<string>ActionOutput</string>
-							</dict>
-						</dict>
-						<key>string</key>
-						<string>￼</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenString</string>
-				</dict>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.getdevicedetails</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>D9DBA6CD-21F9-535B-821B-945A6870C1D2</string>
-				<key>WFDeviceDetail</key>
-				<string>Current Brightness</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>app.reeldim.ios.EndNotificationWindowIntent</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>AppIntentDescriptor</key>
-				<dict>
-					<key>AppIntentIdentifier</key>
-					<string>EndNotificationWindowIntent</string>
-					<key>BundleIdentifier</key>
-					<string>app.reeldim.ios</string>
-					<key>Name</key>
-					<string>ReelDim</string>
-					<key>TeamIdentifier</key>
-					<string>D4P5YAD8CF</string>
-				</dict>
-				<key>UUID</key>
-				<string>6E534949-4EAD-5CB8-A805-C24022F83B88</string>
-				<key>brightnessUnit</key>
-				<string>fraction</string>
-				<key>currentBrightness</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputName</key>
-						<string>현재 밝기</string>
-						<key>OutputUUID</key>
-						<string>D9DBA6CD-21F9-535B-821B-945A6870C1D2</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>token</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>attachmentsByRange</key>
-						<dict>
-							<key>{0, 1}</key>
-							<dict>
-								<key>OutputName</key>
-								<string>알림 작업</string>
-								<key>OutputUUID</key>
-								<string>8E1869DD-707F-5C3B-97E1-F864AD14E1CC</string>
-								<key>Type</key>
-								<string>ActionOutput</string>
-							</dict>
-						</dict>
-						<key>string</key>
-						<string>￼</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenString</string>
-				</dict>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>7B42A1DC-51EA-50EC-BB88-36C10D403C2C</string>
-				<key>WFCondition</key>
-				<integer>100</integer>
-				<key>WFControlFlowMode</key>
-				<integer>0</integer>
-				<key>WFInput</key>
-				<dict>
-					<key>Type</key>
-					<string>Variable</string>
-					<key>Variable</key>
-					<dict>
-						<key>Value</key>
-						<dict>
-							<key>OutputName</key>
-							<string>되돌리기</string>
-							<key>OutputUUID</key>
-							<string>6E534949-4EAD-5CB8-A805-C24022F83B88</string>
-							<key>Type</key>
-							<string>ActionOutput</string>
-						</dict>
-						<key>WFSerializationType</key>
-						<string>WFTextTokenAttachment</string>
-					</dict>
-				</dict>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>app.reeldim.ios.ValidateOperationIntent</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>AppIntentDescriptor</key>
-				<dict>
-					<key>AppIntentIdentifier</key>
-					<string>ValidateOperationIntent</string>
-					<key>BundleIdentifier</key>
-					<string>app.reeldim.ios</string>
-					<key>Name</key>
-					<string>ReelDim</string>
-					<key>TeamIdentifier</key>
-					<string>D4P5YAD8CF</string>
-				</dict>
-				<key>UUID</key>
-				<string>F0F0E5B3-A8AF-5234-B1F4-F9BC9F44DCE9</string>
-				<key>token</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>attachmentsByRange</key>
-						<dict>
-							<key>{0, 1}</key>
-							<dict>
-								<key>OutputName</key>
-								<string>되돌리기</string>
-								<key>OutputUUID</key>
-								<string>6E534949-4EAD-5CB8-A805-C24022F83B88</string>
-								<key>Type</key>
-								<string>ActionOutput</string>
-							</dict>
-						</dict>
-						<key>string</key>
-						<string>￼</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenString</string>
-				</dict>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>C2F6111A-68C6-52FB-A447-0B9DFF6733D1</string>
-				<key>WFCondition</key>
-				<integer>3</integer>
-				<key>WFControlFlowMode</key>
-				<integer>0</integer>
-				<key>WFInput</key>
-				<dict>
-					<key>Type</key>
-					<string>Variable</string>
-					<key>Variable</key>
-					<dict>
-						<key>Value</key>
-						<dict>
-							<key>OutputName</key>
-							<string>밝기</string>
-							<key>OutputUUID</key>
-							<string>F0F0E5B3-A8AF-5234-B1F4-F9BC9F44DCE9</string>
-							<key>Type</key>
-							<string>ActionOutput</string>
-						</dict>
-						<key>WFSerializationType</key>
-						<string>WFTextTokenAttachment</string>
-					</dict>
-				</dict>
-				<key>WFNumberValue</key>
-				<string>0</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setbrightness</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFBrightness</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputName</key>
-						<string>밝기</string>
-						<key>OutputUUID</key>
-						<string>F0F0E5B3-A8AF-5234-B1F4-F9BC9F44DCE9</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.delay</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict/>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.getdevicedetails</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>45C7597E-ED74-5301-9B41-490D798847A7</string>
-				<key>WFDeviceDetail</key>
-				<string>Current Brightness</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>app.reeldim.ios.AcknowledgeOperationIntent</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>AppIntentDescriptor</key>
-				<dict>
-					<key>AppIntentIdentifier</key>
-					<string>AcknowledgeOperationIntent</string>
-					<key>BundleIdentifier</key>
-					<string>app.reeldim.ios</string>
-					<key>Name</key>
-					<string>ReelDim</string>
-					<key>TeamIdentifier</key>
-					<string>D4P5YAD8CF</string>
-				</dict>
-				<key>UUID</key>
-				<string>8DD67A40-28D2-5C81-828D-1FD29107CE86</string>
-				<key>brightnessUnit</key>
-				<string>fraction</string>
-				<key>observedBrightness</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputName</key>
-						<string>현재 밝기</string>
-						<key>OutputUUID</key>
-						<string>45C7597E-ED74-5301-9B41-490D798847A7</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>token</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>attachmentsByRange</key>
-						<dict>
-							<key>{0, 1}</key>
-							<dict>
-								<key>OutputName</key>
-								<string>되돌리기</string>
-								<key>OutputUUID</key>
-								<string>6E534949-4EAD-5CB8-A805-C24022F83B88</string>
-								<key>Type</key>
-								<string>ActionOutput</string>
-							</dict>
-						</dict>
-						<key>string</key>
-						<string>￼</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenString</string>
-				</dict>
-				<key>validatedBrightness</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputName</key>
-						<string>밝기</string>
-						<key>OutputUUID</key>
-						<string>F0F0E5B3-A8AF-5234-B1F4-F9BC9F44DCE9</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>AF4665DE-82DD-566B-8203-3C4BC72C7E0E</string>
-				<key>WFCondition</key>
-				<integer>100</integer>
-				<key>WFControlFlowMode</key>
-				<integer>0</integer>
-				<key>WFInput</key>
-				<dict>
-					<key>Type</key>
-					<string>Variable</string>
-					<key>Variable</key>
-					<dict>
-						<key>Value</key>
-						<dict>
-							<key>OutputName</key>
-							<string>밝기 바꾼 결과 알려주기</string>
-							<key>OutputUUID</key>
-							<string>8DD67A40-28D2-5C81-828D-1FD29107CE86</string>
-							<key>Type</key>
-							<string>ActionOutput</string>
-						</dict>
-						<key>WFSerializationType</key>
-						<string>WFTextTokenAttachment</string>
-					</dict>
-				</dict>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>app.reeldim.ios.ValidateOperationIntent</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>AppIntentDescriptor</key>
-				<dict>
-					<key>AppIntentIdentifier</key>
-					<string>ValidateOperationIntent</string>
-					<key>BundleIdentifier</key>
-					<string>app.reeldim.ios</string>
-					<key>Name</key>
-					<string>ReelDim</string>
-					<key>TeamIdentifier</key>
-					<string>D4P5YAD8CF</string>
-				</dict>
-				<key>UUID</key>
-				<string>30EDB9A2-86C6-5307-803C-7D659DA544AB</string>
-				<key>token</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>attachmentsByRange</key>
-						<dict>
-							<key>{0, 1}</key>
-							<dict>
-								<key>OutputName</key>
-								<string>밝기 바꾼 결과 알려주기</string>
-								<key>OutputUUID</key>
-								<string>8DD67A40-28D2-5C81-828D-1FD29107CE86</string>
-								<key>Type</key>
-								<string>ActionOutput</string>
-							</dict>
-						</dict>
-						<key>string</key>
-						<string>￼</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenString</string>
-				</dict>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>1526513D-7B23-546D-AAD1-095C3C1AD776</string>
-				<key>WFCondition</key>
-				<integer>3</integer>
-				<key>WFControlFlowMode</key>
-				<integer>0</integer>
-				<key>WFInput</key>
-				<dict>
-					<key>Type</key>
-					<string>Variable</string>
-					<key>Variable</key>
-					<dict>
-						<key>Value</key>
-						<dict>
-							<key>OutputName</key>
-							<string>밝기</string>
-							<key>OutputUUID</key>
-							<string>30EDB9A2-86C6-5307-803C-7D659DA544AB</string>
-							<key>Type</key>
-							<string>ActionOutput</string>
-						</dict>
-						<key>WFSerializationType</key>
-						<string>WFTextTokenAttachment</string>
-					</dict>
-				</dict>
-				<key>WFNumberValue</key>
-				<string>0</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setbrightness</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFBrightness</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputName</key>
-						<string>밝기</string>
-						<key>OutputUUID</key>
-						<string>30EDB9A2-86C6-5307-803C-7D659DA544AB</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.delay</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict/>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.getdevicedetails</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>65F590AD-B605-5F7C-B5D1-2A7065884D29</string>
-				<key>WFDeviceDetail</key>
-				<string>Current Brightness</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>app.reeldim.ios.AcknowledgeOperationIntent</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>AppIntentDescriptor</key>
-				<dict>
-					<key>AppIntentIdentifier</key>
-					<string>AcknowledgeOperationIntent</string>
-					<key>BundleIdentifier</key>
-					<string>app.reeldim.ios</string>
-					<key>Name</key>
-					<string>ReelDim</string>
-					<key>TeamIdentifier</key>
-					<string>D4P5YAD8CF</string>
-				</dict>
-				<key>UUID</key>
-				<string>0D25B0AB-BD16-5A8B-88A1-E4C391219064</string>
-				<key>brightnessUnit</key>
-				<string>fraction</string>
-				<key>observedBrightness</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputName</key>
-						<string>현재 밝기</string>
-						<key>OutputUUID</key>
-						<string>65F590AD-B605-5F7C-B5D1-2A7065884D29</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>token</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>attachmentsByRange</key>
-						<dict>
-							<key>{0, 1}</key>
-							<dict>
-								<key>OutputName</key>
-								<string>밝기 바꾼 결과 알려주기</string>
-								<key>OutputUUID</key>
-								<string>8DD67A40-28D2-5C81-828D-1FD29107CE86</string>
-								<key>Type</key>
-								<string>ActionOutput</string>
-							</dict>
-						</dict>
-						<key>string</key>
-						<string>￼</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenString</string>
-				</dict>
-				<key>validatedBrightness</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputName</key>
-						<string>밝기</string>
-						<key>OutputUUID</key>
-						<string>30EDB9A2-86C6-5307-803C-7D659DA544AB</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>1526513D-7B23-546D-AAD1-095C3C1AD776</string>
-				<key>WFControlFlowMode</key>
-				<integer>2</integer>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>AF4665DE-82DD-566B-8203-3C4BC72C7E0E</string>
-				<key>WFControlFlowMode</key>
-				<integer>2</integer>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>C2F6111A-68C6-52FB-A447-0B9DFF6733D1</string>
-				<key>WFControlFlowMode</key>
-				<integer>2</integer>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>7B42A1DC-51EA-50EC-BB88-36C10D403C2C</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 			</dict>
@@ -1206,12 +582,20 @@
 			<key>WFTriggerSerializedParameters</key>
 			<dict>
 				<key>SelectedApps</key>
-				<dict>
-					<key>BundleIdentifier</key>
-					<string>im.talkme.talkmeim</string>
-					<key>Name</key>
-					<string>Talkatone: WiFi Text &amp; Calls</string>
-				</dict>
+				<array>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>im.talkme.talkmeim</string>
+						<key>Name</key>
+						<string>Talkatone: WiFi Text &amp; Calls</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>app.reeldim.ios</string>
+						<key>Name</key>
+						<string>MolReel</string>
+					</dict>
+				</array>
 			</dict>
 			<key>WFTriggerUUID</key>
 			<string>7FF8AF16-2196-5547-952F-4B81E233433C</string>

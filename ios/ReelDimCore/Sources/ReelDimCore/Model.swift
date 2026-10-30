@@ -129,7 +129,7 @@ public struct Target: Equatable, Sendable, Codable, Hashable {
     public var label: String
     public var entry: Bool
     public var notification: Bool
-    /// Legacy Instagram reel-notification preset; exclusive with the two generic triggers.
+    /// Instagram-only Reels trigger. It may be combined with the two generic triggers.
     public var verifiedWording: Bool
 
     public init(id: String, label: String? = nil, entry: Bool = false, notification: Bool = false,
@@ -140,6 +140,10 @@ public struct Target: Equatable, Sendable, Codable, Hashable {
         self.notification = notification
         self.verifiedWording = verifiedWording
     }
+
+    /// The app's existing "사용 안 함" state. The widget's per-app switch toggles this without
+    /// adding a second source of truth to the persisted schema.
+    public var isActive: Bool { entry || notification || verifiedWording }
 }
 
 public let instagramTarget = Target(id: instagramTargetId, label: "Instagram", verifiedWording: true)
@@ -306,7 +310,7 @@ public struct Settings: Equatable, Sendable, Codable {
     public var targetBrightness = 0.15
     public var iosValidityMs = 45_000
     public var androidTemporaryManualConsent = false
-    public var bannerVisibleMs = 3_000
+    public var bannerVisibleMs = 7_000
     public var targets: [Target] = [instagramTarget]
     public var revision = 1
 
@@ -322,7 +326,7 @@ public struct Settings: Equatable, Sendable, Codable {
         targetBrightness = try c.decodeIfPresent(Double.self, forKey: .targetBrightness) ?? 0.15
         iosValidityMs = try c.decodeIfPresent(Int.self, forKey: .iosValidityMs) ?? 45_000
         androidTemporaryManualConsent = try c.decodeIfPresent(Bool.self, forKey: .androidTemporaryManualConsent) ?? false
-        bannerVisibleMs = try c.decodeIfPresent(Int.self, forKey: .bannerVisibleMs) ?? 3_000
+        bannerVisibleMs = try c.decodeIfPresent(Int.self, forKey: .bannerVisibleMs) ?? 7_000
         targets = (try c.decodeIfPresent([Target].self, forKey: .targets) ?? [instagramTarget]).sorted { $0.id < $1.id }
         revision = try c.decodeIfPresent(Int.self, forKey: .revision) ?? 1
     }
@@ -331,7 +335,7 @@ public struct Settings: Equatable, Sendable, Codable {
 public struct Tuning: Equatable, Sendable {
     public var entryConfirmationTimeoutMs = 10_000
     public var foregroundObservationMaxAgeMs = 2_000
-    public var operationResultTimeoutMs = 15_000
+    public var operationResultTimeoutMs = 45_000
     public var closedJournalRetention = 20
 
     public init() {}

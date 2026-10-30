@@ -3,12 +3,16 @@ import SwiftUI
 @main
 struct ReelDimApp: App {
     @State private var model = AppModel()
+    @State private var showWidgetTargets = false
     @Environment(\.scenePhase) private var phase
 
     var body: some Scene {
         WindowGroup {
             NavigationStack {
                 HomeView()
+                    .navigationDestination(isPresented: $showWidgetTargets) {
+                        TargetsView(openPickerOnAppear: true)
+                    }
                     #if DEBUG
                     .navigationDestination(isPresented: .constant(DebugScreen.requested != nil)) {
                         switch DebugScreen.requested {
@@ -17,6 +21,10 @@ struct ReelDimApp: App {
                         }
                     }
                     #endif
+            }
+            .onOpenURL { url in
+                guard url.scheme == "molreel", url.host == "targets" else { return }
+                showWidgetTargets = true
             }
             .environment(model)
             .tint(.lamp)

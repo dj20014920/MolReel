@@ -1008,7 +1008,7 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 
 `python3 tools/spec_check.py --run`은 Swift·Kotlin 테스트, 교차 플랫폼 재생 비교, 보고서 도구 테스트를 실행하고 그 증거로 04의 `executionStatus`와 이 문서의 케이스 상태를 갱신하며 `reports/verification_report.md`를 쓴다. UNIT 케이스만 PASS가 될 수 있다. 실행기 실패·테스트 건너뜀·이전 Kotlin 결과 파일·빈/불완전 재생은 성공 증거로 인정하지 않으며, UNIT 증거가 누락돼도 명령은 실패로 종료한다. 기존 기기 결과 파일의 출처는 보고서에 명시하고 이번 실행과 구분한다. 실제 Instagram·단축어의 부분 실기기 결과는 별도 QA 보고서에 기록하지만, 전체 케이스 절차를 충족하지 않은 항목의 상태는 승격하지 않는다.
 
-### 6.7. 다중 앱 대상 — 16건
+### 6.7. 다중 앱 대상 — 31건
 
 #### TC-TGT-001 · 선택한 앱 진입/이탈 감광
 `BOTH` · `UNIT` · `P0` · `REQUIREMENT`  
@@ -1136,4 +1136,124 @@ MANUAL_RESTORE_REQUESTED, RECOVERY_DISMISSED, DATA_RESET_REQUESTED
 전제: 앱 A 감광 세션이 DIMMED이고 전경 관측이 READY  
 입력: CAPABILITY_CHANGED(NEEDS_SETUP, USAGE_ACCESS)를 보낸다  
 기대: 이탈을 관측할 수 없으므로 소유 필드를 즉시 복구; 신규 감광은 READY 전까지 금지; NOT_READY_RESTORE 기록  
+예상 상태: `IDLE`
+
+#### TC-BURST-001 · 같은 알림의 갱신과 세대 교체
+`ANDROID` · `UNIT` · `P1` · `REQUIREMENT`  
+요구사항: FR-21  
+전제: 알림 감광 대상 앱, Android  
+입력: 같은 키 알림을 같은 세대로 갱신하고 새 세대로 교체한 뒤 이전·현재 세대를 차례로 제거한다  
+기대: 같은 세대 갱신은 창 1개 유지; 이전 세대 제거는 현재 창에 영향 없음; 마지막 창 제거 후 1회 복구  
+예상 상태: `IDLE`
+
+#### TC-BURST-002 · 연속 알림 창의 개별 종료
+`IOS` · `UNIT` · `P1` · `REQUIREMENT`  
+요구사항: FR-21  
+전제: 알림 감광 대상 앱, iOS  
+입력: 배너 시간 안에 알림 2개를 받고 각 창을 차례로 끝낸다  
+기대: 첫 창 종료 뒤에도 감광 유지; 마지막 창 종료 뒤 1회 복구  
+예상 상태: `IDLE`
+
+#### TC-BURST-003 · 알림 감광 중 진입하면 이탈까지 유지
+`IOS` · `UNIT` · `P1` · `REQUIREMENT`  
+요구사항: FR-20, FR-21  
+전제: 진입·알림을 모두 켠 대상 앱, iOS  
+입력: 알림 감광 중 앱에 들어가고 배너 시간이 지난 뒤 나간다  
+기대: 진입으로 이탈 전까지 유지; 배너 만료로 복구하지 않음; 이탈 시 복구  
+예상 상태: `IDLE`
+
+#### TC-BURST-004 · 알림 감광 중 사용자 변경 존중
+`ANDROID` · `UNIT` · `P1` · `REQUIREMENT`  
+요구사항: FR-21  
+전제: 알림 감광 세션 DIMMED, Android  
+입력: 사용자가 밝기를 바꾼 뒤 배너 시간이 지난다  
+기대: 사용자 변경을 덮어쓰지 않음; 배너 만료 시 억제 해제  
+예상 상태: `IDLE`
+
+#### TC-BURST-005 · 알림 감광 중 기능 끄기
+`IOS` · `UNIT` · `P1` · `REQUIREMENT`  
+요구사항: FR-21  
+전제: 알림 감광 세션 DIMMED, iOS  
+입력: 감광 중 기능을 끈다  
+기대: 즉시 복구; 남은 알림 창 정리  
+예상 상태: `IDLE`
+
+#### TC-BURST-006 · 알림 감광 중 데이터 초기화
+`IOS` · `UNIT` · `P1` · `REQUIREMENT`  
+요구사항: FR-21  
+전제: 알림 감광 세션 DIMMED, iOS  
+입력: 감광 중 데이터 초기화를 요청한다  
+기대: 복구 뒤 초기화; 남은 알림 창 정리  
+예상 상태: `IDLE`
+
+#### TC-BURST-007 · 복구 쓰기 진행 중 새 알림
+`IOS` · `UNIT` · `P1` · `REQUIREMENT`  
+요구사항: FR-21  
+전제: 알림 감광 대상 앱, iOS  
+입력: 창 종료로 복구 쓰기가 진행 중일 때 같은 앱 알림이 다시 온다  
+기대: 진행 중인 복구를 끝낸 뒤 새 창으로 다시 감광; 기준 밝기 유지  
+예상 상태: `DIMMED`
+
+#### TC-BURST-008 · 복구 쓰기 발행 전 새 알림
+`IOS` · `UNIT` · `P1` · `REQUIREMENT`  
+요구사항: FR-21  
+전제: 알림 감광 대상 앱, iOS  
+입력: 창 종료로 복구가 준비됐지만 발행 전일 때 같은 앱 알림이 다시 온다  
+기대: 발행 전 복구 취소; 중복 쓰기 없이 감광 유지  
+예상 상태: `DIMMED`
+
+#### TC-BURST-009 · 알림 감광 사용자 변경 뒤 다른 대상 진입
+`ANDROID` · `UNIT` · `P1` · `REQUIREMENT`  
+요구사항: FR-22  
+전제: 알림 대상 A 감광 중 사용자 변경, 진입 대상 B  
+입력: B에 들어간다  
+기대: 알림 감광 억제 유지; 진입 대상은 새로 감광  
+예상 상태: `DIMMED`
+
+#### TC-TGT-017 · 인스타그램 릴스와 알림 트리거 동시 사용
+`IOS` · `UNIT` · `P1` · `REQUIREMENT`  
+요구사항: FR-19, FR-21  
+전제: 다른 앱만 선택된 상태, iOS  
+입력: Instagram을 릴스+알림으로 저장하고 릴스 후보·알림을 받은 뒤 배너 시간이 지나고 들어갔다 나간다  
+기대: 조합 설정 저장; 배너 동안 감광 후 복구; 남은 릴스 후보로 진입 시 다시 감광; 이탈 시 복구  
+예상 상태: `IDLE`
+
+#### TC-TGT-018 · 배너 감광 중 도착한 릴스 후보 보존
+`IOS` · `UNIT` · `P1` · `REQUIREMENT`  
+요구사항: FR-19, FR-21  
+전제: Instagram 릴스+알림, iOS  
+입력: 배너 감광 중 릴스 후보가 기록되고 배너가 끝난 뒤 진입한다  
+기대: 활성 배너 세션 때문에 후보를 버리지 않음; 진입 시 후보 소비 후 감광  
+예상 상태: `IDLE`
+
+#### TC-TGT-019 · 릴스와 앱 열기 동시 사용
+`IOS` · `UNIT` · `P1` · `REQUIREMENT`  
+요구사항: FR-19, FR-20  
+전제: Instagram 릴스+앱 열기, iOS  
+입력: 후보 없이 들어갔다 나오고, 후보 뒤 다시 들어간다  
+기대: 앱 열기가 후보 없는 진입도 감광; 후보는 진입에서 소비  
+예상 상태: `IDLE`
+
+#### TC-TGT-020 · 릴스+알림에서 후보 없는 진입
+`IOS` · `UNIT` · `P1` · `REQUIREMENT`  
+요구사항: FR-19  
+전제: Instagram 릴스+알림, iOS, 활성 창 없음  
+입력: 릴스 후보 없이 들어간다  
+기대: 감광하지 않음; ENTRY_WITHOUT_CANDIDATE 기록  
+예상 상태: `IDLE`
+
+#### TC-TGT-021 · 릴스 알림 탭이 배너 창을 이탈까지 유지
+`ANDROID` · `UNIT` · `P1` · `REQUIREMENT`  
+요구사항: FR-19, FR-21  
+전제: Instagram 릴스+알림, Android  
+입력: 릴스 알림이 온 뒤 배너 시간 안에 눌러 들어간다  
+기대: 알림으로 감광; 탭으로 이탈까지 유지; 같은 키의 릴스 후보 소비  
+예상 상태: `IDLE`
+
+#### TC-TGT-022 · 배너가 끝난 뒤 릴스 알림 탭
+`ANDROID` · `UNIT` · `P1` · `REQUIREMENT`  
+요구사항: FR-19, FR-21  
+전제: Instagram 릴스+알림, Android  
+입력: 배너 시간이 지난 뒤 같은 릴스 알림을 눌러 들어간다  
+기대: 배너 만료 시 복구; 남은 릴스 후보로 다시 감광; 이탈 시 복구  
 예상 상태: `IDLE`

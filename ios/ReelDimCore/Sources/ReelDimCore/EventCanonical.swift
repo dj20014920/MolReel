@@ -18,8 +18,10 @@ extension Event {
                 + " tgt=\(n.targetId) personal=\(opt(n.personalProfile)) summary=\(opt(n.isGroupSummary))"
         case .notificationRemoved(let key, let gen, let reason, let targetId):
             return head + " key=\(key) gen=\(gen) reason=\(reason.rawValue) tgt=\(targetId.isEmpty ? "-" : targetId)"
-        case .targetEntryObserved(let id), .targetExitObserved(let id), .targetNotificationObserved(let id):
+        case .targetEntryObserved(let id), .targetExitObserved(let id), .targetNotificationObserved(let id, 0):
             return head + " tgt=\(id)"
+        case .targetNotificationObserved(let id, let shownAgo):
+            return head + " tgt=\(id) shown=\(shownAgo)"
         case .notificationWindowEnded(let sid):
             return head + " session=\(sid)"
         case .notificationWindowLeaseEnded(let windowId):

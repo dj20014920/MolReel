@@ -535,6 +535,7 @@
      "mode": "MANUAL"
     },
     "settings": {
+     "bannerVisibleMs": 3000,
      "targets": [
       {
        "id": "com.example.chat",
@@ -785,7 +786,7 @@
    "id": "TC-BURST-003@IOS",
    "cases": ["TC-BURST-003"],
    "platform": "IOS",
-   "initial": {"settings": {"targets": [{"id": "app.chat", "label": "Chat", "entry": true, "notification": true}]}},
+   "initial": {"settings": {"bannerVisibleMs": 3000, "targets": [{"id": "app.chat", "label": "Chat", "entry": true, "notification": true}]}},
    "steps": [
     {"at": 0, "event": "TARGET_NOTIFICATION_OBSERVED", "targetId": "app.chat"},
     {"expect": {"state": "DIMMED", "entryHoldTarget": "-"}},
@@ -802,7 +803,7 @@
    "id": "TC-BURST-004@ANDROID",
    "cases": ["TC-BURST-004"],
    "platform": "ANDROID",
-   "initial": {"settings": {"targets": [{"id": "app.chat", "label": "Chat", "notification": true}]}},
+   "initial": {"settings": {"bannerVisibleMs": 3000, "targets": [{"id": "app.chat", "label": "Chat", "notification": true}]}},
    "steps": [
     {"at": 0, "event": "NOTIFICATION_UPDATED", "packageName": "app.chat", "targetId": "app.chat", "key": "K", "generation": 1, "classification": "NOT_REQUIRED"},
     {"expect": {"state": "DIMMED"}},
@@ -1254,5 +1255,12 @@
     ]
    }
   }
+  ,
+  {"id": "TC-TGT-017@IOS", "cases": ["TC-TGT-017"], "platform": "IOS", "initial": {"settings": {"bannerVisibleMs": 3000, "targets": [{"id": "app.chat", "label": "Chat", "entry": true}]}}, "steps": [{"at": 0, "event": "SETTINGS_CHANGED", "targets": [{"id": "com.instagram.android", "label": "Instagram", "verifiedWording": true, "notification": true}]}, {"expect": {"state": "IDLE", "targets": ["com.instagram.android"]}}, {"at": 100, "event": "REEL_CANDIDATE_OBSERVED"}, {"at": 200, "event": "TARGET_NOTIFICATION_OBSERVED", "targetId": "com.instagram.android"}, {"expect": {"state": "DIMMED", "sessionTargetId": "com.instagram.android", "candidates": 1}}, {"at": 3300, "event": "TIME_ADVANCED"}, {"expect": {"state": "ARMED", "notificationWindowCount": 0, "candidates": 1}}, {"at": 9000, "event": "TARGET_ENTRY_OBSERVED", "targetId": "com.instagram.android"}, {"expect": {"state": "DIMMED", "entryHoldTarget": "com.instagram.android", "candidates": 0}}, {"at": 12000, "event": "TARGET_EXIT_OBSERVED", "targetId": "com.instagram.android"}, {"expect": {"state": "IDLE"}}], "expect": {"writes": ["BRIGHTNESS 1500", "BRIGHTNESS 6000", "BRIGHTNESS 1500", "BRIGHTNESS 6000"], "reads": 4, "diagnostics": ["SETTINGS_APPLIED", "CANDIDATE_RECORDED", "NOTIFICATION_DIM_ACCEPTED"]}},
+  {"id": "TC-TGT-018@IOS", "cases": ["TC-TGT-018"], "platform": "IOS", "initial": {"settings": {"bannerVisibleMs": 3000, "targets": [{"id": "com.instagram.android", "label": "Instagram", "verifiedWording": true, "notification": true}]}}, "steps": [{"at": 0, "event": "TARGET_NOTIFICATION_OBSERVED", "targetId": "com.instagram.android"}, {"expect": {"state": "DIMMED", "candidates": 0}}, {"at": 100, "event": "REEL_CANDIDATE_OBSERVED"}, {"expect": {"state": "DIMMED", "candidates": 1}}, {"at": 3200, "event": "TIME_ADVANCED"}, {"expect": {"state": "ARMED", "candidates": 1}}, {"at": 20000, "event": "TARGET_ENTRY_OBSERVED", "targetId": "com.instagram.android"}, {"expect": {"state": "DIMMED", "candidates": 0}}, {"at": 25000, "event": "TARGET_EXIT_OBSERVED", "targetId": "com.instagram.android"}, {"expect": {"state": "IDLE"}}], "expect": {"writes": ["BRIGHTNESS 1500", "BRIGHTNESS 6000", "BRIGHTNESS 1500", "BRIGHTNESS 6000"], "reads": 4}},
+  {"id": "TC-TGT-019@IOS", "cases": ["TC-TGT-019"], "platform": "IOS", "initial": {"settings": {"targets": [{"id": "com.instagram.android", "label": "Instagram", "verifiedWording": true, "entry": true}]}}, "steps": [{"at": 0, "event": "TARGET_ENTRY_OBSERVED", "targetId": "com.instagram.android"}, {"expect": {"state": "DIMMED", "entryHoldTarget": "com.instagram.android"}}, {"at": 1000, "event": "TARGET_EXIT_OBSERVED", "targetId": "com.instagram.android"}, {"expect": {"state": "IDLE"}}, {"at": 2000, "event": "REEL_CANDIDATE_OBSERVED"}, {"at": 3000, "event": "TARGET_ENTRY_OBSERVED", "targetId": "com.instagram.android"}, {"expect": {"state": "DIMMED", "candidates": 0}}, {"at": 4000, "event": "TARGET_EXIT_OBSERVED", "targetId": "com.instagram.android"}, {"expect": {"state": "IDLE"}}], "expect": {"writes": ["BRIGHTNESS 1500", "BRIGHTNESS 6000", "BRIGHTNESS 1500", "BRIGHTNESS 6000"], "reads": 4}},
+  {"id": "TC-TGT-020@IOS", "cases": ["TC-TGT-020"], "platform": "IOS", "initial": {"settings": {"targets": [{"id": "com.instagram.android", "label": "Instagram", "verifiedWording": true, "notification": true}]}}, "steps": [{"at": 0, "event": "TARGET_ENTRY_OBSERVED", "targetId": "com.instagram.android"}, {"expect": {"state": "IDLE"}}, {"at": 1000, "event": "TARGET_EXIT_OBSERVED", "targetId": "com.instagram.android"}, {"expect": {"state": "IDLE"}}], "expect": {"writes": [], "reads": 0, "diagnostics": ["ENTRY_WITHOUT_CANDIDATE"]}},
+  {"id": "TC-TGT-021@ANDROID", "cases": ["TC-TGT-021"], "platform": "ANDROID", "initial": {"settings": {"targets": [{"id": "com.instagram.android", "label": "Instagram", "verifiedWording": true, "notification": true}]}}, "steps": [{"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K", "classification": "REEL_SHARE"}, {"expect": {"state": "DIMMED", "candidates": 1, "notificationWindowCount": 1}}, {"at": 1000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"}, {"expect": {"state": "DIMMED", "candidates": 0, "entryHoldTarget": "com.instagram.android"}}, {"at": 5000, "event": "OTHER_APP_FOREGROUND_CONFIRMED"}, {"expect": {"state": "IDLE"}}], "expect": {"writes": ["BRIGHTNESS 38", "BRIGHTNESS 153"], "reads": 2}},
+  {"id": "TC-TGT-022@ANDROID", "cases": ["TC-TGT-022"], "platform": "ANDROID", "initial": {"settings": {"bannerVisibleMs": 3000, "targets": [{"id": "com.instagram.android", "label": "Instagram", "verifiedWording": true, "notification": true}]}}, "steps": [{"at": 0, "event": "NOTIFICATION_UPDATED", "key": "K", "classification": "REEL_SHARE"}, {"expect": {"state": "DIMMED", "candidates": 1}}, {"at": 3200, "event": "TIME_ADVANCED"}, {"expect": {"state": "ARMED", "notificationWindowCount": 0, "candidates": 1}}, {"at": 8000, "event": "NOTIFICATION_REMOVED", "key": "K", "reason": "CLICK"}, {"at": 8200, "event": "INSTAGRAM_ENTRY_OBSERVED"}, {"expect": {"state": "DIMMED", "candidates": 0}}, {"at": 9000, "event": "OTHER_APP_FOREGROUND_CONFIRMED"}, {"expect": {"state": "IDLE"}}], "expect": {"writes": ["BRIGHTNESS 38", "BRIGHTNESS 153", "BRIGHTNESS 38", "BRIGHTNESS 153"], "reads": 4}}
  ]
 }

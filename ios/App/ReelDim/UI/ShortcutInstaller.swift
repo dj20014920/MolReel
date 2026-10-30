@@ -31,7 +31,8 @@ enum AutomationTemplate: Identifiable {
         case .notification: fileName = "MolReel - " + String(localized: "릴스 알림")
         case .target(let bundleId, let event):
             guard let app = TargetCatalog.shared.first(where: { $0.bundleId == bundleId }) else { return source }
-            let title = event == "Entry" ? String(localized: "앱을 열 때")
+            let title = event == "App" ? String(localized: "앱을 열고 나갈 때")
+                : event == "Entry" ? String(localized: "앱을 열 때")
                 : event == "Exit" ? String(localized: "앱을 나갈 때") : String(localized: "알림이 올 때")
             fileName = "MolReel - \(app.displayName()) - \(title)".replacingOccurrences(of: "/", with: "-")
         }

@@ -23,8 +23,10 @@ import app.reeldim.core.INSTAGRAM_TARGET_ID
 import app.reeldim.core.Levels
 import app.reeldim.core.NO_TARGET
 import app.reeldim.core.Platform
+import app.reeldim.core.RecoveryResolution
 import app.reeldim.core.ReelTemplate
 import app.reeldim.core.RuntimeState
+import app.reeldim.core.SessionState
 import app.reeldim.core.SettingsPatch
 import app.reeldim.core.SettingsValidation
 import app.reeldim.core.Target
@@ -107,10 +109,20 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         engine.addListener(onEngine)
+        // Reels was folded into "when opened": tapping any Instagram notification opens Instagram, which dims anyway.
+        if (engine.state().settings.targets.any { it.verifiedWording }) {
+            updateTargets { list -> list.map { if (it.verifiedWording) it.copy(entry = true, verifiedWording = false) else it } }
+        }
         if (!testRunning) {
             undoInterruptedTest()
             // MolReel being in front is an exit observation even when Usage Access is unavailable.
+            // The engine settles an unconfirmed session on this reading (RecoveryResolution).
             engine.dispatch(EventKind.OtherAppForegroundConfirmed, foregroundTargetAtStart = NO_TARGET)
+            if (engine.state().session?.state == SessionState.RECOVERY_REQUIRED) {
+                // The restore did not take either: never leave dimming blocked behind a question.
+                engine.dispatch(EventKind.RecoveryDismissed)
+                message = R.string.msg_not_back
+            }
         }
         startMonitoringIfWanted()
         refresh()
@@ -214,26 +226,10 @@ class MainActivity : ComponentActivity() {
             engine.dispatch(EventKind.ManualRestoreRequested)
         }
 
-        override fun keepCurrent() {
-            val preview = engine.testSnapshot()
+        override fun resetData() {
+            if (engine.testSnapshot() != null) undoInterruptedTest()
             if (engine.persistenceUnavailable) {
                 message = R.string.msg_storage_unavailable
-                refresh()
-                return
-            }
-            if (preview != null) {
-                if (!engine.dismissBrightnessTest()) message = R.string.msg_storage_unavailable
-                Capability.refresh(this@MainActivity, engine)
-            } else {
-                engine.dispatch(EventKind.RecoveryDismissed)
-            }
-            refresh()
-        }
-
-        override fun resetData() {
-            val pendingPreview = engine.testSnapshot() != null
-            if (engine.persistenceUnavailable || pendingPreview) {
-                message = if (engine.persistenceUnavailable) R.string.msg_storage_unavailable else R.string.msg_not_back
                 refresh()
                 return
             }
@@ -263,20 +259,29 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        override fun addTargets(apps: List<InstalledApp>, mode: TargetMode) {
+        override fun refreshInstalledApps() {
+            lifecycleScope.launch {
+                installedApps = withContext(Dispatchers.IO) { InstalledApps.launcherApps(this@MainActivity) }
+                refresh()
+            }
+        }
+
+        override fun addTargets(apps: List<InstalledApp>, triggers: TargetTriggers) {
             autoOpenTargetPicker = false
             updateTargets { current ->
                 val known = current.map { it.id }.toSet()
                 current + apps.distinctBy { it.packageName }.filter { it.packageName !in known }
-                    .map { mode.apply(Target(it.packageName, it.label)) }
+                    .map { triggers.apply(Target(it.packageName, it.label)) }
+                    // An app left with nothing on would never dim.
+                    .filterNot { TargetTriggers.of(it).isEmpty }
             }
             if (Capability.missing(this@MainActivity, engine).any { it != Requirement.MONITORING }) screen = Screen.SETUP
         }
 
         override fun removeTarget(id: String) = updateTargets { list -> list.filterNot { it.id == id } }
 
-        override fun setTargetMode(id: String, mode: TargetMode) = updateTargets { list ->
-            list.map { if (it.id == id) mode.apply(it) else it }
+        override fun setTriggers(id: String, triggers: TargetTriggers) = updateTargets { list ->
+            list.map { if (it.id == id) triggers.apply(it) else it }
         }
 
         override fun setBannerVisible(ms: Int) {
@@ -478,7 +483,7 @@ class MainActivity : ComponentActivity() {
             refresh()
             delay(3_000)
             if (!engine.restoreBrightnessTest()) {
-                message = if (engine.persistenceUnavailable) R.string.msg_storage_unavailable else R.string.msg_not_back
+                undoInterruptedTest()
             } else if (dimVerified) {
                 val environmentAtEnd = AndroidEnvironmentContext.capture(this, engine.installationId)
                 if (environmentAtEnd == null) {
@@ -509,10 +514,21 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /**
+     * An unfinished brightness check is settled without asking: still at the check's dim → put the saved value back;
+     * anything else (already back, or the user's own change) → keep it.
+     */
     private fun undoInterruptedTest() {
-        if (runCatching { engine.restoreBrightnessTest() }.getOrDefault(false).not()) {
-            message = if (engine.persistenceUnavailable) R.string.msg_storage_unavailable else R.string.msg_not_back
+        if (runCatching { engine.restoreBrightnessTest() }.getOrDefault(false)) return
+        if (engine.persistenceUnavailable) {
+            message = R.string.msg_storage_unavailable
+            return
         }
+        val snapshot = engine.testSnapshot() ?: return
+        val stillDim = RecoveryResolution.checkStillDimmed(snapshot, engine.readBrightness())
+        if (stillDim && engine.restoreBrightnessTest(manuallyApproved = true)) return
+        engine.dismissBrightnessTest()
+        if (stillDim) message = R.string.msg_not_back
     }
 }
 
@@ -520,15 +536,15 @@ interface Actions {
     fun setEnabled(on: Boolean)
     fun setTarget(percent: Int)
     fun setAutoConsent(on: Boolean)
-    fun addTargets(apps: List<InstalledApp>, mode: TargetMode)
+    fun refreshInstalledApps()
+    fun addTargets(apps: List<InstalledApp>, triggers: TargetTriggers)
     fun removeTarget(id: String)
-    fun setTargetMode(id: String, mode: TargetMode)
+    fun setTriggers(id: String, triggers: TargetTriggers)
     fun setBannerVisible(ms: Int)
     fun setSelectedOnly(on: Boolean)
     fun selectSender(item: RecentNotifications.Item)
     fun removeSender()
     fun manualRestore()
-    fun keepCurrent()
     fun resetData()
     fun open(target: Screen)
     fun openTargetPicker()

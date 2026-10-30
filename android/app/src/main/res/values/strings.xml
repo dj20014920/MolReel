@@ -20,15 +20,10 @@
     <string name="status_waiting">You tapped the notification. I’ll darken the screen when the app opens.</string>
     <string name="status_preparing">Dimming…</string>
     <string name="status_restoring">Restoring…</string>
-    <string name="status_recovery">Won’t dim again until you choose a brightness.</string>
+    <string name="status_recovery">Restoring brightness…</string>
     <string name="status_not_ready">Starts once setup is done.</string>
     <string name="status_armed">A Reel notification is waiting. Tap it to open Instagram and dim to %1$d%%.</string>
     <string name="status_idle">Dims your apps to %1$d%%, then restores when you’re done.</string>
-    <string name="recovery_title">Can’t tell if brightness was restored</string>
-    <string name="recovery_body">Nothing will dim until you choose.</string>
-    <string name="recovery_restore_to">Put it back to %1$d%%</string>
-    <string name="recovery_keep">Keep current brightness</string>
-    <string name="recovery_unavailable">The saved brightness can’t be used. Keep the current brightness.</string>
     <string name="auto_dim">Dim automatically</string>
     <string name="setup">Setup</string>
     <string name="target_brightness">Brightness to use</string>
@@ -100,7 +95,7 @@
     <string name="msg_storage_unavailable">Couldn’t open saved data, so it stopped. Reopen the app.</string>
     <string name="msg_environment_unavailable">Couldn’t check versions, so nothing was saved.</string>
     <string name="msg_environment_changed">The app or phone was updated. Register the Reel notification again and check the brightness.</string>
-    <string name="msg_not_back">Couldn’t restore. Choose a brightness.</string>
+    <string name="msg_not_back">Couldn’t restore it. Set the brightness in Quick Settings.</string>
     <string name="msg_write_failed">Couldn’t change the brightness. Check “Allow changing system settings”.</string>
     <string name="privacy_policy">Privacy policy</string>
     <string name="support">Contact us</string>
@@ -125,13 +120,11 @@
     <string name="sender_change_blocked">Finish the current brightness task first.</string>
 
     <string name="targets_title">Apps</string>
-    <string name="targets_count">%1$d apps</string>
     <string name="targets_footer">Choose apps to dim</string>
     <string name="targets_empty">No apps selected.</string>
     <string name="targets_add" tools:ignore="MissingTranslation">Add apps</string>
     <string name="targets_entry" tools:ignore="MissingTranslation">When opened</string>
     <string name="targets_notification" tools:ignore="MissingTranslation">On notification</string>
-    <string name="targets_verified">Reel notifications</string>
     <string name="targets_banner">Banner time</string>
     <string name="targets_banner_value" tools:ignore="MissingTranslation">%1$d sec</string>
     <string name="targets_banner_footer">Brightness returns this long after a notification appears.</string>
@@ -142,7 +135,6 @@
     <string name="step_targets">Choose apps</string>
     <string name="step_targets_detail">Choose at least one app to dim.</string>
     <string name="targets_remove_app">Remove %1$s</string>
-    <string name="targets_mode_both" tools:ignore="MissingTranslation">Both</string>
     <string name="targets_mode_none" tools:ignore="MissingTranslation">Off</string>
     <string name="targets_limit" tools:ignore="MissingTranslation">You can choose up to 20 apps.</string>
     <string name="targets_no_results" tools:ignore="MissingTranslation">No apps found.</string>
@@ -150,6 +142,7 @@
     <string name="monitoring_notification">Watching your chosen apps.</string>
     <string name="targets_choose_when" tools:ignore="MissingTranslation">When should it darken?</string>
     <string name="targets_apply_mode">Next</string>
+    <string name="targets_multi_hint">You can turn on more than one. Change it anytime on Home.</string>
     <string name="msg_monitoring_failed">Couldn’t start watching apps. Keep the app open and try again.</string>
     <string name="o_idle">Skipped</string>
     <string name="o_failed">Failed</string>

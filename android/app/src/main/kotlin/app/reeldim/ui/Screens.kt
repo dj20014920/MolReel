@@ -194,15 +194,6 @@ fun HomeScreen(ui: UiState, actions: Actions) {
     var confirmReset by remember { mutableStateOf(false) }
     var targetSlider by remember(s.settings.targetBrightness) { mutableStateOf(targetPercent(s).toFloat()) }
     Page(stringResource(R.string.app_name), onBack = null) {
-        if (s.settings.targets.none { !it.verifiedWording } && !ui.persistenceUnavailable) {
-            Group {
-                Text(stringResource(R.string.targets_footer), modifier = Modifier.padding(vertical = 12.dp))
-                Button(
-                    onClick = actions::openTargetPicker,
-                    modifier = Modifier.fillMaxWidth(),
-                ) { Text(stringResource(R.string.targets_picker_title)) }
-            }
-        }
         if (ui.persistenceUnavailable) {
             Group {
                 Column(Modifier.padding(vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -211,22 +202,8 @@ fun HomeScreen(ui: UiState, actions: Actions) {
                 }
             }
         }
-        if (s.session?.state == SessionState.RECOVERY_REQUIRED || ui.testSnapshot != null) {
-            val restore = returnPercent(s, ui.testSnapshot)
-            Group {
-                Column(Modifier.padding(vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(stringResource(R.string.recovery_title), style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(if (ui.testSnapshot != null && restore == null) R.string.recovery_unavailable else R.string.recovery_body),
-                        style = MaterialTheme.typography.bodyMedium)
-                }
-                Divider()
-                restore?.let {
-                    Row2(stringResource(R.string.recovery_restore_to, it), onClick = actions::manualRestore)
-                    Divider()
-                }
-                Row2(stringResource(R.string.recovery_keep), onClick = actions::keepCurrent)
-            }
-        }
+        // The app list lives on Home: each app's dropdown sets what dims it, with no separate page.
+        if (!ui.persistenceUnavailable) TargetsGroup(ui, actions)
         Group {
             Column(Modifier.padding(vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 LightRuler(targetPercent(s), ui.currentRaw?.let(::rawToPercent), returnPercent(s, ui.testSnapshot))
@@ -237,8 +214,6 @@ fun HomeScreen(ui: UiState, actions: Actions) {
             Row2(stringResource(R.string.auto_dim), trailing = {
                 Switch(checked = s.settings.enabled, enabled = !ui.persistenceUnavailable, onCheckedChange = actions::setEnabled)
             })
-            Divider()
-            Row2(stringResource(R.string.targets_count, s.settings.targets.size), onClick = { actions.open(Screen.TARGETS) })
             Divider()
             if (s.settings.targets.any { it.verifiedWording }) {
                 Row2(stringResource(R.string.sender_scope),

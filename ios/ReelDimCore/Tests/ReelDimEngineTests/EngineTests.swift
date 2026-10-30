@@ -94,6 +94,35 @@ private func replaceRuntimeBlob(_ data: Data, in url: URL) throws {
         #expect(e.currentState().readiness == .ready)
     }
 
+    /// New Reels setups use Instagram's per-app open/leave shortcuts instead of the original B/C.
+    @Test func reelsReadinessAcceptsInstagramPerAppOpenAndLeave() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        e.recordAutomationRun(Setup.automationA.rawValue)
+        e.recordAutomationRun("C:\(instagramTargetId):ENTRY")
+        e.recordAutomationRun("C:\(instagramTargetId):EXIT")
+        #expect(e.currentState().readinessReason == "TEST")
+        e.recordAutomationRun(Setup.brightnessTest.rawValue)
+        #expect(e.currentState().readiness == .ready)
+        let runs = ["B": Int64(1), "C": 1]
+        #expect(Setup.isSatisfied("T:\(instagramTargetId):ENTRY", runs: runs))
+        #expect(Setup.isSatisfied("T:\(instagramTargetId):EXIT", runs: runs))
+        #expect(!Setup.isSatisfied("T:other.app:ENTRY", runs: runs))
+        #expect(Setup.isSatisfied("T:other.app:ENTRY", runs: ["C:other.app:ENTRY": 1]))
+    }
+
+    /// One "opened or closed" automation proves both directions; an older Entry and Exit pair counts as it.
+    @Test func oneAppAutomationCoversOpeningAndLeaving() {
+        for runs in [["T:other.app:APP": Int64(1)], ["C:other.app:APP": 1]] {
+            #expect(Setup.isSatisfied("T:other.app:ENTRY", runs: runs))
+            #expect(Setup.isSatisfied("T:other.app:EXIT", runs: runs))
+            #expect(Setup.isSatisfied("T:other.app:APP", runs: runs))
+        }
+        #expect(Setup.isSatisfied("T:other.app:APP", runs: ["T:other.app:ENTRY": 1, "C:other.app:EXIT": 1]))
+        #expect(!Setup.isSatisfied("T:other.app:APP", runs: ["T:other.app:ENTRY": 1]))
+        #expect(!Setup.isSatisfied("T:other.app:EXIT", runs: ["T:another.app:APP": 1]))
+    }
+
     @Test func setupEvidenceMigratesOnlyWhenTheSavedRuntimeIdentifiesThisInstallation() throws {
         let rig = Rig()
         let original = try rig.engine(installation: "device-A")
@@ -837,6 +866,218 @@ private func replaceRuntimeBlob(_ data: Data, in url: URL) throws {
         #expect(e.currentState().session == nil)
         #expect(e.currentState().notificationWindows.isEmpty)
         #expect(firstDimOp == first.state.journal.last(where: { $0.type == .dim })?.opId)
+    }
+
+    /// MolReel's end-of-banner timer restores once, after the newest banner, even when it fires a little early.
+    @Test func bannerTimerRestoresOnceAfterTheNewestBanner() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        _ = e.dispatch(.settingsChanged(SettingsPatch(
+            bannerVisibleMs: 7_000, targets: [Target(id: "app.test", label: "Test", notification: true)])),
+            actuator: rig.screenActuator)
+        #expect(Setup.requiredKeys(for: e.currentState().settings.targets)
+                == ["T:app.test:NOTIFICATION", Setup.brightnessTest.rawValue])
+        e.recordAutomationRun("T:app.test:NOTIFICATION")
+        e.recordAutomationRun(Setup.brightnessTest.rawValue)
+        e.reevaluateReadiness()
+        let baseline = rig.screen
+
+        let first = e.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: baseline))
+        let firstToken = try #require(first.notificationWindowToken)
+        let firstDeadline = try #require(e.currentState().notificationWindows.first?.deadlineAt)
+        let dim = try #require(e.validate(token: firstToken))
+        rig.screen = dim
+        _ = e.acknowledge(token: firstToken, observed: dim)
+        #expect(e.currentState().session?.state == .dimmed)
+
+        rig.now += 3_000
+        let second = e.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: dim))
+        #expect(second.pendingOpId == nil, "A later banner keeps the same dim")
+        let latest = try #require(e.currentState().notificationWindows.map(\.deadlineAt).max())
+
+        // A timer from before the second banner must not end the second banner's window.
+        let stale = e.endNotificationWindows(through: firstDeadline, actuator: .shortcut(observed: dim))
+        #expect(stale.pendingOpId == nil)
+        #expect(e.currentState().session?.state == .dimmed)
+
+        rig.now = latest - 2_000  // The timer fires early on purpose.
+        let end = e.endNotificationWindows(through: latest, actuator: .shortcut(observed: dim))
+        let restore = try #require(end.pendingOpId)
+        let level = try #require(e.validate(token: restore))
+        #expect(abs(level - baseline) < 0.01)
+        rig.screen = level
+        _ = e.acknowledge(token: restore, observed: level)
+        #expect(e.currentState().session == nil)
+    }
+
+    /// Real iPhone 16 Pro: a banner dim read back unchanged, parked in RECOVERY_REQUIRED, and blocked every later dim.
+    @Test func laterReadingAtTheBaselineSettlesADimThatNeverLanded() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        _ = e.dispatch(.settingsChanged(SettingsPatch(
+            targets: [Target(id: "app.test", label: "Test", notification: true)])),
+            actuator: rig.screenActuator)
+        e.recordAutomationRun("T:app.test:NOTIFICATION")
+        e.recordAutomationRun(Setup.brightnessTest.rawValue)
+        e.reevaluateReadiness()
+        let baseline = rig.screen
+
+        let first = e.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: baseline))
+        let token = try #require(first.notificationWindowToken)
+        let dim = try #require(e.validate(token: token))
+        #expect(abs(dim - baseline) > 0.05)
+        _ = e.acknowledge(token: token, observed: baseline)
+        #expect(e.currentState().session?.state == .recoveryRequired)
+
+        rig.now += 3_000
+        _ = e.endNotificationWindow(token: token, actuator: .shortcut(observed: baseline))
+        #expect(e.currentState().session == nil)
+
+        rig.now += 1_000
+        let next = e.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: baseline))
+        #expect(next.pendingOpId != nil, "The next banner dims again")
+    }
+
+    /// The write landed after the read-back: the next shortcut sees the dim and restores without asking anyone.
+    /// iPhone 12 Pro, 2026-10-30: the Shortcut stopped at a sharing prompt after Set Brightness, the app was entered and
+    /// left, and MolReel opened 65 s later. Its launch event is the one that times the write out; its fresh foreground
+    /// reading must then restore in-app (AppModel.becameActive), never drop the saved level with the screen still dim.
+    @Test func appLaunchThatTimesOutAStuckDimRestoresInApp() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        _ = e.dispatch(.settingsChanged(SettingsPatch(
+            targets: [Target(id: "app.test", label: "Test", entry: true, notification: true)])),
+            actuator: rig.screenActuator)
+        e.recordAutomationRun("T:app.test:NOTIFICATION")
+        e.recordAutomationRun("T:app.test:APP")
+        e.recordAutomationRun(Setup.brightnessTest.rawValue)
+        e.reevaluateReadiness()
+        let baseline = rig.screen
+
+        let banner = e.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: baseline))
+        let token = try #require(banner.notificationWindowToken)
+        rig.screen = try #require(e.validate(token: token))
+        rig.now += 2_000
+        _ = e.dispatch(.targetEntryObserved(targetId: "app.test"), actuator: .shortcut(observed: rig.screen),
+                       foregroundTargetAtStart: "app.test")
+        rig.now += 2_000
+        _ = e.dispatch(.targetExitObserved(targetId: "app.test"), actuator: .shortcut(observed: rig.screen))
+
+        rig.now += 65_000
+        let opened = e.dispatch(.otherAppForegroundConfirmed, actuator: rig.screenActuator, foregroundTargetAtStart: noTarget)
+        #expect(opened.state.session?.state == .recoveryRequired)
+        #expect(opened.state.session?.baseline?.level == 6_000)
+        let settled = e.dispatch(.timeAdvanced, actuator: rig.screenActuator)
+        #expect(settled.state.session == nil)
+        #expect(abs(rig.screen - baseline) < 0.01)
+    }
+
+    /// iPhone 12 Pro, 2026-10-30: banner tapped, app left 2 s later. The exit itself must restore; the tapped banner's
+    /// timer may not hold the dim after the app is gone.
+    @Test func leavingAnAppOpenedFromItsBannerRestoresBeforeTheBannerTime() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        _ = e.dispatch(.settingsChanged(SettingsPatch(
+            targets: [Target(id: "app.test", label: "Test", entry: true, notification: true)])),
+            actuator: rig.screenActuator)
+        e.recordAutomationRun("T:app.test:NOTIFICATION")
+        e.recordAutomationRun("T:app.test:APP")
+        e.recordAutomationRun(Setup.brightnessTest.rawValue)
+        e.reevaluateReadiness()
+        let baseline = rig.screen
+
+        let banner = e.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: baseline))
+        let token = try #require(banner.notificationWindowToken)
+        rig.screen = try #require(e.validate(token: token))
+        _ = e.acknowledge(token: token, observed: rig.screen)
+        rig.now += 3_000
+        let entered = e.dispatch(.targetEntryObserved(targetId: "app.test"), actuator: .shortcut(observed: rig.screen),
+                                 foregroundTargetAtStart: "app.test")
+        #expect(entered.state.notificationWindows.isEmpty)
+        rig.now += 2_000
+        let left = e.dispatch(.targetExitObserved(targetId: "app.test"), actuator: .shortcut(observed: rig.screen))
+        let restore = try #require(left.pendingOpId)
+        rig.screen = try #require(e.validate(opId: restore))
+        _ = e.acknowledge(opId: restore, observed: rig.screen)
+        #expect(e.currentState().session == nil)
+        #expect(abs(rig.screen - baseline) < 0.01)
+    }
+
+    @Test func laterReadingStillDimRestoresWithoutAsking() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        _ = e.dispatch(.settingsChanged(SettingsPatch(
+            targets: [Target(id: "app.test", label: "Test", notification: true)])),
+            actuator: rig.screenActuator)
+        e.recordAutomationRun("T:app.test:NOTIFICATION")
+        e.recordAutomationRun(Setup.brightnessTest.rawValue)
+        e.reevaluateReadiness()
+        let baseline = rig.screen
+
+        let first = e.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: baseline))
+        let token = try #require(first.notificationWindowToken)
+        let dim = try #require(e.validate(token: token))
+        _ = e.acknowledge(token: token, observed: baseline)
+        #expect(e.currentState().session?.state == .recoveryRequired)
+
+        rig.now += 3_000
+        let restore = try #require(e.dispatch(.timeAdvanced, actuator: .shortcut(observed: dim)).pendingOpId)
+        let back = try #require(e.validate(opId: restore))
+        #expect(abs(back - baseline) < 0.01)
+        _ = e.acknowledge(opId: restore, observed: back)
+        #expect(e.currentState().session == nil)
+
+        rig.now += 1_000
+        let next = e.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: baseline))
+        #expect(next.pendingOpId != nil, "The next banner dims again")
+    }
+
+    /// iPhone 16 Pro, 2026-10-29: after several quick writes Shortcuts lands the next one seconds late, so the
+    /// read-back must wait while it still shows the old level, and only then.
+    @Test func writePendingOnlyWhileTheReadingStillShowsTheOldLevel() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        _ = e.dispatch(.settingsChanged(SettingsPatch(
+            targets: [Target(id: "app.test", label: "Test", notification: true)])),
+            actuator: rig.screenActuator)
+        e.recordAutomationRun("T:app.test:NOTIFICATION")
+        e.recordAutomationRun(Setup.brightnessTest.rawValue)
+        e.reevaluateReadiness()
+        let baseline = rig.screen
+
+        let token = try #require(e.beginNotificationWindow(targetId: "app.test",
+                                                           actuator: .shortcut(observed: baseline)).notificationWindowToken)
+        #expect(!e.writePending(token: token, observed: baseline), "Not issued yet: nothing to wait for")
+        let dim = try #require(e.validate(token: token))
+        #expect(e.writePending(token: token, observed: baseline))
+        #expect(!e.writePending(token: token, observed: dim))
+        #expect(!e.writePending(token: token, observed: (baseline + dim) / 2), "Part-way is already moving")
+        _ = e.acknowledge(token: token, observed: dim)
+        #expect(!e.writePending(token: token, observed: baseline), "Settled operations never wait")
+    }
+
+    /// The user moved the slider meanwhile: their brightness stays and dimming is not blocked.
+    @Test func laterReadingAtAThirdLevelKeepsItWithoutAsking() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        _ = e.dispatch(.settingsChanged(SettingsPatch(
+            targets: [Target(id: "app.test", label: "Test", notification: true)])),
+            actuator: rig.screenActuator)
+        e.recordAutomationRun("T:app.test:NOTIFICATION")
+        e.recordAutomationRun(Setup.brightnessTest.rawValue)
+        e.reevaluateReadiness()
+        let baseline = rig.screen
+
+        let first = e.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: baseline))
+        let token = try #require(first.notificationWindowToken)
+        _ = try #require(e.validate(token: token))
+        _ = e.acknowledge(token: token, observed: .nan)
+        #expect(e.currentState().session?.state == .recoveryRequired)
+
+        rig.now += 3_000
+        let settled = e.dispatch(.timeAdvanced, actuator: .shortcut(observed: 0.9))
+        #expect(settled.pendingOpId == nil, "Nothing is written over the user's own level")
+        #expect(e.currentState().session == nil)
     }
 
     @Test func laterWindowTokenCanValidateTheSingleOpenDimOperation() throws {

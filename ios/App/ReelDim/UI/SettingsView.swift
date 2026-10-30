@@ -55,13 +55,12 @@ struct BrightnessLevelControl: View {
     }
 
     var body: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 4) {
             Stepper(value: Binding(
                 get: { Int(value.wrappedValue.rounded()) },
                 set: { value.wrappedValue = Double($0) }), in: 1...100) {
                 LabeledContent(String(localized: "낮출 밝기"), value: "\(Int(value.wrappedValue.rounded()))%")
             }
-            .frame(minHeight: 44)
             .disabled(dragging)
             .accessibilityIdentifier("settings.brightness.stepper")
 
@@ -75,7 +74,6 @@ struct BrightnessLevelControl: View {
             }) {
                 Text(String(localized: "낮출 밝기"))
             }
-            .frame(minHeight: 44)
             .accessibilityValue("\(Int(value.wrappedValue.rounded()))%")
             .accessibilityIdentifier("settings.brightness.slider")
         }
@@ -87,5 +85,25 @@ struct BrightnessLevelControl: View {
         dragging = false
         // Persist once when the drag ends, not for every pixel of movement.
         model.setTarget(percent: Int(draft.rounded()))
+    }
+}
+
+/// How long a notification banner keeps the screen dim. Only shown while some app uses notifications.
+struct BannerTimeControl: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        Stepper(
+            value: Binding(
+                get: { model.state.settings.bannerVisibleMs / 1000 },
+                set: { model.setBannerVisible(ms: $0 * 1000) }
+            ),
+            in: 1...8
+        ) {
+            LabeledContent(String(localized: "배너 시간"),
+                           value: String(localized: "\(model.state.settings.bannerVisibleMs / 1000)초"))
+        }
+        .disabled(model.isBusy || !model.canUseEngine)
+        .accessibilityIdentifier("targets.banner")
     }
 }

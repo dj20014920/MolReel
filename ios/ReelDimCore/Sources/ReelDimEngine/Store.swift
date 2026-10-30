@@ -169,6 +169,16 @@ public final class Store {
         }
     }
 
+    public func forgetAutomationRuns(_ names: [String]) throws {
+        guard let installationId else { return }
+        for name in names {
+            try run("DELETE FROM automation_runs WHERE name = ? AND installation = ?") { stmt in
+                sqlite3_bind_text(stmt, 1, name, -1, transient)
+                sqlite3_bind_text(stmt, 2, installationId, -1, transient)
+            }
+        }
+    }
+
     func environmentSignature() throws -> (exists: Bool, value: String?) {
         guard let installationId else { return (false, nil) }
         let values: [String?] = try query(

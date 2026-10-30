@@ -25,8 +25,7 @@ object SettingsValidation {
             val ids = targets.map { it.id }
             if (targets.size > MAX_TARGETS || ids.any { it.isBlank() } || ids.toSet().size != ids.size) bad += "targets"
             for (t in targets) {
-                // The Instagram preset is the only verified-wording target and cannot also be generic.
-                if (t.verifiedWording && (t.entry || t.notification)) bad += "targets"
+                // Reels is an Instagram-only trigger; it may be combined with the generic ones.
                 if (t.verifiedWording && t.id != INSTAGRAM_TARGET_ID) bad += "targets"
             }
         }
@@ -43,6 +42,18 @@ object Levels {
     }
 
     fun tolerance(platform: Platform): Int = if (platform == Platform.IOS) 100 else 1
+
+    /**
+     * iOS Auto-Brightness keeps moving the level after our write (iPhone 16 Pro, 2026-10-29: 15 % crept to 22 % in
+     * 8 s inside Instagram; darker rooms pull it down). Up to 10 points above our dim (never past the user's own
+     * level) or 5 below is that drift, not the user. A bigger move is the user's slider (TC-REC-011); when drift
+     * itself goes that far, the screen is already near the user's level.
+     */
+    fun userChangedLevel(now: Int, applied: Int, baseline: Int?, platform: Platform): Boolean {
+        val tol = tolerance(platform)
+        if (platform != Platform.IOS || baseline == null || baseline <= applied) return abs(now - applied) > tol
+        return now < applied - 500 || now > minOf(applied + 1_000, baseline + tol)
+    }
 
     internal fun isValid(o: BrightnessReading, platform: Platform): Boolean = when (platform) {
         Platform.IOS -> o.level in 0..10_000 && o.mode == null
@@ -166,7 +177,11 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
     private fun reelCandidateObserved() {
         if (s.platform != Platform.IOS) return diag("PLATFORM_EVENT_IGNORED")
         if (!s.effectiveEnabled) return diag("CANDIDATE_IGNORED_NOT_READY")
-        if (s.session != null) return diag("CANDIDATE_IGNORED_ACTIVE_SESSION")
+        // With Instagram's own banner trigger on, that banner session may already be running when the
+        // Reels shortcut arrives. The candidate must survive it so a later tap still dims.
+        val bannerSession = s.session?.startedBy == SessionTrigger.NOTIFICATION &&
+            s.target(INSTAGRAM_TARGET_ID)?.notification == true
+        if (s.session != null && !bannerSession) return diag("CANDIDATE_IGNORED_ACTIVE_SESSION")
         if (s.foregroundTarget == INSTAGRAM_TARGET_ID) return diag("LATE_CANDIDATE")
         val id = nextId("c")
         s = s.copy(iosCandidate = IosCandidate(id, at, s.epoch, s.installationId))
@@ -176,7 +191,11 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
     private fun notificationUpdated(n: NotificationInfo) {
         if (s.platform != Platform.ANDROID) return diag("PLATFORM_EVENT_IGNORED")
         val target = targetOf(n.targetId) ?: return diag("NOTIFICATION_NOT_TARGET")
-        if (target.verifiedWording) return legacyNotificationUpdated(n, target)
+        if (target.verifiedWording) {
+            legacyNotificationUpdated(n, target)
+            // Reels and the banner trigger are independent; without the banner trigger Reels is all there is.
+            if (!target.notification) return
+        }
         if (n.packageName != target.id || n.key.isBlank()) return diag("NOTIFICATION_NOT_TARGET")
         if (!target.notification) {
             // The app is selected but its notification trigger is off: nothing to track.
@@ -212,6 +231,8 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         val targetHint = activeRemovalTarget(targetId, key, generation)
         if (targetHint != null) {
             removeAndroidWindow(targetHint, key, generation)
+            // The banner window owns this click; a Reels candidate for the same notification is used up.
+            s = s.copy(notificationCandidates = s.notificationCandidates.filter { it.key != key })
             if (reason == RemovalReason.CLICK) promoteEntryHold(targetHint)
             reconcileSessionHold(if (reason == RemovalReason.CLICK) "NOTIFICATION_CLICK" else "NOTIFICATION_REMOVED")
             return
@@ -285,7 +306,9 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         }
 
         if (s.pendingEntryTarget == targetId) s = s.copy(pendingEntryTarget = null)
-        if (target.verifiedWording) return verifiedEntry(target)
+        // Reels alone needs its candidate. "When opened" or a live banner already covers this entry.
+        if (target.verifiedWording && !target.entry && !promotesWindow) return verifiedEntry(target)
+        if (target.verifiedWording && s.platform == Platform.IOS) s = s.copy(iosCandidate = null)
         if (!s.effectiveEnabled) return diag("ENTRY_IGNORED_NOT_READY")
         if (!target.entry && !promotesWindow) return diag("ENTRY_IGNORED_NOT_CONFIGURED")
         if (!noOpenOperation()) return diag("BLOCKED_BY_OPEN_OPERATION")
@@ -369,7 +392,7 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
 
     private fun targetNotificationObserved(targetId: String) {
         val target = targetOf(targetId) ?: return diag("TARGET_NOT_CONFIGURED")
-        if (target.verifiedWording || !target.notification) return diag("NOTIFICATION_IGNORED_NOT_CONFIGURED")
+        if (!target.notification) return diag("NOTIFICATION_IGNORED_NOT_CONFIGURED")
         if (!s.effectiveEnabled) return diag("CANDIDATE_IGNORED_NOT_READY")
         val windowId = addIosWindow(target.id)
         attachOpenNotificationDimToWindows()
@@ -415,6 +438,7 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
             }
         }
         setSession { copy(startedBy = SessionTrigger.ENTRY, notificationKey = null, restoreDeadline = null) }
+        consumeBannersOnEntry(targetId)
         diag("NOTIFICATION_CLICK_PROMOTED")
     }
 
@@ -500,10 +524,16 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         }
         s = s.copy(pendingEntryTarget = null)
         setSession { copy(startedBy = SessionTrigger.ENTRY, notificationKey = null, restoreDeadline = null) }
+        consumeBannersOnEntry(targetId)
         diag("NOTIFICATION_CLICK_PROMOTED")
     }
 
     /** Reuse the current applied dim if restore has not crossed its write gate. */
+    /** Opening the app takes over that app's banners: leaving it restores; another app's banner keeps its own hold. */
+    private fun consumeBannersOnEntry(targetId: String) {
+        s = s.copy(notificationWindows = s.notificationWindows.filterNot { it.targetId == targetId })
+    }
+
     private fun cancelUnissuedRestore(): Boolean {
         val current = s.session ?: return false
         if (current.state != SessionState.RESTORING || current.stage == Stage.ISSUED) return false
@@ -569,7 +599,7 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         }
         if (!s.effectiveEnabled || !noOpenOperation()) return
         val active = s.notificationWindows.filter { window ->
-            at <= window.deadlineAt && s.target(window.targetId)?.let { it.notification && !it.verifiedWording } == true
+            at <= window.deadlineAt && s.target(window.targetId)?.notification == true
         }
         val window = active.firstOrNull { it.windowId == preferredWindowId }
             ?: active.minWithOrNull(compareBy<NotificationWindow>({ it.deadlineAt }, { it.windowId }))
@@ -607,7 +637,7 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
         s = s.copy(notificationCandidates = s.notificationCandidates.filter { c -> s.target(c.targetId) != null })
         s = s.copy(notificationWindows = s.notificationWindows.filter { w ->
             val configured = s.target(w.targetId)
-            configured != null && configured.notification && !configured.verifiedWording
+            configured != null && configured.notification
         })
         if (s.target(INSTAGRAM_TARGET_ID)?.verifiedWording != true) s = s.copy(iosCandidate = null)
 
@@ -799,7 +829,13 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
     private fun dimVerified(i: Int, obs: BrightnessReading, current: Session) {
         val patch = s.journal[i].patch
         val tol = Levels.tolerance(s.platform)
-        val levelTook = patch.level?.let { abs(obs.level - it) <= tol } ?: false
+        // iOS fades a write and delays rapid repeats, so the readback can land part-way (20 % on the way to 15 %,
+        // iPhone 16 Pro). A reading that left the baseline toward the target is this write still arriving.
+        val levelTook = patch.level?.let { target ->
+            abs(obs.level - target) <= tol || current.baseline?.let { base ->
+                abs(obs.level - base.level) > tol && obs.level in minOf(base.level, target)..maxOf(base.level, target)
+            } == true
+        } ?: false
         val modeTook = patch.mode?.let { obs.mode == it } ?: false
         if (!levelTook && !modeTook) {
             setOp(i) { copy(phase = OpPhase.FAILED_NO_EFFECT) }
@@ -857,9 +893,9 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
      */
     private fun releaseExternallyChangedFields(obs: BrightnessReading) {
         var current = s.session ?: return
-        val tol = Levels.tolerance(s.platform)
         val appliedLevel = current.applied.level
-        if (current.own.level && appliedLevel != null && abs(obs.level - appliedLevel) > tol) {
+        if (current.own.level && appliedLevel != null &&
+            Levels.userChangedLevel(obs.level, appliedLevel, current.baseline?.level, s.platform)) {
             current = current.copy(own = current.own.copy(level = false))
             s = s.copy(notificationDimSuppressed = true)
             diag("OWNERSHIP_RELEASED_LEVEL")
@@ -1076,8 +1112,10 @@ internal class Reducer(var s: RuntimeState, private val tuning: Tuning, private 
             s = s.copy(pendingEntryTarget = null)
             return
         }
+        // Reels alone cannot start from a queued entry: its candidate was consumed by that entry.
         val target = s.target(pending)
-        if (target == null || target.verifiedWording || !(target.entry || target.notification)) {
+        val hasWindow = s.notificationWindows.any { it.targetId == pending }
+        if (target == null || !(target.entry || (target.notification && (!target.verifiedWording || hasWindow)))) {
             s = s.copy(pendingEntryTarget = null)
             return
         }

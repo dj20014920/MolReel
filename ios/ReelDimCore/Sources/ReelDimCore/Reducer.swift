@@ -24,7 +24,7 @@ public enum SettingsValidation {
                 bad.append("targets")
             }
             for t in targets {
-                if t.verifiedWording && (t.entry || t.notification) { bad.append("targets") }
+                // Reels is an Instagram-only trigger; it may be combined with the generic ones.
                 if t.verifiedWording && t.id != instagramTargetId { bad.append("targets") }
             }
         }
@@ -43,6 +43,16 @@ public enum Levels {
 
     public static func tolerance(_ platform: Platform) -> Int {
         platform == .ios ? 100 : 1
+    }
+
+    /// iOS Auto-Brightness keeps moving the level after our write (iPhone 16 Pro, 2026-10-29: 15 % crept to 22 % in
+    /// 8 s inside Instagram; darker rooms pull it down). Up to 10 points above our dim (never past the user's own
+    /// level) or 5 below is that drift, not the user. A bigger move is the user's slider (TC-REC-011); when drift
+    /// itself goes that far, the screen is already near the user's level.
+    public static func userChangedLevel(_ now: Int, applied: Int, baseline: Int?, _ platform: Platform) -> Bool {
+        let tol = tolerance(platform)
+        guard platform == .ios, let baseline, baseline > applied else { return abs(now - applied) > tol }
+        return now < applied - 500 || now > min(applied + 1_000, baseline + tol)
     }
 
     static func isValid(_ o: BrightnessReading, _ platform: Platform) -> Bool {
@@ -92,7 +102,7 @@ struct Reducer {
         case .notificationRemoved(let key, let gen, let reason, let targetId): notificationRemoved(key, gen, reason, targetId)
         case .targetEntryObserved(let id): targetEntry(id)
         case .targetExitObserved(let id): targetExit(id)
-        case .targetNotificationObserved(let id): targetNotificationObserved(id)
+        case .targetNotificationObserved(let id, let shownAgo): targetNotificationObserved(id, shownAgoMs: shownAgo)
         case .notificationWindowEnded(let sid): notificationWindowEnded(sid)
         case .notificationWindowLeaseEnded(let windowId): notificationWindowLeaseEnded(windowId)
         case .otherAppForegroundConfirmed: exitObserved(lock: false)
@@ -151,7 +161,10 @@ struct Reducer {
     mutating func reelCandidateObserved() {
         guard s.platform == .ios else { return diag("PLATFORM_EVENT_IGNORED") }
         guard s.effectiveEnabled else { return diag("CANDIDATE_IGNORED_NOT_READY") }
-        guard s.session == nil else { return diag("CANDIDATE_IGNORED_ACTIVE_SESSION") }
+        // With Instagram's own banner trigger on, that banner session may already be running when the
+        // Reels shortcut arrives. The candidate must survive it so a later tap still dims.
+        let bannerSession = s.session?.startedBy == .notification && s.target(instagramTargetId)?.notification == true
+        guard s.session == nil || bannerSession else { return diag("CANDIDATE_IGNORED_ACTIVE_SESSION") }
         guard s.foregroundTarget != instagramTargetId else { return diag("LATE_CANDIDATE") }
         s.iosCandidate = IosCandidate(candidateId: nextId("c"), observedAt: at, epoch: s.epoch,
                                       installationId: s.installationId)
@@ -161,7 +174,11 @@ struct Reducer {
     mutating func notificationUpdated(_ n: NotificationInfo) {
         guard s.platform == .android else { return diag("PLATFORM_EVENT_IGNORED") }
         guard let target = s.target(n.targetId) else { return diag("NOTIFICATION_NOT_TARGET") }
-        if target.verifiedWording { return legacyNotificationUpdated(n, target) }
+        if target.verifiedWording {
+            legacyNotificationUpdated(n, target)
+            // Reels and the banner trigger are independent; without the banner trigger Reels is all there is.
+            guard target.notification else { return }
+        }
         guard n.packageName == target.id, !n.key.isEmpty else { return diag("NOTIFICATION_NOT_TARGET") }
         guard target.notification else {
             // The app is selected but its notification trigger is off: nothing to track.
@@ -195,6 +212,8 @@ struct Reducer {
         guard s.platform == .android else { return diag("PLATFORM_EVENT_IGNORED") }
         if let targetHint = activeRemovalTarget(targetId, key, generation) {
             removeAndroidWindow(targetHint, key, generation)
+            // The banner window owns this click; a Reels candidate for the same notification is used up.
+            s.notificationCandidates.removeAll { $0.key == key }
             if reason == .click { promoteEntryHold(targetHint) }
             reconcileSessionHold(reason == .click ? "NOTIFICATION_CLICK" : "NOTIFICATION_REMOVED")
             return
@@ -275,7 +294,9 @@ struct Reducer {
         }
 
         if s.pendingEntryTarget == targetId { s.pendingEntryTarget = nil }
-        if target.verifiedWording { return verifiedEntry(target) }
+        // Reels alone needs its candidate. "When opened" or a live banner already covers this entry.
+        if target.verifiedWording && !target.entry && !promotesWindow { return verifiedEntry(target) }
+        if target.verifiedWording && s.platform == .ios { s.iosCandidate = nil }
         guard s.effectiveEnabled else { return diag("ENTRY_IGNORED_NOT_READY") }
         guard target.entry || promotesWindow else { return diag("ENTRY_IGNORED_NOT_CONFIGURED") }
         guard noOpenOperation() else { return diag("BLOCKED_BY_OPEN_OPERATION") }
@@ -370,11 +391,11 @@ struct Reducer {
 
     // MARK: - Notification-only triggers
 
-    mutating func targetNotificationObserved(_ targetId: String) {
+    mutating func targetNotificationObserved(_ targetId: String, shownAgoMs: Int = 0) {
         guard let target = s.target(targetId) else { return diag("TARGET_NOT_CONFIGURED") }
-        guard !target.verifiedWording, target.notification else { return diag("NOTIFICATION_IGNORED_NOT_CONFIGURED") }
+        guard target.notification else { return diag("NOTIFICATION_IGNORED_NOT_CONFIGURED") }
         guard s.effectiveEnabled else { return diag("CANDIDATE_IGNORED_NOT_READY") }
-        let windowId = addIosWindow(target.id)
+        let windowId = addIosWindow(target.id, shownAgoMs: shownAgoMs)
         attachOpenNotificationDimToWindows()
         diag("NOTIFICATION_WINDOW_RECORDED")
         preserveDimForNewWindow()
@@ -421,12 +442,17 @@ struct Reducer {
         s.session!.startedBy = .entry
         s.session!.notificationKey = nil
         s.session!.restoreDeadline = nil
+        consumeBannersOnEntry(targetId)
         diag("NOTIFICATION_CLICK_PROMOTED")
     }
 
-    mutating func addIosWindow(_ targetId: String) -> String {
+    /// A start time more than a banner old is not this banner's; such a window keeps the whole banner time.
+    mutating func addIosWindow(_ targetId: String, shownAgoMs: Int = 0) -> String {
         let id = nextId("w")
-        addBoundedWindow(NotificationWindow(windowId: id, targetId: targetId, deadlineAt: deadlineAt()))
+        let shownAgo = (0..<s.settings.bannerVisibleMs).contains(shownAgoMs) ? shownAgoMs : 0
+        let deadline = deadlineAt()
+        addBoundedWindow(NotificationWindow(windowId: id, targetId: targetId,
+                                            deadlineAt: deadline == Int.max ? deadline : deadline - shownAgo))
         return s.notificationWindows.contains(where: { $0.windowId == id }) ? id : "overflow:\(targetId)"
     }
 
@@ -504,7 +530,15 @@ struct Reducer {
         s.session!.startedBy = .entry
         s.session!.notificationKey = nil
         s.session!.restoreDeadline = nil
+        consumeBannersOnEntry(targetId)
         diag("NOTIFICATION_CLICK_PROMOTED")
+    }
+
+    /// Opening the app takes over that app's banners: leaving it restores, and their timer no longer holds the dim
+    /// (banner tapped, app left 2 s later, the restore waited for the banner timer; iPhone 12 Pro, 2026-10-30).
+    /// Another app's banner still showing keeps its own hold.
+    mutating func consumeBannersOnEntry(_ targetId: String) {
+        s.notificationWindows.removeAll { $0.targetId == targetId }
     }
 
     mutating func cancelUnissuedRestore() -> Bool {
@@ -578,7 +612,7 @@ struct Reducer {
         }
         guard s.effectiveEnabled, noOpenOperation() else { return }
         let active = s.notificationWindows.filter { window in
-            at <= window.deadlineAt && s.target(window.targetId).map { $0.notification && !$0.verifiedWording } == true
+            at <= window.deadlineAt && s.target(window.targetId)?.notification == true
         }
         let window = active.first(where: { $0.windowId == preferredWindowId }) ?? active.min { lhs, rhs in
             lhs.deadlineAt == rhs.deadlineAt ? lhs.windowId < rhs.windowId : lhs.deadlineAt < rhs.deadlineAt
@@ -618,7 +652,7 @@ struct Reducer {
         // Drop candidates for apps the user removed.
         let keptCandidates = s.notificationCandidates.filter { s.target($0.targetId) != nil }
         s.notificationCandidates = keptCandidates
-        let notificationTargetIds = Set(s.settings.targets.filter { $0.notification && !$0.verifiedWording }.map(\.id))
+        let notificationTargetIds = Set(s.settings.targets.filter(\.notification).map(\.id))
         s.notificationWindows.removeAll { window in
             !notificationTargetIds.contains(window.targetId)
         }
@@ -824,7 +858,13 @@ struct Reducer {
     mutating func dimVerified(_ i: Int, _ obs: BrightnessReading, _ session: Session) {
         let patch = s.journal[i].patch
         let tol = Levels.tolerance(s.platform)
-        let levelTook = patch.level.map { abs(obs.level - $0) <= tol } ?? false
+        // iOS fades a write and delays rapid repeats, so the readback can land part-way (20 % on the way to 15 %,
+        // iPhone 16 Pro). A reading that left the baseline toward the target is this write still arriving.
+        let levelTook = patch.level.map { target in
+            abs(obs.level - target) <= tol || session.baseline.map { base in
+                abs(obs.level - base.level) > tol && (min(base.level, target)...max(base.level, target)).contains(obs.level)
+            } == true
+        } ?? false
         let modeTook = patch.mode.map { obs.mode == $0 } ?? false
         guard levelTook || modeTook else {
             s.journal[i].phase = .failedNoEffect
@@ -880,8 +920,8 @@ struct Reducer {
     /// was changed by someone else and is never written back automatically.
     mutating func releaseExternallyChangedFields(_ obs: BrightnessReading) {
         guard var session = s.session else { return }
-        let tol = Levels.tolerance(s.platform)
-        if session.own.level, let applied = session.applied.level, abs(obs.level - applied) > tol {
+        if session.own.level, let applied = session.applied.level,
+           Levels.userChangedLevel(obs.level, applied: applied, baseline: session.baseline?.level, s.platform) {
             session.own.level = false
             s.notificationDimSuppressed = true
             diag("OWNERSHIP_RELEASED_LEVEL")
@@ -1111,7 +1151,10 @@ struct Reducer {
             s.pendingEntryTarget = nil
             return
         }
-        guard let target = s.target(pending), !target.verifiedWording, target.entry || target.notification else {
+        // Reels alone cannot start from a queued entry: its candidate was consumed by that entry.
+        let hasWindow = s.notificationWindows.contains { $0.targetId == pending }
+        guard let target = s.target(pending),
+              target.entry || (target.notification && (!target.verifiedWording || hasWindow)) else {
             s.pendingEntryTarget = nil
             return
         }

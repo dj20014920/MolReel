@@ -28,7 +28,7 @@
 | 시간 | 이벤트의 `at`은 같은 `epoch`(부팅 구간) 안에서 연속 단조 밀리초. 벽시계는 쓰지 않는다 |
 | Android 알림 generation | 알림 버전의 동일성을 비교하는 불투명 토큰이다. 숫자 대소로 신구를 판단하지 않는다. 최신 관측 콜백의 분류로 갱신하고, 클릭은 토큰 일치로 검증한다 |
 | 설정 유효 범위 | `targetBrightness` 유한값 0.01–1.00, `iosValidityMs` 정수 0–300000, `bannerVisibleMs` 정수 1000–8000. 하나라도 어긋나면 변경 전체를 거부 |
-| 대상 | `Target{id, label, entry, notification, verifiedWording}` 최대 20개. id는 비어 있거나 중복될 수 없다. `verifiedWording`은 `id == com.instagram.android`에서만 허용하고 `entry`/`notification`과 동시에 참일 수 없다 |
+| 대상 | `Target{id, label, entry, notification, verifiedWording}` 최대 20개. id는 비어 있거나 중복될 수 없다. `verifiedWording`은 `id == com.instagram.android`에서만 허용한다. `entry`/`notification`과 함께 켤 수 있다(2026-10-28) |
 | iOS 알림 창 | `bannerVisibleMs`는 알림 자동화가 기다린 뒤 복구하는 시간이다. 사용자가 스와이프로 지우는 순간이 아니라 배너가 자동으로 사라지는 시간을 근사한다 |
 
 ## 2. 상태
@@ -71,7 +71,7 @@
 | `CLOCK_DISCONTINUITY` | 새 epoch | 시계 연속성 상실 |
 | `TIME_ADVANCED` | — | 가상 시간 경과. 기한 판정만 일으킨다 |
 | `MANUAL_RESTORE_REQUESTED` | — | 사용자 |
-| `RECOVERY_DISMISSED` | — | 사용자가 "지금 밝기 유지"를 고름 |
+| `RECOVERY_DISMISSED` | — | 다음 밝기 읽기가 앱 적용값이 아님(이미 돌아옴·적용 안 됨·사용자 변경) |
 | `DATA_RESET_REQUESTED` | — | 사용자 |
 
 v1 이벤트 이름(`INSTAGRAM_ENTRY_OBSERVED`, `INSTAGRAM_EXIT_OBSERVED`, `instagramForeground` 불리언)은 시나리오 러너와 앱 호환 계층에서만 Instagram 대상 id로 변환한다. 프로덕션 리듀서는 새 이름만 받는다.
@@ -86,7 +86,7 @@ v1 이벤트 이름(`INSTAGRAM_ENTRY_OBSERVED`, `INSTAGRAM_EXIT_OBSERVED`, `inst
 
 **결과 판정은 관측으로 한다.** 실행기의 "성공" 신호를 믿지 않는다. 쓰기 후 읽은 값을 필드별로 비교한다.
 
-- 감광: 의도값과 일치한 필드만 적용된 것으로 본다. 하나도 없으면 `FAILED_NO_EFFECT`로 종료. 일부만이면 적용된 필드를 즉시 보상 복구(TC-REC-015).
+- 감광: 의도값과 일치한 필드만 적용된 것으로 본다. 밝기 값은 기준값에서 허용 오차를 넘게 떠나 의도값 쪽 구간 안에 있으면 일치로 본다(iOS가 쓰기를 서서히 반영하는 중의 읽기, 2026-10-29). 하나도 없으면 `FAILED_NO_EFFECT`로 종료. 일부만이면 적용된 필드를 즉시 보상 복구(TC-REC-015).
 - 복구: 모든 필드가 원래 값이면 완료. 어떤 필드가 여전히 앱 적용값이면 효과 없음 → `RECOVERY_REQUIRED`. 남은 필드가 모두 제3의 값이면 외부 변경으로 보고 소유권을 반납하고 종료(TC-REC-019).
 
 쓰기 순서: 감광은 모드(MANUAL) → 밝기, 복구는 밝기 → 모드.
@@ -100,6 +100,7 @@ v1 이벤트 이름(`INSTAGRAM_ENTRY_OBSERVED`, `INSTAGRAM_EXIT_OBSERVED`, `inst
 | 대상 진입, 같은 대상의 NOTIFICATION 세션 | `startedBy=ENTRY`, `notificationKey=null`, `restoreDeadline=null`로 승격 |
 | 대상 진입, 다른 대상 세션 활성 | 현재 세션 `cleanup("TARGET_SWITCH")` 후 복구. 어댑터가 새 대상 진입을 1회 재생 |
 | 대상 진입, `verifiedWording=true` | iOS는 후보 소비·45초 규칙, Android는 클릭·진입 규칙 유지 |
+| 조합 대상(`verifiedWording`+`entry`/`notification`) | `entry`가 켜졌거나 같은 대상의 알림 창이 살아 있으면 일반 진입으로 처리하고 iOS 후보는 소비한다. 아니면 릴스 규칙. 같은 대상의 배너 세션 중에도 릴스 후보를 기록한다. Android 알림은 릴스 후보와 배너 창을 모두 만들며, 창이 처리한 클릭은 같은 키의 후보도 소비한다 |
 | 일반 대상 알림, `notification=true` | 고유 lease 추가. 감광 세션이 없으면 하나 시작하고, 세션이 있으면 단일 밝기 소유권을 공유 |
 | Android 같은 target·key·generation 갱신 | 같은 lease의 만료 시각만 갱신 |
 | Android 같은 target·key, 다른 generation | 이전 lease를 교체. 지연된 옛 generation의 제거는 무시 |
@@ -119,12 +120,12 @@ v1 이벤트 이름(`INSTAGRAM_ENTRY_OBSERVED`, `INSTAGRAM_EXIT_OBSERVED`, `inst
 | `WAITING_ENTRY` 중 다른 앱 전경 | 무시. 화면 잠금이나 기한 초과만 취소 |
 | 감광 직전 읽기 | 실패 → 쓰기 없이 종료, readiness DEGRADED. 목표 이하 → BYPASSED. Android 자동 밝기이고 동의 없음 → 종료 |
 | `ISSUED` 이후 이탈/OFF | 결과를 기다렸다가 적용됐으면 바로 복구(TC-REC-009) |
-| `ISSUED` 이후 15000ms 결과 없음 | `INDETERMINATE` → `RECOVERY_REQUIRED`(TC-REC-028) |
+| `ISSUED` 이후 45000ms 결과 없음 | `INDETERMINATE` → `RECOVERY_REQUIRED`(TC-REC-028) |
 | 같은 부팅 구간 재시작 | 쓰기 결과를 모르는 명령은 `RECOVERY_REQUIRED`. `DIMMED`이고 foregroundTarget이 세션 대상과 다르면 복구 |
-| 재부팅(새 epoch) | 후보 폐기. 쓰기가 있었던 세션은 `RECOVERY_REQUIRED`(자동 복구 금지) |
+| 재부팅(새 epoch) | 후보 폐기. 쓰기가 있었던 세션은 `RECOVERY_REQUIRED`. 화면이 여전히 앱 적용값일 때만 원래 값으로 되돌린다 |
 | 다른 설치의 상태 | 런타임 상태 전체 폐기(설정만 유지), readiness NEEDS_SETUP |
 | 세션 중 대상 삭제/OFF | 적용 후 `cleanup("TARGET_REMOVED")`/`cleanup("OFF")` |
-| `RECOVERY_REQUIRED` | 사용자 수동 복구 또는 "지금 밝기 유지"로만 끝난다 |
+| `RECOVERY_REQUIRED` | 사용자에게 묻지 않는다. 다음 밝기 읽기에서 어떤 필드가 여전히 앱 적용값이면 `MANUAL_RESTORE_REQUESTED`, 아니면 `RECOVERY_DISMISSED`로 끝낸다. 복구가 다시 실패하면 앱 화면은 유지로 끝내고 직접 맞추라고 안내한다 |
 | 데이터 초기화 | 앱이 낮춘 값이 있으면 먼저 복구. 복구 확인 후에만 지운다 |
 
 ## 6. 저널

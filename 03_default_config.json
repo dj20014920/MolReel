@@ -4,10 +4,10 @@
   "targetBrightness": 0.15,
   "neverIncreaseOnEntry": true,
   "restorePolicy": "ON_TARGET_EXIT",
-  "bannerVisibleMs": 3000,
+  "bannerVisibleMs": 7000,
   "scheduledRestoreAfterMs": null,
   "preserveObservedExternalBrightnessChanges": true,
-  "operationResultTimeoutMs": 15000,
+  "operationResultTimeoutMs": 45000,
   "targets": [
     {
       "id": "com.instagram.android",

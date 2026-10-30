@@ -58,8 +58,8 @@ const val MAX_NOTIFICATION_WINDOWS = 128
 
 /**
  * One app the user selected. `label` is display-only and never part of the canonical trace.
- * `verifiedWording` is the legacy Instagram reel-notification preset and is exclusive with the
- * two generic triggers.
+ * `verifiedWording` is the Instagram-only Reels trigger. It may be combined with the two generic
+ * triggers.
  */
 data class Target(
     val id: String,
@@ -67,7 +67,10 @@ data class Target(
     val entry: Boolean = false,
     val notification: Boolean = false,
     val verifiedWording: Boolean = false,
-)
+) {
+    /** The app's existing "사용 안 함" state; the iOS widget's per-app switch uses the same state. */
+    val isActive: Boolean get() = entry || notification || verifiedWording
+}
 
 val INSTAGRAM_TARGET = Target(INSTAGRAM_TARGET_ID, "Instagram", verifiedWording = true)
 
@@ -122,7 +125,7 @@ data class Settings(
     val targetBrightness: Double = 0.15,
     val iosValidityMs: Int = 45_000,
     val androidTemporaryManualConsent: Boolean = false,
-    val bannerVisibleMs: Int = 3_000,
+    val bannerVisibleMs: Int = 7_000,
     val targets: List<Target> = listOf(INSTAGRAM_TARGET),
     val revision: Int = 1,
 )
@@ -130,7 +133,7 @@ data class Settings(
 data class Tuning(
     val entryConfirmationTimeoutMs: Long = 10_000,
     val foregroundObservationMaxAgeMs: Long = 2_000,
-    val operationResultTimeoutMs: Long = 15_000,
+    val operationResultTimeoutMs: Long = 45_000,
     val closedJournalRetention: Int = 20,
 )
 

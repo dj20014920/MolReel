@@ -1,26 +1,18 @@
 package app.reeldim.ui
 
-import app.reeldim.R
 import app.reeldim.core.Target
 
-/** One atomic choice; switching modes cannot leave conflicting flags behind. */
-enum class TargetMode(val title: Int) {
-    NOTIFICATION(R.string.targets_notification), ENTRY(R.string.targets_entry),
-    BOTH(R.string.targets_mode_both), LEGACY(R.string.targets_verified), OFF(R.string.targets_mode_none);
+/** What dims one app. Each switch is independent and the same for every app, Instagram included. */
+data class TargetTriggers(val notification: Boolean = false, val entry: Boolean = false) {
+    val isEmpty: Boolean get() = !notification && !entry
 
     fun apply(target: Target): Target = target.copy(
-        entry = this == ENTRY || this == BOTH,
-        notification = this == NOTIFICATION || this == BOTH,
-        verifiedWording = this == LEGACY,
+        entry = entry,
+        notification = notification,
+        verifiedWording = false,
     )
 
     companion object {
-        fun of(target: Target): TargetMode = when {
-            target.verifiedWording -> LEGACY
-            target.entry && target.notification -> BOTH
-            target.entry -> ENTRY
-            target.notification -> NOTIFICATION
-            else -> OFF
-        }
+        fun of(target: Target) = TargetTriggers(target.notification, target.entry)
     }
 }

@@ -152,11 +152,11 @@ def structure_checks():
     # Confirmed values (README) and design values.
     expect = {
         ("schemaVersion",): 2, ("enabled",): True, ("targetBrightness",): 0.15,
-        ("restorePolicy",): "ON_TARGET_EXIT", ("bannerVisibleMs",): 3000,
+        ("restorePolicy",): "ON_TARGET_EXIT", ("bannerVisibleMs",): 7000,
         ("scheduledRestoreAfterMs",): None, ("ios", "notificationValidityMs"): 45000,
         ("ios", "validityUpperBoundInclusive"): True, ("android", "systemSettingsTargetRaw"): 38,
         ("android", "entryConfirmationTimeoutMs"): 10000, ("android", "foregroundObservationMaxAgeMs"): 2000,
-        ("operationResultTimeoutMs",): 15000, ("diagnostics", "maxEvents"): 200, ("diagnostics", "maxAgeDays"): 7,
+        ("operationResultTimeoutMs",): 45000, ("diagnostics", "maxEvents"): 200, ("diagnostics", "maxAgeDays"): 7,
     }
     for keys, value in expect.items():
         node = config

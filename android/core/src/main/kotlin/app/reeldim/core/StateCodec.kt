@@ -50,7 +50,7 @@ object StateCodec {
         val st = o.getJSONObject("settings")
         val targetBrightness = st.getDouble("targetBrightness")
         val iosValidityMs = st.getDouble("iosValidityMs")
-        val bannerVisibleMs = if (st.has("bannerVisibleMs")) st.getDouble("bannerVisibleMs") else 3_000.0
+        val bannerVisibleMs = if (st.has("bannerVisibleMs")) st.getDouble("bannerVisibleMs") else 7_000.0
         val settingsRevision = st.getInt("revision")
         val targets = st.optJSONArray("targets")?.let { a -> (0 until a.length()).map { target(a.getJSONObject(it)) } }
             ?: listOf(INSTAGRAM_TARGET)

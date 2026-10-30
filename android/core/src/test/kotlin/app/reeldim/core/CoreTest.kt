@@ -168,6 +168,60 @@ class ReducerParityRegressionTest {
             .any { it.code == "OPERATION_RESULT_INVALID_OBSERVATION" })
     }
 
+    /** Mirrors the iOS regression: a dim read part-way through the fade keeps the original level to restore. */
+    @Test
+    fun bannerDimReadMidFadeKeepsTheOriginalBrightnessThroughTheTapAndExit() {
+        val ig = Target(INSTAGRAM_TARGET_ID, label = "Instagram", entry = true, notification = true)
+        var state = RuntimeState(Platform.IOS, "device-A", "boot-1", settings = Settings(targets = listOf(ig)),
+            readiness = Readiness.READY, readinessReason = null)
+        fun apply(kind: EventKind, at: Long) { state = reduce(state, Event(kind, at, "boot-1", "device-A")).state }
+
+        apply(EventKind.TargetNotificationObserved(INSTAGRAM_TARGET_ID), 0)
+        val sessionId = requireNotNull(state.session).sessionId
+        apply(EventKind.BrightnessObserved(sessionId, ReadPurpose.DIM, BrightnessReading(4_500)), 1)
+        val dim = requireNotNull(state.session?.opId)
+        apply(EventKind.SnapshotPersisted(dim), 2)
+        apply(EventKind.OperationIssued(dim), 3)
+        apply(EventKind.OperationVerified(dim, BrightnessReading(2_000)), 2_200)
+        assertEquals(SessionState.DIMMED, state.session?.state)
+
+        apply(EventKind.TargetEntryObserved(INSTAGRAM_TARGET_ID), 3_400)
+        assertEquals(sessionId, state.session?.sessionId)
+        apply(EventKind.TargetExitObserved(INSTAGRAM_TARGET_ID), 60_000)
+        apply(EventKind.BrightnessObserved(sessionId, ReadPurpose.RESTORE, BrightnessReading(1_500)), 60_001)
+        assertEquals(OpType.RESTORE, state.journal.last().type)
+        assertEquals(4_500, state.journal.last().patch.level)
+    }
+
+    /** Mirrors the iOS regression: Auto-Brightness drift after the dim is not the user's change. */
+    @Test
+    fun exitAfterAutoBrightnessDriftStillRestores() {
+        for ((exitReading, restoredTo) in listOf(2_000 to 3_000, 2_500 to 3_000, 1_100 to 3_000,
+            2_600 to null, 4_000 to null, 800 to null)) {
+            val target = Target("app.chat", label = "Chat", entry = true)
+            var state = RuntimeState(Platform.IOS, "device-A", "boot-1", settings = Settings(targets = listOf(target)),
+                readiness = Readiness.READY, readinessReason = null)
+            fun apply(kind: EventKind, at: Long) { state = reduce(state, Event(kind, at, "boot-1", "device-A")).state }
+
+            apply(EventKind.TargetEntryObserved("app.chat"), 0)
+            val sessionId = requireNotNull(state.session).sessionId
+            apply(EventKind.BrightnessObserved(sessionId, ReadPurpose.DIM, BrightnessReading(3_000)), 1)
+            val dim = requireNotNull(state.session?.opId)
+            apply(EventKind.SnapshotPersisted(dim), 2)
+            apply(EventKind.OperationIssued(dim), 3)
+            apply(EventKind.OperationVerified(dim, BrightnessReading(1_500)), 1_000)
+            apply(EventKind.TargetExitObserved("app.chat"), 8_000)
+            apply(EventKind.BrightnessObserved(sessionId, ReadPurpose.RESTORE, BrightnessReading(exitReading)), 8_001)
+            if (restoredTo != null) {
+                assertEquals("$exitReading", OpType.RESTORE, state.journal.last().type)
+                assertEquals("$exitReading", restoredTo, state.journal.last().patch.level)
+            } else {
+                assertEquals("$exitReading", OpType.DIM, state.journal.last().type)
+                assertNull("$exitReading", state.session)
+            }
+        }
+    }
+
     @Test
     fun genericNotificationWindowsUseExactGenerationsAndEndIndependently() {
         val target = Target("app.chat", label = "Chat", notification = true)
@@ -290,6 +344,23 @@ class ReducerParityRegressionTest {
         assertEquals(SessionState.DIMMED, harness.state.session?.state)
         assertTrue(harness.state.notificationWindows.isEmpty())
         harness.dispatch(EventKind.TargetExitObserved("ios.chat"), at = 300)
+        assertNull(harness.state.session)
+        assertEquals(listOf("BRIGHTNESS 1500", "BRIGHTNESS 6000"), harness.writes)
+    }
+
+    /** iPhone 12 Pro, 2026-10-30: banner tapped, app left before the banner time; the exit itself restores. */
+    @Test
+    fun leavingAnAppOpenedFromItsBannerRestoresBeforeTheBannerTime() {
+        val target = Target("ios.chat", label = "Chat", entry = true, notification = true)
+        val harness = Harness(
+            RuntimeState(Platform.IOS, "device-A", "boot-1", readiness = Readiness.READY, readinessReason = null)
+                .copy(settings = Settings(targets = listOf(target), bannerVisibleMs = 7_000)),
+            SimDevice(6_000, null),
+        )
+        harness.dispatch(EventKind.TargetNotificationObserved("ios.chat"), at = 0)
+        harness.dispatch(EventKind.TargetEntryObserved("ios.chat"), at = 3_000)
+        assertTrue(harness.state.notificationWindows.isEmpty())
+        harness.dispatch(EventKind.TargetExitObserved("ios.chat"), at = 5_000)
         assertNull(harness.state.session)
         assertEquals(listOf("BRIGHTNESS 1500", "BRIGHTNESS 6000"), harness.writes)
     }

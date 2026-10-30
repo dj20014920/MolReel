@@ -16,6 +16,7 @@ import app.reeldim.core.Event
 import app.reeldim.core.EventKind
 import app.reeldim.core.INSTAGRAM_TARGET_ID
 import app.reeldim.core.Platform
+import app.reeldim.core.RecoveryResolution
 import app.reeldim.core.ReelTemplate
 import app.reeldim.core.RuntimeState
 import app.reeldim.core.reduce
@@ -232,6 +233,8 @@ class Engine(context: Context) {
                 if (!announcedProcessStart) queue += EventKind.ProcessRestarted(foregroundAtStart)
                 if (store.testSnapshot() != null) queue += EventKind.CapabilityChanged(Readiness.NEEDS_SETUP, "BRIGHTNESS_TEST")
                 if (storeFailure != null) queue += EventKind.CapabilityChanged(Readiness.DEGRADED, "RUNTIME_STORE_UNAVAILABLE")
+                // An explicit "keep it" is final; it must not first retry a restore that just failed.
+                if (kind != EventKind.RecoveryDismissed) RecoveryResolution.decide(state, brightness.read())?.let { queue += it }
                 // Sender selection belongs to the Instagram wording preset; generic targets carry no content.
                 queue += if (kind is EventKind.NotificationUpdated && kind.info.targetId == INSTAGRAM_TARGET_ID) {
                     kind.copy(info = kind.info.copy(classification = SenderPolicy.classification(

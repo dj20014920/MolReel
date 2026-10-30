@@ -2,155 +2,298 @@ import ReelDimCore
 import ReelDimEngine
 import SwiftUI
 
-/// Choose apps, then choose when they dim. System connection stays separate from stored preferences.
+/// The same per-app list as Home, kept for the widget's deep link.
 struct TargetsView: View {
     @Environment(AppModel.self) private var model
-    @State private var adding = false
-    @State private var pendingDelete: IndexSet?
-    @State private var showConnection = false
+    @State private var adding: Bool
+
+    /// Deep link from the widget's plus button opens the app picker immediately.
+    init(openPickerOnAppear: Bool = false) {
+        _adding = State(initialValue: openPickerOnAppear)
+    }
 
     var body: some View {
-        Form {
-            if !model.canUseEngine {
-                Section {
-                    Label(String(localized: "기록을 열 수 없어요"), systemImage: "exclamationmark.triangle")
-                    Text(model.persistenceError ?? "")
-                }
-            }
-            Section {
-                if model.state.settings.targets.isEmpty {
-                    Text(String(localized: "선택한 앱이 없어요."))
-                        .foregroundStyle(Color.readableSecondary)
-                }
-                ForEach(model.state.settings.targets, id: \.id) { target in
-                    TargetPolicyRows(target: target)
-                }
-                .onDelete { pendingDelete = $0 }
-                Button(String(localized: "앱 추가")) { adding = true }
-                    .frame(minHeight: 44)
-                    .accessibilityIdentifier("targets.add")
-                    .disabled(model.isBusy || !model.canUseEngine)
-            } header: {
-                Text(String(localized: "앱"))
-            }
-
-            if model.state.settings.targets.contains(where: { $0.notification }) {
-                Section {
-                    Stepper(
-                        value: Binding(
-                            get: { model.state.settings.bannerVisibleMs / 1000 },
-                            set: { model.setBannerVisible(ms: $0 * 1000) }
-                        ),
-                        in: 1...8
-                    ) {
-                        LabeledContent(String(localized: "배너 시간"),
-                                       value: String(localized: "\(model.state.settings.bannerVisibleMs / 1000)초"))
-                    }
-                    .accessibilityIdentifier("targets.banner")
-                }
-            }
-
+        List {
+            TargetsSections(adding: $adding)
         }
+        .listSectionSpacing(.compact)
         .navigationTitle(String(localized: "앱"))
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $adding) {
-            TargetSelectionFlow(existing: Set(model.state.settings.targets.map(\.id))) { apps, mode in
-                guard model.addCatalogTargets(apps, mode: mode) else { return false }
-                // Push the connection checklist before the sheet closes, so it is visible on return.
-                showConnection = true
-                return true
-            }
-        }
-        .navigationDestination(isPresented: $showConnection) { SetupView() }
-        .confirmationDialog(
-            String(localized: "이 앱을 뺄까요?"),
-            isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
-            titleVisibility: .visible
-        ) {
-            Button(String(localized: "빼기"), role: .destructive) {
-                if let offsets = pendingDelete {
-                    let targets = model.state.settings.targets
-                    for index in offsets where index < targets.count {
-                        model.removeTarget(id: targets[index].id)
-                    }
-                }
-                pendingDelete = nil
-            }
-            Button(String(localized: "취소"), role: .cancel) { pendingDelete = nil }
-        } message: {
-            Text(String(localized: "단축어의 자동화는 직접 꺼 주세요."))
-        }
+        .targetPicker(isPresented: $adding)
     }
 }
 
-enum TargetMode: String, CaseIterable, Identifiable {
-    case notification, entry, both, legacy, paused
-    var id: String { rawValue }
+/// What dims one app. Each switch is independent and the same for every app, Instagram included.
+struct TargetTriggers: Equatable {
+    var notification = false
+    var entry = false
+
+    init(notification: Bool = false, entry: Bool = false) {
+        self.notification = notification
+        self.entry = entry
+    }
 
     init(_ target: Target) {
-        if target.verifiedWording { self = .legacy }
-        else if target.entry && target.notification { self = .both }
-        else if target.entry { self = .entry }
-        else if target.notification { self = .notification }
-        else { self = .paused }
+        self.init(notification: target.notification, entry: target.entry)
     }
 
-    var title: String {
-        switch self {
-        case .notification: String(localized: "알림이 올 때")
-        case .entry: String(localized: "앱을 열 때")
-        case .both: String(localized: "둘 다")
-        case .legacy: String(localized: "릴스 알림")
-        case .paused: String(localized: "사용 안 함")
-        }
-    }
+    var isEmpty: Bool { !notification && !entry }
 
     func applying(to target: Target) -> Target {
         var updated = target
-        updated.entry = self == .entry || self == .both
-        updated.notification = self == .notification || self == .both
-        updated.verifiedWording = self == .legacy
+        updated.notification = notification
+        updated.entry = entry
+        updated.verifiedWording = false
         return updated
+    }
+
+    /// The closed dropdown shows exactly what is on, in the same order as the menu.
+    var summary: String {
+        let parts = [notification ? String(localized: "알림") : nil,
+                     entry ? String(localized: "앱 열 때") : nil].compactMap { $0 }
+        return parts.isEmpty ? String(localized: "사용 안 함") : parts.joined(separator: " · ")
     }
 }
 
-private struct TargetPolicyRows: View {
+/// One Shortcuts automation a target needs, with the app's only trustworthy signal: it has run here.
+struct ShortcutSlot: Identifiable {
+    let id: String
+    let title: String
+    let template: AutomationTemplate
+    let done: Bool
+}
+
+extension AppModel {
+    func slots(for target: Target) -> [ShortcutSlot] {
+        guard let app = TargetCatalog.app(forTargetId: target.id) else { return [] }
+        let id = target.id
+        func slot(_ event: String, _ title: String) -> ShortcutSlot {
+            ShortcutSlot(id: "\(app.bundleId).\(event)", title: title,
+                         template: .target(bundleId: app.bundleId, event: event),
+                         done: Setup.isSatisfied("T:\(id):\(event.uppercased())", runs: runs))
+        }
+        var slots: [ShortcutSlot] = []
+        if target.entry {
+            // One automation for both directions (HandleConfiguredAppIntent decides which from the app in front).
+            slots.append(slot("App", String(localized: "앱을 열고 나갈 때")))
+        }
+        if target.notification {
+            slots.append(slot("Notification", String(localized: "알림이 올 때")))
+        }
+        return slots
+    }
+}
+
+/// Home's app list: one compact section. Each app shows its dropdown and only the shortcuts it still needs.
+struct TargetsSections: View {
     @Environment(AppModel.self) private var model
-    let target: Target
+    @Binding var adding: Bool
+    @State private var activeTemplate: AutomationTemplate?
+    @State private var importError: String?
+    @State private var pendingDelete: Target?
+
+    private var importLocked: Bool {
+        !model.canUseEngine || model.isBusy || model.testRecoveryPending || model.state.session != nil
+    }
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
-            AppIconView(url: TargetCatalog.iconURL(forTargetId: target.id),
-                        name: TargetCatalog.displayName(id: target.id, fallback: target.label))
-            VStack(alignment: .leading, spacing: 8) {
-                Text(TargetCatalog.displayName(id: target.id, fallback: target.label))
-                    .font(.body.weight(.medium))
-                Picker(String(localized: "어둡게 할 때"), selection: Binding(
-                    get: { TargetMode(target) },
-                    set: { model.setTargetMode(id: target.id, mode: $0) }
-                )) {
-                    ForEach(TargetMode.allCases.filter { $0 != .legacy || target.id == instagramTargetId }) { mode in
-                        Text(mode.title).tag(mode)
-                    }
+        let targets = model.state.settings.targets
+        Section {
+            if let importError {
+                Label(importError, systemImage: "exclamationmark.triangle").font(.footnote)
+            }
+            ForEach(targets, id: \.id) { target in
+                appRow(target)
+                ForEach(model.slots(for: target).filter { !$0.done }) { slot in
+                    slotRow(slot)
                 }
-                .accessibilityIdentifier("targets.mode.\(target.id)")
-                .disabled(model.isBusy || !model.canUseEngine)
+            }
+            Button { adding = true } label: {
+                Label(String(localized: "앱 추가"), systemImage: "plus")
+                    .font(.subheadline.weight(.medium))
+            }
+            .accessibilityIdentifier("targets.add")
+            .disabled(model.isBusy || !model.canUseEngine || targets.count >= SettingsValidation.maxTargets)
+        }
+        // Presentation lives on one view; a modifier on a list fragment would be copied per row.
+        .sheet(item: $activeTemplate) { template in
+            if let url = template.url {
+                ShortcutInstaller(url: url) { error in
+                    activeTemplate = nil
+                    importError = error
+                }
+                .presentationDetents([.medium])
             }
         }
-        .padding(.vertical, 4)
+        .confirmationDialog(
+            String(localized: "이 앱을 뺄까요?"),
+            isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
+            titleVisibility: .visible,
+            presenting: pendingDelete
+        ) { target in
+            Button(String(localized: "빼기"), role: .destructive) {
+                model.removeTarget(id: target.id)
+                pendingDelete = nil
+            }
+            Button(String(localized: "취소"), role: .cancel) { pendingDelete = nil }
+        } message: { _ in
+            Text(String(localized: "단축어의 자동화는 직접 꺼 주세요."))
+        }
+        if targets.contains(where: { target in model.slots(for: target).contains { !$0.done } }) {
+            ShortcutGuideSection()
+        }
+    }
+
+    private func appRow(_ target: Target) -> some View {
+        let slots = model.slots(for: target)
+        let missing = slots.filter { !$0.done }.count
+        let name = TargetCatalog.displayName(id: target.id, fallback: target.label)
+        return HStack(spacing: 10) {
+            AppIconView(url: TargetCatalog.iconURL(forTargetId: target.id), name: name, size: 30)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(name)
+                    .font(.body.weight(.medium))
+                    .lineLimit(1)
+                if let status = status(target, slots: slots, missing: missing) {
+                    Text(status)
+                        .font(.caption)
+                        .foregroundStyle(missing > 0 ? Color.lamp : Color.readableSecondary)
+                        .lineLimit(2)
+                }
+            }
+            Spacer(minLength: 6)
+            TriggerMenu(target: target, doneSlots: slots.filter(\.done),
+                        onReinstall: { install($0) }, onRemove: { pendingDelete = target })
+        }
+    }
+
+    /// One short line instead of a footer: what is left, or that it is connected.
+    private func status(_ target: Target, slots: [ShortcutSlot], missing: Int) -> String? {
+        if TargetCatalog.app(forTargetId: target.id) == nil && !TargetTriggers(target).isEmpty {
+            return String(localized: "아직 연결할 수 없는 앱이에요.")
+        }
+        if missing > 0 { return String(localized: "단축어 \(missing)개 남음") }
+        if slots.isEmpty { return nil }
+        return String(localized: "연결됨")
+    }
+
+    private func install(_ template: AutomationTemplate) {
+        guard template.url != nil else {
+            importError = String(localized: "단축어 파일을 찾지 못했어요. 앱을 최신 버전으로 업데이트해 주세요.")
+            return
+        }
+        importError = nil
+        activeTemplate = template
+    }
+
+    private func slotRow(_ slot: ShortcutSlot) -> some View {
+        HStack(spacing: 8) {
+            Image(systemName: "circle.dashed")
+                .font(.footnote)
+                .foregroundStyle(Color.readableSecondary)
+                .accessibilityHidden(true)
+            Text(slot.title)
+                .font(.subheadline)
+            Spacer()
+            Button(String(localized: "추가")) { install(slot.template) }
+                .font(.subheadline.weight(.semibold))
+                .buttonStyle(.borderless)
+                .tint(Color.lamp)
+                .frame(minWidth: 44, minHeight: 32)
+                .contentShape(Rectangle())
+                .disabled(importLocked)
+                .accessibilityIdentifier("setup.install.\(slot.id)")
+        }
+        .padding(.leading, 40)
+    }
+}
+
+/// The per-app dropdown. It stays open while switches change so several can be set in one go.
+private struct TriggerMenu: View {
+    @Environment(AppModel.self) private var model
+    let target: Target
+    let doneSlots: [ShortcutSlot]
+    let onReinstall: (AutomationTemplate) -> Void
+    let onRemove: () -> Void
+
+    var body: some View {
+        let triggers = TargetTriggers(target)
+        Menu {
+            Toggle(String(localized: "알림이 올 때"), isOn: binding(\.notification))
+            Toggle(String(localized: "앱을 열 때"), isOn: binding(\.entry))
+            if !doneSlots.isEmpty {
+                // Already-run shortcuts leave the list; re-importing one stays one tap away here.
+                Menu(String(localized: "다시 추가")) {
+                    ForEach(doneSlots) { slot in
+                        Button(slot.title) { onReinstall(slot.template) }
+                    }
+                }
+            }
+            Divider()
+            Button(String(localized: "앱 빼기"), systemImage: "minus.circle", role: .destructive, action: onRemove)
+        } label: {
+            HStack(spacing: 3) {
+                Text(triggers.summary)
+                    .lineLimit(1)
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.caption2.weight(.semibold))
+            }
+            .font(.footnote.weight(.medium))
+            .foregroundStyle(triggers.isEmpty ? Color.readableSecondary : Color.primary)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .background(Capsule().fill(Color(uiColor: .tertiarySystemFill)))
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .menuActionDismissBehavior(.disabled)
+        .disabled(model.isBusy || !model.canUseEngine)
+        .accessibilityLabel(String(localized: "어둡게 할 때"))
+        .accessibilityValue(triggers.summary)
+        .accessibilityIdentifier("targets.mode.\(target.id)")
+    }
+
+    private func binding(_ key: WritableKeyPath<TargetTriggers, Bool>) -> Binding<Bool> {
+        Binding(
+            get: { TargetTriggers(target)[keyPath: key] },
+            set: { on in
+                var triggers = TargetTriggers(target)
+                triggers[keyPath: key] = on
+                model.setTriggers(id: target.id, triggers)
+            })
+    }
+}
+
+extension View {
+    /// Catalog → triggers, full screen so the list behind never shows through.
+    func targetPicker(isPresented: Binding<Bool>) -> some View {
+        modifier(TargetPickerModifier(isPresented: isPresented))
+    }
+}
+
+private struct TargetPickerModifier: ViewModifier {
+    @Environment(AppModel.self) private var model
+    @Binding var isPresented: Bool
+
+    func body(content: Content) -> some View {
+        content.fullScreenCover(isPresented: $isPresented) {
+            TargetSelectionFlow(existing: Set(model.state.settings.targets.map(\.id))) { apps, triggers in
+                model.addCatalogTargets(apps, triggers: triggers)
+            }
+        }
     }
 }
 
 struct TargetSelectionFlow: View {
     @Environment(\.dismiss) private var dismiss
     let existing: Set<String>
-    let onApply: ([CatalogApp], TargetMode) -> Bool
+    let onApply: ([CatalogApp], TargetTriggers) -> Bool
     @State private var selectedApps: [CatalogApp]?
 
     var body: some View {
         if let apps = selectedApps {
-            TargetModeSheet(apps: apps) { mode in
-                if onApply(apps, mode) { dismiss() }
+            TargetTriggerSheet(apps: apps) { triggers in
+                if onApply(apps, triggers) { dismiss() }
             }
         } else {
             TargetCatalogSheet(existing: existing, dismissAfterSelection: false) { apps in
@@ -160,11 +303,19 @@ struct TargetSelectionFlow: View {
     }
 }
 
-private struct TargetModeSheet: View {
+private struct TargetTriggerSheet: View {
     @Environment(\.dismiss) private var dismiss
     let apps: [CatalogApp]
-    let onApply: (TargetMode) -> Void
-    @State private var mode = TargetMode.entry
+    let onApply: (TargetTriggers) -> Void
+    @State private var triggers: TargetTriggers
+
+    init(apps: [CatalogApp], onApply: @escaping (TargetTriggers) -> Void) {
+        self.apps = apps
+        self.onApply = onApply
+        _triggers = State(initialValue: TargetTriggers(entry: true))
+    }
+
+    private var canApply: Bool { !triggers.isEmpty }
 
     var body: some View {
         NavigationStack {
@@ -180,30 +331,24 @@ private struct TargetModeSheet: View {
                     }
                 }
                 Section {
-                    ForEach([TargetMode.notification, .entry, .both]) { option in
-                        Button { mode = option } label: {
-                            HStack(spacing: 12) {
-                                Text(option.title).font(.body.weight(.medium))
-                                Spacer()
-                                Image(systemName: mode == option ? "checkmark.circle.fill" : "circle")
-                            }
-                            .frame(minHeight: 52)
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityAddTraits(mode == option ? .isSelected : [])
-                        .accessibilityIdentifier("target.mode.\(option.rawValue)")
-                    }
+                    option(String(localized: "알림이 올 때"), detail: String(localized: "배너가 떠 있는 동안"),
+                           id: "notification", isOn: $triggers.notification)
+                    option(String(localized: "앱을 열 때"), detail: String(localized: "앱을 나갈 때까지"),
+                           id: "entry", isOn: $triggers.entry)
                 } header: {
                     Text(String(localized: "언제 어둡게 할까요?"))
                 } footer: {
-                    Text(String(localized: "다음 화면에서 필요한 단축어를 하나씩 추가해요."))
+                    Text(String(localized: "여러 개를 함께 켤 수 있어요. 나중에 홈에서 바꿀 수 있어요."))
                 }
                 Section {
-                    Button(String(localized: "다음")) { onApply(mode) }
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        .buttonStyle(.borderedProminent)
-                        .accessibilityIdentifier("target.mode.apply")
+                    MetalActionButton(title: String(localized: "다음"),
+                                      identifier: "target.mode.apply") {
+                        onApply(triggers)
+                    }
+                    .disabled(!canApply)
+                    .opacity(canApply ? 1 : 0.45)
+                    .listRowInsets(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
+                    .listRowBackground(Color.clear)
                 }
             }
             .navigationTitle(String(localized: "어둡게 할 때"))
@@ -214,6 +359,26 @@ private struct TargetModeSheet: View {
                 }
             }
         }
+    }
+
+    private func option(_ title: String, detail: String, id: String, isOn: Binding<Bool>) -> some View {
+        Button { isOn.wrappedValue.toggle() } label: {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.body.weight(.medium))
+                    Text(detail).font(.footnote).foregroundStyle(Color.readableSecondary)
+                }
+                Spacer()
+                Image(systemName: isOn.wrappedValue ? "checkmark.square.fill" : "square")
+                    .font(.title3)
+                    .foregroundStyle(isOn.wrappedValue ? Color.lamp : Color.readableSecondary)
+            }
+            .frame(minHeight: 52)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isOn.wrappedValue ? .isSelected : [])
+        .accessibilityIdentifier("target.mode.\(id)")
     }
 }
 

@@ -2,6 +2,7 @@ import Observation
 import ReelDimCore
 import ReelDimEngine
 import UIKit
+import WidgetKit
 
 @MainActor
 @Observable
@@ -61,10 +62,15 @@ final class AppModel {
             try loadSavedState(from: engine)
             persistenceError = nil
             lastError = nil
+            reloadWidgets()
         } catch {
             markPersistenceFailure(error)
         }
         screenBrightness = screenActuator.read().flatMap { $0.isFinite && (0...1).contains($0) ? $0 : nil }
+    }
+
+    private func reloadWidgets() {
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     private func loadSavedState(from engine: Engine) throws {
@@ -118,6 +124,7 @@ final class AppModel {
         }
         state = result.state
         refresh()
+        reloadWidgets()
         return true
     }
 
@@ -125,20 +132,60 @@ final class AppModel {
     func becameActive() {
         guard !isBusy, canUseEngine, let engine else { return }
         recovering = true
-        defer { recovering = false; refresh() }
+        defer { recovering = false; refresh(); reloadWidgets() }
         do {
-            let hadInterruptedTest = try engine.store.testSnapshot() != nil
-            if try engine.restoreBrightnessTest(actuator: screenActuator) == false {
-                lastError = String(localized: "되돌리지 못했어요. 밝기를 골라 주세요.")
-            } else if hadInterruptedTest {
-                lastError = nil
-                testMessage = String(localized: "이전 밝기로 돌아왔어요.")
+            try retireReels(engine)
+            if try engine.store.testSnapshot() != nil {
+                try resolveInterruptedTest(engine)
             }
+            // The engine settles an unconfirmed session on this read (Engine.recoveryResolution).
             guard accept(engine.dispatch(.otherAppForegroundConfirmed, actuator: screenActuator, foregroundTargetAtStart: noTarget)) else { return }
+            if state.session?.state == .recoveryRequired {
+                // That event itself found the write unconfirmed. MolReel is in front, so this reading is fresh: settle it
+                // now, restoring in-app while the screen is still dim. Dismissing instead dropped the saved level with
+                // the screen left at 15% (iPhone 12 Pro, 2026-10-30).
+                guard accept(engine.dispatch(.timeAdvanced, actuator: screenActuator)) else { return }
+            }
             engine.reevaluateReadiness()
         } catch {
             markPersistenceFailure(error)
         }
+    }
+
+    /// Reels was folded into "when opened": tapping any Instagram notification opens Instagram, which dims anyway.
+    /// A saved Reels switch becomes that, so Instagram runs the same open/leave shortcuts as every other app.
+    private func retireReels(_ engine: Engine) throws {
+        let targets = engine.currentState().settings.targets
+        guard targets.contains(where: \.verifiedWording) else { return }
+        let moved = targets.map { target in
+            var target = target
+            if target.verifiedWording { target.entry = true }
+            target.verifiedWording = false
+            return target
+        }
+        guard accept(engine.dispatch(.settingsChanged(SettingsPatch(targets: moved)), actuator: screenActuator)) else {
+            throw EngineInitializationError.savedStateUnavailable
+        }
+    }
+
+    /// A brightness check that did not finish is settled without asking: still at the check's dim level → put the
+    /// saved level back; anything else (already back, or the user's own slider) → keep it.
+    private func resolveInterruptedTest(_ engine: Engine) throws {
+        if try engine.restoreBrightnessTest(actuator: screenActuator) {
+            lastError = nil
+            testMessage = String(localized: "이전 밝기로 돌아왔어요.")
+            return
+        }
+        let stillDim = try engine.store.brightnessTestSnapshot()?.targetLevel.map { target in
+            Level.reading(screenActuator.read()).map { abs($0.level - target) <= Levels.tolerance(.ios) } ?? false
+        } ?? false
+        if stillDim, try engine.restoreBrightnessTest(actuator: screenActuator, manuallyApproved: true) {
+            lastError = nil
+            testMessage = String(localized: "이전 밝기로 돌아왔어요.")
+            return
+        }
+        try engine.dismissBrightnessTest()
+        lastError = stillDim ? String(localized: "되돌리지 못했어요. 제어 센터에서 밝기를 맞춰 주세요.") : nil
     }
 
     func setEnabled(_ on: Bool) {
@@ -152,52 +199,15 @@ final class AppModel {
         _ = accept(engine.dispatch(.settingsChanged(SettingsPatch(targetBrightness: Double(percent) / 100)), actuator: screenActuator))
     }
 
-    func manualRestore() {
-        guard !isBusy, canUseEngine, let engine else { return }
-        lastError = nil
-        testMessage = nil
-        recovering = true
-        defer { recovering = false; engine.reevaluateReadiness(); refresh() }
-        do {
-            if try engine.store.testSnapshot() != nil {
-                if try engine.restoreBrightnessTest(actuator: screenActuator, manuallyApproved: true) == false {
-                    lastError = String(localized: "되돌리지 못했어요. 제어 센터에서 밝기를 맞춰 주세요.")
-                }
-            } else {
-                guard accept(engine.dispatch(.manualRestoreRequested, actuator: screenActuator)) else { return }
-                if state.session != nil {
-                    lastError = String(localized: "되돌리지 못했어요. 밝기를 골라 주세요.")
-                }
-            }
-        } catch {
-            markPersistenceFailure(error)
-        }
-    }
-
-    func keepCurrentBrightness() {
-        guard !isBusy, canUseEngine, let engine else { return }
-        lastError = nil
-        testMessage = nil
-        do {
-            try engine.dismissBrightnessTest()
-            guard accept(engine.dispatch(.recoveryDismissed, actuator: screenActuator)) else { return }
-            engine.reevaluateReadiness()
-        } catch {
-            markPersistenceFailure(error)
-        }
-    }
-
     func resetData() {
         guard !isBusy, canUseEngine, let engine else { return }
         do {
-            guard try engine.store.testSnapshot() == nil else {
-                lastError = String(localized: "먼저 밝기를 골라 주세요.")
-                refresh()
-                return
+            if try engine.store.testSnapshot() != nil {
+                try resolveInterruptedTest(engine)
             }
             guard accept(engine.dispatch(.dataResetRequested, actuator: screenActuator)) else { return }
             testMessage = nil
-            lastError = state.session == nil ? nil : String(localized: "먼저 밝기를 골라 주세요.")
+            lastError = state.session == nil ? nil : String(localized: "되돌리는 중이에요.")
         } catch {
             markPersistenceFailure(error)
         }
@@ -210,7 +220,7 @@ final class AppModel {
         testRunning = true
         lastError = nil
         testMessage = nil
-        defer { testRunning = false; engine.reevaluateReadiness(); refresh() }
+        defer { testRunning = false; engine.reevaluateReadiness(); refresh(); reloadWidgets() }
         do {
             guard try engine.beginBrightnessTest(observed: original) else { return }
             engine.reevaluateReadiness()
@@ -227,7 +237,7 @@ final class AppModel {
             refresh()
             try await Task.sleep(for: .seconds(3))
             guard try engine.restoreBrightnessTest(actuator: screenActuator) else {
-                lastError = String(localized: "되돌리지 못했어요. 밝기를 골라 주세요.")
+                try resolveInterruptedTest(engine)
                 return
             }
             if dimVerified {
@@ -244,7 +254,7 @@ final class AppModel {
         } catch {
             markPersistenceFailure(error)
             if (try? engine.restoreBrightnessTest(actuator: screenActuator)) != true {
-                lastError = String(localized: "되돌리지 못했어요. 밝기를 골라 주세요.")
+                lastError = String(localized: "되돌리지 못했어요. 제어 센터에서 밝기를 맞춰 주세요.")
             }
         }
     }
@@ -275,8 +285,8 @@ final class AppModel {
     }
 
     @discardableResult
-    func addCatalogTargets(_ apps: [CatalogApp], mode: TargetMode = .entry) -> Bool {
-        guard !apps.isEmpty, mode != .legacy && mode != .paused else { return false }
+    func addCatalogTargets(_ apps: [CatalogApp], triggers: TargetTriggers) -> Bool {
+        guard !apps.isEmpty, !triggers.isEmpty else { return false }
         var targets = state.settings.targets
         var known = Set(targets.map(\.id))
         let incoming = Set(apps.map { TargetCatalog.targetId(for: $0) }).subtracting(known)
@@ -287,14 +297,23 @@ final class AppModel {
         for app in apps {
             let id = TargetCatalog.targetId(for: app)
             guard known.insert(id).inserted else { continue }
-            targets.append(mode.applying(to: Target(id: id, label: app.name)))
+            let target = triggers.applying(to: Target(id: id, label: app.name))
+            // An app left with nothing on would silently never dim.
+            guard TargetTriggers(target) != TargetTriggers() else { return false }
+            targets.append(target)
+        }
+        guard !isBusy, canUseEngine, let engine else { return false }
+        do {
+            for id in incoming { try engine.forgetAutomationRuns(targetId: id) }
+        } catch {
+            markPersistenceFailure(error)
+            return false
         }
         return setTargets(targets)
     }
 
-    func setTargetMode(id: String, mode: TargetMode) {
-        guard mode != .legacy || id == instagramTargetId else { return }
-        updateTarget(id) { $0 = mode.applying(to: $0) }
+    func setTriggers(id: String, _ triggers: TargetTriggers) {
+        updateTarget(id) { $0 = triggers.applying(to: $0) }
     }
 
     func addCustomTarget(id: String, label: String) {
@@ -309,23 +328,6 @@ final class AppModel {
 
     func removeTarget(id: String) {
         setTargets(state.settings.targets.filter { $0.id != id })
-    }
-
-    func setTargetEntry(id: String, on: Bool) {
-        updateTarget(id) { $0.verifiedWording = false; $0.entry = on }
-    }
-
-    func setTargetNotification(id: String, on: Bool) {
-        updateTarget(id) { $0.verifiedWording = false; $0.notification = on }
-    }
-
-    func setTargetVerified(id: String, on: Bool) {
-        updateTarget(id) { target in
-            guard id == instagramTargetId else { return }
-            target.entry = false
-            target.notification = false
-            target.verifiedWording = on
-        }
     }
 
     func setBannerVisible(ms: Int) {

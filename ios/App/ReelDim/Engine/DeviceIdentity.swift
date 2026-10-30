@@ -69,10 +69,36 @@ extension Engine {
                     throw EngineInitializationError.savedStateUnavailable
                 }
             }
+            if environment["REELDIM_UI_TEST_EMPTY"] == "1" {
+                let result = engine.dispatch(.settingsChanged(SettingsPatch(targets: [])), actuator: .shortcut(observed: nil))
+                guard result.didCommit else { throw EngineInitializationError.savedStateUnavailable }
+            }
             return engine
         }
         #endif
 
+        #if REELDIM_WIDGET
+        // A widget must never create an identity or seed a ledger. It only opens the exact store
+        // the app prepared, and leaves environment reconciliation to the app.
+        guard let storeURL = SharedStore.existingStoreURL else {
+            throw EngineInitializationError.savedStateUnavailable
+        }
+        do {
+            let installationId = try DeviceIdentity.existingSharedInstallationId()
+            let engine = try Engine(storeURL: storeURL, installationId: installationId,
+                                    environmentId: try AutomationEnvironment.current(),
+                                    reconcileEnvironment: false)
+            guard try engine.store.loadState() != nil else { throw EngineInitializationError.savedStateUnavailable }
+            return engine
+        } catch {
+            let keychainError = error as NSError
+            if keychainError.domain == NSOSStatusErrorDomain,
+               (keychainError.code == Int(errSecInteractionNotAllowed) || keychainError.code == Int(errSecNotAvailable)) {
+                throw EngineInitializationError.keychainUnlockRequired
+            }
+            throw EngineInitializationError.savedStateUnavailable
+        }
+        #else
         let installationId: String
         do {
             installationId = try DeviceIdentity.installationId()
@@ -85,23 +111,28 @@ extension Engine {
             throw EngineInitializationError.keychainUnavailable
         }
 
+        guard let prepared = SharedStore.prepareForApp() else {
+            throw EngineInitializationError.savedStateUnavailable
+        }
         do {
-            let directory = try FileManager.default.url(for: .applicationSupportDirectory,
-                                                        in: .userDomainMask,
-                                                        appropriateFor: nil,
-                                                        create: true)
-            let storeURL = directory.appendingPathComponent("reeldim.sqlite")
-            let isNewStore = !FileManager.default.fileExists(atPath: storeURL.path)
-            let engine = try Engine(storeURL: storeURL, installationId: installationId,
+            let isNewStore = !FileManager.default.fileExists(atPath: prepared.url.path)
+            let engine = try Engine(storeURL: prepared.url, installationId: installationId,
                                     environmentId: try AutomationEnvironment.current())
             if isNewStore {
                 let result = engine.dispatch(.settingsChanged(SettingsPatch(targets: [])), actuator: .shortcut(observed: nil))
                 guard result.didCommit else { throw EngineInitializationError.savedStateUnavailable }
             }
+            if prepared.shared,
+               (try? DeviceIdentity.existingSharedInstallationId()) == installationId,
+               SharedStore.markReady(prepared.url) {
+                // The widget can read both the marker-gated store and the same identity.
+                SharedStore.removeLegacy()
+            }
             return engine
         } catch {
             throw EngineInitializationError.savedStateUnavailable
         }
+        #endif
     }
 }
 
@@ -128,27 +159,65 @@ enum AutomationEnvironment {
 }
 
 enum DeviceIdentity {
-    /// Kept in the keychain as ThisDeviceOnly so a backup restored onto another iPhone gets a new id (FR-15).
-    static func installationId(service: String = "app.reeldim.installation") throws -> String {
-        let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
+    private static let service = "app.reeldim.installation"
+
+    /// App-side identity. The App Group item is shared with the widget; the legacy item is copied
+    /// once so an existing ledger keeps the same installation id (FR-15).
+    static func installationId(service: String = service) throws -> String {
+        if let id = try read(service: service, accessGroup: SharedStore.appGroup) { return id }
+        if let legacy = try read(service: service, accessGroup: nil) {
+            // If another process already put a shared item in place, align with it rather than
+            // keeping two identities that would make the widget read a different ledger.
+            if let shared = try? add(legacy, service: service, accessGroup: SharedStore.appGroup) {
+                return shared
+            }
+            return legacy
+        }
+        do {
+            return try add(UUID().uuidString, service: service, accessGroup: SharedStore.appGroup)
+        } catch {
+            return try add(UUID().uuidString, service: service, accessGroup: nil)
+        }
+    }
+
+    /// Widget-side identity. Never creates one: without the app's shared item the app has not
+    /// completed its first launch yet.
+    static func existingSharedInstallationId(service: String = service) throws -> String {
+        guard let id = try read(service: service, accessGroup: SharedStore.appGroup) else {
+            throw NSError(domain: NSOSStatusErrorDomain, code: Int(errSecItemNotFound))
+        }
+        return id
+    }
+
+    private static func read(service: String, accessGroup: String?) throws -> String? {
+        var query: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
                                     kSecAttrService as String: service,
                                     kSecReturnData as String: true]
+        if let accessGroup { query[kSecAttrAccessGroup as String] = accessGroup }
         var item: CFTypeRef?
-        var status = SecItemCopyMatching(query as CFDictionary, &item)
-        if status == errSecItemNotFound {
-            let id = UUID().uuidString
-            let add: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
-                                      kSecAttrService as String: service,
-                                      kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
-                                      kSecValueData as String: Data(id.utf8)]
-            status = SecItemAdd(add as CFDictionary, nil)
-            if status == errSecSuccess { return id }
-            // Another process may have created the item after our read. Use its id, never an unpersisted one.
-            if status == errSecDuplicateItem { status = SecItemCopyMatching(query as CFDictionary, &item) }
-        }
+        let status = SecItemCopyMatching(query as CFDictionary, &item)
+        if status == errSecItemNotFound || status == errSecMissingEntitlement { return nil }
         guard status == errSecSuccess, let data = item as? Data,
               let id = String(data: data, encoding: .utf8), !id.isEmpty else {
             throw NSError(domain: NSOSStatusErrorDomain, code: Int(status == errSecSuccess ? errSecDecode : status))
+        }
+        return id
+    }
+
+    private static func add(_ id: String, service: String, accessGroup: String?) throws -> String {
+        var add: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
+                                  kSecAttrService as String: service,
+                                  kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
+                                  kSecValueData as String: Data(id.utf8)]
+        if let accessGroup { add[kSecAttrAccessGroup as String] = accessGroup }
+        let status = SecItemAdd(add as CFDictionary, nil)
+        // Another process may have created the item after our read. Use its id, never an unpersisted one.
+        if status == errSecDuplicateItem,
+           let existing = try read(service: service, accessGroup: accessGroup) {
+            return existing
+        }
+        guard status == errSecSuccess else {
+            throw NSError(domain: NSOSStatusErrorDomain, code: Int(status))
         }
         return id
     }

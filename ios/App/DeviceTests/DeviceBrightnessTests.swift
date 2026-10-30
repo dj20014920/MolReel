@@ -79,7 +79,7 @@ final class DeviceBrightnessTests: XCTestCase {
 
     func testCompleteAutomationResourcesCoverEveryCatalogApp() throws {
         for app in TargetCatalog.shared {
-            for event in ["Entry", "Exit", "Notification"] {
+            for event in ["App", "Notification"] {
                 let name = AutomationTemplate.target(bundleId: app.bundleId, event: event).id
                 let url = try XCTUnwrap(Bundle.main.url(forResource: name, withExtension: "shortcut", subdirectory: "AutomationTemplates"), name)
                 XCTAssertEqual(try Data(contentsOf: url).prefix(4), Data("AEA1".utf8), name)
@@ -153,7 +153,7 @@ final class DeviceBrightnessTests: XCTestCase {
         XCTAssertEqual(Double(screen.brightness), 0.6, accuracy: 0.01)
     }
 
-    func testManualTestRebootDoesNotAutomaticallyRestore() async throws {
+    func testManualTestAfterRebootRestoresOnlyWhenTheAppSeesItStillDim() async throws {
         ScreenBrightness.set(0.6)
         let first = try Engine(storeURL: storeURL, installationId: "device-test", bootEpoch: { "test-boot-1" })
         XCTAssertTrue(try first.beginBrightnessTest(observed: Double(screen.brightness)))
@@ -165,10 +165,6 @@ final class DeviceBrightnessTests: XCTestCase {
         XCTAssertNotNil(try second.store.testSnapshot())
         let model = AppModel(engine: second)
         model.becameActive()
-        XCTAssertTrue(model.testRecoveryPending)
-        XCTAssertEqual(model.recoveryPercent, 60)
-        XCTAssertEqual(Double(screen.brightness), 0.15, accuracy: 0.01)
-        model.manualRestore()
         XCTAssertFalse(model.testRecoveryPending)
         XCTAssertEqual(Double(screen.brightness), 0.6, accuracy: 0.01)
     }
@@ -389,7 +385,7 @@ final class DeviceBrightnessTests: XCTestCase {
         XCTAssertEqual(Double(screen.brightness), 0.6, accuracy: 0.01)
     }
 
-    func testPendingTestResetIsBlockedAndKeepCurrentDoesNotWrite() throws {
+    func testPendingTestResetKeepsTheUsersBrightness() throws {
         ScreenBrightness.set(0.6)
         let engine = try readyEngine()
         XCTAssertTrue(try engine.beginBrightnessTest(observed: 0.6))
@@ -397,11 +393,8 @@ final class DeviceBrightnessTests: XCTestCase {
         let model = AppModel(engine: engine)
         model.refresh()
         model.resetData()
-        XCTAssertTrue(model.testRecoveryPending)
-        XCTAssertNotNil(model.lastError)
-        XCTAssertEqual(model.recoveryPercent, 60)
-        model.keepCurrentBrightness()
         XCTAssertFalse(model.testRecoveryPending)
+        XCTAssertNil(model.lastError)
         XCTAssertEqual(Double(screen.brightness), 0.4, accuracy: 0.01)
     }
 

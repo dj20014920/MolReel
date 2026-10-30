@@ -1,6 +1,10 @@
 import Darwin
 import Foundation
 import ReelDimCore
+import os
+
+/// Every reducer decision, live over USB with `idevicesyslog -m MolReelTrace` next to the system's app-switch logs.
+private let engineTrace = Logger(subsystem: "app.reeldim.ios", category: "engine")
 
 /// How the caller can touch the screen.
 /// - In the app UI we read and write the screen directly.
@@ -51,6 +55,7 @@ public final class Engine: @unchecked Sendable {
 
     public init(storeURL: URL, installationId: String,
                 environmentId: String? = nil,
+                reconcileEnvironment: Bool = true,
                 monotonicMs: @escaping () -> Int = SystemClock.monotonicMs,
                 bootEpoch: @escaping () -> String = SystemClock.bootEpoch,
                 wallMs: @escaping () -> Int64 = SystemClock.wallMs) throws {
@@ -59,7 +64,10 @@ public final class Engine: @unchecked Sendable {
         self.monotonicMs = monotonicMs
         self.bootEpoch = bootEpoch
         self.wallMs = wallMs
-        try reconcileEnvironment(environmentId?.isEmpty == true ? nil : environmentId)
+        // A widget opens the same ledger without owning setup proof; only the app reconciles it.
+        if reconcileEnvironment {
+            try self.reconcileEnvironment(environmentId?.isEmpty == true ? nil : environmentId)
+        }
     }
 
     /// App store updates usually change only the build number. That is not a new automation
@@ -189,6 +197,11 @@ public final class Engine: @unchecked Sendable {
                 if testSnapshot != nil {
                     queue.append(.capabilityChanged(.needsSetup, reason: Setup.brightnessTest.rawValue))
                 }
+                // An explicit "keep it" is final; it must not first retry a restore that just failed.
+                if !foreignLedger, kind != .recoveryDismissed,
+                   let resolution = Self.recoveryResolution(state, observed: actuator.read()) {
+                    queue.append(resolution)
+                }
                 queue.append(kind)
                 while !queue.isEmpty {
                     let (reduced, commands) = reduce(state, makeEvent(queue.removeFirst()))
@@ -214,6 +227,7 @@ public final class Engine: @unchecked Sendable {
                             break // iOS leaves the system auto-brightness switch alone (03: LEAVE_SYSTEM_SETTING_UNCHANGED).
                         case .recordDiagnostic(let code, let sid):
                             try store.appendDiagnostic(DiagnosticRecord(code: code, sessionId: sid, wallClockMs: wallMs()))
+                            engineTrace.notice("MolReelTrace diag \(code, privacy: .public) session=\(sid ?? "-", privacy: .public)")
                         case .wipeRuntimeData:
                             try store.clearDiagnostics()
                             try store.clearAutomationRuns()
@@ -246,11 +260,11 @@ public final class Engine: @unchecked Sendable {
 
     /// Starts one independent notification lease and returns its exact End token.
     @discardableResult
-    public func beginNotificationWindow(targetId: String, actuator: Actuator) -> EngineResult {
+    public func beginNotificationWindow(targetId: String, actuator: Actuator, shownAgoMs: Int = 0) -> EngineResult {
         lock.lock()
         defer { lock.unlock() }
         let before = (try? store.loadState()) ?? fresh()
-        var result = dispatchLocked(.targetNotificationObserved(targetId: targetId), actuator: actuator,
+        var result = dispatchLocked(.targetNotificationObserved(targetId: targetId, shownAgoMs: shownAgoMs), actuator: actuator,
                                     foregroundAtStart: nil)
         let previous = Set(before.notificationWindows.map(\.windowId))
         result.notificationWindowToken = result.state.notificationWindows.first {
@@ -258,6 +272,19 @@ public final class Engine: @unchecked Sendable {
         }?.windowId ?? result.state.notificationWindows.first {
             $0.targetId == targetId && $0.overflow
         }?.windowId
+        return result
+    }
+
+    /// MolReel's own end-of-banner notification: every banner window up to the deadline it was scheduled for
+    /// is over. A newer banner moved the timer, so its window is later and stays.
+    public func endNotificationWindows(through deadline: Int, actuator: Actuator) -> EngineResult {
+        lock.lock()
+        defer { lock.unlock() }
+        var result = dispatchLocked(.timeAdvanced, actuator: actuator, foregroundAtStart: nil)
+        for window in result.state.notificationWindows where window.deadlineAt <= deadline && !window.overflow {
+            result = dispatchLocked(.notificationWindowLeaseEnded(windowId: window.windowId), actuator: actuator,
+                                    foregroundAtStart: nil)
+        }
         return result
     }
 
@@ -318,11 +345,43 @@ public final class Engine: @unchecked Sendable {
     /// shows the pre-write value cannot tell "did nothing" from "not applied yet"; it is reported as unknown
     /// (→ RECOVERY_REQUIRED), never as no effect, so a late-landing write is never left without a ledger.
     @discardableResult
+    /// True while a reading still shows the level from before an issued write: Shortcuts delays brightness writes
+    /// after several quick ones, so a read-back taken too early would mark a dim that is about to land as unknown.
+    public func writePending(token: String, observed: Double) -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        guard let state = try? store.loadState(), let opId = operationId(for: token, state: state),
+              let op = state.journal.first(where: { $0.opId == opId }), op.phase == .issued,
+              let reading = Level.reading(observed) else { return false }
+        let tol = Levels.tolerance(.ios)
+        let unchanged = op.preimage.map { abs($0.level - reading.level) <= tol } ?? false
+        let landed = op.patch.level.map { abs($0 - reading.level) <= tol } ?? false
+        return unchanged && !landed
+    }
+
     public func acknowledge(opId: String, observed: Double) -> EngineResult {
         lock.lock()
         defer { lock.unlock() }
         return dispatchLocked(verification(opId: opId, observed: observed),
                               actuator: .shortcut(observed: observed), foregroundAtStart: nil)
+    }
+
+    /// RECOVERY_REQUIRED means a write's outcome could not be confirmed (no result in time, a read-back that had
+    /// not changed yet, a restart mid-operation). Users could not tell what "pick a brightness" asked of them, so
+    /// the next screen read decides instead: still at the level MolReel set → put the baseline back; anything else
+    /// (already back, a dim that never landed, or the user's own slider) → keep it and end the session.
+    /// A failed restore lands here again and the next read retries; it never blocks later dims.
+    static func recoveryResolution(_ state: RuntimeState, observed: Double?) -> EventKind? {
+        guard let session = state.session, session.state == .recoveryRequired,
+              let now = Level.reading(observed)?.level else { return nil }
+        let tol = Levels.tolerance(.ios)
+        let applied = session.applied.level ?? state.journal
+            .last { $0.sessionId == session.sessionId && $0.type == .dim }?.patch.level
+        if let applied, let baseline = session.baseline?.level,
+           !Levels.userChangedLevel(now, applied: applied, baseline: baseline, .ios), abs(now - baseline) > tol {
+            return .manualRestoreRequested
+        }
+        return .recoveryDismissed
     }
 
     private func verification(opId: String, observed: Double?) -> EventKind {
@@ -405,13 +464,26 @@ public final class Engine: @unchecked Sendable {
         reevaluateReadiness()
     }
 
+    /// An app added again starts without setup evidence: its shortcuts may have been deleted while it was gone,
+    /// and the old runs would hide the rows that add them back. Instagram also drops its original A/B/C runs,
+    /// which count as its open/leave shortcuts (Setup.isSatisfied).
+    public func forgetAutomationRuns(targetId: String) throws {
+        lock.lock()
+        defer { lock.unlock() }
+        let legacy = targetId == instagramTargetId ? [Setup.automationA, .automationB, .automationC].map(\.rawValue) : []
+        let names = try store.automationRuns().keys.filter {
+            $0.hasPrefix("T:\(targetId):") || $0.hasPrefix("C:\(targetId):") || legacy.contains($0)
+        }
+        try store.forgetAutomationRuns(names)
+    }
+
     /// iOS cannot inspect Shortcuts automations, so READY means: each automation has reached the app at least once
     /// on this installation and the in-app brightness test passed (01 §3.1 — "최근 검증 상태").
     public func reevaluateReadiness() {
         let targets = currentState().settings.targets
         // Generic automations verify every brightness write themselves. Their first real trigger must
         // be allowed to run; historical evidence cannot prove whether an OS automation is enabled.
-        let hasGeneric = targets.contains { !$0.verifiedWording && ($0.entry || $0.notification) }
+        let hasGeneric = targets.contains { $0.entry || $0.notification }
         var missing = hasGeneric ? [] : Setup.missing(runs: (try? store.automationRuns()) ?? [:], targets: targets)
         if targets.isEmpty, !missing.contains("TARGETS") { missing.insert("TARGETS", at: 0) }
         if (try? store.testSnapshot()) != nil, !missing.contains(Setup.brightnessTest.rawValue) {
@@ -443,19 +515,17 @@ public enum Setup: String, CaseIterable, Sendable {
 
     public static func missing(runs: [String: Int64]) -> [Setup] { allCases.filter { runs[$0.rawValue] == nil } }
 
-    /// Per-target evidence keys. Instagram keeps the legacy A/B/C proof; generic targets prove their own
+    /// Per-target evidence keys. Instagram's Reels trigger needs its Reels shortcut (A) plus an open/leave pair;
+    /// that pair may be the original B/C or Instagram's per-app shortcuts. Generic triggers prove their own
     /// entry/exit (and notification) automations reached the app on this installation.
     public static func requiredKeys(for targets: [Target]) -> [String] {
         var keys: [String] = []
         for target in targets {
-            if target.verifiedWording {
-                if target.id == instagramTargetId {
-                    keys += [automationA.rawValue, automationB.rawValue, automationC.rawValue]
-                }
-            } else {
-                if target.entry { keys += ["T:\(target.id):ENTRY", "T:\(target.id):EXIT"] }
-                if target.notification { keys += ["T:\(target.id):NOTIFICATION"] }
+            if target.verifiedWording && target.id == instagramTargetId {
+                keys += [automationA.rawValue, automationB.rawValue, automationC.rawValue]
             }
+            if target.entry { keys += ["T:\(target.id):ENTRY", "T:\(target.id):EXIT"] }
+            if target.notification { keys += ["T:\(target.id):NOTIFICATION"] }
         }
         keys.append(brightnessTest.rawValue)
         var seen = Set<String>()
@@ -463,7 +533,33 @@ public enum Setup: String, CaseIterable, Sendable {
     }
 
     public static func missing(runs: [String: Int64], targets: [Target]) -> [String] {
-        requiredKeys(for: targets).filter { runs[$0] == nil }
+        requiredKeys(for: targets).filter { !isSatisfied($0, runs: runs) }
+    }
+
+    /// A run of the matching shortcut, its first-run connection check, or (Instagram) the original B/C counts.
+    public static func isSatisfied(_ key: String, runs: [String: Int64]) -> Bool {
+        if runs[key] != nil { return true }
+        // One "opened or closed" automation (APP) proves both directions; the older Entry and Exit pair proves APP.
+        if key.hasPrefix("T:"), let divider = key.range(of: ":", options: .backwards) {
+            let base = key[..<divider.lowerBound]
+            switch key[divider.upperBound...] {
+            case "ENTRY", "EXIT":
+                if runs["\(base):APP"] != nil || runs["C:\(base.dropFirst(2)):APP"] != nil { return true }
+            case "APP":
+                return isSatisfied("\(base):ENTRY", runs: runs) && isSatisfied("\(base):EXIT", runs: runs)
+            default:
+                break
+            }
+        }
+        let ig = instagramTargetId
+        switch key {
+        case automationB.rawValue: return runs["T:\(ig):ENTRY"] != nil || runs["C:\(ig):ENTRY"] != nil
+        case automationC.rawValue: return runs["T:\(ig):EXIT"] != nil || runs["C:\(ig):EXIT"] != nil
+        case "T:\(ig):ENTRY": return runs[automationB.rawValue] != nil || runs["C:\(ig):ENTRY"] != nil
+        case "T:\(ig):EXIT": return runs[automationC.rawValue] != nil || runs["C:\(ig):EXIT"] != nil
+        default:
+            return key.hasPrefix("T:") && runs["C:" + key.dropFirst(2)] != nil
+        }
     }
 }
 

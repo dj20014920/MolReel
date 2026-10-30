@@ -65,8 +65,9 @@ public enum EventKind: Equatable, Sendable {
     case notificationRemoved(key: String, generation: Int, reason: RemovalReason, targetId: String)
     case targetEntryObserved(targetId: String)
     case targetExitObserved(targetId: String)
-    /// iOS generic notification trigger: no notification key or content is available.
-    case targetNotificationObserved(targetId: String)
+    /// iOS generic notification trigger: no notification key or content is available. `shownAgoMs` is how long
+    /// before this event the shortcut started, so the banner time counts from the banner, not from MolReel's launch.
+    case targetNotificationObserved(targetId: String, shownAgoMs: Int = 0)
     /// iOS banner window ended; restores only if the session id still matches.
     case notificationWindowEnded(sessionId: String)
     /// End exactly one iOS banner lease. Delayed tokens cannot end a newer window.

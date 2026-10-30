@@ -6,7 +6,7 @@ struct LightRuler: View {
     var returnPercent: Int?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 6) {
             if let currentPercent {
                 LabeledContent(String(localized: "지금 밝기")) {
                     Text("\(currentPercent)%").foregroundStyle(Color.readableSecondary)
@@ -19,7 +19,6 @@ struct LightRuler: View {
                 }
             }
         }
-        .padding(.vertical, 4)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("home.brightness")
     }

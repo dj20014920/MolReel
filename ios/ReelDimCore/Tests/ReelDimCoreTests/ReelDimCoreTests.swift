@@ -150,6 +150,108 @@ nonisolated(unsafe) let scenarios: [[String: Any]] = (try? ScenarioRunner.loadAl
         #expect(state.journal.first?.phase == .indeterminate)
     }
 
+    /// iPhone 16 Pro, 2026-10-29: a banner dim to 15 % read back 20 % while iOS was still fading it. Taking that as
+    /// "no effect" ended the session, the banner tap then started a new one from 20 %, and leaving Instagram
+    /// restored 20 % instead of the 45 % the user had.
+    @Test func bannerDimReadMidFadeKeepsTheOriginalBrightnessThroughTheTapAndExit() {
+        var state = RuntimeState(platform: .ios, installationId: "device-A", epoch: "boot-1")
+        state.readiness = .ready
+        state.readinessReason = nil
+        state.settings.targetBrightness = 0.15
+        state.settings.targets = [Target(id: instagramTargetId, label: "Instagram", entry: true, notification: true)]
+
+        func apply(_ kind: EventKind, _ at: Int) {
+            state = reduce(state, Event(kind, at: at, epoch: "boot-1", installationId: "device-A")).0
+        }
+        apply(.targetNotificationObserved(targetId: instagramTargetId), 0)
+        let sessionId = state.session!.sessionId
+        apply(.brightnessObserved(sessionId: sessionId, purpose: .dim, BrightnessReading(level: 4_500)), 1)
+        let dim = state.session!.opId!
+        apply(.snapshotPersisted(opId: dim), 2)
+        apply(.operationIssued(opId: dim), 3)
+        apply(.operationVerified(opId: dim, BrightnessReading(level: 2_000)), 2_200)
+        #expect(state.session?.state == .dimmed)
+
+        apply(.targetEntryObserved(targetId: instagramTargetId), 3_400)
+        #expect(state.session?.sessionId == sessionId)
+        apply(.targetExitObserved(targetId: instagramTargetId), 60_000)
+        apply(.brightnessObserved(sessionId: sessionId, purpose: .restore, BrightnessReading(level: 1_500)), 60_001)
+        #expect(state.journal.last?.type == .restore)
+        #expect(state.journal.last?.patch.level == 4_500)
+    }
+
+    /// iPhone 16 Pro, 2026-10-29: Auto-Brightness raised the 15 % dim to 20–22 % within seconds inside Instagram.
+    /// The exit took that for the user's own change and skipped the restore, so the screen stayed at 20 %.
+    @Test(arguments: [(2_000, 3_000), (2_500, 3_000), (1_100, 3_000), (2_600, nil), (4_000, nil), (800, nil)])
+    func exitAfterAutoBrightnessDriftStillRestores(exitReading: Int, restoredTo: Int?) {
+        var state = RuntimeState(platform: .ios, installationId: "device-A", epoch: "boot-1")
+        state.readiness = .ready
+        state.readinessReason = nil
+        state.settings.targetBrightness = 0.15
+        state.settings.targets = [Target(id: "app.chat", label: "Chat", entry: true)]
+
+        func apply(_ kind: EventKind, _ at: Int) {
+            state = reduce(state, Event(kind, at: at, epoch: "boot-1", installationId: "device-A")).0
+        }
+        apply(.targetEntryObserved(targetId: "app.chat"), 0)
+        let sessionId = state.session!.sessionId
+        apply(.brightnessObserved(sessionId: sessionId, purpose: .dim, BrightnessReading(level: 3_000)), 1)
+        let dim = state.session!.opId!
+        apply(.snapshotPersisted(opId: dim), 2)
+        apply(.operationIssued(opId: dim), 3)
+        apply(.operationVerified(opId: dim, BrightnessReading(level: 1_500)), 1_000)
+        #expect(state.session?.state == .dimmed)
+
+        apply(.targetExitObserved(targetId: "app.chat"), 8_000)
+        apply(.brightnessObserved(sessionId: sessionId, purpose: .restore, BrightnessReading(level: exitReading)), 8_001)
+        if let restoredTo {
+            #expect(state.journal.last?.type == .restore)
+            #expect(state.journal.last?.patch.level == restoredTo)
+        } else {
+            #expect(state.journal.last?.type == .dim)
+            #expect(state.session == nil)
+        }
+    }
+
+    @Test func dimReadbackThatNeverLeftTheBaselineStillHadNoEffect() {
+        var state = RuntimeState(platform: .ios, installationId: "device-A", epoch: "boot-1")
+        state.readiness = .ready
+        state.readinessReason = nil
+        state.settings.targetBrightness = 0.15
+        state.settings.targets = [Target(id: "app.chat", label: "Chat", notification: true)]
+
+        func apply(_ kind: EventKind, _ at: Int) {
+            state = reduce(state, Event(kind, at: at, epoch: "boot-1", installationId: "device-A")).0
+        }
+        apply(.targetNotificationObserved(targetId: "app.chat"), 0)
+        apply(.brightnessObserved(sessionId: state.session!.sessionId, purpose: .dim, BrightnessReading(level: 4_500)), 1)
+        let dim = state.session!.opId!
+        apply(.snapshotPersisted(opId: dim), 2)
+        apply(.operationIssued(opId: dim), 3)
+        apply(.operationVerified(opId: dim, BrightnessReading(level: 4_480)), 1_000)
+        #expect(state.session == nil)
+        #expect(state.journal.last?.phase == .failedNoEffect)
+    }
+
+    @Test func bannerTimeCountsFromWhenTheShortcutStarted() {
+        var state = RuntimeState(platform: .ios, installationId: "device-A", epoch: "boot-1")
+        state.readiness = .ready
+        state.readinessReason = nil
+        state.settings.bannerVisibleMs = 7_000
+        state.settings.targets = [Target(id: "app.chat", label: "Chat", notification: true)]
+
+        func apply(_ kind: EventKind, _ at: Int) {
+            state = reduce(state, Event(kind, at: at, epoch: "boot-1", installationId: "device-A")).0
+        }
+        // MolReel started 1.1 s after the shortcut that the banner triggered.
+        apply(.targetNotificationObserved(targetId: "app.chat", shownAgoMs: 1_100), 10_000)
+        #expect(state.notificationWindows.map(\.deadlineAt) == [15_900])
+        // A start time older than the banner itself is not this banner's.
+        apply(.targetNotificationObserved(targetId: "app.chat", shownAgoMs: 7_000), 20_000)
+        apply(.targetNotificationObserved(targetId: "app.chat", shownAgoMs: -500), 20_000)
+        #expect(state.notificationWindows.map(\.deadlineAt).suffix(2) == [27_000, 27_000])
+    }
+
     @Test func overlappingAndroidNotificationWindowsShareTheOpenDimOperation() {
         var state = RuntimeState(platform: .android, installationId: "device-A", epoch: "boot-1")
         state.readiness = .ready
