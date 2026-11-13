@@ -161,8 +161,13 @@ public final class Engine: @unchecked Sendable {
     }
 
     /// No brightness read, reducer step or write ledger on the white-point execution path.
-    public func evaluateWhitePoint(event: WhitePointEvent, targetId: String?, notificationAt: Int64? = nil,
-                                   recordRun: Bool = true) throws
+    public func whitePointSnapshot() throws -> WhitePointSnapshot? {
+        lock.lock()
+        defer { lock.unlock() }
+        return try store.loadWhitePoint()
+    }
+
+    public func evaluateWhitePoint(event: WhitePointEvent, targetId: String?, recordRun: Bool = true) throws
         -> (answer: Double, deadline: Int64?) {
         lock.lock()
         defer { lock.unlock() }
@@ -173,7 +178,7 @@ public final class Engine: @unchecked Sendable {
             var snapshot = try store.loadWhitePoint() ?? WhitePointSnapshot(bootId: bootEpoch())
             snapshot.advanceBoot(bootEpoch())
             let answer = WhitePointPolicy.decide(&snapshot, settings: state.settings, event: event,
-                                                targetId: targetId, at: wallMs(), notificationAt: notificationAt)
+                                                targetId: targetId, at: wallMs())
             try store.saveWhitePoint(snapshot)
             let key = switch event {
             case .app: WhitePointAutomation.apps

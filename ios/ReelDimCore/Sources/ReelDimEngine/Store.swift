@@ -36,11 +36,24 @@ public struct WhitePointSnapshot: Codable, Equatable, Sendable {
     public var bootId: String
     public var activeTarget: String?
     public var holds: [WhitePointHold] = []
+    public var didEnable: Bool
 
-    public init(bootId: String, activeTarget: String? = nil, holds: [WhitePointHold] = []) {
+    public init(bootId: String, activeTarget: String? = nil, holds: [WhitePointHold] = [], didEnable: Bool = false) {
         self.bootId = bootId
         self.activeTarget = activeTarget
         self.holds = holds
+        self.didEnable = didEnable
+    }
+
+    private enum CodingKeys: String, CodingKey { case schema, bootId, activeTarget, holds, didEnable }
+
+    public init(from decoder: any Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        schema = try values.decode(Int.self, forKey: .schema)
+        bootId = try values.decode(String.self, forKey: .bootId)
+        activeTarget = try values.decodeIfPresent(String.self, forKey: .activeTarget)
+        holds = try values.decode([WhitePointHold].self, forKey: .holds)
+        didEnable = try values.decodeIfPresent(Bool.self, forKey: .didEnable) ?? false
     }
 
     /// A reboot ends every in-app and banner lease: nothing is known to be in front after it.
@@ -49,6 +62,7 @@ public struct WhitePointSnapshot: Codable, Equatable, Sendable {
         bootId = currentBoot
         activeTarget = nil
         holds = []
+        didEnable = false
     }
 
     public mutating func prune(now: Int64, settings: Settings) {
@@ -72,21 +86,21 @@ public enum WhitePointEvent: String, Sendable {
     case app, notification, wake
 }
 
-/// The answer Shortcuts writes: anything at or above 0 turns the filter on, below 0 turns it off. The shortcut's
-/// only numeric test is "is greater than or equal to 0", so off can never be confused with a real value.
+/// One reply: on = 1, off = 0, leave the user's filter untouched = -1.
 public enum WhitePointPolicy {
     public static let turnOn = 1.0
-    public static let turnOff = -1.0
+    public static let turnOff = 0.0
+    public static let unchanged = -1.0
+    public static let notificationCompensationMs: Int64 = 800
 
-    /// Explicit on/off on every run — never a toggle. A duplicated trigger, a replay, or a late run therefore
-    /// repeats the same answer instead of inverting it.
     public static func decide(_ snapshot: inout WhitePointSnapshot, settings: Settings,
-                              event: WhitePointEvent, targetId: String?, at now: Int64,
-                              notificationAt: Int64? = nil) -> Double {
+                              event: WhitePointEvent, targetId: String?, at now: Int64) -> Double {
         guard settings.enabled else {
             snapshot.activeTarget = nil
             snapshot.holds = []
-            return turnOff
+            let answer = snapshot.didEnable ? turnOff : unchanged
+            snapshot.didEnable = false
+            return answer
         }
         snapshot.prune(now: now, settings: settings)
         switch event {
@@ -101,7 +115,7 @@ public enum WhitePointPolicy {
         case .notification:
             if let targetId, let target = settings.targets.first(where: { $0.id == targetId }),
                target.notification {
-                let expiresAt = min(now, notificationAt ?? now) + Int64(max(1_000, settings.bannerVisibleMs))
+                let expiresAt = now + Int64(max(1_000, settings.bannerVisibleMs)) - notificationCompensationMs
                 let previous = snapshot.holds.first { $0.targetId == targetId }?.expiresAt ?? 0
                 snapshot.holds.removeAll { $0.targetId == targetId }
                 if max(previous, expiresAt) > now {
@@ -112,7 +126,15 @@ public enum WhitePointPolicy {
             break
         }
         snapshot.prune(now: now, settings: settings)
-        return snapshot.shouldEnable(settings: settings) ? turnOn : turnOff
+        if snapshot.shouldEnable(settings: settings) {
+            // The app-entry filter already owns the screen; finishing a banner must not rewrite it.
+            if event == .wake, snapshot.holds.isEmpty, snapshot.activeTarget != nil { return unchanged }
+            snapshot.didEnable = true
+            return turnOn
+        }
+        let answer = snapshot.didEnable ? turnOff : unchanged
+        snapshot.didEnable = false
+        return answer
     }
 }
 

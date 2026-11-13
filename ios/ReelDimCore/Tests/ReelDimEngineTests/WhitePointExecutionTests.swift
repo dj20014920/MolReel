@@ -24,7 +24,7 @@ struct WhitePointExecutionTests {
         #expect(oldBanner.notificationWindowToken == nil)
         #expect(try engine.store.loadState()?.journal.isEmpty == true)
         let off = try engine.evaluateWhitePoint(event: .app, targetId: nil)
-        #expect(off.answer == -1)
+        #expect(off.answer == 0)
     }
 
     @Test func missingSettingsNeverSeedsDefaultTargetsOrProof() throws {
@@ -36,18 +36,18 @@ struct WhitePointExecutionTests {
         #expect(try engine.store.automationRuns().isEmpty)
     }
 
-    @Test func delayedAndReplayedBannersDoNotExtendTheirActualLifetime() {
+    @Test func eachReceivedBannerExtendsFromReceiptTime() {
         var settings = Settings()
         settings.targets = [Target(id: "app", label: "App", entry: false, notification: true)]
         var snapshot = WhitePointSnapshot(bootId: "boot")
         #expect(WhitePointPolicy.decide(&snapshot, settings: settings, event: .notification,
-                                      targetId: "app", at: 4_000, notificationAt: 1_000) == 1)
-        #expect(snapshot.holds.first?.expiresAt == 8_000)
+                                      targetId: "app", at: 4_000) == 1)
+        #expect(snapshot.holds.first?.expiresAt == 10_200)
         _ = WhitePointPolicy.decide(&snapshot, settings: settings, event: .notification,
-                                   targetId: "app", at: 6_000, notificationAt: 1_000)
-        #expect(snapshot.holds.first?.expiresAt == 8_000)
-        #expect(WhitePointPolicy.decide(&snapshot, settings: settings, event: .notification,
-                                      targetId: "app", at: 9_000, notificationAt: 1_000) == -1)
+                                   targetId: "app", at: 6_000)
+        #expect(snapshot.holds.first?.expiresAt == 12_200)
+        #expect(WhitePointPolicy.decide(&snapshot, settings: settings, event: .wake,
+                                      targetId: nil, at: 12_201) == 0)
         #expect(snapshot.holds.isEmpty)
     }
 
@@ -56,9 +56,9 @@ struct WhitePointExecutionTests {
         settings.targets = [Target(id: "app", label: "App", entry: false, notification: true)]
         var snapshot = WhitePointSnapshot(bootId: "boot")
         _ = WhitePointPolicy.decide(&snapshot, settings: settings, event: .notification,
-                                   targetId: "app", at: 5_000, notificationAt: 5_000)
+                                   targetId: "app", at: 5_000)
         _ = WhitePointPolicy.decide(&snapshot, settings: settings, event: .notification,
-                                   targetId: "app", at: 6_000, notificationAt: 1_000)
-        #expect(snapshot.holds.first?.expiresAt == 12_000)
+                                   targetId: "app", at: 4_000)
+        #expect(snapshot.holds.first?.expiresAt == 11_200)
     }
 }

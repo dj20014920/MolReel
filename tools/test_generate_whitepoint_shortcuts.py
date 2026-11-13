@@ -21,6 +21,16 @@ class WhitePointShortcutsTests(unittest.TestCase):
             branches = [a["WFWorkflowActionParameters"] for a in actions if a["WFWorkflowActionIdentifier"] == WHITE_POINT_ACTION]
             self.assertEqual([a.get("operation") for a in branches], ["turn", None])
             self.assertEqual([a.get("state") for a in branches], [None, 0])
+            conditions = [a["WFWorkflowActionParameters"] for a in actions
+                          if a["WFWorkflowActionIdentifier"] == "is.workflow.actions.conditional"
+                          and a["WFWorkflowActionParameters"]["WFControlFlowMode"] == 0]
+            self.assertEqual([a["WFNumberValue"] for a in conditions], ["1", "0"])
+            self.assertEqual([a["WFCondition"] for a in conditions], [3, 3])
+            self.assertEqual(len(actions), 8 if name.endswith("Wake") else 9)
+            trigger = graph["WFWorkflowTriggers"][0]["WFTriggerSerializedParameters"]
+            selected = trigger.get("WFSelectedApps", trigger.get("SelectedApps"))
+            expected_app = "app.reeldim.ios" if name.endswith("Wake") else "com.burbn.instagram"
+            self.assertEqual([app["BundleIdentifier"] for app in selected], [expected_app])
 
     def test_notification_passes_source_date_and_foreground(self):
         actions = self.workflows["MolReel-WP-Notifications"]["WFWorkflowActions"]

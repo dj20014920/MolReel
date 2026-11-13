@@ -5,8 +5,8 @@ Each run asks MolReel one question ("should the filter be on now?") and then wri
 filter's own on/off action. There is no brightness read and no restore level, so the graph stays at one
 app round trip regardless of how often it runs.
 
-    Get Current App → WhitePoint (answer) → If answer ≥ 0 → Turn White Point On
-                                                          → Otherwise → Turn White Point Off
+    Get Current App → WhitePoint (answer) → If answer ≥ 1 → Turn White Point On
+                                             Otherwise → If answer ≥ 0 → Turn White Point Off
 
 The on/off action parameters come from a device export made in Shortcuts on iPhone 12 Pro (2026-11-13):
 turning on is `operation: turn`, turning off is `state: 0`. They are not interchangeable with `toggle`.
@@ -35,10 +35,10 @@ def _intent(descriptor, uid, event, **parameters):
         "UUID": uid(event), "appId": "*", "event": event, **parameters})
 
 
-def _if(uid, group, value):
+def _if(uid, group, value, minimum):
     return action("is.workflow.actions.conditional", {
         "GroupingIdentifier": uid(group), "WFControlFlowMode": 0,
-        "WFCondition": 3, "WFInput": {"Type": "Variable", "Variable": value}, "WFNumberValue": "0"})
+        "WFCondition": 3, "WFInput": {"Type": "Variable", "Variable": value}, "WFNumberValue": str(minimum)})
 
 
 def _otherwise(uid, group):
@@ -60,10 +60,12 @@ def _white_point(uid, on):
 def _body(descriptor, uid, answer, after_if):
     """Branch the prebuilt answer into the filter's explicit on/off actions."""
     return [
-        _if(uid, "answer", answer),
+        _if(uid, "answer", answer, 1),
         _white_point(uid, on=True),
         _otherwise(uid, "answer"),
+        _if(uid, "off-answer", answer, 0),
         _white_point(uid, on=False),
+        _end(uid, "off-answer"),
         _end(uid, "answer"),
         *after_if,
     ]
@@ -77,6 +79,9 @@ def _trigger_output(name):
 
 
 def build(seed, apps):
+    # Import one installed-app seed; people add their own installed apps in Shortcuts.
+    apps = [app for app in apps if app["bundleId"] == "com.burbn.instagram"]
+    assert len(apps) == 1, "Instagram seed missing from catalog"
     descriptor = _descriptor(seed)
     workflows = {}
 

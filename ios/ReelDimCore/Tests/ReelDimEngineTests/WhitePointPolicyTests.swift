@@ -2,96 +2,84 @@ import Testing
 @testable import ReelDimCore
 import ReelDimEngine
 
-/// The reduce-white-point path has no baseline and no recovery: every run answers an explicit on/off.
 struct WhitePointPolicyTests {
-    private func makeSettings(entry: Bool = true, notification: Bool = true, enabled: Bool = true) -> Settings {
-        var settings = Settings()
-        settings.enabled = enabled
-        settings.bannerVisibleMs = 7_000
-        settings.targets = [Target(id: "com.example.app", label: "App", entry: entry, notification: notification)]
-        return settings
+    private let app = "com.example.app"
+
+    private func settings(enabled: Bool = true) -> Settings {
+        var value = Settings()
+        value.enabled = enabled
+        value.bannerVisibleMs = 7_000
+        value.targets = [Target(id: app, label: "App", entry: true, notification: true)]
+        return value
     }
 
-    @Test func enteringAnEntryTargetTurnsOn() {
-        var snapshot = WhitePointSnapshot(bootId: "boot-1")
-        let answer = WhitePointPolicy.decide(&snapshot, settings: makeSettings(), event: .app,
-                                             targetId: "com.example.app", at: 1_000)
-        #expect(answer == WhitePointPolicy.turnOn)
-        #expect(snapshot.activeTarget == "com.example.app")
+    @Test("1. 고른 앱(앱 열 때 켜짐)이 앞에 있음 → 켬")
+    func selectedAppInFront() {
+        var state = WhitePointSnapshot(bootId: "boot")
+        #expect(WhitePointPolicy.decide(&state, settings: settings(), event: .app, targetId: app, at: 1_000) == 1)
+        #expect(state.didEnable)
     }
 
-    @Test func leavingClearsTheEntryAndBannerHold() {
-        var snapshot = WhitePointSnapshot(bootId: "boot-1")
-        let settings = makeSettings()
-        _ = WhitePointPolicy.decide(&snapshot, settings: settings, event: .notification,
-                                    targetId: "com.example.app", at: 1_000)
-        #expect(snapshot.holds.count == 1)
-        let answer = WhitePointPolicy.decide(&snapshot, settings: settings, event: .app,
-                                             targetId: nil, at: 1_500)
-        #expect(answer == WhitePointPolicy.turnOff)
-        #expect(snapshot.activeTarget == nil)
-        #expect(snapshot.holds.isEmpty)
+    @Test("2. 고른 앱에서 나감, 우리가 켰음 → 끔")
+    func leaveOwnedApp() {
+        var state = WhitePointSnapshot(bootId: "boot", activeTarget: app, didEnable: true)
+        #expect(WhitePointPolicy.decide(&state, settings: settings(), event: .app, targetId: nil, at: 1_000) == 0)
+        #expect(!state.didEnable)
     }
 
-    @Test func bannerEndsWhenTheHoldExpires() {
-        var snapshot = WhitePointSnapshot(bootId: "boot-1")
-        let settings = makeSettings(entry: false)
-        let on = WhitePointPolicy.decide(&snapshot, settings: settings, event: .notification,
-                                         targetId: "com.example.app", at: 1_000)
-        #expect(on == WhitePointPolicy.turnOn)
-        let stillOn = WhitePointPolicy.decide(&snapshot, settings: settings, event: .wake,
-                                              targetId: nil, at: 7_900)
-        #expect(stillOn == WhitePointPolicy.turnOn)
-        let off = WhitePointPolicy.decide(&snapshot, settings: settings, event: .wake,
-                                          targetId: nil, at: 8_001)
-        #expect(off == WhitePointPolicy.turnOff)
-        #expect(snapshot.holds.isEmpty)
+    @Test("3. 고르지 않은 앱을 열거나 나감, 우리가 켠 적 없음 → 건드리지 않음")
+    func unrelatedAppIsUntouched() {
+        var state = WhitePointSnapshot(bootId: "boot")
+        for target in ["other", nil] {
+            #expect(WhitePointPolicy.decide(&state, settings: settings(), event: .app, targetId: target, at: 1_000) == -1)
+        }
     }
 
-    @Test func notificationForAnEntryOnlyTargetDoesNothing() {
-        var snapshot = WhitePointSnapshot(bootId: "boot-1")
-        let answer = WhitePointPolicy.decide(&snapshot, settings: makeSettings(notification: false), event: .notification,
-                                             targetId: "com.example.app", at: 1_000)
-        #expect(answer == WhitePointPolicy.turnOff)
-        #expect(snapshot.holds.isEmpty)
+    @Test("4. 전체 스위치 꺼짐, 우리가 켠 적 없음 → 건드리지 않음")
+    func disabledUnownedIsUntouched() {
+        var state = WhitePointSnapshot(bootId: "boot")
+        #expect(WhitePointPolicy.decide(&state, settings: settings(enabled: false), event: .app, targetId: app, at: 1_000) == -1)
     }
 
-    @Test func disabledClearsEverything() {
-        var snapshot = WhitePointSnapshot(bootId: "boot-1", activeTarget: "com.example.app",
-                                          holds: [WhitePointHold(targetId: "com.example.app", expiresAt: 9_000)])
-        let answer = WhitePointPolicy.decide(&snapshot, settings: makeSettings(enabled: false), event: .wake,
-                                             targetId: nil, at: 1_000)
-        #expect(answer == WhitePointPolicy.turnOff)
-        #expect(snapshot.activeTarget == nil)
-        #expect(snapshot.holds.isEmpty)
+    @Test("5. 전체 스위치 꺼짐, 우리가 켠 채로 남아 있음 → 끔(한 번만)")
+    func disabledOwnedTurnsOffOnce() {
+        var state = WhitePointSnapshot(bootId: "boot", activeTarget: app, didEnable: true)
+        #expect(WhitePointPolicy.decide(&state, settings: settings(enabled: false), event: .app, targetId: app, at: 1_000) == 0)
+        #expect(WhitePointPolicy.decide(&state, settings: settings(enabled: false), event: .app, targetId: app, at: 1_100) == -1)
     }
 
-    @Test func rebootVoidsEveryLease() {
-        var snapshot = WhitePointSnapshot(bootId: "boot-1", activeTarget: "com.example.app",
-                                          holds: [WhitePointHold(targetId: "com.example.app", expiresAt: 9_000)])
-        snapshot.advanceBoot("boot-2")
-        #expect(snapshot.activeTarget == nil)
-        #expect(snapshot.holds.isEmpty)
-        #expect(snapshot.shouldEnable(settings: makeSettings()) == false)
+    @Test("6. 알림 유지 중, 고르지 않은 앱으로 이동 → 끔")
+    func leaveDuringBanner() {
+        var state = WhitePointSnapshot(bootId: "boot")
+        _ = WhitePointPolicy.decide(&state, settings: settings(), event: .notification, targetId: app, at: 1_000)
+        #expect(WhitePointPolicy.decide(&state, settings: settings(), event: .app, targetId: "other", at: 1_500) == 0)
+        #expect(state.holds.isEmpty)
     }
 
-    @Test func repeatedRunsAreIdempotent() {
-        var snapshot = WhitePointSnapshot(bootId: "boot-1")
-        let settings = makeSettings()
-        let first = WhitePointPolicy.decide(&snapshot, settings: settings, event: .app,
-                                            targetId: "com.example.app", at: 1_000)
-        let second = WhitePointPolicy.decide(&snapshot, settings: settings, event: .app,
-                                             targetId: "com.example.app", at: 1_100)
-        #expect(first == WhitePointPolicy.turnOn)
-        #expect(second == WhitePointPolicy.turnOn)
+    @Test("7. 알림 유지 중, 고른 앱 안에 있음 → 켬 유지")
+    func enterDuringBanner() {
+        var state = WhitePointSnapshot(bootId: "boot")
+        _ = WhitePointPolicy.decide(&state, settings: settings(), event: .notification, targetId: app, at: 1_000)
+        #expect(WhitePointPolicy.decide(&state, settings: settings(), event: .app, targetId: app, at: 1_500) == 1)
+        #expect(state.didEnable)
     }
 
-    @Test func removingTheTargetTurnsOff() {
-        var snapshot = WhitePointSnapshot(bootId: "boot-1", activeTarget: "com.example.app")
-        var updated = makeSettings()
-        updated.targets = []
-        let answer = WhitePointPolicy.decide(&snapshot, settings: updated, event: .wake,
-                                             targetId: nil, at: 1_000)
-        #expect(answer == WhitePointPolicy.turnOff)
+    @Test("8. 알림 유지가 끝남, 고른 앱 안에 있음 → 건드리지 않음")
+    func bannerEndsInsideSelectedApp() {
+        var state = WhitePointSnapshot(bootId: "boot")
+        _ = WhitePointPolicy.decide(&state, settings: settings(), event: .notification, targetId: app, at: 1_000)
+        _ = WhitePointPolicy.decide(&state, settings: settings(), event: .app, targetId: app, at: 1_500)
+        #expect(WhitePointPolicy.decide(&state, settings: settings(), event: .wake, targetId: nil, at: 7_201) == -1)
+        #expect(state.didEnable)
+        #expect(state.activeTarget == app)
+    }
+
+    @Test("9. 알림 유지가 끝남, 고른 앱 밖 → 끔")
+    func bannerEndsOutsideSelectedApp() {
+        var state = WhitePointSnapshot(bootId: "boot")
+        _ = WhitePointPolicy.decide(&state, settings: settings(), event: .notification, targetId: app, at: 1_000)
+        #expect(WhitePointPolicy.decide(&state, settings: settings(), event: .wake, targetId: nil, at: 7_201) == 0)
+        #expect(!state.didEnable)
+        #expect(state.holds.isEmpty)
     }
 }
