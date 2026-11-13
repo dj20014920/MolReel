@@ -103,18 +103,7 @@ struct TargetsSections: View {
 
     var body: some View {
         let targets = model.state.settings.targets
-        let globalSlots = model.globalSlots()
-        if !globalSlots.isEmpty {
-            Section {
-                ForEach(globalSlots) { slot in
-                    if slot.done { doneSlotRow(slot) } else { slotRow(slot) }
-                }
-            } header: {
-                Text("처음 한 번 연결")
-            } footer: {
-                Text("실행 기록은 자동화가 지금 켜져 있다는 뜻은 아니에요. 새 단축어를 연결한 뒤 예전 MolReel 자동화는 꺼 주세요.")
-            }
-        }
+        let missingSlots = model.globalSlots().filter { !$0.done }
         Section {
             if let importError {
                 Label(importError, systemImage: "exclamationmark.triangle").font(.footnote)
@@ -156,51 +145,25 @@ struct TargetsSections: View {
         } message: { _ in
             Text(String(localized: "단축어의 자동화는 직접 꺼 주세요."))
         }
-        if !globalSlots.allSatisfy(\.done)
-            || targets.contains(where: { target in model.slots(for: target).contains { !$0.done } }) {
+        if !missingSlots.isEmpty {
+            Section(String(localized: "단축어 추가")) {
+                ForEach(missingSlots) { slotRow($0) }
+            }
             ShortcutGuideSection()
         }
     }
 
     private func appRow(_ target: Target) -> some View {
-        let slots = model.slots(for: target)
-        let missing = slots.filter { !$0.done }.count
         let name = TargetCatalog.displayName(id: target.id, fallback: target.label)
         return HStack(spacing: 10) {
             AppIconView(url: TargetCatalog.iconURL(forTargetId: target.id), name: name, size: 30)
-            VStack(alignment: .leading, spacing: 1) {
-                Text(name)
-                    .font(.body.weight(.medium))
-                    .lineLimit(1)
-                if let status = status(target, slots: slots, missing: missing) {
-                    Text(status)
-                        .font(.caption)
-                        .foregroundStyle(missing > 0 ? Color.lamp : Color.readableSecondary)
-                        .lineLimit(2)
-                }
-            }
+            Text(name)
+                .font(.body.weight(.medium))
+                .lineLimit(1)
             Spacer(minLength: 6)
             TriggerMenu(target: target, doneSlots: model.globalSlots().filter(\.done),
                         onReinstall: { install($0) }, onRemove: { pendingDelete = target })
         }
-    }
-
-    /// One short line instead of a footer: what is left, or when this target last reached the app.
-    /// A run is past evidence, not proof that the automation is still enabled.
-    private func status(_ target: Target, slots: [ShortcutSlot], missing: Int) -> String? {
-        if TargetCatalog.app(forTargetId: target.id) == nil && !TargetTriggers(target).isEmpty {
-            return String(localized: "아직 연결할 수 없는 앱이에요.")
-        }
-        if missing > 0 { return String(localized: "단축어 \(missing)개 남음") }
-        guard !TargetTriggers(target).isEmpty else { return nil }
-        let keys = [target.entry ? "WP:TARGET:\(target.id):app" : nil,
-                    target.notification ? "WP:TARGET:\(target.id):notification" : nil].compactMap { $0 }
-        guard let last = keys.compactMap({ model.runs[$0] }).max() else { return nil }
-        let formatter = RelativeDateTimeFormatter()
-        formatter.unitsStyle = .short
-        let relative = formatter.localizedString(for: Date(timeIntervalSince1970: Double(last) / 1_000),
-                                                 relativeTo: Date())
-        return String(localized: "마지막 실행 \(relative)")
     }
 
     private func install(_ template: AutomationTemplate) {
@@ -210,21 +173,6 @@ struct TargetsSections: View {
         }
         importError = nil
         activeTemplate = template
-    }
-
-    private func doneSlotRow(_ slot: ShortcutSlot) -> some View {
-        HStack(spacing: 8) {
-            Image(systemName: "checkmark.circle.fill")
-                .font(.footnote)
-                .foregroundStyle(Color.lamp)
-                .accessibilityHidden(true)
-            Text(slot.title)
-                .font(.subheadline)
-            Spacer()
-            Text(String(localized: "실행 확인"))
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Color.readableSecondary)
-        }
     }
 
     private func slotRow(_ slot: ShortcutSlot) -> some View {

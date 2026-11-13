@@ -13,14 +13,6 @@ struct ReelDimApp: App {
                     .navigationDestination(isPresented: $showWidgetTargets) {
                         TargetsView(openPickerOnAppear: true)
                     }
-                    #if DEBUG
-                    .navigationDestination(isPresented: .constant(DebugScreen.requested != nil)) {
-                        switch DebugScreen.requested {
-                        case "history": HistoryView()
-                        default: SetupView()
-                        }
-                    }
-                    #endif
             }
             .onOpenURL { url in
                 guard url.scheme == "molreel", url.host == "targets" else { return }

@@ -1,46 +1,246 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "처음 한 번 연결": {
+    "앱 ID": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"앱 ID"}},
+      "en":{"stringUnit":{"state":"translated","value":"App ID"}},
+      "ja":{"stringUnit":{"state":"translated","value":"アプリID"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"App ID"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"App ID"}},
+      "es":{"stringUnit":{"state":"translated","value":"ID de la app"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"ID do App"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Identifiant de l’app"}},
+      "de":{"stringUnit":{"state":"translated","value":"App-ID"}},
+      "it":{"stringUnit":{"state":"translated","value":"ID dell’app"}},
+      "ru":{"stringUnit":{"state":"translated","value":"ID приложения"}},
+      "id":{"stringUnit":{"state":"translated","value":"ID Aplikasi"}},
+      "hi":{"stringUnit":{"state":"translated","value":"ऐप आईडी"}},
+      "ar":{"stringUnit":{"state":"translated","value":"معرّف التطبيق"}},
+      "vi":{"stringUnit":{"state":"translated","value":"ID ứng dụng"}},
+      "th":{"stringUnit":{"state":"translated","value":"ID แอป"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Uygulama Kimliği"}}
+    }},
+    "실행할 때": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"실행할 때"}},
+      "en":{"stringUnit":{"state":"translated","value":"When to run"}},
+      "ja":{"stringUnit":{"state":"translated","value":"実行するタイミング"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"运行时机"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"執行時機"}},
+      "es":{"stringUnit":{"state":"translated","value":"Cuándo ejecutar"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Quando Executar"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Quand exécuter"}},
+      "de":{"stringUnit":{"state":"translated","value":"Ausführungszeitpunkt"}},
+      "it":{"stringUnit":{"state":"translated","value":"Quando eseguire"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Когда запускать"}},
+      "id":{"stringUnit":{"state":"translated","value":"Waktu menjalankan"}},
+      "hi":{"stringUnit":{"state":"translated","value":"कब चलाएँ"}},
+      "ar":{"stringUnit":{"state":"translated","value":"وقت التشغيل"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Thời điểm chạy"}},
+      "th":{"stringUnit":{"state":"translated","value":"เวลาที่จะเรียกใช้"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Çalıştırma zamanı"}}
+    }},
+    "앞에 있는 앱": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"앞에 있는 앱"}},
+      "en":{"stringUnit":{"state":"translated","value":"Current app"}},
+      "ja":{"stringUnit":{"state":"translated","value":"現在のアプリ"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"当前 App"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"目前的 App"}},
+      "es":{"stringUnit":{"state":"translated","value":"App actual"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"App Atual"}},
+      "fr":{"stringUnit":{"state":"translated","value":"App actuelle"}},
+      "de":{"stringUnit":{"state":"translated","value":"Aktuelle App"}},
+      "it":{"stringUnit":{"state":"translated","value":"App attuale"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Текущее приложение"}},
+      "id":{"stringUnit":{"state":"translated","value":"Aplikasi saat ini"}},
+      "hi":{"stringUnit":{"state":"translated","value":"अभी खुला ऐप"}},
+      "ar":{"stringUnit":{"state":"translated","value":"التطبيق الحالي"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Ứng dụng hiện tại"}},
+      "th":{"stringUnit":{"state":"translated","value":"แอปปัจจุบัน"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Geçerli uygulama"}}
+    }},
+    "자동화의 앱": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"자동화의 앱"}},
+      "en":{"stringUnit":{"state":"translated","value":"App that triggered this run"}},
+      "ja":{"stringUnit":{"state":"translated","value":"実行のきっかけとなったアプリ"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"触发运行的 App"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"觸發執行的 App"}},
+      "es":{"stringUnit":{"state":"translated","value":"App que activó la ejecución"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"App que Acionou a Execução"}},
+      "fr":{"stringUnit":{"state":"translated","value":"App à l’origine de l’exécution"}},
+      "de":{"stringUnit":{"state":"translated","value":"Auslösende App"}},
+      "it":{"stringUnit":{"state":"translated","value":"App che ha avviato l’esecuzione"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Приложение, запустившее команду"}},
+      "id":{"stringUnit":{"state":"translated","value":"Aplikasi pemicu"}},
+      "hi":{"stringUnit":{"state":"translated","value":"यह शॉर्टकट चलाने वाला ऐप"}},
+      "ar":{"stringUnit":{"state":"translated","value":"التطبيق الذي شغّل الاختصار"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Ứng dụng kích hoạt"}},
+      "th":{"stringUnit":{"state":"translated","value":"แอปที่เรียกใช้คำสั่งลัด"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Çalıştırmayı tetikleyen uygulama"}}
+    }},
+    "알림 도착 시각": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"알림 도착 시각"}},
+      "en":{"stringUnit":{"state":"translated","value":"Notification time"}},
+      "ja":{"stringUnit":{"state":"translated","value":"通知の到着時刻"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"通知到达时间"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"通知送達時間"}},
+      "es":{"stringUnit":{"state":"translated","value":"Hora de la notificación"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Horário da Notificação"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Heure de la notification"}},
+      "de":{"stringUnit":{"state":"translated","value":"Zeitpunkt der Mitteilung"}},
+      "it":{"stringUnit":{"state":"translated","value":"Ora della notifica"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Время уведомления"}},
+      "id":{"stringUnit":{"state":"translated","value":"Waktu notifikasi"}},
+      "hi":{"stringUnit":{"state":"translated","value":"सूचना का समय"}},
+      "ar":{"stringUnit":{"state":"translated","value":"وقت الإشعار"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Thời gian thông báo"}},
+      "th":{"stringUnit":{"state":"translated","value":"เวลาที่แจ้งเตือน"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Bildirim zamanı"}}
+    }},
+    "알림은 뜬 뒤 약 1초 후에 어두워져요.": {
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Connect once" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "처음 한 번 연결" } }
+        "ko": {"stringUnit":{"state":"translated","value":"알림은 뜬 뒤 약 1초 후에 어두워져요."}},
+        "en": {"stringUnit":{"state":"translated","value":"The screen dims about a second after a notification appears."}},
+        "ja": {"stringUnit":{"state":"translated","value":"通知が届いてから約1秒後に画面が暗くなります。"}},
+        "zh-Hans": {"stringUnit":{"state":"translated","value":"通知出现约1秒后，屏幕会变暗。"}},
+        "zh-Hant": {"stringUnit":{"state":"translated","value":"通知出現約1秒後，螢幕會變暗。"}},
+        "es": {"stringUnit":{"state":"translated","value":"La pantalla se atenúa aproximadamente un segundo después de que aparezca una notificación."}},
+        "pt-BR": {"stringUnit":{"state":"translated","value":"A tela escurece cerca de um segundo após a notificação aparecer."}},
+        "fr": {"stringUnit":{"state":"translated","value":"L’écran s’assombrit environ une seconde après l’apparition d’une notification."}},
+        "de": {"stringUnit":{"state":"translated","value":"Der Bildschirm wird etwa eine Sekunde nach dem Erscheinen einer Mitteilung dunkler."}},
+        "it": {"stringUnit":{"state":"translated","value":"Lo schermo si attenua circa un secondo dopo la comparsa di una notifica."}},
+        "ru": {"stringUnit":{"state":"translated","value":"Экран затемняется примерно через секунду после появления уведомления."}},
+        "id": {"stringUnit":{"state":"translated","value":"Layar meredup sekitar satu detik setelah notifikasi muncul."}},
+        "hi": {"stringUnit":{"state":"translated","value":"सूचना आने के करीब एक सेकंड बाद स्क्रीन की रोशनी कम होती है।"}},
+        "ar": {"stringUnit":{"state":"translated","value":"تُعتّم الشاشة بعد ظهور الإشعار بثانية تقريبًا."}},
+        "vi": {"stringUnit":{"state":"translated","value":"Màn hình tối đi khoảng một giây sau khi thông báo xuất hiện."}},
+        "th": {"stringUnit":{"state":"translated","value":"หน้าจอจะมืดลงประมาณ 1 วินาทีหลังการแจ้งเตือนปรากฏ"}},
+        "tr": {"stringUnit":{"state":"translated","value":"Bildirim göründükten yaklaşık bir saniye sonra ekran kararır."}}
       }
     },
-    "실행 확인": {
+    "점선 카드의 +에서 어둡게 할 앱을 골라요.": {
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Run received" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "실행 확인" } }
+        "ko": {"stringUnit":{"state":"translated","value":"점선 카드의 +에서 어둡게 할 앱을 골라요."}},
+        "en": {"stringUnit":{"state":"translated","value":"Tap + in the dashed box to choose which apps to dim."}},
+        "ja": {"stringUnit":{"state":"translated","value":"点線の枠内の＋をタップして、暗くするアプリを選びます。"}},
+        "zh-Hans": {"stringUnit":{"state":"translated","value":"轻点虚线框中的＋，选择需要调暗的 App。"}},
+        "zh-Hant": {"stringUnit":{"state":"translated","value":"點一下虛線框中的＋，選擇需要調暗的 App。"}},
+        "es": {"stringUnit":{"state":"translated","value":"Toca + en el recuadro punteado para elegir las apps que quieres atenuar."}},
+        "pt-BR": {"stringUnit":{"state":"translated","value":"Toque em + na caixa tracejada para escolher os apps que deseja escurecer."}},
+        "fr": {"stringUnit":{"state":"translated","value":"Touchez + dans le cadre en pointillés pour choisir les apps à assombrir."}},
+        "de": {"stringUnit":{"state":"translated","value":"Tippe im gestrichelten Feld auf + und wähle die Apps aus, die dunkler werden sollen."}},
+        "it": {"stringUnit":{"state":"translated","value":"Tocca + nel riquadro tratteggiato per scegliere le app da attenuare."}},
+        "ru": {"stringUnit":{"state":"translated","value":"Нажмите + в пунктирной рамке и выберите приложения для затемнения."}},
+        "id": {"stringUnit":{"state":"translated","value":"Ketuk + di kotak bergaris putus-putus untuk memilih aplikasi yang ingin diredupkan."}},
+        "hi": {"stringUnit":{"state":"translated","value":"बिंदीदार बॉक्स में + पर टैप करके वे ऐप चुनें जिनमें स्क्रीन की रोशनी कम करनी है।"}},
+        "ar": {"stringUnit":{"state":"translated","value":"اضغط على + داخل الإطار المتقطع لاختيار التطبيقات التي تريد تعتيمها."}},
+        "vi": {"stringUnit":{"state":"translated","value":"Chạm + trong khung nét đứt để chọn ứng dụng cần làm tối."}},
+        "th": {"stringUnit":{"state":"translated","value":"แตะ + ในกรอบเส้นประเพื่อเลือกแอปที่ต้องการให้หน้าจอมืดลง"}},
+        "tr": {"stringUnit":{"state":"translated","value":"Kesik çizgili kutudaki + işaretine dokunarak karartılacak uygulamaları seçin."}}
       }
     },
-    "실행 기록은 자동화가 지금 켜져 있다는 뜻은 아니에요. 새 단축어를 연결한 뒤 예전 MolReel 자동화는 꺼 주세요.": {
+    "‘알림이 사라진 뒤’에서는 앱을 바꾸지 마세요.": {
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "A past run does not mean the automation is still enabled. After connecting these shortcuts, turn off older MolReel automations." } },
-        "ko": { "stringUnit": { "state": "translated", "value": "실행 기록은 자동화가 지금 켜져 있다는 뜻은 아니에요. 새 단축어를 연결한 뒤 예전 MolReel 자동화는 꺼 주세요." } }
+        "ko": {"stringUnit":{"state":"translated","value":"‘알림이 사라진 뒤’에서는 앱을 바꾸지 마세요."}},
+        "en": {"stringUnit":{"state":"translated","value":"Leave the app unchanged in “After the notification disappears”."}},
+        "ja": {"stringUnit":{"state":"translated","value":"「通知が消えた後」のアプリは変更しないでください。"}},
+        "zh-Hans": {"stringUnit":{"state":"translated","value":"请勿更改“通知消失后”中的 App。"}},
+        "zh-Hant": {"stringUnit":{"state":"translated","value":"請勿更改「通知消失後」中的 App。"}},
+        "es": {"stringUnit":{"state":"translated","value":"No cambies la app en «Después de desaparecer la notificación»."}},
+        "pt-BR": {"stringUnit":{"state":"translated","value":"Não altere o app em “Depois que a notificação desaparecer”."}},
+        "fr": {"stringUnit":{"state":"translated","value":"Ne changez pas l’app dans « Après la disparition de la notification »."}},
+        "de": {"stringUnit":{"state":"translated","value":"Ändere die App unter „Wenn die Mitteilung verschwindet“ nicht."}},
+        "it": {"stringUnit":{"state":"translated","value":"Non cambiare l’app in «Dopo la scomparsa della notifica»."}},
+        "ru": {"stringUnit":{"state":"translated","value":"Не меняйте приложение в команде «После исчезновения уведомления»."}},
+        "id": {"stringUnit":{"state":"translated","value":"Jangan ubah aplikasi di “Setelah notifikasi menghilang”."}},
+        "hi": {"stringUnit":{"state":"translated","value":"“सूचना हटने के बाद” में ऐप न बदलें।"}},
+        "ar": {"stringUnit":{"state":"translated","value":"لا تغيّر التطبيق في «بعد اختفاء الإشعار»."}},
+        "vi": {"stringUnit":{"state":"translated","value":"Đừng đổi ứng dụng trong “Sau khi thông báo biến mất”."}},
+        "th": {"stringUnit":{"state":"translated","value":"อย่าเปลี่ยนแอปใน “หลังการแจ้งเตือนหายไป”"}},
+        "tr": {"stringUnit":{"state":"translated","value":"“Bildirim kaybolduktan sonra” kısayolundaki uygulamayı değiştirmeyin."}}
       }
     },
-    "앱을 열고 나갔다가 돌아와요. 알림 연결은 실제 알림이 왔을 때 확인돼요.": {
+    "앱 선택이 지워져요. 단축어는 직접 지워 주세요.": {
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Open and leave a selected app, then return here. Notification connections are checked when a notification arrives." } },
-        "ko": { "stringUnit": { "state": "translated", "value": "앱을 열고 나갔다가 돌아와요. 알림 연결은 실제 알림이 왔을 때 확인돼요." } }
+        "ko": {"stringUnit":{"state":"translated","value":"앱 선택이 지워져요. 단축어는 직접 지워 주세요."}},
+        "en": {"stringUnit":{"state":"translated","value":"This clears your app choices. Delete the shortcuts separately."}},
+        "ja": {"stringUnit":{"state":"translated","value":"アプリの選択を消去します。ショートカットは別途削除してください。"}},
+        "zh-Hans": {"stringUnit":{"state":"translated","value":"这会清除已选 App。快捷指令需要手动删除。"}},
+        "zh-Hant": {"stringUnit":{"state":"translated","value":"這會清除已選 App。捷徑需要手動刪除。"}},
+        "es": {"stringUnit":{"state":"translated","value":"Se borrarán las apps elegidas. Elimina los atajos por separado."}},
+        "pt-BR": {"stringUnit":{"state":"translated","value":"Isso limpa sua seleção de apps. Apague os atalhos separadamente."}},
+        "fr": {"stringUnit":{"state":"translated","value":"Votre sélection d’apps sera effacée. Supprimez les raccourcis séparément."}},
+        "de": {"stringUnit":{"state":"translated","value":"Deine App-Auswahl wird gelöscht. Entferne die Kurzbefehle bitte separat."}},
+        "it": {"stringUnit":{"state":"translated","value":"La selezione delle app verrà cancellata. Elimina i comandi rapidi separatamente."}},
+        "ru": {"stringUnit":{"state":"translated","value":"Выбор приложений будет сброшен. Команды нужно удалить отдельно."}},
+        "id": {"stringUnit":{"state":"translated","value":"Pilihan aplikasi akan dihapus. Hapus pintasan secara terpisah."}},
+        "hi": {"stringUnit":{"state":"translated","value":"चुने हुए ऐप हटा दिए जाएँगे। शॉर्टकट अलग से हटाएँ।"}},
+        "ar": {"stringUnit":{"state":"translated","value":"سيُمسح اختيارك للتطبيقات. احذف الاختصارات بشكل منفصل."}},
+        "vi": {"stringUnit":{"state":"translated","value":"Lựa chọn ứng dụng sẽ bị xóa. Bạn cần xóa các phím tắt riêng."}},
+        "th": {"stringUnit":{"state":"translated","value":"แอปที่เลือกไว้จะถูกล้าง โปรดลบคำสั่งลัดแยกต่างหาก"}},
+        "tr": {"stringUnit":{"state":"translated","value":"Uygulama seçimleriniz silinir. Kısayolları ayrıca silmeniz gerekir."}}
       }
     },
-    "알림 실행은 iOS 사정에 따라 늦어질 수 있어요. 평소 화이트 포인트 줄이기를 켜 두었다면, 앱을 나갈 때 이 설정도 꺼지는 점을 확인해 주세요.": {
+    "화면 어둡게": {
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "iOS may delay notification automations. If you normally use Reduce White Point, leaving an app will turn that setting off too." } },
-        "ko": { "stringUnit": { "state": "translated", "value": "알림 실행은 iOS 사정에 따라 늦어질 수 있어요. 평소 화이트 포인트 줄이기를 켜 두었다면, 앱을 나갈 때 이 설정도 꺼지는 점을 확인해 주세요." } }
+        "ko": {"stringUnit":{"state":"translated","value":"화면 어둡게"}},
+        "en": {"stringUnit":{"state":"translated","value":"Dim Screen"}},
+        "ja": {"stringUnit":{"state":"translated","value":"画面を暗くする"}},
+        "zh-Hans": {"stringUnit":{"state":"translated","value":"调暗屏幕"}},
+        "zh-Hant": {"stringUnit":{"state":"translated","value":"調暗螢幕"}},
+        "es": {"stringUnit":{"state":"translated","value":"Atenuar pantalla"}},
+        "pt-BR": {"stringUnit":{"state":"translated","value":"Escurecer a Tela"}},
+        "fr": {"stringUnit":{"state":"translated","value":"Assombrir l’écran"}},
+        "de": {"stringUnit":{"state":"translated","value":"Bildschirm abdunkeln"}},
+        "it": {"stringUnit":{"state":"translated","value":"Attenua schermo"}},
+        "ru": {"stringUnit":{"state":"translated","value":"Затемнить экран"}},
+        "id": {"stringUnit":{"state":"translated","value":"Redupkan Layar"}},
+        "hi": {"stringUnit":{"state":"translated","value":"स्क्रीन की रोशनी कम करें"}},
+        "ar": {"stringUnit":{"state":"translated","value":"تعتيم الشاشة"}},
+        "vi": {"stringUnit":{"state":"translated","value":"Làm tối màn hình"}},
+        "th": {"stringUnit":{"state":"translated","value":"หรี่หน้าจอ"}},
+        "tr": {"stringUnit":{"state":"translated","value":"Ekranı Karart"}}
       }
     },
-    "앱 선택과 연결 기록이 지워져요. 단축어는 그대로 남으니 단축어 앱에서 꺼 주세요.": {
+    "화면을 어둡게 할지 정해요.": {
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "This clears your selected apps and connection history. The shortcuts remain; turn them off in Shortcuts." } },
-        "ko": { "stringUnit": { "state": "translated", "value": "앱 선택과 연결 기록이 지워져요. 단축어는 그대로 남으니 단축어 앱에서 꺼 주세요." } }
+        "ko": {"stringUnit":{"state":"translated","value":"화면을 어둡게 할지 정해요."}},
+        "en": {"stringUnit":{"state":"translated","value":"Decides whether to dim the screen."}},
+        "ja": {"stringUnit":{"state":"translated","value":"画面を暗くするかどうかを決めます。"}},
+        "zh-Hans": {"stringUnit":{"state":"translated","value":"决定是否调暗屏幕。"}},
+        "zh-Hant": {"stringUnit":{"state":"translated","value":"決定是否調暗螢幕。"}},
+        "es": {"stringUnit":{"state":"translated","value":"Decide si se debe atenuar la pantalla."}},
+        "pt-BR": {"stringUnit":{"state":"translated","value":"Decide se a tela deve escurecer."}},
+        "fr": {"stringUnit":{"state":"translated","value":"Détermine s’il faut assombrir l’écran."}},
+        "de": {"stringUnit":{"state":"translated","value":"Entscheidet, ob der Bildschirm dunkler werden soll."}},
+        "it": {"stringUnit":{"state":"translated","value":"Decide se attenuare lo schermo."}},
+        "ru": {"stringUnit":{"state":"translated","value":"Определяет, нужно ли затемнить экран."}},
+        "id": {"stringUnit":{"state":"translated","value":"Menentukan apakah layar perlu diredupkan."}},
+        "hi": {"stringUnit":{"state":"translated","value":"तय करता है कि स्क्रीन की रोशनी कम करनी है या नहीं।"}},
+        "ar": {"stringUnit":{"state":"translated","value":"يحدّد ما إذا كان ينبغي تعتيم الشاشة."}},
+        "vi": {"stringUnit":{"state":"translated","value":"Quyết định có làm tối màn hình hay không."}},
+        "th": {"stringUnit":{"state":"translated","value":"ตัดสินใจว่าจะหรี่หน้าจอหรือไม่"}},
+        "tr": {"stringUnit":{"state":"translated","value":"Ekranın karartılıp karartılmayacağına karar verir."}}
       }
     },
     "어두운 정도는 iPhone 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기에서 정해요.": {
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Set the dimming strength in iPhone Settings → Accessibility → Display & Text Size → Reduce White Point." } },
-        "ko": { "stringUnit": { "state": "translated", "value": "어두운 정도는 iPhone 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기에서 정해요." } }
+        "ko": {"stringUnit":{"state":"translated","value":"어두운 정도는 iPhone 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기에서 정해요."}},
+        "en": {"stringUnit":{"state":"translated","value":"Set the dimming strength in iPhone Settings → Accessibility → Display & Text Size → Reduce White Point."}},
+        "ja": {"stringUnit":{"state":"translated","value":"暗さはiPhoneの「設定」→「アクセシビリティ」→「画面表示とテキストサイズ」→「ホワイトポイントを下げる」で調整できます。"}},
+        "zh-Hans": {"stringUnit":{"state":"translated","value":"调暗程度可在 iPhone 设置 → 辅助功能 → 显示与文字大小 → 降低白点值中调整。"}},
+        "zh-Hant": {"stringUnit":{"state":"translated","value":"調暗程度可在 iPhone「設定」→「輔助使用」→「顯示與文字大小」→「降低白點值」中調整。"}},
+        "es": {"stringUnit":{"state":"translated","value":"Ajusta la intensidad en Ajustes del iPhone → Accesibilidad → Pantalla y tamaño del texto → Reducir punto blanco."}},
+        "pt-BR": {"stringUnit":{"state":"translated","value":"Ajuste a intensidade em Ajustes do iPhone → Acessibilidade → Tela e Tamanho do Texto → Reduzir Ponto Branco."}},
+        "fr": {"stringUnit":{"state":"translated","value":"Réglez l’intensité dans Réglages de l’iPhone → Accessibilité → Affichage et taille du texte → Réduire le point blanc."}},
+        "de": {"stringUnit":{"state":"translated","value":"Stelle die Stärke unter iPhone-Einstellungen → Bedienungshilfen → Anzeige & Textgröße → Weißpunkt reduzieren ein."}},
+        "it": {"stringUnit":{"state":"translated","value":"Regola l’intensità in Impostazioni di iPhone → Accessibilità → Schermo e dimensioni testo → Riduci punto di bianco."}},
+        "ru": {"stringUnit":{"state":"translated","value":"Настройте степень затемнения: Настройки iPhone → Универсальный доступ → Дисплей и размер текста → Понижение точки белого."}},
+        "id": {"stringUnit":{"state":"translated","value":"Atur tingkat peredupan di Pengaturan iPhone → Aksesibilitas → Layar & Ukuran Teks → Kurangi Titik Putih."}},
+        "hi": {"stringUnit":{"state":"translated","value":"रोशनी कितनी कम हो, यह iPhone सेटिंग्ज़ → ऐक्सेसिबिलिटी → डिस्प्ले और टेक्स्ट आकार → श्वेत बिंदु कम करें में चुनें।"}},
+        "ar": {"stringUnit":{"state":"translated","value":"اضبط درجة التعتيم من إعدادات iPhone ← تسهيلات الاستخدام ← الشاشة وحجم النص ← تقليل النقطة البيضاء."}},
+        "vi": {"stringUnit":{"state":"translated","value":"Chỉnh mức tối trong Cài đặt iPhone → Trợ năng → Màn hình & Cỡ chữ → Giảm điểm trắng."}},
+        "th": {"stringUnit":{"state":"translated","value":"ปรับระดับความมืดได้ใน การตั้งค่า iPhone → การช่วยการเข้าถึง → จอภาพและขนาดข้อความ → ลดแสงขาว"}},
+        "tr": {"stringUnit":{"state":"translated","value":"Karartma düzeyini iPhone Ayarlar → Erişilebilirlik → Ekran ve Metin Puntosu → Beyaz Noktayı Azalt bölümünden ayarlayın."}}
       }
     },
     "Reel notification scope": {
