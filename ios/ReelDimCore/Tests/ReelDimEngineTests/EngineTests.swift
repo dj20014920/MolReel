@@ -123,6 +123,16 @@ private func replaceRuntimeBlob(_ data: Data, in url: URL) throws {
         #expect(!Setup.isSatisfied("T:other.app:EXIT", runs: ["T:another.app:APP": 1]))
     }
 
+    @Test func commonNotificationProofCoversNewTargetsButNeverAppEntry() {
+        let runs = [Setup.globalNotification: Int64(1)]
+        for id in [instagramTargetId, "com.atebits.Tweetie2", "new.catalog.app"] {
+            #expect(Setup.isSatisfied("T:\(id):NOTIFICATION", runs: runs))
+            #expect(!Setup.isSatisfied("T:\(id):ENTRY", runs: runs))
+            #expect(!Setup.isSatisfied("T:\(id):APP", runs: runs))
+        }
+        #expect(!Setup.isSatisfied(Setup.globalNotification, runs: ["T:old.app:NOTIFICATION": 1]))
+    }
+
     @Test func setupEvidenceMigratesOnlyWhenTheSavedRuntimeIdentifiesThisInstallation() throws {
         let rig = Rig()
         let original = try rig.engine(installation: "device-A")
@@ -868,6 +878,121 @@ private func replaceRuntimeBlob(_ data: Data, in url: URL) throws {
         #expect(firstDimOp == first.state.journal.last(where: { $0.type == .dim })?.opId)
     }
 
+    /// The requested level is a claim, not an observation: the journal stays ISSUED and the next read commits it.
+    @Test func claimAloneDoesNotCommitAndTheNextReadDoes() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        _ = e.dispatch(.settingsChanged(SettingsPatch(
+            targets: [Target(id: "app.test", label: "Test", notification: true)])),
+            actuator: rig.screenActuator)
+        e.recordAutomationRun("T:app.test:NOTIFICATION")
+        e.recordAutomationRun(Setup.brightnessTest.rawValue)
+        e.reevaluateReadiness()
+        let baseline = rig.screen
+
+        let banner = e.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: baseline))
+        let token = try #require(banner.notificationWindowToken)
+        let dim = try #require(e.validate(token: token))
+        rig.screen = dim
+        _ = e.claim(token: token, claimed: dim)
+
+        let claimed = try #require(e.currentState().journal.last { $0.type == .dim })
+        #expect(claimed.phase == .issued)
+        #expect(claimed.effectClaimed)
+        #expect(claimed.observed == nil)
+        #expect(e.currentState().session?.state == .dimmed)
+
+        // The next run's own reading is the evidence.
+        _ = e.dispatch(.timeAdvanced, actuator: .shortcut(observed: dim))
+        let committed = try #require(e.currentState().journal.last { $0.type == .dim })
+        #expect(committed.phase == .committed)
+        #expect(committed.observed?.level == 1_500)
+        #expect(!committed.effectClaimed)
+    }
+
+    /// A claim followed by a reading still at the baseline is not success; it waits in recovery for a real reading.
+    @Test func claimThenBaselineReadGoesToRecoveryInsteadOfSuccess() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        _ = e.dispatch(.settingsChanged(SettingsPatch(
+            targets: [Target(id: "app.test", label: "Test", notification: true)])),
+            actuator: rig.screenActuator)
+        e.recordAutomationRun("T:app.test:NOTIFICATION")
+        e.recordAutomationRun(Setup.brightnessTest.rawValue)
+        e.reevaluateReadiness()
+        let baseline = rig.screen
+
+        let banner = e.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: baseline))
+        let token = try #require(banner.notificationWindowToken)
+        let dim = try #require(e.validate(token: token))
+        rig.screen = dim
+        _ = e.claim(token: token, claimed: dim)
+        rig.screen = baseline
+
+        _ = e.dispatch(.timeAdvanced, actuator: .shortcut(observed: baseline))
+        let op = try #require(e.currentState().journal.last { $0.type == .dim })
+        #expect(op.phase == .indeterminate)
+        #expect(e.currentState().session?.state == .recoveryRequired)
+    }
+
+    /// A claimed timeout must not turn into a recovery while no independent reading exists.
+    @Test func claimIsNotTimedOutIntoRecovery() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        _ = e.dispatch(.settingsChanged(SettingsPatch(
+            targets: [Target(id: "app.test", label: "Test", entry: true)])),
+            actuator: rig.screenActuator)
+        e.recordAutomationRun("T:app.test:APP")
+        e.recordAutomationRun(Setup.brightnessTest.rawValue)
+        e.reevaluateReadiness()
+
+        let entry = e.dispatch(.targetEntryObserved(targetId: "app.test"),
+                               actuator: .shortcut(observed: rig.screen),
+                               foregroundTargetAtStart: "app.test")
+        let dim = try #require(entry.pendingOpId)
+        let level = try #require(e.validate(opId: dim))
+        rig.screen = level
+        _ = e.claim(token: dim, claimed: level)
+
+        rig.now += 50_000
+        _ = e.dispatch(.timeAdvanced, actuator: .shortcut(observed: nil))
+        #expect(e.currentState().session?.state == .dimmed)
+        #expect(e.currentState().journal.last { $0.type == .dim }?.effectClaimed == true)
+    }
+
+    /// A claimed restore is confirmed by the next independent read, not by the executor's success.
+    @Test func claimedRestoreIsConfirmedByTheNextRead() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        _ = e.dispatch(.settingsChanged(SettingsPatch(
+            targets: [Target(id: "app.test", label: "Test", notification: true)])),
+            actuator: rig.screenActuator)
+        e.recordAutomationRun("T:app.test:NOTIFICATION")
+        e.recordAutomationRun(Setup.brightnessTest.rawValue)
+        e.reevaluateReadiness()
+        let baseline = rig.screen
+
+        let banner = e.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: baseline))
+        let token = try #require(banner.notificationWindowToken)
+        let dim = try #require(e.validate(token: token))
+        rig.screen = dim
+        _ = e.acknowledge(token: token, observed: dim)
+        #expect(e.currentState().session?.state == .dimmed)
+
+        let end = e.endNotificationWindow(token: token, actuator: .shortcut(observed: dim))
+        let restore = try #require(end.pendingOpId)
+        let level = try #require(e.validate(opId: restore))
+        rig.screen = level
+        _ = e.claim(token: restore, claimed: level)
+        let claimed = try #require(e.currentState().journal.last { $0.type == .restore })
+        #expect(claimed.effectClaimed)
+        #expect(e.currentState().session?.state == .restoring)
+
+        _ = e.dispatch(.timeAdvanced, actuator: .shortcut(observed: level))
+        #expect(e.currentState().session == nil)
+        #expect(e.currentState().journal.last { $0.type == .restore }?.phase == .committed)
+    }
+
     /// MolReel's end-of-banner timer restores once, after the newest banner, even when it fires a little early.
     @Test func bannerTimerRestoresOnceAfterTheNewestBanner() throws {
         let rig = Rig()
@@ -876,7 +1001,7 @@ private func replaceRuntimeBlob(_ data: Data, in url: URL) throws {
             bannerVisibleMs: 7_000, targets: [Target(id: "app.test", label: "Test", notification: true)])),
             actuator: rig.screenActuator)
         #expect(Setup.requiredKeys(for: e.currentState().settings.targets)
-                == ["T:app.test:NOTIFICATION", Setup.brightnessTest.rawValue])
+                == [Setup.bannerEnd, "T:app.test:NOTIFICATION", Setup.brightnessTest.rawValue])
         e.recordAutomationRun("T:app.test:NOTIFICATION")
         e.recordAutomationRun(Setup.brightnessTest.rawValue)
         e.reevaluateReadiness()
@@ -908,6 +1033,40 @@ private func replaceRuntimeBlob(_ data: Data, in url: URL) throws {
         rig.screen = level
         _ = e.acknowledge(token: restore, observed: level)
         #expect(e.currentState().session == nil)
+    }
+
+    /// iPhone 12 Pro, 2026-10-31: locked, the display was off at the banner's end and the shortcut read no brightness.
+    /// That must keep the saved level for the next real reading, not count as the user's own change.
+    @Test func bannerEndWithoutAReadingKeepsTheSavedLevel() throws {
+        let rig = Rig()
+        let e = try rig.engine()
+        _ = e.dispatch(.settingsChanged(SettingsPatch(
+            bannerVisibleMs: 7_000, targets: [Target(id: "app.test", label: "Test", notification: true)])),
+            actuator: rig.screenActuator)
+        e.recordAutomationRun("T:app.test:NOTIFICATION")
+        e.recordAutomationRun(Setup.brightnessTest.rawValue)
+        e.reevaluateReadiness()
+        let baseline = rig.screen
+
+        let banner = e.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: baseline))
+        let token = try #require(banner.notificationWindowToken)
+        let dim = try #require(e.validate(token: token))
+        rig.screen = dim
+        _ = e.acknowledge(token: token, observed: dim)
+        let deadline = try #require(e.currentState().notificationWindows.map(\.deadlineAt).max())
+
+        rig.now = deadline
+        let end = e.endNotificationWindows(through: deadline, actuator: .shortcut(observed: nil))
+        #expect(end.pendingOpId == nil)
+        #expect(end.state.session?.state == .recoveryRequired)
+        #expect(end.state.session?.baseline?.level == 6_000)
+
+        // Unlocked, still at MolReel's level: the next reading puts the saved level back.
+        rig.now += 60_000
+        _ = e.dispatch(.otherAppForegroundConfirmed, actuator: rig.screenActuator, foregroundTargetAtStart: noTarget)
+        let settled = e.dispatch(.timeAdvanced, actuator: rig.screenActuator)
+        #expect(settled.state.session == nil)
+        #expect(abs(rig.screen - baseline) < 0.01)
     }
 
     /// Real iPhone 16 Pro: a banner dim read back unchanged, parked in RECOVERY_REQUIRED, and blocked every later dim.

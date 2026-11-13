@@ -246,10 +246,26 @@ nonisolated(unsafe) let scenarios: [[String: Any]] = (try? ScenarioRunner.loadAl
         // MolReel started 1.1 s after the shortcut that the banner triggered.
         apply(.targetNotificationObserved(targetId: "app.chat", shownAgoMs: 1_100), 10_000)
         #expect(state.notificationWindows.map(\.deadlineAt) == [15_900])
-        // A start time older than the banner itself is not this banner's.
-        apply(.targetNotificationObserved(targetId: "app.chat", shownAgoMs: 7_000), 20_000)
+        // A future start time is not trusted: the whole banner time.
         apply(.targetNotificationObserved(targetId: "app.chat", shownAgoMs: -500), 20_000)
-        #expect(state.notificationWindows.map(\.deadlineAt).suffix(2) == [27_000, 27_000])
+        #expect(state.notificationWindows.map(\.deadlineAt).suffix(1) == [27_000])
+    }
+
+    @Test func aRunHeldBackPastItsBannerDoesNotDim() {
+        var state = RuntimeState(platform: .ios, installationId: "device-A", epoch: "boot-1")
+        state.readiness = .ready
+        state.readinessReason = nil
+        state.settings.bannerVisibleMs = 7_000
+        state.settings.targets = [Target(id: "app.chat", label: "Chat", notification: true)]
+        // iOS's Shortcuts rate limiter held the run 16 s (iPhone 12 Pro, 2026-10-31): the banner is long gone.
+        state = reduce(state, Event(.targetNotificationObserved(targetId: "app.chat", shownAgoMs: 16_000),
+                                    at: 30_000, epoch: "boot-1", installationId: "device-A")).0
+        #expect(state.notificationWindows.isEmpty)
+        #expect(state.session == nil)
+        state = reduce(state, Event(.targetNotificationObserved(targetId: "app.chat", shownAgoMs: 7_000),
+                                    at: 31_000, epoch: "boot-1", installationId: "device-A")).0
+        #expect(state.notificationWindows.isEmpty)
+        #expect(state.session == nil)
     }
 
     @Test func overlappingAndroidNotificationWindowsShareTheOpenDimOperation() {

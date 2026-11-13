@@ -1,10 +1,18 @@
-# ReelDim 도메인 계약 v3.0.0
+# ReelDim 도메인 계약 v3.1.0
 
-기준일: 2026-10-27 · 구현: `ios/ReelDimCore/Sources/ReelDimCore`, `android/core/src/main/kotlin/app/reeldim/core`
+기준일: 2026-10-31 · 구현: `ios/ReelDimCore/Sources/ReelDimCore`, `android/core/src/main/kotlin/app/reeldim/core`
 
 이 문서는 `01_functional_spec.md`의 상태 모델을 결정적으로 구현하기 위한 규범이다. 두 구현은 같은 입력에 대해 바이트 단위로 같은 정규 트레이스를 내야 한다(TC-SYS-010, `tools/compare_replay.py`).
 
-## 0. v3 변경 요약
+## 0. v3.1 변경 요약
+
+- **쓰기 요청과 효과 관측을 분리한다.** 실행기가 쓴 레벨은 `EFFECT_CLAIMED`이며 `COMMITTED`가 아니다.
+- iOS 저널의 `claimedAt`이 `EFFECT_CLAIMED`를 표현한다. `phase`는 `ISSUED`로 남고, 다음 실행의 독립 읽기만 `COMMITTED`를 부여한다.
+- `validatedBrightness`(구버전 import 호환)와 `claimedBrightness`는 모두 claim 경로로만 들어간다. `observedBrightness`만 `acknowledge` 경로로 들어간다.
+- claim된 작업은 결과 시간 초과(45초)로 `RECOVERY_REQUIRED`가 되지 않는다. 다음 읽기가 patch면 commit, preimage면 indeterminate/recovery, 제3값이면 소유권 해제로 판정한다.
+- `INV-13`~`INV-15`를 추가한다. 기존 `INV-01`~`INV-12`와 정규 트레이스는 바뀌지 않는다.
+
+### v3.0 변경 요약
 
 - 감광 대상이 Instagram 하나에서 **사용자가 선택한 앱 집합**으로 넓어졌다.
 - 진입 감광과 알림 도착 감광이 앱별 플래그로 분리됐다.
@@ -132,6 +140,8 @@ v1 이벤트 이름(`INSTAGRAM_ENTRY_OBSERVED`, `INSTAGRAM_EXIT_OBSERVED`, `inst
 
 단계는 `PREPARED → ISSUED → COMMITTED`이고 실패는 `CANCELLED`, `FAILED_NO_EFFECT`, `INDETERMINATE`다. 결과 관측과 확정이 같은 트랜잭션에서 일어나므로 `VERIFIED`를 별도 단계로 저장하지 않는다. 열린 항목(PREPARED·ISSUED)은 기기당 최대 1개(INV-03). 닫힌 항목은 현재 세션 것과 최근 20개만 보존한다.
 
+v3.1: 쓰기 실행 후 독립 읽기 전에는 `phase = ISSUED`이고 `claimedAt != nil`이다. 이 의미 상태를 `EFFECT_CLAIMED`라 부른다. `COMMITTED`는 `OPERATION_VERIFIED`(독립 읽기)에서만 기록한다. claim된 항목은 결과 시간 초과 대상이 아니다.
+
 ## 7. 발신자 선택 (Android MVP2 — 2026-10-26)
 
 순수 도메인 이벤트·상태·정규 트레이스는 변경하지 않는다. Android 네이티브 엔진은 `NOTIFICATION_UPDATED`를 줄이기 전, 같은 SQLite 트랜잭션에서 선택 설정과 `SenderEvidence`의 세대·HMAC 식별값·정확한 이름을 검사한다. 선택 모드에서 증거 없음/일반 호출/선택 없음/불일치는 `UNKNOWN`으로 낮추므로 기존 경로가 모든 발신자를 허용하지 않는다. `NON_REEL`을 발신자 일치만으로 `REEL_SHARE`로 승격하지 않는다. 이 관문은 **Instagram verified 프리셋**에만 적용하며, 일반 대상은 본문을 읽지 않는다.
@@ -158,6 +168,9 @@ v1 이벤트 이름(`INSTAGRAM_ENTRY_OBSERVED`, `INSTAGRAM_EXIT_OBSERVED`, `inst
 - `INV-10` 기본값에는 시간 경과 기반 정상 복구가 없다. 예외는 사용자가 켠 알림 감광 세션의 유한 창(`bannerVisibleMs`)뿐이다.
 - `INV-11` 종료 로그만으로 OS 복구 성공을 판정하지 않는다.
 - `INV-12` 후보·저널·스냅샷은 다른 기기로 이동해 실행 근거가 되지 않는다.
+- `INV-13` 독립 관측 없는 `COMMITTED`는 존재하지 않는다.
+- `INV-14` 쓰기 요청값·실행기 성공 신호는 효과의 증거가 아니다. `EFFECT_CLAIMED`는 성공이 아니다.
+- `INV-15` 한 실행에서 같은 필드에 대한 쓰기는 최대 1회다. 복구는 별도 실행의 읽기로 판정한다.
 
 ## 10. 저장 schema 3 마이그레이션
 
@@ -166,3 +179,37 @@ v1 이벤트 이름(`INSTAGRAM_ENTRY_OBSERVED`, `INSTAGRAM_EXIT_OBSERVED`, `inst
 - 구형 session/op token은 `legacySessionId` 또는 그 세션의 dim operation으로 계속 해석한다. 새 iOS 자동화는 반환된 `windowId`를 저장하고 창별 End에 사용한다.
 - Android는 SQLite 행의 schema를 `StateCodec.decode(body, schema)`에 전달한다. iOS Store는 schema 1/2 JSON 디코딩 뒤 `migrateLegacyRuntimeState()`를 부르고, schema 3에는 부르지 않는다.
 - 디코딩 후 창 개수(128개 일반 lease + 대상 최대 20개 overflow)·고유 ID·target·기한을 검증한다. 손상 상태는 밝기 쓰기를 차단한다.
+
+## 11. v3.1.0 개정 반영 (2026-10-31)
+
+이 절은 v3.0.0의 §1–§10을 대체하지 않는다. 2026-10-31 실기기·코드 검증에서 확인된 공백을 v3.1.0으로 확정한 기록이다. §1–§10과 `INV-01`~`INV-15`가 함께 적용된다.
+
+### 11.1 확인된 결함
+
+- iOS 알림 경로가 쓰기 직전에 읽은 요청값을 `OPERATION_VERIFIED`의 관측값으로 사용했다(`AutomationIntents.swift`의 `validatedBrightness`). 요청값은 관측이 아니다.
+- 저널의 `COMMITTED`가 독립 읽기 없이도 부여될 수 있었다. "쓰기 요청됨"과 "효과 확인됨"이 같은 단계로 취급됐다.
+- 결과: 화면이 실제로 바뀌지 않았는데 성공으로 기록되고, 이후 복구 기준값이 오염될 수 있었다.
+
+### 11.2 확정 구현
+
+1. `JournalEntry.claimedAt`이 `EFFECT_CLAIMED`를 표현한다. `phase`는 `ISSUED`로 유지한다. `effectClaimed`는 `phase == .issued && claimedAt != nil`이다.
+2. `AcknowledgeOperationIntent`의 우선순위는 `observedBrightness` → `acknowledge`, 없으면 `claimedBrightness`(또는 구버전 `validatedBrightness`) → `claim`, 둘 다 없으면 앱 읽기 → `acknowledge`다.
+3. `Engine.claim(token:claimed:)`은 op의 patch level과 claim 값이 허용오차 안에서 일치할 때만 `OPERATION_EFFECT_CLAIMED`를 기록한다. 불일치는 no-op이며 성공이 아니다.
+4. `Engine.claimResolution`은 다음 실행의 독립 읽기로 claim을 판정한다. patch와 같으면 `OPERATION_VERIFIED`(COMMITTED), preimage와 같으면 `OPERATION_INDETERMINATE`(RECOVERY_REQUIRED), 제3값이면 `OPERATION_VERIFIED` 후 기존 소유권 해제 경로로 보낸다.
+5. claim된 항목은 45초 결과 시간 초과에서 제외한다. 앱이 종료돼도 다음 실행의 읽기로 복구/확인한다.
+6. 기존 `COMMITTED` 기록은 소급 승격하지 않는다. 과거 기록은 당시의 증거로만 남는다.
+7. 새 C 자동화는 MolReel 알림만 받고, B 자동화는 대상 앱 알림만 받는다. 두 경로 모두 claim을 사용하며 실행당 쓰기는 1회다.
+
+### 11.3 추가 불변식
+
+- `INV-13` 독립 관측 없는 `COMMITTED`는 존재하지 않는다.
+- `INV-14` 쓰기 요청값·실행기 성공 신호는 효과의 증거가 아니다. `EFFECT_CLAIMED`는 성공이 아니다.
+- `INV-15` 한 실행에서 같은 필드에 대한 쓰기는 최대 1회다. 복구는 별도 실행의 읽기로 판정한다.
+
+### 11.4 수용 기준과 증거
+
+- 요청값만으로 `COMMITTED`가 되는 경로 0건: `claimAloneDoesNotCommitAndTheNextReadDoes` 외 3개 테스트 통과 (E1).
+- claim 후 다음 읽기에서 commit/no-effect/recovery: `claimAlone…`, `claimThenBaselineRead…`, `claimedRestore…` 통과 (E1).
+- claim이 timeout으로 recovery가 되지 않음: `claimIsNotTimedOutIntoRecovery` 통과 (E1).
+- 기존 `INV-01`~`INV-12`와 정규 트레이스 유지: Swift 62 engine + 26 core/sim 테스트 통과, 156 시나리오 통과 (E1).
+- 12 Pro 실기기 확인은 `reports/architecture-review-2026-10-31/REPORT.ko.md` §18 대장에서 E2로 갱신한다.

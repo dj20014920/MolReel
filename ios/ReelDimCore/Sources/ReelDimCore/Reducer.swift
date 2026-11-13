@@ -116,6 +116,7 @@ struct Reducer {
         case .snapshotPersistFailed(let opId): persistFailed(opId, snapshot: true)
         case .journalPersistFailed(let opId): persistFailed(opId, snapshot: false)
         case .operationIssued(let opId): operationIssued(opId)
+        case .operationEffectClaimed(let opId): operationEffectClaimed(opId)
         case .operationVerified(let opId, let obs): operationResult(opId, .verified(obs))
         case .operationFailedNoEffect(let opId, let obs): operationResult(opId, .noEffect(obs))
         case .operationIndeterminate(let opId): operationResult(opId, .indeterminate)
@@ -150,6 +151,7 @@ struct Reducer {
             return
         }
         if session.stage == .issued, let opId = session.opId, let i = opIndex(opId),
+           s.journal[i].claimedAt == nil,
            let issuedAt = s.journal[i].issuedAt, at - issuedAt > tuning.operationResultTimeoutMs {
             s.journal[i].phase = .indeterminate
             toRecovery("OPERATION_RESULT_TIMEOUT")
@@ -395,6 +397,8 @@ struct Reducer {
         guard let target = s.target(targetId) else { return diag("TARGET_NOT_CONFIGURED") }
         guard target.notification else { return diag("NOTIFICATION_IGNORED_NOT_CONFIGURED") }
         guard s.effectiveEnabled else { return diag("CANDIDATE_IGNORED_NOT_READY") }
+        // iOS held this run back (Shortcuts' rate limiter delays by up to 30 s): its banner has already gone.
+        if shownAgoMs >= s.settings.bannerVisibleMs { return diag("NOTIFICATION_BANNER_ALREADY_GONE") }
         let windowId = addIosWindow(target.id, shownAgoMs: shownAgoMs)
         attachOpenNotificationDimToWindows()
         diag("NOTIFICATION_WINDOW_RECORDED")
@@ -446,7 +450,7 @@ struct Reducer {
         diag("NOTIFICATION_CLICK_PROMOTED")
     }
 
-    /// A start time more than a banner old is not this banner's; such a window keeps the whole banner time.
+    /// A start time in the future is not trusted; such a window keeps the whole banner time.
     mutating func addIosWindow(_ targetId: String, shownAgoMs: Int = 0) -> String {
         let id = nextId("w")
         let shownAgo = (0..<s.settings.bannerVisibleMs).contains(shownAgoMs) ? shownAgoMs : 0
@@ -808,6 +812,33 @@ struct Reducer {
         case .restore:
             if let level = patch.level { out.append(.writeBrightness(opId: opId, level: level)) }
             if let mode = patch.mode { out.append(.writeAutoBrightnessMode(opId: opId, mode: mode)) }
+        }
+    }
+
+    /// The write ran, but no independent reading has confirmed it. Keep the journal open and the session
+    /// optimistically dimmed; a later reading decides commit, no-effect, or user control. Never promote to
+    /// COMMITTED here: the requested level is not evidence.
+    mutating func operationEffectClaimed(_ opId: String) {
+        guard let i = opIndex(opId) else { return diag("UNKNOWN_OPERATION") }
+        guard s.journal[i].phase == .issued, s.journal[i].claimedAt == nil,
+              let session = s.session, session.opId == opId else {
+            return diag("EFFECT_CLAIM_REJECTED")
+        }
+        s.journal[i].claimedAt = at
+        switch s.journal[i].type {
+        case .dim:
+            let patch = s.journal[i].patch
+            s.session!.applied = patch
+            s.session!.own = Ownership(level: patch.level != nil, mode: patch.mode != nil)
+            s.session!.state = .dimmed
+            if session.cleanupRequested {
+                diag("DIM_CLAIMED_AFTER_CLEANUP_REQUEST")
+                startRestore()
+            } else {
+                diag("EFFECT_CLAIMED")
+            }
+        case .restore:
+            diag("EFFECT_CLAIMED")
         }
     }
 

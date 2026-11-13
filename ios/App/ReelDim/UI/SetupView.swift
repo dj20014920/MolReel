@@ -20,7 +20,8 @@ struct SetupView: View {
             } else {
                 TargetsSections(adding: $adding)
             }
-            if !model.state.settings.targets.contains(where: { target in model.slots(for: target).contains { !$0.done } }) {
+            if !model.globalSlots().allSatisfy(\.done)
+                || model.state.settings.targets.contains(where: { target in model.slots(for: target).contains { !$0.done } }) {
                 ShortcutGuideSection()
             }
         }

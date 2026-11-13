@@ -61,6 +61,20 @@ enum TargetCatalog {
         shared.first { targetId(for: $0) == id }
     }
 
+    /// Notification.App is rendered by Shortcuts as an app name (or bundle ID). Ambiguous names fail closed.
+    static func targetId(named value: String) -> String? {
+        let name = value.trimmingCharacters(in: .whitespacesAndNewlines).precomposedStringWithCanonicalMapping
+        guard !name.isEmpty else { return nil }
+        if let app = shared.first(where: { $0.bundleId == name }) { return targetId(for: app) }
+        let matches = shared.filter { app in
+            [app.displayName(), app.name, app.nameKo].compactMap { $0 }.contains {
+                $0.precomposedStringWithCanonicalMapping == name
+            }
+        }
+        let ids = Set(matches.map { targetId(for: $0) })
+        return ids.count == 1 ? ids.first : nil
+    }
+
     static func precedes(_ first: CatalogApp, _ second: CatalogApp) -> Bool {
         let firstPriority = first.displayPriority ?? Int.max
         let secondPriority = second.displayPriority ?? Int.max

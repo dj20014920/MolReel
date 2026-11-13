@@ -15,7 +15,10 @@ class AutomationResourceTests(unittest.TestCase):
             missing = missing_templates(pathlib.Path(folder), [{"bundleId": "test.app"}])
             self.assertIn("ReelDim-A-Notification", missing)
             self.assertIn("Target-test.app-Notification", missing)
-            self.assertEqual(len(missing), 6)
+            self.assertIn("ReelDim-A-Apps", missing)
+            self.assertIn("ReelDim-C-Banner", missing)
+            self.assertIn("ReelDim-B-Notifications", missing)
+            self.assertEqual(len(missing), 8)
 
     def test_unsigned_resource_is_rejected_even_when_the_file_exists(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -29,7 +32,7 @@ class AutomationResourceTests(unittest.TestCase):
     def test_signed_template_from_an_older_graph_blocks_the_candidate(self):
         with tempfile.TemporaryDirectory() as folder:
             unsigned = pathlib.Path(folder)
-            names = [f"Target-test.app-{event}" for event in ("App", "Notification")]
+            names = ["ReelDim-A-Apps", "ReelDim-B-Notifications", "ReelDim-C-Banner", "Target-test.app-Notification"]
             for name in names:
                 (unsigned / f"{name}.unsigned.shortcut").write_bytes(name.encode())
             manifest = {name: hashlib.sha256(name.encode()).hexdigest() for name in names}

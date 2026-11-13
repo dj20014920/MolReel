@@ -1,3 +1,4 @@
+import Foundation
 import ReelDimCore
 import ReelDimEngine
 import SwiftUI
@@ -64,21 +65,26 @@ struct ShortcutSlot: Identifiable {
 }
 
 extension AppModel {
-    func slots(for target: Target) -> [ShortcutSlot] {
-        guard let app = TargetCatalog.app(forTargetId: target.id) else { return [] }
-        let id = target.id
-        func slot(_ event: String, _ title: String) -> ShortcutSlot {
-            ShortcutSlot(id: "\(app.bundleId).\(event)", title: title,
-                         template: .target(bundleId: app.bundleId, event: event),
-                         done: Setup.isSatisfied("T:\(id):\(event.uppercased())", runs: runs))
-        }
+    // All new installations use common A/B/C. Legacy per-app templates remain importable for compatibility.
+    func slots(for target: Target) -> [ShortcutSlot] { [] }
+
+    /// At most three publisher-authored automations, regardless of the number of targets.
+    func globalSlots() -> [ShortcutSlot] {
+        let targets = state.settings.targets
         var slots: [ShortcutSlot] = []
-        if target.entry {
-            // One automation for both directions (HandleConfiguredAppIntent decides which from the app in front).
-            slots.append(slot("App", String(localized: "앱을 열고 나갈 때")))
+        if targets.contains(where: \.entry) {
+            slots.append(ShortcutSlot(id: "global.entry", title: String(localized: "앱을 열고 나갈 때"),
+                                      template: .globalEntry,
+                                      done: Setup.isSatisfied(Setup.globalEntry, runs: runs)))
         }
-        if target.notification {
-            slots.append(slot("Notification", String(localized: "알림이 올 때")))
+        if targets.contains(where: \.notification) {
+            slots.append(ShortcutSlot(id: "global.notification", title: String(localized: "알림이 올 때"),
+                                      template: .globalNotification,
+                                      done: runs[Setup.globalNotification] != nil))
+            slots.append(ShortcutSlot(id: "global.banner", title: String(localized: "알림이 사라진 뒤"),
+                                      template: .bannerEnd,
+                                      done: Setup.isSatisfied(Setup.bannerEnd, runs: runs)
+                                        && runs[BannerEndTimer.hybridRunKey] != nil))
         }
         return slots
     }
@@ -98,6 +104,16 @@ struct TargetsSections: View {
 
     var body: some View {
         let targets = model.state.settings.targets
+        let globalSlots = model.globalSlots()
+        if !globalSlots.isEmpty {
+            Section {
+                ForEach(globalSlots) { slot in
+                    if slot.done { doneSlotRow(slot) } else { slotRow(slot) }
+                }
+            } header: {
+                Text("공통 자동화")
+            }
+        }
         Section {
             if let importError {
                 Label(importError, systemImage: "exclamationmark.triangle").font(.footnote)
@@ -139,7 +155,8 @@ struct TargetsSections: View {
         } message: { _ in
             Text(String(localized: "단축어의 자동화는 직접 꺼 주세요."))
         }
-        if targets.contains(where: { target in model.slots(for: target).contains { !$0.done } }) {
+        if !globalSlots.allSatisfy(\.done)
+            || targets.contains(where: { target in model.slots(for: target).contains { !$0.done } }) {
             ShortcutGuideSection()
         }
     }
@@ -162,19 +179,26 @@ struct TargetsSections: View {
                 }
             }
             Spacer(minLength: 6)
-            TriggerMenu(target: target, doneSlots: slots.filter(\.done),
+            TriggerMenu(target: target, doneSlots: model.globalSlots().filter(\.done),
                         onReinstall: { install($0) }, onRemove: { pendingDelete = target })
         }
     }
 
-    /// One short line instead of a footer: what is left, or that it is connected.
+    /// One short line instead of a footer: what is left, or when this target last reached the app.
+    /// A run is past evidence, not proof that the automation is still enabled.
     private func status(_ target: Target, slots: [ShortcutSlot], missing: Int) -> String? {
         if TargetCatalog.app(forTargetId: target.id) == nil && !TargetTriggers(target).isEmpty {
             return String(localized: "아직 연결할 수 없는 앱이에요.")
         }
         if missing > 0 { return String(localized: "단축어 \(missing)개 남음") }
-        if slots.isEmpty { return nil }
-        return String(localized: "연결됨")
+        if !target.notification { return nil }
+        let prefix = "T:\(target.id):"
+        guard let last = model.runs.filter({ $0.key.hasPrefix(prefix) }).values.max() else { return nil }
+        let formatter = RelativeDateTimeFormatter()
+        formatter.unitsStyle = .short
+        let relative = formatter.localizedString(for: Date(timeIntervalSince1970: Double(last) / 1_000),
+                                                 relativeTo: Date())
+        return String(localized: "마지막 실행 \(relative)")
     }
 
     private func install(_ template: AutomationTemplate) {
@@ -184,6 +208,22 @@ struct TargetsSections: View {
         }
         importError = nil
         activeTemplate = template
+    }
+
+    private func doneSlotRow(_ slot: ShortcutSlot) -> some View {
+        HStack(spacing: 8) {
+            Image(systemName: "checkmark.circle.fill")
+                .font(.footnote)
+                .foregroundStyle(Color.lamp)
+                .accessibilityHidden(true)
+            Text(slot.title)
+                .font(.subheadline)
+            Spacer()
+            Text(String(localized: "준비됨"))
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Color.readableSecondary)
+        }
+        .padding(.leading, 40)
     }
 
     private func slotRow(_ slot: ShortcutSlot) -> some View {
@@ -199,7 +239,7 @@ struct TargetsSections: View {
                 .font(.subheadline.weight(.semibold))
                 .buttonStyle(.borderless)
                 .tint(Color.lamp)
-                .frame(minWidth: 44, minHeight: 32)
+                .frame(minWidth: 44, minHeight: 44)
                 .contentShape(Rectangle())
                 .disabled(importLocked)
                 .accessibilityIdentifier("setup.install.\(slot.id)")

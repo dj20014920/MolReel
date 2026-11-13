@@ -187,7 +187,7 @@ final class ReelDimUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10))
         if app.alerts.firstMatch.waitForExistence(timeout: 2) { app.alerts.buttons["닫기"].tap() }
-        XCTAssertFalse(app.staticTexts["밝기를 골라 주세요"].exists)
+        XCTAssertFalse(app.staticTexts["복구가 필요해요"].exists)
         XCTAssertFalse(app.buttons["recovery.keep"].exists)
         capture("recovery-settled")
     }

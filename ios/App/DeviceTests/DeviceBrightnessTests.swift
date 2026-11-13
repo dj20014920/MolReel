@@ -3,6 +3,7 @@ import ReelDimCore
 @testable import ReelDimEngine
 import Security
 import UIKit
+import UserNotifications
 import XCTest
 @testable import ReelDim
 
@@ -77,13 +78,59 @@ final class DeviceBrightnessTests: XCTestCase {
         }
     }
 
+    func testCommonBFiltersBySourceAndUsesOnlyThreeSharedSlots() throws {
+        let engine = try readyEngine()
+        let instagram = Target(id: instagramTargetId, label: "Instagram", entry: true, notification: true)
+        let x = Target(id: "com.atebits.Tweetie2", label: "X", entry: true, notification: false)
+        _ = engine.dispatch(.settingsChanged(SettingsPatch(targets: [instagram, x])), actuator: .shortcut(observed: nil))
+        let state = engine.currentState()
+        XCTAssertEqual(TargetCatalog.targetId(named: "Instagram"), instagramTargetId)
+        XCTAssertEqual(TargetCatalog.targetId(named: "com.burbn.instagram"), instagramTargetId)
+        XCTAssertEqual(TargetCatalog.targetId(named: "X"), x.id)
+        XCTAssertTrue(CheckNotificationTargetIntent.accepts("Instagram", state: state))
+        XCTAssertFalse(CheckNotificationTargetIntent.accepts("X", state: state))
+        XCTAssertFalse(CheckNotificationTargetIntent.accepts(nil, state: state))
+        XCTAssertFalse(CheckNotificationTargetIntent.accepts("MolReel", state: state))
+        XCTAssertFalse(CheckNotificationTargetIntent.accepts("not a configured app", state: state))
+        let model = AppModel(engine: engine)
+        XCTAssertEqual(model.globalSlots().map(\.id), ["global.entry", "global.notification", "global.banner"])
+        XCTAssertTrue(model.slots(for: instagram).isEmpty)
+        XCTAssertFalse(model.globalSlots()[1].done)
+        engine.recordAutomationRun(Setup.globalNotification)
+        model.refresh()
+        XCTAssertTrue(model.globalSlots()[1].done)
+        XCTAssertTrue(Setup.isSatisfied("T:\(x.id):NOTIFICATION", runs: [Setup.globalNotification: 1]))
+        XCTAssertFalse(Setup.isSatisfied("T:\(x.id):APP", runs: [Setup.globalNotification: 1]))
+        let url = try XCTUnwrap(AutomationTemplate.globalNotification.url)
+        XCTAssertEqual(try Data(contentsOf: url).prefix(4), Data("AEA1".utf8))
+    }
+
+    func testFastCommonBRejectsDisabledUnknownAndOffSourcesBeforeDispatch() async throws {
+        let engine = try readyEngine()
+        let instagram = Target(id: instagramTargetId, label: "Instagram", entry: true, notification: true)
+        let x = Target(id: "com.atebits.Tweetie2", label: "X", entry: true, notification: false)
+        _ = engine.dispatch(.settingsChanged(SettingsPatch(targets: [instagram, x])), actuator: .shortcut(observed: nil))
+        for source: String? in ["X", "MolReel", "unknown", nil] {
+            let token = try await HandleConfiguredAppIntent.run(appId: "*", rawEvent: .notification,
+                currentBrightness: 0.5, frontApp: "Instagram", triggerApp: source, startedAt: Date(),
+                proceedOnFirstRun: true, engine: engine)
+            XCTAssertNil(token)
+        }
+        XCTAssertTrue(engine.currentState().notificationWindows.isEmpty)
+        XCTAssertNil(try engine.store.automationRuns()[Setup.globalNotification])
+        _ = engine.dispatch(.settingsChanged(SettingsPatch(enabled: false)), actuator: .shortcut(observed: nil))
+        let token = try await HandleConfiguredAppIntent.run(appId: "*", rawEvent: .notification,
+            currentBrightness: 0.5, frontApp: nil, triggerApp: "Instagram", startedAt: Date(),
+            proceedOnFirstRun: true, engine: engine)
+        XCTAssertNil(token)
+        XCTAssertTrue(engine.currentState().notificationWindows.isEmpty)
+    }
+
     func testCompleteAutomationResourcesCoverEveryCatalogApp() throws {
         for app in TargetCatalog.shared {
-            for event in ["App", "Notification"] {
-                let name = AutomationTemplate.target(bundleId: app.bundleId, event: event).id
-                let url = try XCTUnwrap(Bundle.main.url(forResource: name, withExtension: "shortcut", subdirectory: "AutomationTemplates"), name)
-                XCTAssertEqual(try Data(contentsOf: url).prefix(4), Data("AEA1".utf8), name)
-            }
+            let name = AutomationTemplate.target(bundleId: app.bundleId).id
+            let url = try XCTUnwrap(Bundle.main.url(forResource: name, withExtension: "shortcut", subdirectory: "AutomationTemplates"), name)
+            XCTAssertEqual(try Data(contentsOf: url).prefix(4), Data("AEA1".utf8), name)
         }
     }
 
@@ -328,6 +375,188 @@ final class DeviceBrightnessTests: XCTestCase {
         XCTAssertNil(result.pendingOpId)
         XCTAssertEqual(result.state.label, "ARMED")
         XCTAssertEqual(Double(screen.brightness), 0.6, accuracy: 0.01)
+    }
+
+    private func bannerEngine(milliseconds: Double) throws -> Engine {
+        let engine = try readyEngine()
+        _ = engine.dispatch(.settingsChanged(SettingsPatch(bannerVisibleMs: milliseconds,
+                                                           targets: [Target(id: "app.test", label: "Test", notification: true)])),
+                            actuator: actuator)
+        engine.recordAutomationRun("T:app.test:NOTIFICATION")
+        engine.reevaluateReadiness()
+        return engine
+    }
+
+    /// Regression: a seven-second banner must not keep B busy and queue the next notification behind its restore.
+    func testBannerReportReturnsImmediatelyAndKeepsTheBaseline() async throws {
+        ScreenBrightness.set(0.6)
+        let before = Double(screen.brightness)
+        let engine = try bannerEngine(milliseconds: 7_000)
+        let begin = engine.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: before))
+        let dim = LevelHandoff.level(for: begin.pendingOpId, engine: engine)
+        XCTAssertEqual(dim, 0.15, accuracy: 0.001)
+        ScreenBrightness.set(dim)
+
+        let started = ContinuousClock.now
+        let next = try await SettleBrightnessIntent.settle(engine: engine, level: dim)
+        XCTAssertLessThan(ContinuousClock.now - started, .milliseconds(500))
+        XCTAssertEqual(next, LevelHandoff.none)
+        XCTAssertEqual(engine.currentState().notificationWindows.count, 1)
+        let baseline = engine.currentState().session?.baseline
+        let second = engine.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: dim))
+        XCTAssertNil(second.pendingOpId, "An overlapping banner needs no second dim")
+        XCTAssertEqual(second.state.notificationWindows.count, 2)
+        XCTAssertEqual(second.state.session?.baseline, baseline)
+        XCTAssertEqual(Double(screen.brightness), dim, accuracy: 0.01)
+    }
+
+    /// An old C run must return promptly, leave the newer banner intact, and restore only after its deadline.
+    func testBannerEndWaitsForNewestDeadlineWithoutHoldingTheRun() async throws {
+        defer { UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [BannerEndTimer.identifier]) }
+        ScreenBrightness.set(0.6)
+        let before = Double(screen.brightness)
+        let engine = try bannerEngine(milliseconds: 1_000)
+        let begin = engine.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: before))
+        let dim = LevelHandoff.level(for: begin.pendingOpId, engine: engine)
+        ScreenBrightness.set(dim)
+        _ = try await SettleBrightnessIntent.settle(engine: engine, level: dim)
+        try await Task.sleep(for: .milliseconds(600))
+        _ = engine.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: dim))
+        try await Task.sleep(for: .milliseconds(450))
+
+        let started = ContinuousClock.now
+        let stale = try await HandleBannerEndIntent.run(currentBrightness: dim, engine: engine)
+        XCTAssertNil(stale)
+        XCTAssertLessThan(ContinuousClock.now - started, .milliseconds(400))
+        XCTAssertFalse(engine.currentState().notificationWindows.isEmpty)
+        XCTAssertEqual(Double(screen.brightness), dim, accuracy: 0.01)
+
+        try await Task.sleep(for: .milliseconds(600))
+        let token = try await HandleBannerEndIntent.run(currentBrightness: dim, engine: engine)
+        let restore = LevelHandoff.level(for: token, engine: engine)
+        XCTAssertEqual(restore, before, accuracy: 0.02)
+        ScreenBrightness.set(restore)
+        let done = try await SettleBrightnessIntent.settle(engine: engine, level: restore)
+        XCTAssertEqual(done, LevelHandoff.none)
+        XCTAssertTrue(engine.currentState().notificationWindows.isEmpty)
+    }
+
+    func testBannerEndRespectsAUserBrightnessChange() async throws {
+        ScreenBrightness.set(0.6)
+        let engine = try bannerEngine(milliseconds: 1_000)
+        let begin = engine.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: 0.6))
+        let dim = LevelHandoff.level(for: begin.pendingOpId, engine: engine)
+        ScreenBrightness.set(dim)
+        _ = try await SettleBrightnessIntent.settle(engine: engine, level: dim)
+        ScreenBrightness.set(0.4)
+        try await Task.sleep(for: .milliseconds(1_100))
+        let token = try await HandleBannerEndIntent.run(currentBrightness: 0.4, engine: engine)
+        XCTAssertNil(token)
+        XCTAssertEqual(Double(screen.brightness), 0.4, accuracy: 0.01)
+        XCTAssertTrue(engine.currentState().notificationWindows.isEmpty)
+    }
+
+    func testHybridCWaitFollowsNewBWithoutChangingTheLedger() async throws {
+        ScreenBrightness.set(0.6)
+        let before = Double(screen.brightness)
+        let engine = try bannerEngine(milliseconds: 1_000)
+        let first = engine.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: before))
+        let dim = LevelHandoff.level(for: first.pendingOpId, engine: engine)
+        ScreenBrightness.set(dim)
+        _ = try await SettleBrightnessIntent.settle(engine: engine, level: dim)
+        let started = ContinuousClock.now
+        async let ready = BannerEndTimer.waitForLatestDeadline(engine: engine)
+        try await Task.sleep(for: .milliseconds(600))
+        let second = engine.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: dim))
+        XCTAssertNil(second.pendingOpId)
+        let done = try await ready
+        XCTAssertTrue(done)
+        XCTAssertGreaterThan(ContinuousClock.now - started, .milliseconds(1_500))
+        XCTAssertEqual(engine.currentState().notificationWindows.count, 2, "Waiting itself must not consume a window or issue a restore")
+        let token = try await HandleBannerEndIntent.run(currentBrightness: Double(screen.brightness), engine: engine)
+        XCTAssertEqual(LevelHandoff.level(for: token, engine: engine), before, accuracy: 0.02)
+    }
+
+    func testHybridCGraceLetsADelayedBReplaceTheExpiredWindow() async throws {
+        let engine = try bannerEngine(milliseconds: 1_000)
+        let first = engine.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: 0.6))
+        let dim = LevelHandoff.level(for: first.pendingOpId, engine: engine)
+        _ = try await SettleBrightnessIntent.settle(engine: engine, level: dim)
+        let started = ContinuousClock.now
+        let waiter = Task { try await BannerEndTimer.waitForLatestDeadline(engine: engine) }
+        // Push reached the phone before expiry, but iOS invoked B after the first window's nominal deadline.
+        try await Task.sleep(for: .milliseconds(1_300))
+        let second = engine.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: dim), shownAgoMs: 500)
+        XCTAssertNil(second.pendingOpId, "Do not write a restore between the two windows")
+        XCTAssertEqual(engine.currentState().session?.state, .dimmed)
+        let ready = try await waiter.value
+        XCTAssertTrue(ready)
+        XCTAssertGreaterThan(ContinuousClock.now - started, .milliseconds(2_700))
+        let restore = try await HandleBannerEndIntent.run(currentBrightness: dim, engine: engine)
+        XCTAssertEqual(LevelHandoff.level(for: restore, engine: engine), 0.6, accuracy: 0.01)
+    }
+
+    func testHybridCFreshReadRespectsUserChangeDuringWait() async throws {
+        ScreenBrightness.set(0.6)
+        let engine = try bannerEngine(milliseconds: 1_000)
+        let first = engine.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: 0.6))
+        let dim = LevelHandoff.level(for: first.pendingOpId, engine: engine)
+        ScreenBrightness.set(dim)
+        _ = try await SettleBrightnessIntent.settle(engine: engine, level: dim)
+        async let ready = BannerEndTimer.waitForLatestDeadline(engine: engine)
+        try await Task.sleep(for: .milliseconds(300))
+        ScreenBrightness.set(0.4)
+        let done = try await ready
+        XCTAssertTrue(done)
+        let token = try await HandleBannerEndIntent.run(currentBrightness: Double(screen.brightness), engine: engine)
+        XCTAssertNil(token)
+        XCTAssertEqual(Double(screen.brightness), 0.4, accuracy: 0.01)
+    }
+
+    func testHybridCWaitIsBoundedAndCancellationReleasesItsOwner() async throws {
+        let engine = try bannerEngine(milliseconds: 7_000)
+        _ = engine.beginNotificationWindow(targetId: "app.test", actuator: .shortcut(observed: 0.6))
+        let started = ContinuousClock.now
+        let capped = try await BannerEndTimer.waitForLatestDeadline(engine: engine, maxWaitMs: 50)
+        XCTAssertFalse(capped)
+        XCTAssertLessThan(ContinuousClock.now - started, .milliseconds(500))
+        let waiter = Task { try await BannerEndTimer.waitForLatestDeadline(engine: engine) }
+        try await Task.sleep(for: .milliseconds(20))
+        waiter.cancel()
+        do {
+            _ = try await waiter.value
+            XCTFail("Cancellation must not turn into permission to restore")
+        } catch is CancellationError {}
+        let again = try await BannerEndTimer.waitForLatestDeadline(engine: engine, maxWaitMs: 20)
+        XCTAssertFalse(again)
+        XCTAssertFalse(engine.currentState().notificationWindows.isEmpty)
+    }
+
+    func testHybridCRequiresTheNewImportedGraphBeforeArmingEarly() throws {
+        let engine = try bannerEngine(milliseconds: 7_000)
+        engine.recordAutomationRun(Setup.bannerEnd)
+        let model = AppModel(engine: engine)
+        XCTAssertEqual(model.globalSlots().first(where: { $0.id == "global.banner" })?.done, false)
+        engine.recordAutomationRun(BannerEndTimer.hybridRunKey)
+        model.refresh()
+        XCTAssertEqual(model.globalSlots().first(where: { $0.id == "global.banner" })?.done, true)
+    }
+
+    func testNotificationDateDoesNotRestartAStaleBanner() {
+        let now = Date(timeIntervalSince1970: 1_000)
+        XCTAssertEqual(notificationAgeMs(nil, now: now), 0)
+        XCTAssertEqual(notificationAgeMs(now.addingTimeInterval(-1.25), now: now), 1_250)
+        XCTAssertEqual(notificationAgeMs(now.addingTimeInterval(1), now: now), 0)
+        XCTAssertEqual(notificationAgeMs(Date(timeIntervalSince1970: -.infinity), now: now), 86_400_000)
+        XCTAssertEqual(notificationAgeMs(now.addingTimeInterval(-100_000), now: now), 86_400_000)
+    }
+
+    func testLevelGraphIgnoresUnknownWrites() async throws {
+        let engine = try readyEngine()
+        let stray = try await SettleBrightnessIntent.settle(engine: engine, level: 0.33)
+        XCTAssertEqual(stray, LevelHandoff.none)
+        let invalid = try await SettleBrightnessIntent.settle(engine: engine, level: .nan)
+        XCTAssertEqual(invalid, LevelHandoff.none)
     }
 
     func testReentrantExitDuringRealScreenWriteDoesNotDeadlock() throws {

@@ -88,9 +88,15 @@ public struct JournalEntry: Equatable, Sendable, Codable {
     public var issuedAt: Int?
     public var observed: BrightnessReading?
     public var manual: Bool
+    /// Set when the executor reports that it ran the write but no independent read verified it yet.
+    /// This is EFFECT_CLAIMED, not COMMITTED: `phase` stays `.issued` until a later reading decides.
+    public var claimedAt: Int?
+
+    public var effectClaimed: Bool { phase == .issued && claimedAt != nil }
 
     public init(opId: String, sessionId: String, configRevision: Int, type: OpType, preimage: BrightnessReading?,
-                patch: Patch, phase: OpPhase, issuedAt: Int?, observed: BrightnessReading?, manual: Bool) {
+                patch: Patch, phase: OpPhase, issuedAt: Int?, observed: BrightnessReading?, manual: Bool,
+                claimedAt: Int? = nil) {
         self.opId = opId
         self.sessionId = sessionId
         self.configRevision = configRevision
@@ -101,6 +107,7 @@ public struct JournalEntry: Equatable, Sendable, Codable {
         self.issuedAt = issuedAt
         self.observed = observed
         self.manual = manual
+        self.claimedAt = claimedAt
     }
 }
 

@@ -5,14 +5,18 @@ import UIKit
 /// Import is a system-owned consent flow, not proof that an automation is enabled.
 enum AutomationTemplate: Identifiable {
     case restore, entry, notification
-    case target(bundleId: String, event: String)
+    case globalEntry, globalNotification, bannerEnd
+    case target(bundleId: String)
 
     var id: String {
         switch self {
         case .restore: "ReelDim-C-Restore"
         case .entry: "ReelDim-B-Entry"
         case .notification: "ReelDim-A-Notification"
-        case .target(let bundleId, let event): "Target-\(bundleId)-\(event)"
+        case .globalEntry: "ReelDim-A-Apps"
+        case .globalNotification: "ReelDim-B-Notifications"
+        case .bannerEnd: "ReelDim-C-Banner"
+        case .target(let bundleId): "Target-\(bundleId)-Notification"
         }
     }
 
@@ -29,11 +33,12 @@ enum AutomationTemplate: Identifiable {
         case .restore: fileName = "MolReel - " + String(localized: "앱을 나갈 때")
         case .entry: fileName = "MolReel - " + String(localized: "앱을 열 때")
         case .notification: fileName = "MolReel - " + String(localized: "릴스 알림")
-        case .target(let bundleId, let event):
+        case .globalEntry: fileName = "MolReel - " + String(localized: "앱을 열고 나갈 때")
+        case .globalNotification: fileName = "MolReel - " + String(localized: "알림이 올 때")
+        case .bannerEnd: fileName = "MolReel - " + String(localized: "알림이 사라진 뒤")
+        case .target(let bundleId):
             guard let app = TargetCatalog.shared.first(where: { $0.bundleId == bundleId }) else { return source }
-            let title = event == "App" ? String(localized: "앱을 열고 나갈 때")
-                : event == "Entry" ? String(localized: "앱을 열 때")
-                : event == "Exit" ? String(localized: "앱을 나갈 때") : String(localized: "알림이 올 때")
+            let title = String(localized: "알림이 올 때")
             fileName = "MolReel - \(app.displayName()) - \(title)".replacingOccurrences(of: "/", with: "-")
         }
         // A friendly import name; signed workflow bytes remain unchanged. No customer document saving.

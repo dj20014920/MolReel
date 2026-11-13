@@ -202,6 +202,11 @@ public final class Engine: @unchecked Sendable {
                    let resolution = Self.recoveryResolution(state, observed: actuator.read()) {
                     queue.append(resolution)
                 }
+                // A claimed write is decided by this run's independent reading before the new event.
+                if !foreignLedger, !Self.isOperationResult(kind),
+                   let resolution = Self.claimResolution(state, observed: actuator.read()) {
+                    queue.append(resolution)
+                }
                 queue.append(kind)
                 while !queue.isEmpty {
                     let (reduced, commands) = reduce(state, makeEvent(queue.removeFirst()))
@@ -341,6 +346,27 @@ public final class Engine: @unchecked Sendable {
         return nil
     }
 
+    /// The executor ran "Set Brightness" but has no independent reading yet. This records EFFECT_CLAIMED only;
+    /// the next run's reading decides COMMITTED, no-effect, or user control.
+    @discardableResult
+    public func claim(token: String, claimed: Double) -> EngineResult {
+        lock.lock()
+        defer { lock.unlock() }
+        let state = (try? store.loadState()) ?? fresh()
+        guard let opId = operationId(for: token, state: state),
+              let op = state.journal.first(where: { $0.opId == opId }),
+              op.phase == .issued, op.claimedAt == nil,
+              let claimedReading = Level.reading(claimed),
+              let target = op.patch.level,
+              abs(target - claimedReading.level) <= Levels.tolerance(state.platform) else {
+            return EngineResult(state: state, pendingOpId: nil, didCommit: true)
+        }
+        // The claimed level is the reading a restore started by this claim needs (a lease that ended while the write was
+        // still in flight); without it that restore finds no reading and falls into recovery.
+        return dispatchLocked(.operationEffectClaimed(opId: opId), actuator: .shortcut(observed: claimed),
+                              foregroundAtStart: nil)
+    }
+
     /// A Shortcut's report after "Set Brightness". iOS applies brightness asynchronously, so a read-back that still
     /// shows the pre-write value cannot tell "did nothing" from "not applied yet"; it is reported as unknown
     /// (→ RECOVERY_REQUIRED), never as no effect, so a late-landing write is never left without a ledger.
@@ -382,6 +408,31 @@ public final class Engine: @unchecked Sendable {
             return .manualRestoreRequested
         }
         return .recoveryDismissed
+    }
+
+    /// A later run's independent reading decides an EFFECT_CLAIMED operation. A reading still at the preimage
+    /// cannot tell "not applied yet" from "did nothing", so it goes to recovery rather than becoming success.
+    static func claimResolution(_ state: RuntimeState, observed: Double?) -> EventKind? {
+        guard let session = state.session, let opId = session.opId,
+              let op = state.journal.first(where: { $0.opId == opId }),
+              op.effectClaimed, let reading = Level.reading(observed) else { return nil }
+        let tol = Levels.tolerance(state.platform)
+        let unchanged = op.preimage.map { abs($0.level - reading.level) <= tol } ?? false
+        let tookEffect = op.patch.level.map { abs($0 - reading.level) <= tol } ?? false
+        return unchanged && !tookEffect
+            ? .operationIndeterminate(opId: opId)
+            : .operationVerified(opId: opId, reading)
+    }
+
+    /// The explicit result for an operation must not be pre-empted by the claim resolver.
+    private static func isOperationResult(_ kind: EventKind) -> Bool {
+        switch kind {
+        case .operationIssued, .operationEffectClaimed, .operationVerified,
+             .operationFailedNoEffect, .operationIndeterminate:
+            return true
+        default:
+            return false
+        }
     }
 
     private func verification(opId: String, observed: Double?) -> EventKind {
@@ -513,18 +564,25 @@ public enum Setup: String, CaseIterable, Sendable {
     case automationC = "C"
     case brightnessTest = "TEST"
 
+    /// One global app-open/close automation, added once for every entry-enabled target.
+    public static let globalEntry = "FOREGROUND"
+    /// One source-aware notification automation shared by the whole bundled catalog.
+    public static let globalNotification = "NOTIFICATIONS"
+    /// One global MolReel-only banner-end automation, added once when any target uses notifications.
+    public static let bannerEnd = "BANNER_END"
+
     public static func missing(runs: [String: Int64]) -> [Setup] { allCases.filter { runs[$0.rawValue] == nil } }
 
-    /// Per-target evidence keys. Instagram's Reels trigger needs its Reels shortcut (A) plus an open/leave pair;
-    /// that pair may be the original B/C or Instagram's per-app shortcuts. Generic triggers prove their own
-    /// entry/exit (and notification) automations reached the app on this installation.
+    /// Legacy per-app notification evidence remains valid; a proven common B also satisfies those keys.
+    /// Instagram's legacy Reels-only preset still needs its original A/B/C pair when neither generic trigger is selected.
     public static func requiredKeys(for targets: [Target]) -> [String] {
         var keys: [String] = []
+        if targets.contains(where: \.entry) { keys.append(globalEntry) }
+        if targets.contains(where: \.notification) { keys.append(bannerEnd) }
         for target in targets {
-            if target.verifiedWording && target.id == instagramTargetId {
+            if target.verifiedWording && target.id == instagramTargetId && !target.entry && !target.notification {
                 keys += [automationA.rawValue, automationB.rawValue, automationC.rawValue]
             }
-            if target.entry { keys += ["T:\(target.id):ENTRY", "T:\(target.id):EXIT"] }
             if target.notification { keys += ["T:\(target.id):NOTIFICATION"] }
         }
         keys.append(brightnessTest.rawValue)
@@ -545,6 +603,8 @@ public enum Setup: String, CaseIterable, Sendable {
             switch key[divider.upperBound...] {
             case "ENTRY", "EXIT":
                 if runs["\(base):APP"] != nil || runs["C:\(base.dropFirst(2)):APP"] != nil { return true }
+            case "NOTIFICATION":
+                if runs[globalNotification] != nil { return true }
             case "APP":
                 return isSatisfied("\(base):ENTRY", runs: runs) && isSatisfied("\(base):EXIT", runs: runs)
             default:

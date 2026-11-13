@@ -1,0 +1,1554 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>WFQuickActionSurfaces</key>
+	<array/>
+	<key>WFWorkflowActions</key>
+	<array>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.getdevicedetails</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>UUID</key>
+				<string>C8C59E97-DD9B-55BF-B90F-A5C260C1720C</string>
+				<key>WFDeviceDetail</key>
+				<string>Current Brightness</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.getcurrentapp</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>UUID</key>
+				<string>6A1D9E1A-635C-507F-8F49-BD89853FBEF4</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>app.reeldim.ios.BeginBrightnessIntent</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>AppIntentDescriptor</key>
+				<dict>
+					<key>AppIntentIdentifier</key>
+					<string>BeginBrightnessIntent</string>
+					<key>BundleIdentifier</key>
+					<string>app.reeldim.ios</string>
+					<key>Name</key>
+					<string>ReelDim</string>
+					<key>TeamIdentifier</key>
+					<string>D4P5YAD8CF</string>
+				</dict>
+				<key>UUID</key>
+				<string>98BF3167-37C9-5930-9C9E-4F610D505D29</string>
+				<key>appId</key>
+				<string>*</string>
+				<key>currentBrightness</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>OutputName</key>
+						<string>현재 밝기</string>
+						<key>OutputUUID</key>
+						<string>C8C59E97-DD9B-55BF-B90F-A5C260C1720C</string>
+						<key>Type</key>
+						<string>ActionOutput</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>event</key>
+				<string>app</string>
+				<key>frontApp</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>OutputName</key>
+								<string>현재 앱</string>
+								<key>OutputUUID</key>
+								<string>6A1D9E1A-635C-507F-8F49-BD89853FBEF4</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>triggerApp</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>ExtensionInput</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.conditional</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
+				<string>20D8BB38-4790-5935-AC7F-7E3BF1A82CBB</string>
+				<key>WFCondition</key>
+				<integer>3</integer>
+				<key>WFControlFlowMode</key>
+				<integer>0</integer>
+				<key>WFInput</key>
+				<dict>
+					<key>Type</key>
+					<string>Variable</string>
+					<key>Variable</key>
+					<dict>
+						<key>Value</key>
+						<dict>
+							<key>OutputName</key>
+							<string>밝기</string>
+							<key>OutputUUID</key>
+							<string>98BF3167-37C9-5930-9C9E-4F610D505D29</string>
+							<key>Type</key>
+							<string>ActionOutput</string>
+						</dict>
+						<key>WFSerializationType</key>
+						<string>WFTextTokenAttachment</string>
+					</dict>
+				</dict>
+				<key>WFNumberValue</key>
+				<string>0</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.setbrightness</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFBrightness</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>OutputName</key>
+						<string>밝기</string>
+						<key>OutputUUID</key>
+						<string>98BF3167-37C9-5930-9C9E-4F610D505D29</string>
+						<key>Type</key>
+						<string>ActionOutput</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>app.reeldim.ios.SettleBrightnessIntent</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>AppIntentDescriptor</key>
+				<dict>
+					<key>AppIntentIdentifier</key>
+					<string>SettleBrightnessIntent</string>
+					<key>BundleIdentifier</key>
+					<string>app.reeldim.ios</string>
+					<key>Name</key>
+					<string>ReelDim</string>
+					<key>TeamIdentifier</key>
+					<string>D4P5YAD8CF</string>
+				</dict>
+				<key>UUID</key>
+				<string>76E4F504-6088-570E-BBE0-8B59E55D2EAE</string>
+				<key>level</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>OutputName</key>
+						<string>밝기</string>
+						<key>OutputUUID</key>
+						<string>98BF3167-37C9-5930-9C9E-4F610D505D29</string>
+						<key>Type</key>
+						<string>ActionOutput</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.conditional</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
+				<string>EF67DD41-8372-539A-BA1F-1B4F09A8A412</string>
+				<key>WFCondition</key>
+				<integer>3</integer>
+				<key>WFControlFlowMode</key>
+				<integer>0</integer>
+				<key>WFInput</key>
+				<dict>
+					<key>Type</key>
+					<string>Variable</string>
+					<key>Variable</key>
+					<dict>
+						<key>Value</key>
+						<dict>
+							<key>OutputName</key>
+							<string>다음 밝기</string>
+							<key>OutputUUID</key>
+							<string>76E4F504-6088-570E-BBE0-8B59E55D2EAE</string>
+							<key>Type</key>
+							<string>ActionOutput</string>
+						</dict>
+						<key>WFSerializationType</key>
+						<string>WFTextTokenAttachment</string>
+					</dict>
+				</dict>
+				<key>WFNumberValue</key>
+				<string>0</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.setbrightness</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFBrightness</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>OutputName</key>
+						<string>다음 밝기</string>
+						<key>OutputUUID</key>
+						<string>76E4F504-6088-570E-BBE0-8B59E55D2EAE</string>
+						<key>Type</key>
+						<string>ActionOutput</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>app.reeldim.ios.SettleBrightnessIntent</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>AppIntentDescriptor</key>
+				<dict>
+					<key>AppIntentIdentifier</key>
+					<string>SettleBrightnessIntent</string>
+					<key>BundleIdentifier</key>
+					<string>app.reeldim.ios</string>
+					<key>Name</key>
+					<string>ReelDim</string>
+					<key>TeamIdentifier</key>
+					<string>D4P5YAD8CF</string>
+				</dict>
+				<key>UUID</key>
+				<string>50460499-6C9B-5C06-8814-1B57F54A0255</string>
+				<key>level</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>OutputName</key>
+						<string>다음 밝기</string>
+						<key>OutputUUID</key>
+						<string>76E4F504-6088-570E-BBE0-8B59E55D2EAE</string>
+						<key>Type</key>
+						<string>ActionOutput</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.conditional</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
+				<string>EF67DD41-8372-539A-BA1F-1B4F09A8A412</string>
+				<key>WFControlFlowMode</key>
+				<integer>2</integer>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.conditional</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
+				<string>20D8BB38-4790-5935-AC7F-7E3BF1A82CBB</string>
+				<key>WFControlFlowMode</key>
+				<integer>2</integer>
+			</dict>
+		</dict>
+	</array>
+	<key>WFWorkflowClientVersion</key>
+	<string>5037.111</string>
+	<key>WFWorkflowHasOutputFallback</key>
+	<false/>
+	<key>WFWorkflowHasShortcutInputVariables</key>
+	<true/>
+	<key>WFWorkflowIcon</key>
+	<dict>
+		<key>WFWorkflowIconGlyphNumber</key>
+		<integer>61440</integer>
+		<key>WFWorkflowIconStartColor</key>
+		<integer>-23508481</integer>
+	</dict>
+	<key>WFWorkflowImportQuestions</key>
+	<array/>
+	<key>WFWorkflowInputContentItemClasses</key>
+	<array>
+		<string>WFAppContentItem</string>
+		<string>WFStringContentItem</string>
+	</array>
+	<key>WFWorkflowMinimumClientVersion</key>
+	<integer>900</integer>
+	<key>WFWorkflowMinimumClientVersionString</key>
+	<string>900</string>
+	<key>WFWorkflowName</key>
+	<string>ReelDim-A-Apps</string>
+	<key>WFWorkflowOutputContentItemClasses</key>
+	<array>
+		<string>WFStringContentItem</string>
+	</array>
+	<key>WFWorkflowTriggers</key>
+	<array>
+		<dict>
+			<key>WFTriggerIdentifier</key>
+			<string>WFAppInFocusTrigger</string>
+			<key>WFTriggerSerializedParameters</key>
+			<dict>
+				<key>WFAppState</key>
+				<string>both</string>
+				<key>WFSelectedApps</key>
+				<array>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.burbn.instagram</string>
+						<key>Name</key>
+						<string>Instagram</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.burbn.barcelona</string>
+						<key>Name</key>
+						<string>Threads</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.zhiliaoapp.musically</string>
+						<key>Name</key>
+						<string>TikTok</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.atebits.Tweetie2</string>
+						<key>Name</key>
+						<string>X</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.facebook.Facebook</string>
+						<key>Name</key>
+						<string>Facebook</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.nhncorp.NaverBlog</string>
+						<key>Name</key>
+						<string>Naver Blog</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.kakao.Story</string>
+						<key>Name</key>
+						<string>카카오스토리: 추억과 일상</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.towneers.www</string>
+						<key>Name</key>
+						<string>당근</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>co.benx.weverse</string>
+						<key>Name</key>
+						<string>위버스 - 아티스트와 더 가까이</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.xingin.discover</string>
+						<key>Name</key>
+						<string>rednote</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>pinterest</string>
+						<key>Name</key>
+						<string>Pinterest</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.toyopagroup.picaboo</string>
+						<key>Name</key>
+						<string>Snapchat</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.reddit.Reddit</string>
+						<key>Name</key>
+						<string>Reddit</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>me.zepeto.main</string>
+						<key>Name</key>
+						<string>ZEPETO: 아바타, 채팅, 라이브</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>net.222studio.everytime</string>
+						<key>Name</key>
+						<string>에브리타임</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.postype.app</string>
+						<key>Name</key>
+						<string>POSTYPE</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>xyz.blueskyweb.app</string>
+						<key>Name</key>
+						<string>Bluesky Social</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.dearu.bubble.starship</string>
+						<key>Name</key>
+						<string>bubble</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.everysing.lysn</string>
+						<key>Name</key>
+						<string>Lysn</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>co.amo.ios.location</string>
+						<key>Name</key>
+						<string>Bump</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.newchat.hai</string>
+						<key>Name</key>
+						<string>setlog</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>AlexisBarreyat.BeReal</string>
+						<key>Name</key>
+						<string>BeReal. Real한 당신의 친구들</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>net.pxv.iphone</string>
+						<key>Name</key>
+						<string>pixiv</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.tumblr.tumblr</string>
+						<key>Name</key>
+						<string>Tumblr: Social Media &amp; Art</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.app.ALShoplyve</string>
+						<key>Name</key>
+						<string>AlHawa Najd</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.mobions.ios.asked</string>
+						<key>Name</key>
+						<string>asked 에스크</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>xyz.aspectapp.aspect</string>
+						<key>Name</key>
+						<string>Aspect: AI 전용 소셜 미디어</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>app.beerbuddy.ios</string>
+						<key>Name</key>
+						<string>Beer Buddy - Friends Alerts</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.kakaoent.berriz</string>
+						<key>Name</key>
+						<string>Berriz 베리즈</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.genevachat.geneva</string>
+						<key>Name</key>
+						<string>BFF: Make friends &amp; meet up</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>sg.bigo.live</string>
+						<key>Name</key>
+						<string>BIGO LIVE-Live Stream, Go Live</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>chat.bitchat</string>
+						<key>Name</key>
+						<string>bitchat mesh</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>im.thebot</string>
+						<key>Name</key>
+						<string>botim</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.dearu.bubble.actors</string>
+						<key>Name</key>
+						<string>bubble for ACTORS</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.dearu.bubble.bh</string>
+						<key>Name</key>
+						<string>bubble for BHEnt.</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.dearu.bubble.stars</string>
+						<key>Name</key>
+						<string>bubble with STARS</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>co.circle.app</string>
+						<key>Name</key>
+						<string>Circle Communities</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.newsclapper.video</string>
+						<key>Name</key>
+						<string>Clapper: Video, Live, Chat</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.datatraces.cleartok</string>
+						<key>Name</key>
+						<string>ClearTok: Repost Remover</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.contigoapp.ios</string>
+						<key>Name</key>
+						<string>Contigo: Conversation &amp; Share</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.corsaview.app</string>
+						<key>Name</key>
+						<string>CorsaView</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>Norae.Spotlight</string>
+						<key>Name</key>
+						<string>Coverstar - Positive Social</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.davidroselle.doorlistapp</string>
+						<key>Name</key>
+						<string>Doorlist - Events &amp; Invites</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.facebook.pronest</string>
+						<key>Name</key>
+						<string>Facebook Creator Studio</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.famow.flarespot</string>
+						<key>Name</key>
+						<string>FlareSpot</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.facebook.agora</string>
+						<key>Name</key>
+						<string>Forum, a Facebook app</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.jakeherm.frontend</string>
+						<key>Name</key>
+						<string>Frnds of Frnds</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>co.gamepal.app</string>
+						<key>Name</key>
+						<string>GamePal: 나만의 겜사친 찾기</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.FreedomBridgesp160.app</string>
+						<key>Name</key>
+						<string>Getting out Messaging</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.google.Tachyon</string>
+						<key>Name</key>
+						<string>Google Meet</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.groupme.iphone-app</string>
+						<key>Name</key>
+						<string>GroupMe</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.get.out.app</string>
+						<key>Name</key>
+						<string>GТL: Gеtting Оut Messaging</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.hiwaifu.app</string>
+						<key>Name</key>
+						<string>HiWaifu: AI Character Chat</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>app.hoopin.basket</string>
+						<key>Name</key>
+						<string>HOOP IN</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>app.zyng</string>
+						<key>Name</key>
+						<string>Howbout: shared calendar</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.imvu.mobilecordova</string>
+						<key>Name</key>
+						<string>IMVU: Fun 3D Avatar Chat Game</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.burbn.moonshot</string>
+						<key>Name</key>
+						<string>Instants, an Instagram app</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.letterboxd.LetterboxdApp</string>
+						<key>Name</key>
+						<string>Letterboxd</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.life360.safetymap</string>
+						<key>Name</key>
+						<string>Life360의 위치 공유</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>co.melikey.ios</string>
+						<key>Name</key>
+						<string>Likey 라이키 - 크리에이터와 만나는 최적의 공간</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>ee.linktr.admin</string>
+						<key>Name</key>
+						<string>Linktree: Link in Bio Creator</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.mangolabs.stickered</string>
+						<key>Name</key>
+						<string>Litstick - Best Stickers App</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.woosinp0313.liveon</string>
+						<key>Name</key>
+						<string>LiveOn 라이브온 - 실시간 영상통화</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.locket.Locket</string>
+						<key>Name</key>
+						<string>Locket Widget</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.noyesrun.meeff.kr</string>
+						<key>Name</key>
+						<string>MEEFF 미프 - 전 세계 외국인 친구 사귀기</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.meetup.iphone</string>
+						<key>Name</key>
+						<string>Meetup: Social Events &amp; Groups</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.scopely.monopolygo.companion</string>
+						<key>Name</key>
+						<string>MONOPOLY GO!Chat</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.telmate.gettingoutff</string>
+						<key>Name</key>
+						<string>myViaPath</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.telmate.govisits</string>
+						<key>Name</key>
+						<string>myViaPath Visits</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>net.gntalk.oitalk</string>
+						<key>Name</key>
+						<string>oitalk</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.platoapp.Plato</string>
+						<key>Name</key>
+						<string>Plato: Fun Multiplayer Games</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>events.plots.ios</string>
+						<key>Name</key>
+						<string>Plots - Host &amp; Find Events</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.tencent.mqq</string>
+						<key>Name</key>
+						<string>QQ</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>io.ubble</string>
+						<key>Name</key>
+						<string>Radiate</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.recoapp</string>
+						<key>Name</key>
+						<string>Reco Social</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.igtracker.insights</string>
+						<key>Name</key>
+						<string>Reports Unfollowers Followers+</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.instory.reports</string>
+						<key>Name</key>
+						<string>Reports+ for Followers Tracker</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.bsrykt.profileview</string>
+						<key>Name</key>
+						<string>Reports+ Unfollowers Follower</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.seasoned.community</string>
+						<key>Name</key>
+						<string>Seasoned: Jobs &amp; Community</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>net.securustech.videoclient</string>
+						<key>Name</key>
+						<string>Securus Mobile</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.skool.skoolcommunities</string>
+						<key>Name</key>
+						<string>Skool Communities</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.linefriendssquare.squareapp</string>
+						<key>Name</key>
+						<string>SQUARE : 스퀘어 - 캐릭터부터 K-POP까지</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.valvesoftware.Steam.friendsui</string>
+						<key>Name</key>
+						<string>Steam Chat</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.snowcorp.stickerly</string>
+						<key>Name</key>
+						<string>Sticker.ly - WASticker</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>im.talkme.talkmeim</string>
+						<key>Name</key>
+						<string>Talkatone: WiFi Text &amp; Calls</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.pinger.textfreeWithVoice</string>
+						<key>Name</key>
+						<string>Text Free: Second Phone Number</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.textmeinc.textme2</string>
+						<key>Name</key>
+						<string>Text Me - Phone Call + Texting</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.tinginteractive.usms</string>
+						<key>Name</key>
+						<string>TextNow: Call + Text Unlimited</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.daonsoft.camp</string>
+						<key>Name</key>
+						<string>THE CAMP</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.thelead.service</string>
+						<key>Name</key>
+						<string>THE LEAD</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.navercorp.article.ios</string>
+						<key>Name</key>
+						<string>ThingsBook</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.instracker.igreports</string>
+						<key>Name</key>
+						<string>Unfollowers: Followers Tracker</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>Station.Six7</string>
+						<key>Name</key>
+						<string>Valid - Compliment Classmates</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.zeloverse.vivid</string>
+						<key>Name</key>
+						<string>VIVID 비비드 - 선명한 연결, 실시간 영상통화</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.vlogitapp.Vlogit</string>
+						<key>Name</key>
+						<string>Vlogit: Vlogs With Friends</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.bytedance.snail</string>
+						<key>Name</key>
+						<string>Whee - TikTok Chat</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.widgetable.theme</string>
+						<key>Name</key>
+						<string>Widgetable: Besties &amp; Couples</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.vlbapps.wizz</string>
+						<key>Name</key>
+						<string>Wizz App - chat now</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.yikyak.2</string>
+						<key>Name</key>
+						<string>Yik Yak</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.aron.yours</string>
+						<key>Name</key>
+						<string>Yours - 마음이 담긴 손편지</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>co.yellw.Yellow</string>
+						<key>Name</key>
+						<string>Yubo: Chat Meet &amp; Make Friends</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>vn.com.vng.zingalo</string>
+						<key>Name</key>
+						<string>Zalo</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.zeemee.ZeeMee</string>
+						<key>Name</key>
+						<string>ZeeMee: Meet College Friends</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.sina.weibo</string>
+						<key>Name</key>
+						<string>微博</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.vinetree.GameTalkTalk2</string>
+						<key>Name</key>
+						<string>겜톡톡 - 게임친구와 리워드가 필요할 때</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.carbonapp.app.debug</string>
+						<key>Name</key>
+						<string>기후의병 탄소저금통</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.nate.nateon</string>
+						<key>Name</key>
+						<string>네이트온</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.nexon.nexonplay</string>
+						<key>Name</key>
+						<string>넥슨플레이</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.oringcorp.oring</string>
+						<key>Name</key>
+						<string>니쿠내쿠 - 덕질 지도 · 굿즈 구매 · 덕질 커뮤니티</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>net.daum.cafe</string>
+						<key>Name</key>
+						<string>다음 카페 - Daum Cafe</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.inforex.iosRadio</string>
+						<key>Name</key>
+						<string>달라: Live, 라이브, 방송</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.hobby.talk</string>
+						<key>Name</key>
+						<string>도킷 – 채팅, 일본친구, 일본여자, 외국친구</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.kilo.repov</string>
+						<key>Name</key>
+						<string>레포브 - 일상/영화/책/음악 세상 모든 기록 &amp; 공유</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.reppley.ReppleyApp</string>
+						<key>Name</key>
+						<string>레플리 - 캐릭터와 AI 채팅하기</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>land.lifeoasis.maum</string>
+						<key>Name</key>
+						<string>마음 - 언어교환, 외국인 친구 만들기</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.www.moji</string>
+						<key>Name</key>
+						<string>모지: 글로벌 언어교환 영어회화 채팅</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>kr.munto</string>
+						<key>Name</key>
+						<string>문토 - 소모임 취미 동호회 동네친구 원데이클래스</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>kr.co.mountainbook.ios.alpineclub</string>
+						<key>Name</key>
+						<string>블랙야크 알파인 클럽 BAC</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>us.bloomi</string>
+						<key>Name</key>
+						<string>블루미 - 나만의 AI 친구와 채팅·통화·셀카·비디오</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>kr.co.vcnc.couple</string>
+						<key>Name</key>
+						<string>비트윈 Between-커플,사진,기념일,디데이,연애</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.friendscube.Somoim</string>
+						<key>Name</key>
+						<string>소모임 - 취미모임 동호회 앱 | 우리동네 취미 모임</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.ajdll5.talk</string>
+						<key>Name</key>
+						<string>수다 - 채팅 친구 만들기</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>Mycoon.SpoonMe</string>
+						<key>Name</key>
+						<string>스푼: 오디오 라이브</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.reigntalk.amasia</string>
+						<key>Name</key>
+						<string>아마시아-동네 지역 친구 찾고 인연 만들어요</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.isharing.iSharing-Lite</string>
+						<key>Name</key>
+						<string>아이쉐어링: 위치추적, GPS 기기찾기, 가족 안심</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.hpcnt.azar</string>
+						<key>Name</key>
+						<string>아자르 - 마음 맞는 친구 찾기</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.studiohaeon.buddy</string>
+						<key>Name</key>
+						<string>아챗 - 채팅 친구가 필요할 때</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>kr.go.safe.app</string>
+						<key>Name</key>
+						<string>안전Dream - 아동·여성·장애인경찰지원센터</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>kr.co.people.angtalk</string>
+						<key>Name</key>
+						<string>앙톡 - 앙큼하고 톡톡 튀는 친구와 채팅하자</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.HanSJin.honest</string>
+						<key>Name</key>
+						<string>앙팅 즐팅 동네 채팅 친구 대화</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.nouslabs.mt</string>
+						<key>Name</key>
+						<string>엠티 - MBTI 성격유형 커뮤니티</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>intocns.com.IntoPetIOS</string>
+						<key>Name</key>
+						<string>인투펫 - 펫 AI 에이전트</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>hotshot.carpum.Inpose</string>
+						<key>Name</key>
+						<string>인포즈 - 모델, 사진작가, 뷰티 아티스트 매칭 플랫폼</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.gsenc.xipassv2</string>
+						<key>Name</key>
+						<string>자이홈패스</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.kakao.plusfriend</string>
+						<key>Name</key>
+						<string>카카오비즈니스 파트너센터</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.yangpark.connecting</string>
+						<key>Name</key>
+						<string>커넥팅: 글로벌 통화 친구&amp; 소셜 대화</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>kr.co.kidsnote.kidsnote</string>
+						<key>Name</key>
+						<string>키즈노트</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.tripbtoz.tripbtoz</string>
+						<key>Name</key>
+						<string>트립비토즈 - Play Share Stay</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.fanding.app</string>
+						<key>Name</key>
+						<string>팬딩 - 크리에이터와 팬이 가장 가까운 곳</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.jcsla.RandomTalk</string>
+						<key>Name</key>
+						<string>핑블 - 채팅 친구 만들기</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.dateglobe.pictok</string>
+						<key>Name</key>
+						<string>하트버스 – 일상을 나누는 대화, 쌓이는 핀</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>kr.thingsflow.HelloBot</string>
+						<key>Name</key>
+						<string>헬로우봇: 2027 신년운세·사주·타로</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.iwilab.KakaoTalk</string>
+						<key>Name</key>
+						<string>KakaoTalk</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>ph.telegra.Telegraph</string>
+						<key>Name</key>
+						<string>Telegram</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>jp.naver.line</string>
+						<key>Name</key>
+						<string>LINE</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.hammerandchisel.discord</string>
+						<key>Name</key>
+						<string>Discord</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.nhncorp.m2app</string>
+						<key>Name</key>
+						<string>BAND</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.facebook.Messenger</string>
+						<key>Name</key>
+						<string>Messenger</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>net.whatsapp.WhatsApp</string>
+						<key>Name</key>
+						<string>WhatsApp</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.tencent.xin</string>
+						<key>Name</key>
+						<string>WeChat</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>org.whispersystems.signal</string>
+						<key>Name</key>
+						<string>Signal - 안전한 메신저</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.nhncorp.navercafe</string>
+						<key>Name</key>
+						<string>Naver Cafe</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.garmin.inreach</string>
+						<key>Name</key>
+						<string>Garmin Messenger™</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>io.Linehop</string>
+						<key>Name</key>
+						<string>LineLeap</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.facebook.talk</string>
+						<key>Name</key>
+						<string>Messenger Kids</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>app.nicegram</string>
+						<key>Name</key>
+						<string>Nicegram: Dual Telegram x AI</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.viber</string>
+						<key>Name</key>
+						<string>Rakuten Viber Messenger</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.maker.sugo</string>
+						<key>Name</key>
+						<string>SUGO-Online Chat Party</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.interactive.zangi</string>
+						<key>Name</key>
+						<string>Zangi - Private Messenger</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>messenger.hiworks.co.kr</string>
+						<key>Name</key>
+						<string>하이웍스 메신저</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.makesuperdream.3fun</string>
+						<key>Name</key>
+						<string>3Fun: Couples &amp; Singles Dating</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>app.arkdating</string>
+						<key>Name</key>
+						<string>Ark - Christian Dating App</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.avidlifemedia.ashleymadison</string>
+						<key>Name</key>
+						<string>Ashley Madison Discreet Dating</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.affinityapps.blk</string>
+						<key>Name</key>
+						<string>BLK: Black Singles Dating App</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>enterprises.dating.boo</string>
+						<key>Name</key>
+						<string>Boo Dating App: Date &amp; Friends</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.moxco.bumble</string>
+						<key>Name</key>
+						<string>Bumble</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.super-smash.bumpy</string>
+						<key>Name</key>
+						<string>Bumpy – International Dating</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.affinityapps.chispa</string>
+						<key>Name</key>
+						<string>Chispa: Dating App for Latinos</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.cuffedapp.dating</string>
+						<key>Name</key>
+						<string>Cuffed: Dating &amp; Relationships</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.teamn.wooplus</string>
+						<key>Name</key>
+						<string>Curvy Dating App: WooPlus</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.bwf.BWF</string>
+						<key>Name</key>
+						<string>DOWN: The Casual Dating App</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>next.bondee.tech</string>
+						<key>Name</key>
+						<string>Duet Dating App: Chat &amp; Meet</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.3nder.threender</string>
+						<key>Name</key>
+						<string>Feeld: Open &amp; Curious Dating</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.cupist.Charmy</string>
+						<key>Name</key>
+						<string>GLAM</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.grindrguy.grindrx</string>
+						<key>Name</key>
+						<string>Grindr - Gay Dating &amp; Chat</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.hily.ios</string>
+						<key>Name</key>
+						<string>Hily Dating App: Meet. Date.</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>co.hinge.mobile.ios</string>
+						<key>Name</key>
+						<string>Hinge</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>social.hunch.app</string>
+						<key>Name</key>
+						<string>Hunch Dating App: Vibe &amp; Meet</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.match.match.com</string>
+						<key>Name</key>
+						<string>Match Dating App: Chat &amp; Meet</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>so.nymph.ios</string>
+						<key>Name</key>
+						<string>Nymph: Open-Minded Dating App</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.pof.mobileapp.iphone</string>
+						<key>Name</key>
+						<string>Plenty of Fish : Dating App</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.psyda.ko</string>
+						<key>Name</key>
+						<string>Psyda 사이다 - 심리 기반 소개팅</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>org.getpure.pure-iphone</string>
+						<key>Name</key>
+						<string>PURE: Open-Minded Dating App</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.taimi.ios</string>
+						<key>Name</key>
+						<string>Taimi LGBTQ+ Dating &amp; Chat App</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.cardify.tinder</string>
+						<key>Name</key>
+						<string>Tinder</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.affinityapps.twozerofour</string>
+						<key>Name</key>
+						<string>Upward Dating: Meet Singles</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>net.nrise.wippy</string>
+						<key>Name</key>
+						<string>WIPPY</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>app.wclub</string>
+						<key>Name</key>
+						<string>W클럽(더블유클럽) : 국내 1위 만남보장 소개팅어플</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>app.dotmate.dot</string>
+						<key>Name</key>
+						<string>도트</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.glidersoft.landy</string>
+						<key>Name</key>
+						<string>라블</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>net.bridge8.bridge</string>
+						<key>Name</key>
+						<string>브릿지</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>kr.co.teamblind.bleet</string>
+						<key>Name</key>
+						<string>블릿</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.colondee.simkoong</string>
+						<key>Name</key>
+						<string>심쿵</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.yeonpickIAP.app</string>
+						<key>Name</key>
+						<string>연픽 - 대학생 소개팅, 미팅</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.lifeoasis.willu</string>
+						<key>Name</key>
+						<string>윌유</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.mozzet.fbting</string>
+						<key>Name</key>
+						<string>정오의데이트</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.enfpy.app</string>
+						<key>Name</key>
+						<string>케밋</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.2ulip.-ULIP</string>
+						<key>Name</key>
+						<string>튤립</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.a2zcorp.firstclass</string>
+						<key>Name</key>
+						<string>퍼스트클래스: 100% 프라이빗 매칭 소개팅</string>
+					</dict>
+				</array>
+			</dict>
+			<key>WFTriggerUUID</key>
+			<string>993E49A2-6417-5A6D-B016-D6FBB4C8030D</string>
+		</dict>
+	</array>
+	<key>WFWorkflowTypes</key>
+	<array>
+		<string>WFWorkflowTypeShowInSearch</string>
+	</array>
+</dict>
+</plist>

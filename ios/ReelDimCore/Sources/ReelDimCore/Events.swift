@@ -83,6 +83,8 @@ public enum EventKind: Equatable, Sendable {
     case journalPersisted(opId: String)
     case journalPersistFailed(opId: String)
     case operationIssued(opId: String)
+    /// The executor ran the write. This is not an observation and must never become COMMITTED.
+    case operationEffectClaimed(opId: String)
     case operationVerified(opId: String, BrightnessReading)
     case operationFailedNoEffect(opId: String, BrightnessReading?)
     case operationIndeterminate(opId: String)
@@ -126,6 +128,7 @@ public enum EventKind: Equatable, Sendable {
         case .journalPersisted: "JOURNAL_PERSISTED"
         case .journalPersistFailed: "JOURNAL_PERSIST_FAILED"
         case .operationIssued: "OPERATION_ISSUED"
+        case .operationEffectClaimed: "OPERATION_EFFECT_CLAIMED"
         case .operationVerified: "OPERATION_VERIFIED"
         case .operationFailedNoEffect: "OPERATION_FAILED_NO_EFFECT"
         case .operationIndeterminate: "OPERATION_INDETERMINATE"

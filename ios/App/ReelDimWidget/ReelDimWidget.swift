@@ -160,7 +160,7 @@ private struct AutoDimWidgetView: View {
     private var status: LocalizedStringKey {
         if !entry.available { return "앱 고르기" }
         if entry.targets.isEmpty { return "앱 추가" }
-        if entry.needsRecovery { return "밝기를 골라 주세요" }
+        if entry.needsRecovery { return "복구가 필요해요" }
         if !entry.enabled { return "꺼져 있어요" }
         return entry.ready ? "준비됐어요" : "확인 전"
     }

@@ -38,7 +38,9 @@ final class ScreenshotCaptureTests: XCTestCase {
         if app.textFields["catalog.search"].waitForExistence(timeout: 3) {
             app.buttons["catalog.cancel"].tap()
         }
-        XCTAssertTrue(app.buttons["setup.install.B"].waitForExistence(timeout: 5))
+        // The READY fixture records the legacy Instagram A/B/C runs, so the setup screen shows the
+        // connected app list plus the guide — not a legacy B install row that no longer exists.
+        XCTAssertTrue(app.buttons["targets.add"].waitForExistence(timeout: 5))
         capture("molreel-\(language)-setup")
     }
 

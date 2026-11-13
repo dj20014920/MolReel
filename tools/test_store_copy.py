@@ -17,6 +17,26 @@ class StoreCopyTest(unittest.TestCase):
         for tag in store_copy.LOCALES:
             self.assertEqual(store_copy.MANAGED, set(self.copy[tag]), tag)
 
+    def test_ios_copy_does_not_advertise_retired_flow(self):
+        # The iOS app has no shared helper, no 3-second banner timer, and no Reels-only preset.
+        banned = (
+            "helper once", "3-second timer", "Reel-notification preset is retained",
+            "three personal automations", "공통 MolReel 동작을 한 번", "3초 타이머",
+            "릴스 알림 프리셋도 유지", "drei persönliche Automationen", "tres automatizaciones",
+            "trois automatisations", "tre automazioni", "три личные автоматизации",
+            "tiga otomatisasi pribadi", "तीन निजी ऑटोमेशन", "ثلاث أتمتات شخصية",
+            "ba tự động hóa cá nhân", "ระบบอัตโนมัติส่วนตัวสามรายการ", "üç kişisel otomasyon",
+            "3つの個人用オートメーション", "三个个人自动化", "三個個人自動化",
+        )
+        for tag in store_copy.LOCALES:
+            text = self.copy[tag]["iosDescription"]
+            for phrase in banned:
+                self.assertNotIn(phrase, text, f"{tag}: {phrase}")
+        notes = self.shared["reviewNotes"]
+        for phrase in ("helper once", "3-second timer", "Reel preset retains",
+                       "45-second candidate approximation"):
+            self.assertNotIn(phrase, notes)
+
     def test_checked_in_output_matches_the_authored_sources(self):
         # The committed release file is the one that reaches the consoles.
         expected = json.dumps(self.copy, ensure_ascii=False, indent=2) + "\n"

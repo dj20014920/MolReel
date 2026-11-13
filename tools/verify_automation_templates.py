@@ -7,12 +7,12 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-EVENTS = ("App", "Notification")
+EVENTS = ("Notification",)
 
 
 def missing_templates(directory, apps):
     names = ["ReelDim-A-Notification", "ReelDim-A-Notification-English",
-             "ReelDim-B-Entry", "ReelDim-C-Restore"]
+             "ReelDim-B-Entry", "ReelDim-C-Restore", "ReelDim-A-Apps", "ReelDim-B-Notifications", "ReelDim-C-Banner"]
     names += [f"Target-{app['bundleId']}-{event}" for app in apps for event in EVENTS]
     missing = []
     for name in names:
@@ -29,7 +29,9 @@ def missing_templates(directory, apps):
 def stale_templates(unsigned, manifest, apps):
     """Targets whose generated graph differs from the one recorded when its signed file was made."""
     stale = []
-    for name in [f"Target-{app['bundleId']}-{event}" for app in apps for event in EVENTS]:
+    names = ["ReelDim-A-Apps", "ReelDim-B-Notifications", "ReelDim-C-Banner"]
+    names += [f"Target-{app['bundleId']}-{event}" for app in apps for event in EVENTS]
+    for name in names:
         try:
             current = hashlib.sha256((unsigned / f"{name}.unsigned.shortcut").read_bytes()).hexdigest()
         except OSError:
@@ -54,4 +56,4 @@ if __name__ == "__main__":
               + ", ".join(stale[:5]) + (" …" if len(stale) > 5 else ""), file=sys.stderr)
         print("Run tools/generate_target_shortcuts.py --sign.", file=sys.stderr)
         sys.exit(1)
-    print(f"Verified {4 + len(EVENTS) * len(apps)} signed automation resources.")
+    print(f"Verified {7 + len(EVENTS) * len(apps)} signed automation resources.")

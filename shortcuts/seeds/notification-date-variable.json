@@ -1,0 +1,15 @@
+{
+  "WFSerializationType": "WFTextTokenString",
+  "Value": {
+    "string": "￼",
+    "attachmentsByRange": {
+      "{0, 1}": {
+        "Type": "TriggerOutput",
+        "TriggerIdentifier": "WFNotificationTrigger",
+        "Aggrandizements": [
+          {"Type": "WFPropertyVariableAggrandizement", "PropertyName": "Date"}
+        ]
+      }
+    }
+  }
+}

@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """Build complete app-bound automations using the device-verified native workflow format.
 
-Each target shortcut is self-contained: it carries its app trigger, the validated brightness
-write/acknowledge sequence (MolReel reads the screen itself), and the connection check. There is no shared helper shortcut
-to import or run first.
+Every shortcut has the same short body: read the screen brightness, ask MolReel what to write (a level, -1 = nothing),
+write it with Set Brightness, report it, and write once more if MolReel hands back a restore level.
+The number test is Shortcuts' "is greater than or equal to" (WFCondition 3), so "nothing to write" is -1, never 0.
 
-The banner shortcut never waits. iOS runs one copy of an automation at a time, so a shortcut that waited
-for the banner to go would hold the next banner in a queue and the screen would brighten in between.
-Its trigger also covers MolReel's own quiet notification, which the app schedules for the newest
-banner's deadline; that run of the same shortcut restores. The user adds one shortcut.
+    Get Current Brightness → BeginBrightness → If level ≥ 0 → Set Brightness → SettleBrightness
+                                                              → If level ≥ 0 → Set Brightness → SettleBrightness
+
+B records its write and returns promptly. The separate C automation wakes early and waits for the latest deadline,
+then reads brightness afresh and checks the deadline again before restoring. A scheduled notification is the fallback
+if that run dies. Only C's graph has a wait-before-read stage; B is never held by the banner timer.
+There is no shared helper shortcut to import or run first. One global app-open/close shortcut covers entry and exit for every
+target. New installations use three common A/B/C automations; per-app B templates remain for compatibility.
 
 The app binding deliberately omits TeamIdentifier: iOS resolves the bundle ID on import.
 Signing sends only publisher-authored static templates to Apple's signing service.
@@ -43,106 +47,164 @@ def text(value):
         "string": "\ufffc", "attachmentsByRange": {"{0, 1}": value["Value"]}}}
 
 
+def _descriptor(seed):
+    return next(a["WFWorkflowActionParameters"]["AppIntentDescriptor"]
+                for a in seed["WFWorkflowActions"] if "AppIntentDescriptor" in a["WFWorkflowActionParameters"])
+
+
+def _base(seed, name):
+    keys = ["WFWorkflowClientVersion", "WFWorkflowMinimumClientVersion", "WFWorkflowMinimumClientVersionString", "WFWorkflowIcon"]
+    return {**{k: copy.deepcopy(seed[k]) for k in keys}, "WFWorkflowName": name,
+            "WFWorkflowTypes": ["WFWorkflowTypeShowInSearch"], "WFQuickActionSurfaces": [],
+            "WFWorkflowImportQuestions": [], "WFWorkflowInputContentItemClasses": ["WFStringContentItem"],
+            "WFWorkflowOutputContentItemClasses": ["WFStringContentItem"],
+            "WFWorkflowHasShortcutInputVariables": True, "WFWorkflowHasOutputFallback": False}
+
+
+def _intent(descriptor, kind, uid, **parameters):
+    return action("app.reeldim.ios." + kind, {"AppIntentDescriptor": {
+        **descriptor, "AppIntentIdentifier": kind}, "UUID": uid, **parameters})
+
+
+def _conditional(uid, group, value=None, end=False):
+    """`If <value> is greater than or equal to 0` (or its End If). MolReel answers -1 for "nothing to write"."""
+    params = {"GroupingIdentifier": uid(group), "WFControlFlowMode": 2 if end else 0}
+    if not end:
+        params.update(WFCondition=3, WFInput={"Type": "Variable", "Variable": value}, WFNumberValue="0")
+    return action("is.workflow.actions.conditional", params)
+
+
+def _write_levels(nodes, descriptor, uid, level):
+    """Write `level`, report it, and write once more when the report hands back a restore level.
+    The report records the written level (MolReel's own reading is stale in the background, iPhone 12 Pro, 2026-10-30)."""
+    nodes.append(_conditional(uid, "write", level))
+    nodes.append(action("is.workflow.actions.setbrightness", {"WFBrightness": level}))
+    settle = uid("settle")
+    nodes.append(_intent(descriptor, "SettleBrightnessIntent", settle, level=level))
+    restore = attachment(settle, "다음 밝기")
+    nodes.append(_conditional(uid, "restore", restore))
+    nodes.append(action("is.workflow.actions.setbrightness", {"WFBrightness": restore}))
+    nodes.append(_intent(descriptor, "SettleBrightnessIntent", uid("settle-restore"), level=restore))
+    nodes.append(_conditional(uid, "restore", end=True))
+    nodes.append(_conditional(uid, "write", end=True))
+
+
+def _read_brightness(nodes, uid):
+    # The one brightness read per run. MolReel's own UIScreen read is stale after it slept through a change
+    # (Control Center while suspended, iPhone 16 Pro 2026-10-29), and one read per run keeps Shortcuts' rate limiter
+    # (repeated brightness actions are delayed 1, 2, 4 ... s) from counting twice.
+    nodes.append(action("is.workflow.actions.getdevicedetails",
+                        {"WFDeviceDetail": "Current Brightness", "UUID": uid("initial")}))
+    return attachment(uid("initial"), "현재 밝기")
+
+
+def _notification_trigger(uid, apps):
+    seed = plistlib.loads((ROOT / "shortcuts/seeds/instagram-notification.wflow").read_bytes())
+    trigger = copy.deepcopy(next(t for t in seed["WFWorkflowTriggers"] if t["WFTriggerIdentifier"] == "WFNotificationTrigger"))
+    trigger["WFTriggerUUID"] = uid("trigger")
+    trigger["WFTriggerSerializedParameters"]["SelectedApps"] = apps
+    # Any notification from the chosen app; retain the native empty predicate serializer.
+    trigger["WFTriggerSerializedParameters"].pop("Conditions", None)
+    return trigger
+
+
 def build(seed, apps):
-    descriptor = next(a["WFWorkflowActionParameters"]["AppIntentDescriptor"]
-                      for a in seed["WFWorkflowActions"]
-                      if "AppIntentDescriptor" in a["WFWorkflowActionParameters"])
-    notification = plistlib.loads((ROOT / "shortcuts/seeds/instagram-notification.wflow").read_bytes())
-    notification = next(t for t in notification["WFWorkflowTriggers"] if t["WFTriggerIdentifier"] == "WFNotificationTrigger")
-
-    def base(name):
-        keys = ["WFWorkflowClientVersion", "WFWorkflowMinimumClientVersion", "WFWorkflowMinimumClientVersionString", "WFWorkflowIcon"]
-        return {**{k: copy.deepcopy(seed[k]) for k in keys}, "WFWorkflowName": name,
-                "WFWorkflowTypes": ["WFWorkflowTypeShowInSearch"], "WFQuickActionSurfaces": [],
-                "WFWorkflowImportQuestions": [], "WFWorkflowInputContentItemClasses": ["WFStringContentItem"],
-                "WFWorkflowOutputContentItemClasses": ["WFStringContentItem"],
-                "WFWorkflowHasShortcutInputVariables": True, "WFWorkflowHasOutputFallback": False}
-
-    def intent(kind, uid, **parameters):
-        return action("app.reeldim.ios." + kind, {"AppIntentDescriptor": {
-            **descriptor, "AppIntentIdentifier": kind}, "UUID": uid, **parameters})
-
+    descriptor = _descriptor(seed)
     workflows = {}
     for app in apps:
         app_id = app["bundleId"]
-        # One automation per app for opening and leaving: its trigger input is that app either way, so the graph
-        # passes "Get Current App" along and MolReel compares (iPhone 16 Pro, iOS 27, 2026-10-29).
-        for event, suffix, state in [("app", "App", "both"), ("notification", "Notification", None)]:
-            name = f"Target-{app_id}-{suffix}"
-            uid = lambda key: identifier(name + "." + key)
-            w = base(name)
-            if state:
-                w["WFWorkflowInputContentItemClasses"] = ["WFAppContentItem", "WFStringContentItem"]
-            selected = {"BundleIdentifier": app_id, "Name": app["name"]}
-            if state:
-                trigger = {"WFTriggerIdentifier": "WFAppInFocusTrigger", "WFTriggerUUID": uid("trigger"),
-                           "WFTriggerSerializedParameters": {"WFAppState": state, "WFSelectedApps": selected}}
-            else:
-                trigger = copy.deepcopy(notification)
-                trigger["WFTriggerUUID"] = uid("trigger")
-                # The app's banners dim; MolReel's own end-of-banner notification restores.
-                trigger["WFTriggerSerializedParameters"]["SelectedApps"] = [selected, MOLREEL]
-                # Any notification from the chosen app; retain the native empty predicate serializer.
-                trigger["WFTriggerSerializedParameters"].pop("Conditions", None)
-            w["WFWorkflowTriggers"] = [trigger]
+        # Opening and leaving is covered by the one global shortcut; only the app's banners remain.
+        name = f"Target-{app_id}-Notification"
+        uid = lambda key, name=name: identifier(name + "." + key)
+        w = _base(seed, name)
+        # The app's banners dim. MolReel's own quiet safety-net notification goes to the global shortcut instead.
+        w["WFWorkflowTriggers"] = [_notification_trigger(uid, [{"BundleIdentifier": app_id, "Name": app["name"]}])]
+        nodes = []
+        brightness = _read_brightness(nodes, uid)
+        nodes.append(_intent(descriptor, "BeginBrightnessIntent", uid("begin"), appId=app_id, event="notification",
+                             currentBrightness=brightness,
+                             # Native export, iPhone 12 Pro: Date needs a text token and the trigger's output.
+                             notificationDate=text({"Value": {
+                                 "Type": "TriggerOutput", "TriggerIdentifier": "WFNotificationTrigger",
+                                 "Aggrandizements": [{"Type": "WFPropertyVariableAggrandizement", "PropertyName": "Date"}],
+                             }})))
+        _write_levels(nodes, descriptor, uid, attachment(uid("begin"), "밝기"))
+        w["WFWorkflowActions"] = nodes
+        workflows[name] = w
+    return workflows
 
-            nodes = []
-            def conditional(group, value=None, numeric=False, end=False):
-                params = {"GroupingIdentifier": uid(group), "WFControlFlowMode": 2 if end else 0}
-                if not end:
-                    params.update(WFCondition=3 if numeric else 100,
-                                  WFInput={"Type": "Variable", "Variable": value})
-                    if numeric:
-                        params["WFNumberValue"] = "0"
-                return action("is.workflow.actions.conditional", params)
 
-            def guarded_write(token_text, prefix, depth=1):
-                """validate → write → acknowledge, max two writes. The acknowledgement records the written level:
-                MolReel's own reading is stale in the background (iPhone 12 Pro, 2026-10-30), so there is no
-                read-back to wait for, and a wait would hold the next banner's run of this shortcut."""
-                validate_id = uid(f"{prefix}-validate-{depth}")
-                nodes.append(intent("ValidateOperationIntent", validate_id, token=token_text))
-                allowed = attachment(validate_id, "밝기")
-                nodes.append(conditional(f"{prefix}-allowed-{depth}", allowed, numeric=True))
-                nodes.append(action("is.workflow.actions.setbrightness", {"WFBrightness": allowed}))
-                ack_id = uid(f"{prefix}-ack-{depth}")
-                nodes.append(intent("AcknowledgeOperationIntent", ack_id, token=token_text,
-                                    validatedBrightness=allowed))
-                ack_ref = attachment(ack_id, "밝기 바꾼 결과 알려주기")
-                if depth == 1:
-                    nodes.append(conditional(f"{prefix}-next", ack_ref))
-                    guarded_write(text(ack_ref), prefix, 2)
-                    nodes.append(conditional(f"{prefix}-next", end=True))
-                nodes.append(conditional(f"{prefix}-allowed-{depth}", end=True))
-                return ack_ref
+def build_global(seed, apps, *, notification_preflight=True):
+    """Common A/B/C. Experimental no-preflight B still filters inside Begin before any write."""
+    descriptor = _descriptor(seed)
+    workflows = {}
 
-            # The one brightness read per run. MolReel's own UIScreen read is stale after it slept through a change
-            # (Control Center while suspended, iPhone 16 Pro 2026-10-29); the read-back after the write stays in the
-            # app because it is awake for that write. One read per run also halves Shortcuts' rate limiter count.
-            if not state:
-                # The banner time counts from here: MolReel can start 1.1 s later (iPhone 12 Pro, 2026-10-30).
-                nodes.append(action("is.workflow.actions.date",
-                                    {"WFDateActionMode": "Current Date", "UUID": uid("started")}))
-            nodes.append(action("is.workflow.actions.getdevicedetails",
-                                {"WFDeviceDetail": "Current Brightness", "UUID": uid("initial")}))
-            begin = {"appId": app_id, "event": event, "currentBrightness": attachment(uid("initial"), "현재 밝기")}
-            if not state:
-                # A Date parameter is a text field in Shortcuts; a bare attachment does not bind to it.
-                begin["startedAt"] = text(attachment(uid("started"), "날짜"))
-            if state:
-                nodes.append(action("is.workflow.actions.getcurrentapp", {"UUID": uid("front")}))
-                begin["frontApp"] = text(attachment(uid("front"), "현재 앱"))
-                begin["triggerApp"] = {"WFSerializationType": "WFTextTokenString", "Value": {
-                    "string": "\ufffc", "attachmentsByRange": {"{0, 1}": {"Type": "ExtensionInput"}}}}
-            nodes.append(intent("HandleConfiguredAppIntent", uid("begin"), **begin))
-            operation = attachment(uid("begin"), "작업")
-            nodes.append(conditional("operation-token", operation))
-            guarded_write(text(operation), "apply")
-            nodes.append(intent("CompleteAutomationConnectionIntent", uid("connection-complete"),
-                                token=text(attachment(uid("begin"), "연결 번호"))))
-            nodes.append(conditional("operation-token", end=True))
-            w["WFWorkflowActions"] = nodes
-            workflows[name] = w
+    name = "ReelDim-A-Apps"
+    uid = lambda key, name=name: identifier(name + "." + key)
+    w = _base(seed, name)
+    w["WFWorkflowInputContentItemClasses"] = ["WFAppContentItem", "WFStringContentItem"]
+    w["WFWorkflowTriggers"] = [{
+        "WFTriggerIdentifier": "WFAppInFocusTrigger",
+        "WFTriggerUUID": uid("trigger"),
+        "WFTriggerSerializedParameters": {
+            "WFAppState": "both",
+            "WFSelectedApps": [{"BundleIdentifier": app["bundleId"], "Name": app["name"]} for app in apps],
+        },
+    }]
+    nodes = []
+    brightness = _read_brightness(nodes, uid)
+    nodes.append(action("is.workflow.actions.getcurrentapp", {"UUID": uid("front")}))
+    nodes.append(_intent(descriptor, "BeginBrightnessIntent", uid("begin"), appId="*", event="app",
+                         currentBrightness=brightness,
+                         frontApp=text(attachment(uid("front"), "현재 앱")),
+                         triggerApp={"WFSerializationType": "WFTextTokenString", "Value": {
+                             "string": "\ufffc", "attachmentsByRange": {"{0, 1}": {"Type": "ExtensionInput"}}}}))
+    _write_levels(nodes, descriptor, uid, attachment(uid("begin"), "밝기"))
+    w["WFWorkflowActions"] = nodes
+    workflows[name] = w
+
+    name = "ReelDim-B-Notifications"
+    uid = lambda key, name=name: identifier(name + "." + key)
+    w = _base(seed, name)
+    w["WFWorkflowTriggers"] = [_notification_trigger(uid, [
+        {"BundleIdentifier": app["bundleId"], "Name": app["name"]} for app in apps
+    ])]
+    source_app = text({"Value": {
+        "Type": "TriggerOutput", "TriggerIdentifier": "WFNotificationTrigger",
+        "Aggrandizements": [{"Type": "WFPropertyVariableAggrandizement", "PropertyName": "App"}],
+    }})
+    nodes = []
+    if notification_preflight:
+        nodes.append(_intent(descriptor, "CheckNotificationTargetIntent", uid("check"), triggerApp=source_app))
+        nodes.append(_conditional(uid, "selected", attachment(uid("check"), "대상 알림")))
+    # No-preflight trades one app round trip for a brightness read even when the source is disabled.
+    brightness = _read_brightness(nodes, uid)
+    nodes.append(_intent(descriptor, "BeginBrightnessIntent", uid("begin"), appId="*", event="notification",
+                         triggerApp=source_app, currentBrightness=brightness,
+                         notificationDate=text({"Value": {
+                             "Type": "TriggerOutput", "TriggerIdentifier": "WFNotificationTrigger",
+                             "Aggrandizements": [{"Type": "WFPropertyVariableAggrandizement", "PropertyName": "Date"}],
+                         }})))
+    _write_levels(nodes, descriptor, uid, attachment(uid("begin"), "밝기"))
+    if notification_preflight:
+        nodes.append(_conditional(uid, "selected", end=True))
+    w["WFWorkflowActions"] = nodes
+    workflows[name] = w
+
+    name = "ReelDim-C-Banner"
+    uid = lambda key, name=name: identifier(name + "." + key)
+    w = _base(seed, name)
+    w["WFWorkflowTriggers"] = [_notification_trigger(uid, [MOLREEL])]
+    nodes = [_intent(descriptor, "WaitForBannerRestoreIntent", uid("wait"))]
+    nodes.append(_conditional(uid, "ready", attachment(uid("wait"), "복구 시각")))
+    # Read after C's wait, not before it: a user change during the wait must never be overwritten.
+    brightness = _read_brightness(nodes, uid)
+    nodes.append(_intent(descriptor, "EndBannerBrightnessIntent", uid("end"), currentBrightness=brightness))
+    _write_levels(nodes, descriptor, uid, attachment(uid("end"), "밝기"))
+    nodes.append(_conditional(uid, "ready", end=True))
+    w["WFWorkflowActions"] = nodes
+    workflows[name] = w
+
     return workflows
 
 
@@ -185,9 +247,8 @@ def main():
     parser.add_argument("--app", action="append", help="Limit generation to bundle IDs")
     parser.add_argument("--jobs", type=int, default=1, choices=range(1, 9))
     args = parser.parse_args()
-    apps = json.loads((ROOT / "catalog/apps.json").read_text())["apps"]
-    if args.app:
-        apps = [app for app in apps if app["bundleId"] in args.app]
+    all_apps = json.loads((ROOT / "catalog/apps.json").read_text())["apps"]
+    apps = [app for app in all_apps if not args.app or app["bundleId"] in args.app]
     seed = plistlib.loads((ROOT / "shortcuts/seeds/instagram-entry.wflow").read_bytes())
     unsigned = ROOT / "shortcuts/generated/targets"
     bundled = ROOT / "ios/App/ReelDim/Resources/AutomationTemplates"
@@ -199,7 +260,7 @@ def main():
     manifest = json.loads(SIGNED_MANIFEST.read_text()) if SIGNED_MANIFEST.exists() else {}
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         pending = []
-        for name, workflow in build(seed, apps).items():
+        for name, workflow in {**build(seed, apps), **build_global(seed, all_apps)}.items():
             path = unsigned / f"{name}.unsigned.shortcut"
             data = plistlib.dumps(workflow, sort_keys=True)
             path.write_bytes(data)
