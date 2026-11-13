@@ -33,21 +33,19 @@ struct HomeView: View {
                 TargetsSections(adding: $adding)
             }
             Section {
-                Toggle(String(localized: "자동 밝기 낮추기"), isOn: Binding(
+                Toggle(String(localized: "자동으로 어둡게"), isOn: Binding(
                     get: { s.settings.enabled }, set: { model.setEnabled($0) }))
                     .disabled(model.isBusy || !model.canUseEngine)
-                BrightnessLevelControl()
-                    .disabled(model.isBusy || model.recoveryPercent != nil)
                 if s.settings.targets.contains(where: \.notification) {
                     BannerTimeControl()
                 }
-                LightRuler(currentPercent: model.screenBrightness.map { Int(($0 * 100).rounded()) },
-                           returnPercent: model.recoveryPercent)
                 NavigationLink { SettingsView() } label: {
                     Text(String(localized: "설정"))
                 }
                 .disabled(!model.canUseEngine)
                 .accessibilityIdentifier("home.settings")
+            } footer: {
+                Text(String(localized: "어두운 정도는 iPhone 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기에서 정해요."))
             }
         }
         .navigationTitle("MolReel")

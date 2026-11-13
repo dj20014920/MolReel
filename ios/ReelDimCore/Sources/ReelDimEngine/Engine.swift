@@ -160,6 +160,36 @@ public final class Engine: @unchecked Sendable {
         return dispatchLocked(kind, actuator: actuator, foregroundAtStart: foregroundTargetAtStart)
     }
 
+    /// No brightness read, reducer step or write ledger on the white-point execution path.
+    public func evaluateWhitePoint(event: WhitePointEvent, targetId: String?, notificationAt: Int64? = nil,
+                                   recordRun: Bool = true) throws
+        -> (answer: Double, deadline: Int64?) {
+        lock.lock()
+        defer { lock.unlock() }
+        return try store.transaction {
+            guard let state = try store.loadState(), state.installationId == installationId else {
+                throw Store.StoreError.sqlite("white point settings unavailable")
+            }
+            var snapshot = try store.loadWhitePoint() ?? WhitePointSnapshot(bootId: bootEpoch())
+            snapshot.advanceBoot(bootEpoch())
+            let answer = WhitePointPolicy.decide(&snapshot, settings: state.settings, event: event,
+                                                targetId: targetId, at: wallMs(), notificationAt: notificationAt)
+            try store.saveWhitePoint(snapshot)
+            let key = switch event {
+            case .app: WhitePointAutomation.apps
+            case .notification: WhitePointAutomation.notifications
+            case .wake: WhitePointAutomation.wake
+            }
+            if recordRun {
+                try store.recordAutomationRun(key, ok: true, wallMs: wallMs())
+                if let targetId {
+                    try store.recordAutomationRun("WP:TARGET:\(targetId):\(event.rawValue)", ok: true, wallMs: wallMs())
+                }
+            }
+            return (answer, snapshot.holds.map(\.expiresAt).max())
+        }
+    }
+
     /// v1 compatibility for existing app tests and callers.
     @discardableResult
     public func dispatch(_ kind: EventKind, actuator: Actuator, instagramForegroundAtStart: Bool?) -> EngineResult {
@@ -168,6 +198,19 @@ public final class Engine: @unchecked Sendable {
     }
 
     private func dispatchLocked(_ kind: EventKind, actuator: Actuator, foregroundAtStart: String?) -> EngineResult {
+        // Imported old shortcuts may still fire after the switch. Never start another brightness dim;
+        // exits and pending restores remain available for a pre-upgrade baseline.
+        switch kind {
+        case .reelCandidateObserved, .targetEntryObserved, .targetNotificationObserved:
+            do {
+                if try store.loadWhitePoint() != nil {
+                    return EngineResult(state: try store.loadState() ?? fresh(), didCommit: true)
+                }
+            } catch {
+                return EngineResult(state: fresh())
+            }
+        default: break
+        }
         var next = kind
         while true {
             let (result, writes) = step(next, actuator: actuator, foregroundAtStart: foregroundAtStart)
@@ -181,6 +224,14 @@ public final class Engine: @unchecked Sendable {
     /// One store transaction: reduce the event and every follow-up the engine can answer itself.
     /// OS writes are returned, never performed here, so nothing changes on screen before COMMIT (FR-06).
     private func step(_ kind: EventKind, actuator: Actuator, foregroundAtStart: String?) -> (EngineResult, [(opId: String, level: Int)]) {
+        if case .operationIssued(let opId) = kind {
+            do {
+                if try store.loadWhitePoint() != nil,
+                   let state = try store.loadState(), state.journal.contains(where: { $0.opId == opId && $0.type == .dim }) {
+                    return (EngineResult(state: state, didCommit: true), [])
+                }
+            } catch { return (EngineResult(state: fresh()), []) }
+        }
         var result = EngineResult(state: fresh(), pendingOpId: nil)
         var writes: [(opId: String, level: Int)] = []
         do {

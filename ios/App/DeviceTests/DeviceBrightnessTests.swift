@@ -65,14 +65,10 @@ final class DeviceBrightnessTests: XCTestCase {
             XCTAssertEqual(AutomationTemplate.restore.resourceName(language: language), "ReelDim-C-Restore")
         }
 
-        let names = [
-            AutomationTemplate.notification.resourceName(language: "ko"),
-            AutomationTemplate.notification.resourceName(language: "en"),
-            AutomationTemplate.entry.id,
-            AutomationTemplate.restore.id,
-        ]
+        let names = [AutomationTemplate.wpApps.id, AutomationTemplate.wpNotifications.id, AutomationTemplate.wpWake.id]
+        XCTAssertNil(AutomationTemplate.globalNotification.url)
         for name in names {
-            let url = try XCTUnwrap(Bundle.main.url(forResource: name, withExtension: "shortcut", subdirectory: "AutomationTemplates"))
+            let url = try XCTUnwrap(Bundle.main.url(forResource: name, withExtension: "shortcut", subdirectory: "WhitePointTemplates"))
             let data = try Data(contentsOf: url)
             XCTAssertEqual(String(data: data.prefix(4), encoding: .ascii), "AEA1", name)
         }
@@ -93,15 +89,18 @@ final class DeviceBrightnessTests: XCTestCase {
         XCTAssertFalse(CheckNotificationTargetIntent.accepts("MolReel", state: state))
         XCTAssertFalse(CheckNotificationTargetIntent.accepts("not a configured app", state: state))
         let model = AppModel(engine: engine)
-        XCTAssertEqual(model.globalSlots().map(\.id), ["global.entry", "global.notification", "global.banner"])
+        XCTAssertEqual(model.globalSlots().map(\.id), ["wp.apps", "wp.notification", "wp.wake"])
         XCTAssertTrue(model.slots(for: instagram).isEmpty)
         XCTAssertFalse(model.globalSlots()[1].done)
         engine.recordAutomationRun(Setup.globalNotification)
         model.refresh()
+        XCTAssertFalse(model.globalSlots()[1].done, "Legacy proof must not mark a new connection complete")
+        engine.recordAutomationRun(WhitePointAutomation.notifications)
+        model.refresh()
         XCTAssertTrue(model.globalSlots()[1].done)
         XCTAssertTrue(Setup.isSatisfied("T:\(x.id):NOTIFICATION", runs: [Setup.globalNotification: 1]))
         XCTAssertFalse(Setup.isSatisfied("T:\(x.id):APP", runs: [Setup.globalNotification: 1]))
-        let url = try XCTUnwrap(AutomationTemplate.globalNotification.url)
+        let url = try XCTUnwrap(AutomationTemplate.wpNotifications.url)
         XCTAssertEqual(try Data(contentsOf: url).prefix(4), Data("AEA1".utf8))
     }
 
@@ -126,11 +125,14 @@ final class DeviceBrightnessTests: XCTestCase {
         XCTAssertTrue(engine.currentState().notificationWindows.isEmpty)
     }
 
-    func testCompleteAutomationResourcesCoverEveryCatalogApp() throws {
+    func testOnlyThreeTemplatesAreShippedForTheEntireCatalog() throws {
+        let directory = try XCTUnwrap(Bundle.main.resourceURL?.appendingPathComponent("WhitePointTemplates"))
+        let files = try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
+        XCTAssertEqual(files.filter { $0.pathExtension == "shortcut" }.count, 3)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: directory.deletingLastPathComponent()
+            .appendingPathComponent("AutomationTemplates").path))
         for app in TargetCatalog.shared {
-            let name = AutomationTemplate.target(bundleId: app.bundleId).id
-            let url = try XCTUnwrap(Bundle.main.url(forResource: name, withExtension: "shortcut", subdirectory: "AutomationTemplates"), name)
-            XCTAssertEqual(try Data(contentsOf: url).prefix(4), Data("AEA1".utf8), name)
+            XCTAssertNil(AutomationTemplate.target(bundleId: app.bundleId).url)
         }
     }
 
@@ -532,14 +534,15 @@ final class DeviceBrightnessTests: XCTestCase {
         XCTAssertFalse(engine.currentState().notificationWindows.isEmpty)
     }
 
-    func testHybridCRequiresTheNewImportedGraphBeforeArmingEarly() throws {
+    func testWhitePointRestoreRequiresItsOwnRun() throws {
         let engine = try bannerEngine(milliseconds: 7_000)
         engine.recordAutomationRun(Setup.bannerEnd)
-        let model = AppModel(engine: engine)
-        XCTAssertEqual(model.globalSlots().first(where: { $0.id == "global.banner" })?.done, false)
         engine.recordAutomationRun(BannerEndTimer.hybridRunKey)
+        let model = AppModel(engine: engine)
+        XCTAssertEqual(model.globalSlots().first(where: { $0.id == "wp.wake" })?.done, false)
+        engine.recordAutomationRun(WhitePointAutomation.wake)
         model.refresh()
-        XCTAssertEqual(model.globalSlots().first(where: { $0.id == "global.banner" })?.done, true)
+        XCTAssertEqual(model.globalSlots().first(where: { $0.id == "wp.wake" })?.done, true)
     }
 
     func testNotificationDateDoesNotRestartAStaleBanner() {

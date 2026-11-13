@@ -1,6 +1,48 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "처음 한 번 연결": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connect once" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "처음 한 번 연결" } }
+      }
+    },
+    "실행 확인": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Run received" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "실행 확인" } }
+      }
+    },
+    "실행 기록은 자동화가 지금 켜져 있다는 뜻은 아니에요. 새 단축어를 연결한 뒤 예전 MolReel 자동화는 꺼 주세요.": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "A past run does not mean the automation is still enabled. After connecting these shortcuts, turn off older MolReel automations." } },
+        "ko": { "stringUnit": { "state": "translated", "value": "실행 기록은 자동화가 지금 켜져 있다는 뜻은 아니에요. 새 단축어를 연결한 뒤 예전 MolReel 자동화는 꺼 주세요." } }
+      }
+    },
+    "앱을 열고 나갔다가 돌아와요. 알림 연결은 실제 알림이 왔을 때 확인돼요.": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Open and leave a selected app, then return here. Notification connections are checked when a notification arrives." } },
+        "ko": { "stringUnit": { "state": "translated", "value": "앱을 열고 나갔다가 돌아와요. 알림 연결은 실제 알림이 왔을 때 확인돼요." } }
+      }
+    },
+    "알림 실행은 iOS 사정에 따라 늦어질 수 있어요. 평소 화이트 포인트 줄이기를 켜 두었다면, 앱을 나갈 때 이 설정도 꺼지는 점을 확인해 주세요.": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "iOS may delay notification automations. If you normally use Reduce White Point, leaving an app will turn that setting off too." } },
+        "ko": { "stringUnit": { "state": "translated", "value": "알림 실행은 iOS 사정에 따라 늦어질 수 있어요. 평소 화이트 포인트 줄이기를 켜 두었다면, 앱을 나갈 때 이 설정도 꺼지는 점을 확인해 주세요." } }
+      }
+    },
+    "앱 선택과 연결 기록이 지워져요. 단축어는 그대로 남으니 단축어 앱에서 꺼 주세요.": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "This clears your selected apps and connection history. The shortcuts remain; turn them off in Shortcuts." } },
+        "ko": { "stringUnit": { "state": "translated", "value": "앱 선택과 연결 기록이 지워져요. 단축어는 그대로 남으니 단축어 앱에서 꺼 주세요." } }
+      }
+    },
+    "어두운 정도는 iPhone 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기에서 정해요.": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Set the dimming strength in iPhone Settings → Accessibility → Display & Text Size → Reduce White Point." } },
+        "ko": { "stringUnit": { "state": "translated", "value": "어두운 정도는 iPhone 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기에서 정해요." } }
+      }
+    },
     "Reel notification scope": {
       "localizations": {
         "en": {

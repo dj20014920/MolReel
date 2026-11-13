@@ -39,18 +39,19 @@ targets:
         excludes:
           - "**/.omc/**"
           - Resources/AutomationTemplates
-      - path: ReelDim/Resources/AutomationTemplates
+          - Resources/WhitePointTemplates
+      - path: ReelDim/Resources/WhitePointTemplates
         type: folder
         buildPhase: resources
     preBuildScripts:
       - name: Verify signed automation templates
         basedOnDependencyAnalysis: false
         inputFiles:
-          - $(SRCROOT)/ReelDim/Resources/AutomationTemplates
+          - $(SRCROOT)/ReelDim/Resources/WhitePointTemplates
           - $(SRCROOT)/../../catalog/apps.json
-          - $(SRCROOT)/../../tools/verify_automation_templates.py
+          - $(SRCROOT)/../../tools/verify_whitepoint_templates.py
         script: |
-          python3 "$SRCROOT/../../tools/verify_automation_templates.py"
+          python3 "$SRCROOT/../../tools/verify_whitepoint_templates.py"
     dependencies:
       - package: ReelDimCore
         product: ReelDimCore

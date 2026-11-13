@@ -135,7 +135,10 @@ final class AppModel {
         defer { recovering = false; refresh(); reloadWidgets() }
         do {
             try retireReels(engine)
-            if try engine.store.testSnapshot() != nil {
+            // Keep only the one-time recovery of a pre-upgrade brightness write.
+            let pendingTest = try engine.store.testSnapshot() != nil
+            guard engine.currentState().session != nil || pendingTest else { return }
+            if pendingTest {
                 try resolveInterruptedTest(engine)
             }
             // The engine settles an unconfirmed session on this read (Engine.recoveryResolution).
@@ -206,6 +209,10 @@ final class AppModel {
                 try resolveInterruptedTest(engine)
             }
             guard accept(engine.dispatch(.dataResetRequested, actuator: screenActuator)) else { return }
+            if state.session == nil {
+                guard accept(engine.dispatch(.settingsChanged(SettingsPatch(targets: [])), actuator: screenActuator)) else { return }
+                _ = try engine.evaluateWhitePoint(event: .app, targetId: nil, recordRun: false)
+            }
             testMessage = nil
             lastError = state.session == nil ? nil : String(localized: "되돌리는 중이에요.")
         } catch {

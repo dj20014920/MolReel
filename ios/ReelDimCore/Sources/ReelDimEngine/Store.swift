@@ -9,6 +9,113 @@ public struct BrightnessTestSnapshot: Sendable {
     public let targetLevel: Int?
 }
 
+public enum WhitePointAutomation {
+    public static let apps = "WP:APPS"
+    public static let notifications = "WP:NOTIF"
+    public static let wake = "WP:WAKE"
+}
+
+/// One reduced-white-point lease for a notification banner. Wall-clock time so the lease survives process
+/// restarts; it is dropped as soon as the person leaves the target app.
+public struct WhitePointHold: Codable, Equatable, Sendable {
+    public var targetId: String
+    public var expiresAt: Int64
+
+    public init(targetId: String, expiresAt: Int64) {
+        self.targetId = targetId
+        self.expiresAt = expiresAt
+    }
+}
+
+/// The whole state the reduce-white-point path needs: which target is in front, and how long a banner keeps the
+/// screen dim. There is no brightness baseline to remember and no write to recover, so no ledger, journal or
+/// recovery state exists here (unlike the brightness reducer this replaces).
+public struct WhitePointSnapshot: Codable, Equatable, Sendable {
+    public static let currentSchema = 1
+    public var schema = Self.currentSchema
+    public var bootId: String
+    public var activeTarget: String?
+    public var holds: [WhitePointHold] = []
+
+    public init(bootId: String, activeTarget: String? = nil, holds: [WhitePointHold] = []) {
+        self.bootId = bootId
+        self.activeTarget = activeTarget
+        self.holds = holds
+    }
+
+    /// A reboot ends every in-app and banner lease: nothing is known to be in front after it.
+    public mutating func advanceBoot(_ currentBoot: String) {
+        guard bootId != currentBoot else { return }
+        bootId = currentBoot
+        activeTarget = nil
+        holds = []
+    }
+
+    public mutating func prune(now: Int64, settings: Settings) {
+        holds.removeAll { hold in
+            hold.expiresAt <= now || !settings.targets.contains { $0.id == hold.targetId && $0.notification }
+        }
+    }
+
+    public func shouldEnable(settings: Settings) -> Bool {
+        guard settings.enabled else { return false }
+        if let activeTarget, settings.targets.contains(where: { $0.id == activeTarget && $0.entry }) {
+            return true
+        }
+        return holds.contains { hold in
+            settings.targets.contains { $0.id == hold.targetId && $0.notification }
+        }
+    }
+}
+
+public enum WhitePointEvent: String, Sendable {
+    case app, notification, wake
+}
+
+/// The answer Shortcuts writes: anything at or above 0 turns the filter on, below 0 turns it off. The shortcut's
+/// only numeric test is "is greater than or equal to 0", so off can never be confused with a real value.
+public enum WhitePointPolicy {
+    public static let turnOn = 1.0
+    public static let turnOff = -1.0
+
+    /// Explicit on/off on every run — never a toggle. A duplicated trigger, a replay, or a late run therefore
+    /// repeats the same answer instead of inverting it.
+    public static func decide(_ snapshot: inout WhitePointSnapshot, settings: Settings,
+                              event: WhitePointEvent, targetId: String?, at now: Int64,
+                              notificationAt: Int64? = nil) -> Double {
+        guard settings.enabled else {
+            snapshot.activeTarget = nil
+            snapshot.holds = []
+            return turnOff
+        }
+        snapshot.prune(now: now, settings: settings)
+        switch event {
+        case .app:
+            if let targetId, settings.targets.contains(where: { $0.id == targetId && $0.entry }) {
+                snapshot.activeTarget = targetId
+            } else {
+                // Leaving to anything else restores immediately: a banner lease never outlives its app.
+                snapshot.activeTarget = nil
+                snapshot.holds = []
+            }
+        case .notification:
+            if let targetId, let target = settings.targets.first(where: { $0.id == targetId }),
+               target.notification {
+                let expiresAt = min(now, notificationAt ?? now) + Int64(max(1_000, settings.bannerVisibleMs))
+                let previous = snapshot.holds.first { $0.targetId == targetId }?.expiresAt ?? 0
+                snapshot.holds.removeAll { $0.targetId == targetId }
+                if max(previous, expiresAt) > now {
+                    snapshot.holds.append(WhitePointHold(targetId: targetId, expiresAt: max(previous, expiresAt)))
+                }
+            }
+        case .wake:
+            break
+        }
+        snapshot.prune(now: now, settings: settings)
+        return snapshot.shouldEnable(settings: settings) ? turnOn : turnOff
+    }
+}
+
 /// Device-local transactional store (01 §4.1). One row holds the whole RuntimeState, so the reducer's
 /// next state, its journal and its snapshot are committed together. Excluded from iCloud backup (FR-15).
 public final class Store {
@@ -34,6 +141,7 @@ public final class Store {
             CREATE TABLE IF NOT EXISTS test_snapshot (id INTEGER PRIMARY KEY CHECK (id = 1), level INTEGER NOT NULL, installation TEXT, epoch TEXT, target INTEGER);
             CREATE TABLE IF NOT EXISTS automation_runs (name TEXT PRIMARY KEY, wall_ms INTEGER NOT NULL, ok INTEGER NOT NULL, installation TEXT);
             CREATE TABLE IF NOT EXISTS environment_signatures (installation TEXT PRIMARY KEY, signature TEXT);
+            CREATE TABLE IF NOT EXISTS white_point (id INTEGER PRIMARY KEY CHECK (id = 1), schema INTEGER NOT NULL, body BLOB NOT NULL);
             """)
         // Legacy baselines survive migration, but an unknown boot/target never grants an automatic restore.
         try transaction {
@@ -57,6 +165,13 @@ public final class Store {
                         sqlite3_bind_text($0, 1, installationId, -1, transient)
                     }
                 }
+            }
+
+            // The first white-point build created this table without its schema column; without the
+            // migration every save/load failed on "no such column: schema".
+            let whitePointColumns = try query("PRAGMA table_info(white_point)") { String(cString: sqlite3_column_text($0, 1)) }
+            if !whitePointColumns.contains("schema") {
+                try exec("ALTER TABLE white_point ADD COLUMN schema INTEGER NOT NULL DEFAULT \(WhitePointSnapshot.currentSchema)")
             }
         }
         var values = URLResourceValues()
@@ -126,6 +241,31 @@ public final class Store {
         let data = try JSONEncoder().encode(state)
         try run("INSERT OR REPLACE INTO runtime (id, schema, body) VALUES (1, ?, ?)") { stmt in
             sqlite3_bind_int(stmt, 1, Int32(Store.schema))
+            _ = data.withUnsafeBytes { sqlite3_bind_blob(stmt, 2, $0.baseAddress, Int32(data.count), transient) }
+        }
+    }
+
+    public func loadWhitePoint() throws -> WhitePointSnapshot? {
+        try query("SELECT schema, body FROM white_point WHERE id = 1") { stmt in
+            let schema = Int(sqlite3_column_int(stmt, 0))
+            guard schema == WhitePointSnapshot.currentSchema else {
+                throw StoreError.sqlite("unknown white point schema \(schema)")
+            }
+            let data = Data(bytes: sqlite3_column_blob(stmt, 1), count: Int(sqlite3_column_bytes(stmt, 1)))
+            let snapshot = try JSONDecoder().decode(WhitePointSnapshot.self, from: data)
+            guard snapshot.holds.count <= maxNotificationWindows,
+                  Set(snapshot.holds.map(\.targetId)).count == snapshot.holds.count,
+                  snapshot.holds.allSatisfy({ !$0.targetId.isEmpty && $0.expiresAt > 0 }) else {
+                throw StoreError.sqlite("invalid white point snapshot")
+            }
+            return snapshot
+        }.first
+    }
+
+    public func saveWhitePoint(_ snapshot: WhitePointSnapshot) throws {
+        let data = try JSONEncoder().encode(snapshot)
+        try run("INSERT OR REPLACE INTO white_point (id, schema, body) VALUES (1, ?, ?)") { stmt in
+            sqlite3_bind_int(stmt, 1, Int32(WhitePointSnapshot.currentSchema))
             _ = data.withUnsafeBytes { sqlite3_bind_blob(stmt, 2, $0.baseAddress, Int32(data.count), transient) }
         }
     }

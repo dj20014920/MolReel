@@ -65,7 +65,7 @@ struct ShortcutSlot: Identifiable {
 }
 
 extension AppModel {
-    // All new installations use common A/B/C. Legacy per-app templates remain importable for compatibility.
+    // One shared installation, independent of the number of selected apps.
     func slots(for target: Target) -> [ShortcutSlot] { [] }
 
     /// At most three publisher-authored automations, regardless of the number of targets.
@@ -73,18 +73,17 @@ extension AppModel {
         let targets = state.settings.targets
         var slots: [ShortcutSlot] = []
         if targets.contains(where: \.entry) {
-            slots.append(ShortcutSlot(id: "global.entry", title: String(localized: "앱을 열고 나갈 때"),
-                                      template: .globalEntry,
-                                      done: Setup.isSatisfied(Setup.globalEntry, runs: runs)))
+            slots.append(ShortcutSlot(id: "wp.apps", title: String(localized: "앱을 열고 나갈 때"),
+                                      template: .wpApps,
+                                      done: runs[WhitePointAutomation.apps] != nil))
         }
         if targets.contains(where: \.notification) {
-            slots.append(ShortcutSlot(id: "global.notification", title: String(localized: "알림이 올 때"),
-                                      template: .globalNotification,
-                                      done: runs[Setup.globalNotification] != nil))
-            slots.append(ShortcutSlot(id: "global.banner", title: String(localized: "알림이 사라진 뒤"),
-                                      template: .bannerEnd,
-                                      done: Setup.isSatisfied(Setup.bannerEnd, runs: runs)
-                                        && runs[BannerEndTimer.hybridRunKey] != nil))
+            slots.append(ShortcutSlot(id: "wp.notification", title: String(localized: "알림이 올 때"),
+                                      template: .wpNotifications,
+                                      done: runs[WhitePointAutomation.notifications] != nil))
+            slots.append(ShortcutSlot(id: "wp.wake", title: String(localized: "알림이 사라진 뒤"),
+                                      template: .wpWake,
+                                      done: runs[WhitePointAutomation.wake] != nil))
         }
         return slots
     }
@@ -111,7 +110,9 @@ struct TargetsSections: View {
                     if slot.done { doneSlotRow(slot) } else { slotRow(slot) }
                 }
             } header: {
-                Text("공통 자동화")
+                Text("처음 한 번 연결")
+            } footer: {
+                Text("실행 기록은 자동화가 지금 켜져 있다는 뜻은 아니에요. 새 단축어를 연결한 뒤 예전 MolReel 자동화는 꺼 주세요.")
             }
         }
         Section {
@@ -191,9 +192,10 @@ struct TargetsSections: View {
             return String(localized: "아직 연결할 수 없는 앱이에요.")
         }
         if missing > 0 { return String(localized: "단축어 \(missing)개 남음") }
-        if !target.notification { return nil }
-        let prefix = "T:\(target.id):"
-        guard let last = model.runs.filter({ $0.key.hasPrefix(prefix) }).values.max() else { return nil }
+        guard !TargetTriggers(target).isEmpty else { return nil }
+        let keys = [target.entry ? "WP:TARGET:\(target.id):app" : nil,
+                    target.notification ? "WP:TARGET:\(target.id):notification" : nil].compactMap { $0 }
+        guard let last = keys.compactMap({ model.runs[$0] }).max() else { return nil }
         let formatter = RelativeDateTimeFormatter()
         formatter.unitsStyle = .short
         let relative = formatter.localizedString(for: Date(timeIntervalSince1970: Double(last) / 1_000),
@@ -219,11 +221,10 @@ struct TargetsSections: View {
             Text(slot.title)
                 .font(.subheadline)
             Spacer()
-            Text(String(localized: "준비됨"))
+            Text(String(localized: "실행 확인"))
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(Color.readableSecondary)
         }
-        .padding(.leading, 40)
     }
 
     private func slotRow(_ slot: ShortcutSlot) -> some View {
@@ -244,7 +245,6 @@ struct TargetsSections: View {
                 .disabled(importLocked)
                 .accessibilityIdentifier("setup.install.\(slot.id)")
         }
-        .padding(.leading, 40)
     }
 }
 

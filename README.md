@@ -1,5 +1,7 @@
 # MolReel
 
+> **2026-11-13 화이트 포인트 전환 중 — 출시 보류:** 새 iOS 빌드는 밝기 숫자 대신 화이트 포인트 켬/끔을 판단하고 서명 단축어 세 개만 포함한다. Swift/Python 검사와 관련 12 Pro 단위 검사 6개는 통과했으나, 실제 전환 속도·외부 알림 복원·199개 트리거는 아직 인수하지 않았다. 기존 밝기 방식의 수치를 새 방식의 성능으로 해석하지 않는다. [현재 변경·검증·남은 작업](reports/white-point-continuation-2026-11-13.md). 새 리소스 생성은 `python3 tools/generate_whitepoint_shortcuts.py --sign`, 검증은 `python3 tools/verify_whitepoint_templates.py`를 사용한다. 아래 날짜별 기록은 이전 방식의 이력이다.
+
 > **2026-11-07 속도 비교 완료:** 경량 공통 B·앱별 B·최소 native 대조군·Debug/Release/콜드 실행을 비교했다. 경량 B는 초반0.704초였지만 재측정1.134~1.281초, 같은 Release 교차 비교 이득은 평균55.5ms(각2표본)로 작고 변동적이었다. 5연속에서 늦은Date에 의한 조기복원도 관측해 기본채택하지 않았다. 최종은 regularRelease+기존 두앱 공통 B/A/C 총3개 ON이다. [비교 수치·실패·판정](reports/latency-comparison-12pro-2026-11-07/REPORT.ko.md).
 
 > **2026-11-07 공통 B 실험:** 12 Pro에서 Instagram/X만 결합한 B 하나로 Instagram 2연속 알림 감광·복원 통과(감광0.818초, 마지막 알림→복원7.932초, 중간 밝아짐 없음). 활성 A/B/C는 총3개다. **X 실제 알림·교차·필터 E2E는 미검증이며, 기본199개 B는 긴 지연으로 배포 적합 판정을 받지 못했다.** 두 앱 프로토타입을 일반 배포판/전 앱 지원으로 간주하지 않는다. [최신 범위·기기 상태](reports/common-b-12pro-2026-11-07/REPORT.ko.md).

@@ -20,8 +20,7 @@ struct SetupView: View {
             } else {
                 TargetsSections(adding: $adding)
             }
-            if !model.globalSlots().allSatisfy(\.done)
-                || model.state.settings.targets.contains(where: { target in model.slots(for: target).contains { !$0.done } }) {
+            if !model.state.settings.targets.isEmpty && model.globalSlots().allSatisfy(\.done) {
                 ShortcutGuideSection()
             }
         }
@@ -49,7 +48,7 @@ struct ShortcutGuideSection: View {
                 GuideStep(2, String(localized: "‘편집’ 버튼이 보이면 눌러요"), image: "guide1")
                 GuideStep(3, String(localized: "맨 위 점선 카드의 ›를 눌러요"), image: "guide2")
                 GuideStep(4, String(localized: "‘자동화’ 스위치를 켜요. 초록색이면 켜진 거예요"), image: "guide3")
-                GuideStep(5, String(localized: "▶를 눌러 한 번 실행하고, 권한은 ‘항상 허용’"), image: "guide4")
+                GuideStep(5, String(localized: "앱을 열고 나갔다가 돌아와요. 알림 연결은 실제 알림이 왔을 때 확인돼요."), image: nil)
                 GuideStep(6, String(localized: "가져온 자동화의 앱이 비어 있으면 그 앱을 다시 골라요"), image: nil)
             } label: {
                 RainbowShimmerText(String(localized: "단축어마다 이렇게 켜요"))

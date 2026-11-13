@@ -6,6 +6,7 @@ import UIKit
 enum AutomationTemplate: Identifiable {
     case restore, entry, notification
     case globalEntry, globalNotification, bannerEnd
+    case wpApps, wpNotifications, wpWake
     case target(bundleId: String)
 
     var id: String {
@@ -16,6 +17,9 @@ enum AutomationTemplate: Identifiable {
         case .globalEntry: "ReelDim-A-Apps"
         case .globalNotification: "ReelDim-B-Notifications"
         case .bannerEnd: "ReelDim-C-Banner"
+        case .wpApps: "MolReel-WP-Apps"
+        case .wpNotifications: "MolReel-WP-Notifications"
+        case .wpWake: "MolReel-WP-Wake"
         case .target(let bundleId): "Target-\(bundleId)-Notification"
         }
     }
@@ -26,8 +30,10 @@ enum AutomationTemplate: Identifiable {
     }
 
     var url: URL? {
-        guard let source = Bundle.main.url(forResource: resourceName(language: Bundle.main.preferredLocalizations.first ?? "en"),
-                                          withExtension: "shortcut", subdirectory: "AutomationTemplates") else { return nil }
+        // Old graphs stay in Git for rollback, not in the shipped app or its import flow.
+        guard [AutomationTemplate.wpApps, .wpNotifications, .wpWake].contains(where: { $0.id == id }),
+              let source = Bundle.main.url(forResource: id, withExtension: "shortcut",
+                                          subdirectory: "WhitePointTemplates") else { return nil }
         let fileName: String
         switch self {
         case .restore: fileName = "MolReel - " + String(localized: "앱을 나갈 때")
@@ -36,6 +42,9 @@ enum AutomationTemplate: Identifiable {
         case .globalEntry: fileName = "MolReel - " + String(localized: "앱을 열고 나갈 때")
         case .globalNotification: fileName = "MolReel - " + String(localized: "알림이 올 때")
         case .bannerEnd: fileName = "MolReel - " + String(localized: "알림이 사라진 뒤")
+        case .wpApps: fileName = "MolReel · " + String(localized: "앱을 열고 나갈 때")
+        case .wpNotifications: fileName = "MolReel · " + String(localized: "알림이 올 때")
+        case .wpWake: fileName = "MolReel · " + String(localized: "알림이 사라진 뒤")
         case .target(let bundleId):
             guard let app = TargetCatalog.shared.first(where: { $0.bundleId == bundleId }) else { return source }
             let title = String(localized: "알림이 올 때")

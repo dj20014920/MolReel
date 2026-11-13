@@ -229,6 +229,16 @@ final class AppModelBehaviorTests: XCTestCase {
         XCTAssertTrue(writes.isEmpty)
     }
 
+    func testResetClearsSelectedAppsAndWhitePointLeases() throws {
+        _ = try engine.evaluateWhitePoint(event: .app, targetId: instagramTargetId)
+        let model = model()
+        model.resetData()
+        XCTAssertTrue(model.state.settings.targets.isEmpty)
+        XCTAssertTrue(model.runs.isEmpty)
+        XCTAssertNil(try engine.store.loadWhitePoint()?.activeTarget)
+        XCTAssertTrue(try engine.store.loadWhitePoint()?.holds.isEmpty == true)
+    }
+
     func testResetPreservesUnrestoredSessionAndExplainsNextStep() throws {
         engine.dispatch(.settingsChanged(SettingsPatch(targetBrightness: 0.2)), actuator: .shortcut(observed: nil))
         engine.dispatch(.reelCandidateObserved, actuator: .shortcut(observed: nil))

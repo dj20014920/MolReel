@@ -12,6 +12,8 @@ struct SettingsView: View {
                     .accessibilityIdentifier("settings.setup")
                 NavigationLink(String(localized: "최근 기록")) { HistoryView() }
                     .frame(minHeight: 44)
+            } footer: {
+                Text("알림 실행은 iOS 사정에 따라 늦어질 수 있어요. 평소 화이트 포인트 줄이기를 켜 두었다면, 앱을 나갈 때 이 설정도 꺼지는 점을 확인해 주세요.")
             }
             Section {
                 Link(String(localized: "개인정보 처리방침"), destination: URL(string: "https://molreel.pages.dev/#privacy")!)
@@ -33,62 +35,11 @@ struct SettingsView: View {
             Button(String(localized: "모두 지우기"), role: .destructive) { model.resetData() }
             Button(String(localized: "취소"), role: .cancel) {}
         } message: {
-            Text(String(localized: "낮출 밝기와 연결 기록이 지워져요. 단축어는 그대로 남아요."))
+            Text(String(localized: "앱 선택과 연결 기록이 지워져요. 단축어는 그대로 남으니 단축어 앱에서 꺼 주세요."))
         }
     }
 }
 
-
-/// Drag to choose quickly; use the native stepper for exact one-percent adjustments.
-struct BrightnessLevelControl: View {
-    @Environment(AppModel.self) private var model
-    @State private var dragging = false
-    @State private var draft = 15.0
-
-    private var value: Binding<Double> {
-        Binding(get: {
-            dragging ? draft : (model.state.settings.targetBrightness * 100).rounded()
-        }, set: { percent in
-            if dragging { draft = percent }
-            else { model.setTarget(percent: Int(percent.rounded())) }
-        })
-    }
-
-    var body: some View {
-        VStack(spacing: 4) {
-            Stepper(value: Binding(
-                get: { Int(value.wrappedValue.rounded()) },
-                set: { value.wrappedValue = Double($0) }), in: 1...100) {
-                LabeledContent(String(localized: "낮출 밝기"), value: "\(Int(value.wrappedValue.rounded()))%")
-            }
-            .disabled(dragging)
-            .accessibilityIdentifier("settings.brightness.stepper")
-
-            Slider(value: value, in: 1...100, step: 1, onEditingChanged: { editing in
-                if editing {
-                    draft = value.wrappedValue
-                    dragging = true
-                } else {
-                    finishDrag()
-                }
-            }) {
-                Text(String(localized: "낮출 밝기"))
-            }
-            .accessibilityValue("\(Int(value.wrappedValue.rounded()))%")
-            .accessibilityIdentifier("settings.brightness.slider")
-        }
-        .onDisappear { finishDrag() }
-    }
-
-    private func finishDrag() {
-        guard dragging else { return }
-        dragging = false
-        // Persist once when the drag ends, not for every pixel of movement.
-        model.setTarget(percent: Int(draft.rounded()))
-    }
-}
-
-/// How long a notification banner keeps the screen dim. Only shown while some app uses notifications.
 struct BannerTimeControl: View {
     @Environment(AppModel.self) private var model
 
