@@ -3,8 +3,8 @@ import ReelDimCore
 import ReelDimEngine
 import WidgetKit
 
-/// Per-app switch in the widget. It uses the app's existing "사용 안 함" state (all triggers off),
-/// so the engine, setup proof, and Android target mode keep their single meaning.
+/// Per-app switch in the widget: the app's shortcut asks MolReel before dimming, and the answer follows
+/// `entry`. The row stays when switched off, so the app list and its shortcut are kept.
 struct ToggleWidgetTargetIntent: AppIntent {
     static let title: LocalizedStringResource = "자동 밝기 낮추기"
     static let openAppWhenRun = false
@@ -27,17 +27,14 @@ struct ToggleWidgetTargetIntent: AppIntent {
                   state.installationId == engine.installationId else { return .result() }
             var targets = state.settings.targets
             guard let index = targets.firstIndex(where: { $0.id == targetId }) else { return .result() }
-            if targets[index].isActive {
+            if targets[index].entry {
                 targets[index].entry = false
                 targets[index].notification = false
                 targets[index].verifiedWording = false
             } else {
-                // Off forgets which triggers were on; turn back on every one whose shortcut has run here,
-                // so off → on does not silently drop the banner trigger.
-                let runs = try engine.store.automationRuns()
-                let notification = Setup.isSatisfied("T:\(targetId):NOTIFICATION", runs: runs)
-                targets[index].notification = notification
-                targets[index].entry = Setup.isSatisfied("T:\(targetId):ENTRY", runs: runs) || !notification
+                // Every app has one behavior: dim when opened. Banner dimming no longer exists.
+                targets[index].entry = true
+                targets[index].notification = false
             }
             _ = engine.dispatch(.settingsChanged(SettingsPatch(targets: targets)),
                                 actuator: .shortcut(observed: nil))

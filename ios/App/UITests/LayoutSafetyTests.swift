@@ -40,17 +40,13 @@ final class LayoutSafetyTests: XCTestCase {
         app.buttons["catalog.cancel"].tap()
     }
 
-    func testFreshSetupAndImportControlAreReachable() {
+    func testFreshHomeControlsAreReachable() {
         app.launch()
-        let menu = app.buttons["targets.mode.com.instagram.android"]
-        XCTAssertTrue(menu.waitForExistence(timeout: 10))
-        XCTAssertGreaterThanOrEqual(menu.frame.height, 44)
+        let picker = app.buttons["app.picker"]
+        XCTAssertTrue(picker.waitForExistence(timeout: 10))
+        reveal(picker)
+        XCTAssertGreaterThanOrEqual(picker.frame.height, 44)
         capture("layout-fresh-home")
-        let install = app.buttons["setup.install.com.burbn.instagram.App"]
-        XCTAssertTrue(install.waitForExistence(timeout: 5))
-        reveal(install)
-        XCTAssertGreaterThanOrEqual(install.frame.height, 44)
-        capture("layout-fresh-setup")
     }
 
     func testLargeTextRTLAndLongTranslationsKeepControlsReachable() {
@@ -63,40 +59,25 @@ final class LayoutSafetyTests: XCTestCase {
             let settings = app.buttons["home.settings"]
             reveal(settings)
             capture("layout-\(language)-large-home")
-            settings.tap()
-            let setup = app.buttons["settings.setup"]
-            reveal(setup)
-            setup.tap()
-            dismissAppPickerIfNeeded()
-            let add = app.buttons["targets.add"]
+            // A fresh list is empty and shows the picker card instead of the inline add row.
+            let add = app.buttons["app.picker"].exists ? app.buttons["app.picker"] : app.buttons["targets.add"]
             reveal(add)
             XCTAssertTrue(add.isEnabled, language)
-            capture("layout-\(language)-large-preview")
+            add.tap()
+            XCTAssertTrue(app.textFields["catalog.search"].waitForExistence(timeout: 5), language)
+            capture("layout-\(language)-large-picker")
+            dismissAppPickerIfNeeded()
             app.terminate()
         }
     }
 
-    func testSettingsLinksAndPreviewEntryAreReachable() {
+    func testSettingsLinksAreReachable() {
         app.launchEnvironment["REELDIM_UI_TEST_READY"] = "1"
         app.launch()
-        let slider = app.sliders["settings.brightness.slider"]
-        XCTAssertTrue(slider.waitForExistence(timeout: 10))
-        reveal(slider)
-        // UIKit exposes a 31pt slider AX frame inside our 44pt SwiftUI row.
-        // Do not mistake its native intrinsic frame for clipped content.
-        XCTAssertGreaterThanOrEqual(slider.frame.width, 44)
+        XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10))
         let settings = app.buttons["home.settings"]
         reveal(settings)
         settings.tap()
-        let setup = app.buttons["settings.setup"]
-        reveal(setup)
-        setup.tap()
-        dismissAppPickerIfNeeded()
-        let add = app.buttons["targets.add"]
-        reveal(add)
-        XCTAssertTrue(add.isEnabled)
-        capture("layout-preview-entry")
-        app.navigationBars.buttons.element(boundBy: 0).tap()
         let privacy = app.descendants(matching: .any)["settings.privacy"].firstMatch
         reveal(privacy)
         XCTAssertGreaterThanOrEqual(privacy.frame.height, 44)

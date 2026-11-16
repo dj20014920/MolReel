@@ -135,6 +135,7 @@ final class AppModel {
         defer { recovering = false; refresh(); reloadWidgets() }
         do {
             try retireReels(engine)
+            try retireNotifications(engine)
             // Keep only the one-time recovery of a pre-upgrade brightness write.
             let pendingTest = try engine.store.testSnapshot() != nil
             guard engine.currentState().session != nil || pendingTest else { return }
@@ -160,13 +161,29 @@ final class AppModel {
     private func retireReels(_ engine: Engine) throws {
         let targets = engine.currentState().settings.targets
         guard targets.contains(where: \.verifiedWording) else { return }
-        let moved = targets.map { target in
+        // "When opened" now means the app has its own shortcut, which only the add flow creates.
+        // An untouched preset row would claim that without one, so it leaves the list.
+        let moved = targets.filter { !$0.verifiedWording || $0.entry || $0.notification }.map { target in
             var target = target
-            if target.verifiedWording { target.entry = true }
             target.verifiedWording = false
             return target
         }
         guard accept(engine.dispatch(.settingsChanged(SettingsPatch(targets: moved)), actuator: screenActuator)) else {
+            throw EngineInitializationError.savedStateUnavailable
+        }
+    }
+
+    /// Dimming on a notification banner is gone: tapping the banner opens the app, whose own shortcut dims it.
+    /// A row that only dimmed on notifications has no shortcut and leaves the list; a row switched off stays.
+    private func retireNotifications(_ engine: Engine) throws {
+        let targets = engine.currentState().settings.targets
+        guard targets.contains(where: \.notification) else { return }
+        let kept = targets.filter { $0.entry || !$0.notification }.map { target in
+            var target = target
+            target.notification = false
+            return target
+        }
+        guard accept(engine.dispatch(.settingsChanged(SettingsPatch(targets: kept)), actuator: screenActuator)) else {
             throw EngineInitializationError.savedStateUnavailable
         }
     }
@@ -211,7 +228,6 @@ final class AppModel {
             guard accept(engine.dispatch(.dataResetRequested, actuator: screenActuator)) else { return }
             if state.session == nil {
                 guard accept(engine.dispatch(.settingsChanged(SettingsPatch(targets: [])), actuator: screenActuator)) else { return }
-                _ = try engine.evaluateWhitePoint(event: .app, targetId: nil, recordRun: false)
             }
             testMessage = nil
             lastError = state.session == nil ? nil : String(localized: "되돌리는 중이에요.")
@@ -319,8 +335,41 @@ final class AppModel {
         return setTargets(targets)
     }
 
-    func setTriggers(id: String, _ triggers: TargetTriggers) {
-        updateTarget(id) { $0 = triggers.applying(to: $0) }
+    /// Set by an app row's menu to reopen that app's setup steps.
+    var launcherGuide: LauncherDraft?
+
+    /// The one-app flow stores the optional file name in `label`; it is display-only.
+    @discardableResult
+    func addLauncherTarget(_ app: CatalogApp, name: String) -> Bool {
+        guard !isBusy, canUseEngine else { return false }
+        let id = TargetCatalog.targetId(for: app)
+        let label = AutomationTemplate.launcherName(name, fallback: app.displayName())
+        var targets = state.settings.targets
+        if let index = targets.firstIndex(where: { $0.id == id }) {
+            targets[index].label = label
+            targets[index].entry = true
+        } else {
+            guard targets.count < SettingsValidation.maxTargets else {
+                lastError = String(localized: "앱은 최대 20개까지 선택할 수 있어요.")
+                return false
+            }
+            targets.append(Target(id: id, label: label, entry: true))
+        }
+        return setTargets(targets)
+    }
+
+    /// The per-app switch: only `entry` changes, the row and its shortcut stay.
+    func setTargetOn(id: String, on: Bool) {
+        // Read the saved list, not the on-screen copy: the widget may have changed another app meanwhile.
+        var targets = engine?.currentState().settings.targets ?? state.settings.targets
+        guard let index = targets.firstIndex(where: { $0.id == id }), targets[index].entry != on else { return }
+        targets[index].entry = on
+        if !on {
+            // Same as the widget's switch, so an old notification-only flag cannot remove the row later.
+            targets[index].notification = false
+            targets[index].verifiedWording = false
+        }
+        setTargets(targets)
     }
 
     func addCustomTarget(id: String, label: String) {
@@ -345,14 +394,6 @@ final class AppModel {
     func evidence(_ target: Target, _ kind: String) -> Bool {
         runs["T:\(target.id):\(kind)"] != nil
     }
-
-    private func updateTarget(_ id: String, _ change: (inout Target) -> Void) {
-        var targets = state.settings.targets
-        guard let index = targets.firstIndex(where: { $0.id == id }) else { return }
-        change(&targets[index])
-        setTargets(targets)
-    }
-
 }
 
 /// UIScreen applies changes asynchronously. Set once, then allow the readback to settle.

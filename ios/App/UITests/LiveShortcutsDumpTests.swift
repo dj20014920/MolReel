@@ -1,8 +1,8 @@
 import XCTest
 
 /// Manual helper on the owner's iPhone, skipped unless the runner gets `TEST_RUNNER_REELDIM_LIVE_SHORTCUTS=1`.
-/// Replaces the stale Instagram banner shortcut: deletes it in Shortcuts, then opens MolReel's real home
-/// (no reset launch arguments) and prints both screens so the re-add can be driven step by step.
+/// Deletes the stale Instagram banner shortcut in Shortcuts, then opens MolReel's real home
+/// (no reset launch arguments) and prints both screens.
 final class LiveShortcutsDumpTests: XCTestCase {
     private let staleName = "MolReel - 인스타그램 - 알림이 올 때"
 
@@ -49,23 +49,6 @@ final class LiveShortcutsDumpTests: XCTestCase {
                 if "\(automation.value ?? "")" == "0" { automation.switches.firstMatch.tap(); sleep(1) }
                 print("AUTOMATION-SWITCH value=\(automation.value ?? "-")")
             }
-            return
-        }
-        if env["REELDIM_LIVE_SHORTCUTS_ADD"] == "1" {
-            if app.buttons["recovery.restore"].exists { app.buttons["recovery.restore"].tap(); sleep(1) }
-            let increment = app.buttons["targets.banner-Increment"]
-            while increment.exists, let value = Int("\(increment.value ?? "")"), value < 7 { increment.tap() }
-            app.buttons["targets.mode.com.instagram.android"].tap()
-            app.buttons["다시 추가"].firstMatch.tap()
-            sleep(1)
-            app.buttons.matching(NSPredicate(format: "label == '알림이 올 때'")).firstMatch.tap()
-            sleep(3)
-            print("OPEN-IN-MENU\n\(app.debugDescription)")
-            let target = app.descendants(matching: .any).matching(NSPredicate(format: "label == '단축어'")).firstMatch
-            if target.waitForExistence(timeout: 5) { target.tap() }
-            sleep(4)
-            print("AFTER-INSTALL-APP\n\(app.debugDescription)")
-            print("AFTER-INSTALL-SHORTCUTS\n\(shortcuts.debugDescription)")
             return
         }
         print("APP-DUMP\n\(app.debugDescription)")

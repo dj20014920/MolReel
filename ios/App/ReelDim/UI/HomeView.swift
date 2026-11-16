@@ -30,19 +30,17 @@ struct HomeView: View {
                         .listRowBackground(Color.clear)
                 }
             } else {
+                Section {
+                    Toggle(String(localized: "자동으로 어둡게"), isOn: Binding(
+                        get: { s.settings.enabled }, set: { model.setEnabled($0) }))
+                        .disabled(model.isBusy || !model.canUseEngine)
+                        .accessibilityIdentifier("home.enabled")
+                }
                 TargetsSections(adding: $adding)
             }
             Section {
-                Toggle(String(localized: "자동으로 어둡게"), isOn: Binding(
-                    get: { s.settings.enabled }, set: { model.setEnabled($0) }))
-                    .disabled(model.isBusy || !model.canUseEngine)
             } footer: {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(String(localized: "어두운 정도는 iPhone 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기에서 정해요."))
-                    if s.settings.targets.contains(where: \.notification) {
-                        Text(String(localized: "알림은 뜬 뒤 약 1초 후에 어두워져요."))
-                    }
-                }
+                Text(String(localized: "어두운 정도는 iPhone 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기에서 정해요."))
             }
         }
         .navigationTitle("MolReel")
@@ -126,8 +124,8 @@ struct AppPickerCard: View {
                         .strokeBorder(.white.opacity(0.75), lineWidth: 1))
                     .shadow(color: .black.opacity(0.14), radius: 2.5, y: 2)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(String(localized: "앱 고르기")).font(.subheadline.weight(.semibold))
-                    Text(String(localized: "어둡게 할 앱을 고르면 필요한 단축어를 바로 알려줘요."))
+                    Text(String(localized: "앱 단축어 만들기")).font(.subheadline.weight(.semibold))
+                    Text(String(localized: "앱을 고르면 그 앱 전용 단축어를 만들어요."))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(2)

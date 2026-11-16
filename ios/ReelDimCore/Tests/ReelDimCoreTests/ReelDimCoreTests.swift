@@ -396,6 +396,18 @@ nonisolated(unsafe) let scenarios: [[String: Any]] = (try? ScenarioRunner.loadAl
     }
 }
 
+@Suite struct SettingsDimsTests {
+    @Test func dimsOnlyWhenMasterAndAppAreOn() {
+        var settings = Settings()
+        settings.targets = [Target(id: "on", entry: true), Target(id: "off")]
+        #expect(settings.dims(targetId: "on"))
+        #expect(!settings.dims(targetId: "off"))
+        #expect(!settings.dims(targetId: "unregistered"))
+        settings.enabled = false
+        #expect(!settings.dims(targetId: "on"))
+    }
+}
+
 @Suite struct SettingsValidationTests {
     @Test(arguments: [Double.nan, -0.1, 0.0, 0.009, 1.0001, .infinity])
     func rejectsTarget(_ v: Double) {

@@ -3,8 +3,8 @@ import ReelDimCore
 import ReelDimEngine
 import WidgetKit
 
-/// The widget's only write: flip the same `enabled` setting the app uses, through the reducer.
-/// Turning it off still leaves the exit/restore path available (FR-11).
+/// The widget's master switch: flip the same `enabled` setting the app uses, through the reducer.
+/// Off makes every app's shortcut answer "leave it" the next time it asks; leaving an app still restores.
 struct ToggleAutoDimIntent: AppIntent {
     static let title: LocalizedStringResource = "자동 밝기 낮추기"
     static let openAppWhenRun = false

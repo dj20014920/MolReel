@@ -204,18 +204,22 @@ final class AppModelBehaviorTests: XCTestCase {
         XCTAssertEqual(level, 0.6)
     }
 
-    func testOpeningAppNeverStaysBlockedWhenTheRestoreDoesNotTake() throws {
+    /// A restore that does not take is neither an error nor final: the next open tries again.
+    func testARestoreThatDoesNotTakeIsRetriedOnTheNextOpen() throws {
         engine.dispatch(.reelCandidateObserved, actuator: .shortcut(observed: nil))
         let token = try XCTUnwrap(engine.dispatch(.instagramEntryObserved, actuator: .shortcut(observed: level)).pendingOpId)
         _ = try XCTUnwrap(engine.validate(opId: token))
         level = 0.15
         engine.acknowledge(opId: token, observed: .nan)
-        let model = AppModel(engine: engine, actuator: Actuator(
+        let stuck = AppModel(engine: engine, actuator: Actuator(
             read: { [unowned self] in level }, write: { [unowned self] value in writes.append(value) }))
-        model.becameActive()
-        XCTAssertNotNil(model.lastError, "The user is told to set it in Control Center")
-        XCTAssertNil(model.state.session, "Dimming must not stay blocked behind a question")
+        stuck.becameActive()
         XCTAssertEqual(level, 0.15)
+        XCTAssertNotNil(stuck.state.session, "Kept, so the next open can put the brightness back")
+        let model = model()
+        model.becameActive()
+        XCTAssertNil(model.state.session)
+        XCTAssertEqual(level, 0.6)
     }
 
     func testInterruptedPreviewKeepsTheUsersBrightnessWithoutAsking() throws {
@@ -229,14 +233,11 @@ final class AppModelBehaviorTests: XCTestCase {
         XCTAssertTrue(writes.isEmpty)
     }
 
-    func testResetClearsSelectedAppsAndWhitePointLeases() throws {
-        _ = try engine.evaluateWhitePoint(event: .app, targetId: instagramTargetId)
+    func testResetClearsSelectedApps() throws {
         let model = model()
         model.resetData()
         XCTAssertTrue(model.state.settings.targets.isEmpty)
         XCTAssertTrue(model.runs.isEmpty)
-        XCTAssertNil(try engine.store.loadWhitePoint()?.activeTarget)
-        XCTAssertTrue(try engine.store.loadWhitePoint()?.holds.isEmpty == true)
     }
 
     func testResetPreservesUnrestoredSessionAndExplainsNextStep() throws {
@@ -337,11 +338,11 @@ final class AppModelBehaviorTests: XCTestCase {
         XCTAssertTrue(model.setTargets([]))
         let app = try XCTUnwrap(TargetCatalog.shared.first { $0.bundleId == "com.burbn.instagram" })
         let revision = model.state.settings.revision
-        XCTAssertTrue(model.addCatalogTargets([app], triggers: TargetTriggers(notification: true)))
+        XCTAssertTrue(model.addCatalogTargets([app], triggers: TargetTriggers(entry: true)))
         let target = try XCTUnwrap(model.state.settings.targets.first)
         XCTAssertEqual(target.id, instagramTargetId)
-        XCTAssertFalse(target.entry)
-        XCTAssertTrue(target.notification)
+        XCTAssertTrue(target.entry)
+        XCTAssertFalse(target.notification)
         XCTAssertFalse(target.verifiedWording)
         XCTAssertEqual(model.state.settings.revision, revision + 1)
         XCTAssertEqual(try engine.store.loadState()?.settings.targets, [target])
@@ -359,41 +360,38 @@ final class AppModelBehaviorTests: XCTestCase {
         }
         XCTAssertTrue(model.addCatalogTargets([threads, instagram], triggers: TargetTriggers(entry: true)))
         XCTAssertEqual(Set(try engine.store.automationRuns().keys).subtracting(["TEST"]), ["T:other.app:ENTRY"])
-        for target in model.state.settings.targets {
-            XCTAssertEqual(model.slots(for: target).filter(\.done).count, 0, target.id)
-        }
     }
 
-    /// Reels is gone: a saved Reels switch becomes "when opened" the next time MolReel opens.
-    func testOpeningAppMovesASavedReelsSwitchToWhenOpened() throws {
+    /// Reels and banner dimming are gone: rows without their own shortcut leave, the others keep only "when opened".
+    func testOpeningAppRetiresReelsAndNotificationDimming() throws {
         let model = model()
         let other = Target(id: "custom.other", label: "다른 앱", entry: true)
-        XCTAssertTrue(model.setTargets([Target(id: instagramTargetId, label: "Instagram", notification: true,
-                                               verifiedWording: true), other]))
+        XCTAssertTrue(model.setTargets([
+            Target(id: instagramTargetId, label: "Instagram", entry: true, notification: true, verifiedWording: true),
+            Target(id: "custom.banner", label: "알림만", notification: true),
+            other]))
         model.becameActive()
-        let moved = try XCTUnwrap(model.state.target(instagramTargetId))
-        XCTAssertTrue(moved.entry)
-        XCTAssertTrue(moved.notification)
-        XCTAssertFalse(moved.verifiedWording)
+        XCTAssertEqual(model.state.target(instagramTargetId), Target(id: instagramTargetId, label: "Instagram", entry: true))
+        XCTAssertNil(model.state.target("custom.banner"))
         XCTAssertEqual(model.state.target(other.id), other)
-        XCTAssertEqual(try engine.store.loadState()?.target(instagramTargetId), moved)
+        XCTAssertEqual(try engine.store.loadState()?.settings.targets, model.state.settings.targets)
         XCTAssertTrue(writes.isEmpty)
     }
 
-    func testInstagramTriggersCombineAtomicallyAndKeepTheOtherSelectedApps() throws {
+    /// A switched-off app keeps its row (and its shortcut) through opening MolReel, and switches back on.
+    func testASwitchedOffAppStaysAndSwitchesBackOn() throws {
         let model = model()
-        let other = Target(id: "custom.other", label: "다른 앱", entry: true)
-        XCTAssertTrue(model.setTargets([Target(id: instagramTargetId, label: "Instagram", entry: true), other]))
-        let revision = model.state.settings.revision
-        model.setTriggers(id: instagramTargetId, TargetTriggers(notification: true, entry: true))
-        let changed = try XCTUnwrap(model.state.target(instagramTargetId))
-        XCTAssertTrue(changed.entry)
-        XCTAssertTrue(changed.notification)
-        XCTAssertFalse(changed.verifiedWording)
-        XCTAssertEqual(model.state.settings.revision, revision + 1)
-        XCTAssertEqual(model.state.target(other.id), other)
-        XCTAssertEqual(model.state.readiness, .ready)
-        XCTAssertTrue(writes.isEmpty)
+        let off = Target(id: "custom.off", label: "꺼둔 앱")
+        let on = Target(id: "custom.on", label: "켠 앱", entry: true)
+        XCTAssertTrue(model.setTargets([off, on]))
+        model.becameActive()
+        XCTAssertEqual(model.state.target(off.id), off)
+        model.setTargetOn(id: off.id, on: true)
+        XCTAssertEqual(model.state.target(off.id)?.entry, true)
+        model.setTargetOn(id: off.id, on: false)
+        XCTAssertEqual(model.state.target(off.id), off)
+        XCTAssertEqual(model.state.target(on.id), on)
+        XCTAssertEqual(try engine.store.loadState()?.settings.targets, model.state.settings.targets)
     }
 
     func testAnEmptyOrOverLimitAppSelectionDoesNotCommit() throws {

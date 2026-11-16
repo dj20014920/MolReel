@@ -61,6 +61,14 @@ enum TargetCatalog {
         shared.first { targetId(for: $0) == id }
     }
 
+    /// Catalog names are store titles ("ZEPETO: 아바타, 채팅"); the home screen and Shortcuts show the part
+    /// before the tagline.
+    static func shortName(_ title: String) -> String {
+        let cut = title.range(of: #":| - | – |, "#, options: .regularExpression)?.lowerBound ?? title.endIndex
+        let short = title[..<cut].trimmingCharacters(in: .whitespaces)
+        return short.isEmpty ? title : short
+    }
+
     /// Notification.App is rendered by Shortcuts as an app name (or bundle ID). Ambiguous names fail closed.
     static func targetId(named value: String) -> String? {
         let name = value.trimmingCharacters(in: .whitespacesAndNewlines).precomposedStringWithCanonicalMapping
@@ -68,7 +76,8 @@ enum TargetCatalog {
         if let app = shared.first(where: { $0.bundleId == name }) { return targetId(for: app) }
         let matches = shared.filter { app in
             [app.displayName(), app.name, app.nameKo].compactMap { $0 }.contains {
-                $0.precomposedStringWithCanonicalMapping == name
+                let title = $0.precomposedStringWithCanonicalMapping
+                return title == name || shortName(title).caseInsensitiveCompare(name) == .orderedSame
             }
         }
         let ids = Set(matches.map { targetId(for: $0) })
@@ -105,7 +114,9 @@ enum TargetCatalog {
     }
 
     /// Instagram keeps the shared preset id so the legacy reel-wording flow stays in one place.
-    static func targetId(for app: CatalogApp) -> String {
-        app.bundleId == "com.burbn.instagram" ? instagramTargetId : app.bundleId
+    static func targetId(for app: CatalogApp) -> String { targetId(forBundleId: app.bundleId) }
+
+    static func targetId(forBundleId bundleId: String) -> String {
+        bundleId == "com.burbn.instagram" ? instagramTargetId : bundleId
     }
 }

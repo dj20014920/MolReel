@@ -323,6 +323,9 @@ public struct Settings: Equatable, Sendable, Codable {
 
     public init() {}
 
+    /// The widget/app switches: master on, and this app registered and switched on.
+    public func dims(targetId: String) -> Bool { enabled && targets.contains { $0.id == targetId && $0.entry } }
+
     enum CodingKeys: String, CodingKey {
         case enabled, targetBrightness, iosValidityMs, androidTemporaryManualConsent, bannerVisibleMs, targets, revision
     }

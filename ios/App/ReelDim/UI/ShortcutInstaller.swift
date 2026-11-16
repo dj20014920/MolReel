@@ -6,8 +6,8 @@ import UIKit
 enum AutomationTemplate: Identifiable {
     case restore, entry, notification
     case globalEntry, globalNotification, bannerEnd
-    case wpApps, wpNotifications, wpWake
     case target(bundleId: String)
+    case launcher(bundleId: String)
 
     var id: String {
         switch self {
@@ -17,10 +17,8 @@ enum AutomationTemplate: Identifiable {
         case .globalEntry: "ReelDim-A-Apps"
         case .globalNotification: "ReelDim-B-Notifications"
         case .bannerEnd: "ReelDim-C-Banner"
-        case .wpApps: "MolReel-WP-Apps"
-        case .wpNotifications: "MolReel-WP-Notifications"
-        case .wpWake: "MolReel-WP-Wake"
         case .target(let bundleId): "Target-\(bundleId)-Notification"
+        case .launcher(let bundleId): "Launcher-\(bundleId)"
         }
     }
 
@@ -29,11 +27,33 @@ enum AutomationTemplate: Identifiable {
         return id
     }
 
-    var url: URL? {
+    var url: URL? { url(named: nil) }
+
+    /// The imported shortcut's name is its file name, so it must be a valid one. The same cleaned
+    /// name is stored, shown and used for the "open shortcut" link.
+    static func launcherName(_ raw: String?, fallback: String) -> String {
+        func clean(_ text: String) -> String {
+            var name = text.replacingOccurrences(of: "/", with: "-").replacingOccurrences(of: ":", with: "-")
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            while name.hasPrefix(".") { name.removeFirst() }
+            while name.utf8.count > 120 { name.removeLast() }   // file names end at 255 bytes
+            return name.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        let name = clean(raw ?? "")
+        return name.isEmpty ? clean(fallback) : name
+    }
+
+    /// Launcher imports are renamed here, not inside the signed workflow. iOS uses the file name
+    /// for both the imported shortcut name and the default home-screen icon name.
+    func url(named name: String?) -> URL? {
+        let isLauncher: Bool = {
+            if case .launcher = self { return true }
+            return false
+        }()
         // Old graphs stay in Git for rollback, not in the shipped app or its import flow.
-        guard [AutomationTemplate.wpApps, .wpNotifications, .wpWake].contains(where: { $0.id == id }),
-              let source = Bundle.main.url(forResource: id, withExtension: "shortcut",
-                                          subdirectory: "WhitePointTemplates") else { return nil }
+        guard isLauncher,
+              let source = Bundle.main.url(forResource: id, withExtension: "shortcut", subdirectory: "LauncherTemplates")
+        else { return nil }
         let fileName: String
         switch self {
         case .restore: fileName = "MolReel - " + String(localized: "앱을 나갈 때")
@@ -42,13 +62,13 @@ enum AutomationTemplate: Identifiable {
         case .globalEntry: fileName = "MolReel - " + String(localized: "앱을 열고 나갈 때")
         case .globalNotification: fileName = "MolReel - " + String(localized: "알림이 올 때")
         case .bannerEnd: fileName = "MolReel - " + String(localized: "알림이 사라진 뒤")
-        case .wpApps: fileName = "MolReel · " + String(localized: "앱을 열고 나갈 때")
-        case .wpNotifications: fileName = "MolReel · " + String(localized: "알림이 올 때")
-        case .wpWake: fileName = "MolReel · " + String(localized: "알림이 사라진 뒤")
         case .target(let bundleId):
             guard let app = TargetCatalog.shared.first(where: { $0.bundleId == bundleId }) else { return source }
             let title = String(localized: "알림이 올 때")
             fileName = "MolReel - \(app.displayName()) - \(title)".replacingOccurrences(of: "/", with: "-")
+        case .launcher(let bundleId):
+            let app = TargetCatalog.shared.first(where: { $0.bundleId == bundleId })
+            fileName = Self.launcherName(name, fallback: app?.displayName() ?? bundleId)
         }
         // A friendly import name; signed workflow bytes remain unchanged. No customer document saving.
         let directory = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]

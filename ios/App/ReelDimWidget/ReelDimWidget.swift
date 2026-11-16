@@ -18,15 +18,11 @@ struct WidgetTarget: Hashable {
 struct AutoDimEntry: TimelineEntry {
     let date: Date
     let enabled: Bool
-    let ready: Bool
-    let needsRecovery: Bool
     let available: Bool
     let targets: [WidgetTarget]
 
-    static let placeholder = AutoDimEntry(date: .now, enabled: false, ready: false,
-                                          needsRecovery: false, available: true, targets: [])
-    static let unavailable = AutoDimEntry(date: .now, enabled: false, ready: false,
-                                          needsRecovery: false, available: false, targets: [])
+    static let placeholder = AutoDimEntry(date: .now, enabled: false, available: true, targets: [])
+    static let unavailable = AutoDimEntry(date: .now, enabled: false, available: false, targets: [])
 }
 
 struct AutoDimProvider: TimelineProvider {
@@ -45,15 +41,10 @@ struct AutoDimProvider: TimelineProvider {
         guard let engine = try? Engine.requireShared() else { return .unavailable }
         guard let state = (try? engine.store.loadState()) ?? nil,
               state.installationId == engine.installationId else { return .unavailable }
-        let targets = state.settings.targets.prefix(3).map {
-            WidgetTarget(id: $0.id, label: $0.label, isOn: $0.isActive)
+        let targets = state.settings.targets.prefix(7).map {
+            WidgetTarget(id: $0.id, label: $0.label, isOn: $0.entry)
         }
-        return AutoDimEntry(date: .now,
-                            enabled: state.settings.enabled,
-                            ready: state.readiness == .ready && state.session?.state != .recoveryRequired,
-                            needsRecovery: state.session?.state == .recoveryRequired,
-                            available: true,
-                            targets: Array(targets))
+        return AutoDimEntry(date: .now, enabled: state.settings.enabled, available: true, targets: Array(targets))
     }
 }
 
@@ -65,7 +56,7 @@ struct AutoDimWidget: Widget {
         }
         .configurationDisplayName(Text("자동 밝기 낮추기"))
         .description(Text("이 앱의 자동 화면 어둡게를 잠시 꺼요."))
-        .supportedFamilies([.systemSmall])
+        .supportedFamilies([.systemSmall, .systemMedium])
     }
 }
 
@@ -77,27 +68,30 @@ private enum WidgetCell {
 
 private struct AutoDimWidgetView: View {
     let entry: AutoDimEntry
+    @Environment(\.widgetFamily) private var family
     private let addURL = URL(string: "molreel://targets/add")!
+
+    /// Two rows; only the number of columns changes with the widget size.
+    private var columns: Int { family == .systemMedium ? 4 : 2 }
 
     private var cells: [WidgetCell] {
         var result: [WidgetCell] = [.master]
-        result += entry.targets.prefix(3).map { .target($0) }
-        while result.count < 4 { result.append(.add) }
+        result += entry.targets.prefix(columns * 2 - 1).map { .target($0) }
+        while result.count < columns * 2 { result.append(.add) }
         return result
     }
 
     var body: some View {
+        let cells = cells
         VStack(spacing: 4) {
-            HStack(spacing: 4) {
-                cellView(cells[0])
-                cellView(cells[1])
+            ForEach(0..<2, id: \.self) { row in
+                HStack(spacing: 4) {
+                    ForEach(0..<columns, id: \.self) { column in
+                        cellView(cells[row * columns + column])
+                    }
+                }
+                .frame(maxHeight: .infinity)
             }
-            .frame(maxHeight: .infinity)
-            HStack(spacing: 4) {
-                cellView(cells[2])
-                cellView(cells[3])
-            }
-            .frame(maxHeight: .infinity)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(2)
@@ -158,11 +152,8 @@ private struct AutoDimWidgetView: View {
     }
 
     private var status: LocalizedStringKey {
-        if !entry.available { return "앱 고르기" }
-        if entry.targets.isEmpty { return "앱 추가" }
-        if entry.needsRecovery { return "복구가 필요해요" }
-        if !entry.enabled { return "꺼져 있어요" }
-        return entry.ready ? "준비됐어요" : "확인 전"
+        if !entry.available || entry.targets.isEmpty { return "앱 추가" }
+        return entry.enabled ? "켜져 있어요" : "꺼져 있어요"
     }
 }
 

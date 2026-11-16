@@ -96,69 +96,671 @@
       "th":{"stringUnit":{"state":"translated","value":"เวลาที่แจ้งเตือน"}},
       "tr":{"stringUnit":{"state":"translated","value":"Bildirim zamanı"}}
     }},
-    "알림은 뜬 뒤 약 1초 후에 어두워져요.": {
-      "localizations": {
-        "ko": {"stringUnit":{"state":"translated","value":"알림은 뜬 뒤 약 1초 후에 어두워져요."}},
-        "en": {"stringUnit":{"state":"translated","value":"The screen dims about a second after a notification appears."}},
-        "ja": {"stringUnit":{"state":"translated","value":"通知が届いてから約1秒後に画面が暗くなります。"}},
-        "zh-Hans": {"stringUnit":{"state":"translated","value":"通知出现约1秒后，屏幕会变暗。"}},
-        "zh-Hant": {"stringUnit":{"state":"translated","value":"通知出現約1秒後，螢幕會變暗。"}},
-        "es": {"stringUnit":{"state":"translated","value":"La pantalla se atenúa aproximadamente un segundo después de que aparezca una notificación."}},
-        "pt-BR": {"stringUnit":{"state":"translated","value":"A tela escurece cerca de um segundo após a notificação aparecer."}},
-        "fr": {"stringUnit":{"state":"translated","value":"L’écran s’assombrit environ une seconde après l’apparition d’une notification."}},
-        "de": {"stringUnit":{"state":"translated","value":"Der Bildschirm wird etwa eine Sekunde nach dem Erscheinen einer Mitteilung dunkler."}},
-        "it": {"stringUnit":{"state":"translated","value":"Lo schermo si attenua circa un secondo dopo la comparsa di una notifica."}},
-        "ru": {"stringUnit":{"state":"translated","value":"Экран затемняется примерно через секунду после появления уведомления."}},
-        "id": {"stringUnit":{"state":"translated","value":"Layar meredup sekitar satu detik setelah notifikasi muncul."}},
-        "hi": {"stringUnit":{"state":"translated","value":"सूचना आने के करीब एक सेकंड बाद स्क्रीन की रोशनी कम होती है।"}},
-        "ar": {"stringUnit":{"state":"translated","value":"تُعتّم الشاشة بعد ظهور الإشعار بثانية تقريبًا."}},
-        "vi": {"stringUnit":{"state":"translated","value":"Màn hình tối đi khoảng một giây sau khi thông báo xuất hiện."}},
-        "th": {"stringUnit":{"state":"translated","value":"หน้าจอจะมืดลงประมาณ 1 วินาทีหลังการแจ้งเตือนปรากฏ"}},
-        "tr": {"stringUnit":{"state":"translated","value":"Bildirim göründükten yaklaşık bir saniye sonra ekran kararır."}}
-      }
-    },
-    "점선 카드의 +에서 어둡게 할 앱을 골라요.": {
-      "localizations": {
-        "ko": {"stringUnit":{"state":"translated","value":"점선 카드의 +에서 어둡게 할 앱을 골라요."}},
-        "en": {"stringUnit":{"state":"translated","value":"Tap + in the dashed box to choose which apps to dim."}},
-        "ja": {"stringUnit":{"state":"translated","value":"点線の枠内の＋をタップして、暗くするアプリを選びます。"}},
-        "zh-Hans": {"stringUnit":{"state":"translated","value":"轻点虚线框中的＋，选择需要调暗的 App。"}},
-        "zh-Hant": {"stringUnit":{"state":"translated","value":"點一下虛線框中的＋，選擇需要調暗的 App。"}},
-        "es": {"stringUnit":{"state":"translated","value":"Toca + en el recuadro punteado para elegir las apps que quieres atenuar."}},
-        "pt-BR": {"stringUnit":{"state":"translated","value":"Toque em + na caixa tracejada para escolher os apps que deseja escurecer."}},
-        "fr": {"stringUnit":{"state":"translated","value":"Touchez + dans le cadre en pointillés pour choisir les apps à assombrir."}},
-        "de": {"stringUnit":{"state":"translated","value":"Tippe im gestrichelten Feld auf + und wähle die Apps aus, die dunkler werden sollen."}},
-        "it": {"stringUnit":{"state":"translated","value":"Tocca + nel riquadro tratteggiato per scegliere le app da attenuare."}},
-        "ru": {"stringUnit":{"state":"translated","value":"Нажмите + в пунктирной рамке и выберите приложения для затемнения."}},
-        "id": {"stringUnit":{"state":"translated","value":"Ketuk + di kotak bergaris putus-putus untuk memilih aplikasi yang ingin diredupkan."}},
-        "hi": {"stringUnit":{"state":"translated","value":"बिंदीदार बॉक्स में + पर टैप करके वे ऐप चुनें जिनमें स्क्रीन की रोशनी कम करनी है।"}},
-        "ar": {"stringUnit":{"state":"translated","value":"اضغط على + داخل الإطار المتقطع لاختيار التطبيقات التي تريد تعتيمها."}},
-        "vi": {"stringUnit":{"state":"translated","value":"Chạm + trong khung nét đứt để chọn ứng dụng cần làm tối."}},
-        "th": {"stringUnit":{"state":"translated","value":"แตะ + ในกรอบเส้นประเพื่อเลือกแอปที่ต้องการให้หน้าจอมืดลง"}},
-        "tr": {"stringUnit":{"state":"translated","value":"Kesik çizgili kutudaki + işaretine dokunarak karartılacak uygulamaları seçin."}}
-      }
-    },
-    "‘알림이 사라진 뒤’에서는 앱을 바꾸지 마세요.": {
-      "localizations": {
-        "ko": {"stringUnit":{"state":"translated","value":"‘알림이 사라진 뒤’에서는 앱을 바꾸지 마세요."}},
-        "en": {"stringUnit":{"state":"translated","value":"Leave the app unchanged in “After the notification disappears”."}},
-        "ja": {"stringUnit":{"state":"translated","value":"「通知が消えた後」のアプリは変更しないでください。"}},
-        "zh-Hans": {"stringUnit":{"state":"translated","value":"请勿更改“通知消失后”中的 App。"}},
-        "zh-Hant": {"stringUnit":{"state":"translated","value":"請勿更改「通知消失後」中的 App。"}},
-        "es": {"stringUnit":{"state":"translated","value":"No cambies la app en «Después de desaparecer la notificación»."}},
-        "pt-BR": {"stringUnit":{"state":"translated","value":"Não altere o app em “Depois que a notificação desaparecer”."}},
-        "fr": {"stringUnit":{"state":"translated","value":"Ne changez pas l’app dans « Après la disparition de la notification »."}},
-        "de": {"stringUnit":{"state":"translated","value":"Ändere die App unter „Wenn die Mitteilung verschwindet“ nicht."}},
-        "it": {"stringUnit":{"state":"translated","value":"Non cambiare l’app in «Dopo la scomparsa della notifica»."}},
-        "ru": {"stringUnit":{"state":"translated","value":"Не меняйте приложение в команде «После исчезновения уведомления»."}},
-        "id": {"stringUnit":{"state":"translated","value":"Jangan ubah aplikasi di “Setelah notifikasi menghilang”."}},
-        "hi": {"stringUnit":{"state":"translated","value":"“सूचना हटने के बाद” में ऐप न बदलें।"}},
-        "ar": {"stringUnit":{"state":"translated","value":"لا تغيّر التطبيق في «بعد اختفاء الإشعار»."}},
-        "vi": {"stringUnit":{"state":"translated","value":"Đừng đổi ứng dụng trong “Sau khi thông báo biến mất”."}},
-        "th": {"stringUnit":{"state":"translated","value":"อย่าเปลี่ยนแอปใน “หลังการแจ้งเตือนหายไป”"}},
-        "tr": {"stringUnit":{"state":"translated","value":"“Bildirim kaybolduktan sonra” kısayolundaki uygulamayı değiştirmeyin."}}
-      }
-    },
+    "앱을 열고 나갈 때": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"앱을 열고 나갈 때"}},
+      "en":{"stringUnit":{"state":"translated","value":"On open and close"}},
+      "ja":{"stringUnit":{"state":"translated","value":"アプリの開閉時"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"打开和退出时"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"開啟和離開時"}},
+      "es":{"stringUnit":{"state":"translated","value":"Al abrir y salir"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Ao abrir e sair"}},
+      "fr":{"stringUnit":{"state":"translated","value":"À l’ouverture et à la sortie"}},
+      "de":{"stringUnit":{"state":"translated","value":"Beim Öffnen und Verlassen"}},
+      "it":{"stringUnit":{"state":"translated","value":"All’apertura e all’uscita"}},
+      "ru":{"stringUnit":{"state":"translated","value":"При входе и выходе"}},
+      "id":{"stringUnit":{"state":"translated","value":"Saat dibuka dan ditutup"}},
+      "hi":{"stringUnit":{"state":"translated","value":"खुलने और बंद होने पर"}},
+      "ar":{"stringUnit":{"state":"translated","value":"عند الفتح والخروج"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Khi mở và thoát"}},
+      "th":{"stringUnit":{"state":"translated","value":"เมื่อเปิดและออก"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Açılış ve çıkışta"}}
+    }},
+    "앱 단축어 만들기": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"앱 단축어 만들기"}},
+      "en":{"stringUnit":{"state":"translated","value":"Make app shortcuts"}},
+      "ja":{"stringUnit":{"state":"translated","value":"アプリのショートカットを作る"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"创建应用快捷指令"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"建立 App 捷徑"}},
+      "es":{"stringUnit":{"state":"translated","value":"Crear atajos de apps"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Criar atalhos de apps"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Créer des raccourcis d’apps"}},
+      "de":{"stringUnit":{"state":"translated","value":"Kurzbefehle für Apps erstellen"}},
+      "it":{"stringUnit":{"state":"translated","value":"Crea comandi rapidi per le app"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Создать команды для приложений"}},
+      "id":{"stringUnit":{"state":"translated","value":"Buat pintasan aplikasi"}},
+      "hi":{"stringUnit":{"state":"translated","value":"ऐप के शॉर्टकट बनाएँ"}},
+      "ar":{"stringUnit":{"state":"translated","value":"إنشاء اختصارات للتطبيقات"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Tạo phím tắt cho ứng dụng"}},
+      "th":{"stringUnit":{"state":"translated","value":"สร้างคำสั่งลัดสำหรับแอป"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Uygulama kısayolları oluştur"}}
+    }},
+    "앱을 고르면 그 앱 전용 단축어를 만들어요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"앱을 고르면 그 앱 전용 단축어를 만들어요."}},
+      "en":{"stringUnit":{"state":"translated","value":"Pick an app and we’ll make a shortcut just for it."}},
+      "ja":{"stringUnit":{"state":"translated","value":"アプリを選ぶと、そのアプリ専用のショートカットを作ります。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"选好应用，就会为它创建专属快捷指令。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"選好 App，就會為它建立專屬捷徑。"}},
+      "es":{"stringUnit":{"state":"translated","value":"Elige una app y crearemos un atajo solo para ella."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Escolha um app e criaremos um atalho só para ele."}},
+      "fr":{"stringUnit":{"state":"translated","value":"Choisissez une app et nous créons un raccourci rien que pour elle."}},
+      "de":{"stringUnit":{"state":"translated","value":"Wähle eine App, und wir erstellen einen Kurzbefehl nur für sie."}},
+      "it":{"stringUnit":{"state":"translated","value":"Scegli un’app e creeremo un comando rapido solo per lei."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Выберите приложение, и мы создадим команду только для него."}},
+      "id":{"stringUnit":{"state":"translated","value":"Pilih aplikasi, lalu kami buatkan pintasan khusus untuknya."}},
+      "hi":{"stringUnit":{"state":"translated","value":"कोई ऐप चुनें, हम उसी के लिए अलग शॉर्टकट बना देंगे।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"اختر تطبيقًا وسننشئ له اختصارًا خاصًا به."}},
+      "vi":{"stringUnit":{"state":"translated","value":"Chọn một ứng dụng, mình sẽ tạo phím tắt riêng cho ứng dụng đó."}},
+      "th":{"stringUnit":{"state":"translated","value":"เลือกแอป แล้วเราจะสร้างคำสั่งลัดเฉพาะแอปนั้นให้"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Bir uygulama seçin, yalnızca ona özel bir kısayol oluşturalım."}}
+    }},
+    "홈 화면 아이콘 만들기": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"홈 화면 아이콘 만들기"}},
+      "en":{"stringUnit":{"state":"translated","value":"Create a Home Screen icon"}},
+      "ja":{"stringUnit":{"state":"translated","value":"ホーム画面アイコンを作る"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"创建主屏幕图标"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"建立主畫面圖示"}},
+      "es":{"stringUnit":{"state":"translated","value":"Crear icono en la pantalla de inicio"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Criar ícone na tela de início"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Créer une icône d’écran d’accueil"}},
+      "de":{"stringUnit":{"state":"translated","value":"Home-Bildschirm-Symbol erstellen"}},
+      "it":{"stringUnit":{"state":"translated","value":"Crea icona per la schermata Home"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Создать значок на экране «Домой»"}},
+      "id":{"stringUnit":{"state":"translated","value":"Buat ikon Layar Utama"}},
+      "hi":{"stringUnit":{"state":"translated","value":"होम स्क्रीन आइकन बनाएँ"}},
+      "ar":{"stringUnit":{"state":"translated","value":"إنشاء أيقونة للشاشة الرئيسية"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Tạo biểu tượng Màn hình chính"}},
+      "th":{"stringUnit":{"state":"translated","value":"สร้างไอคอนหน้าจอโฮม"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Ana Ekran simgesi oluştur"}}
+    }},
+    "더 보기": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"더 보기"}},
+      "en":{"stringUnit":{"state":"translated","value":"More"}},
+      "ja":{"stringUnit":{"state":"translated","value":"その他"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"更多"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"更多"}},
+      "es":{"stringUnit":{"state":"translated","value":"Más"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Mais"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Plus"}},
+      "de":{"stringUnit":{"state":"translated","value":"Mehr"}},
+      "it":{"stringUnit":{"state":"translated","value":"Altro"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Ещё"}},
+      "id":{"stringUnit":{"state":"translated","value":"Lainnya"}},
+      "hi":{"stringUnit":{"state":"translated","value":"और"}},
+      "ar":{"stringUnit":{"state":"translated","value":"المزيد"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Thêm"}},
+      "th":{"stringUnit":{"state":"translated","value":"เพิ่มเติม"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Daha fazla"}}
+    }},
+    "화면 어둡게": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"화면 어둡게"}},
+      "en":{"stringUnit":{"state":"translated","value":"Dim Screen"}},
+      "ja":{"stringUnit":{"state":"translated","value":"画面を暗くする"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"调暗屏幕"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"調暗螢幕"}},
+      "es":{"stringUnit":{"state":"translated","value":"Atenuar pantalla"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Escurecer a Tela"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Assombrir l’écran"}},
+      "de":{"stringUnit":{"state":"translated","value":"Bildschirm abdunkeln"}},
+      "it":{"stringUnit":{"state":"translated","value":"Attenua schermo"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Затемнить экран"}},
+      "id":{"stringUnit":{"state":"translated","value":"Redupkan Layar"}},
+      "hi":{"stringUnit":{"state":"translated","value":"स्क्रीन की रोशनी कम करें"}},
+      "ar":{"stringUnit":{"state":"translated","value":"تعتيم الشاشة"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Làm tối màn hình"}},
+      "th":{"stringUnit":{"state":"translated","value":"หรี่หน้าจอ"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Ekranı Karart"}}
+    }},
+    "화면을 어둡게 할지 정해요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"화면을 어둡게 할지 정해요."}},
+      "en":{"stringUnit":{"state":"translated","value":"Decides whether to dim the screen."}},
+      "ja":{"stringUnit":{"state":"translated","value":"画面を暗くするかどうかを決めます。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"决定是否调暗屏幕。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"決定是否調暗螢幕。"}},
+      "es":{"stringUnit":{"state":"translated","value":"Decide si se debe atenuar la pantalla."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Decide se a tela deve escurecer."}},
+      "fr":{"stringUnit":{"state":"translated","value":"Détermine s’il faut assombrir l’écran."}},
+      "de":{"stringUnit":{"state":"translated","value":"Entscheidet, ob der Bildschirm dunkler werden soll."}},
+      "it":{"stringUnit":{"state":"translated","value":"Decide se attenuare lo schermo."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Определяет, нужно ли затемнить экран."}},
+      "id":{"stringUnit":{"state":"translated","value":"Menentukan apakah layar perlu diredupkan."}},
+      "hi":{"stringUnit":{"state":"translated","value":"तय करता है कि स्क्रीन की रोशनी कम करनी है या नहीं।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"يحدّد ما إذا كان ينبغي تعتيم الشاشة."}},
+      "vi":{"stringUnit":{"state":"translated","value":"Quyết định có làm tối màn hình hay không."}},
+      "th":{"stringUnit":{"state":"translated","value":"ตัดสินใจว่าจะหรี่หน้าจอหรือไม่"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Ekranın karartılıp karartılmayacağına karar verir."}}
+    }},
+    "자동으로 어둡게": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"자동으로 어둡게"}},
+      "en":{"stringUnit":{"state":"translated","value":"Darken automatically"}},
+      "ja":{"stringUnit":{"state":"translated","value":"自動で暗くする"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"自动调暗"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"自動調暗"}},
+      "es":{"stringUnit":{"state":"translated","value":"Atenuar automáticamente"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Escurecer automaticamente"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Assombrir automatiquement"}},
+      "de":{"stringUnit":{"state":"translated","value":"Automatisch abdunkeln"}},
+      "it":{"stringUnit":{"state":"translated","value":"Oscura automaticamente"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Затемнять автоматически"}},
+      "id":{"stringUnit":{"state":"translated","value":"Redupkan otomatis"}},
+      "hi":{"stringUnit":{"state":"translated","value":"स्वतः मंद करें"}},
+      "ar":{"stringUnit":{"state":"translated","value":"التعتيم تلقائيًا"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Tự động làm tối"}},
+      "th":{"stringUnit":{"state":"translated","value":"หรี่อัตโนมัติ"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Otomatik kıs"}}
+    }},
+    "켜져 있어요": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"켜져 있어요"}},
+      "en":{"stringUnit":{"state":"translated","value":"On"}},
+      "ja":{"stringUnit":{"state":"translated","value":"オンです"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"已开启"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"已開啟"}},
+      "es":{"stringUnit":{"state":"translated","value":"Activado"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Ativado"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Activé"}},
+      "de":{"stringUnit":{"state":"translated","value":"An"}},
+      "it":{"stringUnit":{"state":"translated","value":"Attivato"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Включено"}},
+      "id":{"stringUnit":{"state":"translated","value":"Aktif"}},
+      "hi":{"stringUnit":{"state":"translated","value":"चालू है"}},
+      "ar":{"stringUnit":{"state":"translated","value":"قيد التشغيل"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Đang bật"}},
+      "th":{"stringUnit":{"state":"translated","value":"เปิดอยู่"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Açık"}}
+    }},
+    "이 앱만 어둡게 하는 단축어를 만들어요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"이 앱만 어둡게 하는 단축어를 만들어요."}},
+      "en":{"stringUnit":{"state":"translated","value":"Makes a shortcut that dims only this app."}},
+      "ja":{"stringUnit":{"state":"translated","value":"このアプリだけ暗くするショートカットを作ります。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"创建只让此应用变暗的快捷指令。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"建立只讓此 App 變暗的捷徑。"}},
+      "es":{"stringUnit":{"state":"translated","value":"Crea un atajo que oscurece solo esta app."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Cria um atalho que escurece só este app."}},
+      "fr":{"stringUnit":{"state":"translated","value":"Crée un raccourci qui assombrit uniquement cette app."}},
+      "de":{"stringUnit":{"state":"translated","value":"Erstellt einen Kurzbefehl, der nur diese App abdunkelt."}},
+      "it":{"stringUnit":{"state":"translated","value":"Crea un comando rapido che scurisce solo questa app."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Создаёт команду, которая затемняет только это приложение."}},
+      "id":{"stringUnit":{"state":"translated","value":"Membuat pintasan yang menggelapkan layar hanya untuk aplikasi ini."}},
+      "hi":{"stringUnit":{"state":"translated","value":"सिर्फ़ इस ऐप को मंद करने वाला शॉर्टकट बनाता है।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"ينشئ اختصارًا يعتّم الشاشة لهذا التطبيق فقط."}},
+      "vi":{"stringUnit":{"state":"translated","value":"Tạo phím tắt chỉ làm tối màn hình cho ứng dụng này."}},
+      "th":{"stringUnit":{"state":"translated","value":"สร้างคำสั่งลัดที่ทำให้หน้าจอมืดเฉพาะแอปนี้"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Yalnızca bu uygulamada ekranı karartan bir kısayol oluşturur."}}
+    }},
+    "단축어 이름": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"단축어 이름"}},
+      "en":{"stringUnit":{"state":"translated","value":"Shortcut name"}},
+      "ja":{"stringUnit":{"state":"translated","value":"ショートカット名"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"快捷指令名称"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"捷徑名稱"}},
+      "es":{"stringUnit":{"state":"translated","value":"Nombre del atajo"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Nome do atalho"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Nom du raccourci"}},
+      "de":{"stringUnit":{"state":"translated","value":"Name des Kurzbefehls"}},
+      "it":{"stringUnit":{"state":"translated","value":"Nome del comando rapido"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Название команды"}},
+      "id":{"stringUnit":{"state":"translated","value":"Nama pintasan"}},
+      "hi":{"stringUnit":{"state":"translated","value":"शॉर्टकट का नाम"}},
+      "ar":{"stringUnit":{"state":"translated","value":"اسم الاختصار"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Tên phím tắt"}},
+      "th":{"stringUnit":{"state":"translated","value":"ชื่อคำสั่งลัด"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Kısayol adı"}}
+    }},
+    "단축어 만들기": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"단축어 만들기"}},
+      "en":{"stringUnit":{"state":"translated","value":"Create shortcut"}},
+      "ja":{"stringUnit":{"state":"translated","value":"ショートカットを作成"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"创建快捷指令"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"建立捷徑"}},
+      "es":{"stringUnit":{"state":"translated","value":"Crear atajo"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Criar atalho"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Créer le raccourci"}},
+      "de":{"stringUnit":{"state":"translated","value":"Kurzbefehl erstellen"}},
+      "it":{"stringUnit":{"state":"translated","value":"Crea comando rapido"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Создать команду"}},
+      "id":{"stringUnit":{"state":"translated","value":"Buat pintasan"}},
+      "hi":{"stringUnit":{"state":"translated","value":"शॉर्टकट बनाएँ"}},
+      "ar":{"stringUnit":{"state":"translated","value":"إنشاء اختصار"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Tạo phím tắt"}},
+      "th":{"stringUnit":{"state":"translated","value":"สร้างคำสั่งลัด"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Kısayol oluştur"}}
+    }},
+    "홈 화면 아이콘 이름이 돼요. 나중에 바꿀 수 있어요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"홈 화면 아이콘 이름이 돼요. 나중에 바꿀 수 있어요."}},
+      "en":{"stringUnit":{"state":"translated","value":"It becomes the Home Screen icon’s name. You can change it later."}},
+      "ja":{"stringUnit":{"state":"translated","value":"ホーム画面アイコンの名前になります。あとで変更できます。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"这会成为主屏幕图标的名称，之后可以修改。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"這會成為主畫面圖示的名稱，之後可以修改。"}},
+      "es":{"stringUnit":{"state":"translated","value":"Será el nombre del icono en la pantalla de inicio. Puedes cambiarlo después."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Vai ser o nome do ícone na tela de início. Você pode mudar depois."}},
+      "fr":{"stringUnit":{"state":"translated","value":"Ce sera le nom de l’icône sur l’écran d’accueil. Vous pourrez le changer plus tard."}},
+      "de":{"stringUnit":{"state":"translated","value":"Das wird der Name des Symbols auf dem Home-Bildschirm. Du kannst ihn später ändern."}},
+      "it":{"stringUnit":{"state":"translated","value":"Sarà il nome dell’icona nella schermata Home. Potrai cambiarlo più tardi."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Это название значка на экране «Домой». Его можно изменить позже."}},
+      "id":{"stringUnit":{"state":"translated","value":"Ini jadi nama ikon di Layar Utama. Bisa diubah nanti."}},
+      "hi":{"stringUnit":{"state":"translated","value":"यही होम स्क्रीन आइकन का नाम बनेगा। बाद में बदल सकते हैं।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"سيصبح اسم الأيقونة على الشاشة الرئيسية. يمكنك تغييره لاحقًا."}},
+      "vi":{"stringUnit":{"state":"translated","value":"Đây sẽ là tên biểu tượng trên Màn hình chính. Bạn có thể đổi sau."}},
+      "th":{"stringUnit":{"state":"translated","value":"จะเป็นชื่อไอคอนบนหน้าจอโฮม แก้ไขทีหลังได้"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Ana Ekran simgesinin adı olur. Sonra değiştirebilirsiniz."}}
+    }},
+    "만들기": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"만들기"}},
+      "en":{"stringUnit":{"state":"translated","value":"Create"}},
+      "ja":{"stringUnit":{"state":"translated","value":"作成"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"创建"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"建立"}},
+      "es":{"stringUnit":{"state":"translated","value":"Crear"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Criar"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Créer"}},
+      "de":{"stringUnit":{"state":"translated","value":"Erstellen"}},
+      "it":{"stringUnit":{"state":"translated","value":"Crea"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Создать"}},
+      "id":{"stringUnit":{"state":"translated","value":"Buat"}},
+      "hi":{"stringUnit":{"state":"translated","value":"बनाएँ"}},
+      "ar":{"stringUnit":{"state":"translated","value":"إنشاء"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Tạo"}},
+      "th":{"stringUnit":{"state":"translated","value":"สร้าง"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Oluştur"}}
+    }},
+    "뒤로": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"뒤로"}},
+      "en":{"stringUnit":{"state":"translated","value":"Back"}},
+      "ja":{"stringUnit":{"state":"translated","value":"戻る"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"返回"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"返回"}},
+      "es":{"stringUnit":{"state":"translated","value":"Atrás"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Voltar"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Retour"}},
+      "de":{"stringUnit":{"state":"translated","value":"Zurück"}},
+      "it":{"stringUnit":{"state":"translated","value":"Indietro"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Назад"}},
+      "id":{"stringUnit":{"state":"translated","value":"Kembali"}},
+      "hi":{"stringUnit":{"state":"translated","value":"वापस"}},
+      "ar":{"stringUnit":{"state":"translated","value":"رجوع"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Quay lại"}},
+      "th":{"stringUnit":{"state":"translated","value":"ย้อนกลับ"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Geri"}}
+    }},
+    "‘단축어’를 고르고 ‘단축어 추가’를 누른 뒤 여기로 돌아와요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"‘단축어’를 고르고 ‘단축어 추가’를 누른 뒤 여기로 돌아와요."}},
+      "en":{"stringUnit":{"state":"translated","value":"Choose “Shortcuts”, tap “Add Shortcut”, then come back here."}},
+      "ja":{"stringUnit":{"state":"translated","value":"「ショートカット」を選んで「ショートカットを追加」をタップしたら、ここに戻ってきてください。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"选择“快捷指令”，点“添加快捷指令”，然后回到这里。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"選擇「捷徑」，點「加入捷徑」，然後回到這裡。"}},
+      "es":{"stringUnit":{"state":"translated","value":"Elige «Atajos», toca «Añadir atajo» y vuelve aquí."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Escolha “Atalhos”, toque em “Adicionar Atalho” e volte aqui."}},
+      "fr":{"stringUnit":{"state":"translated","value":"Choisissez « Raccourcis », touchez « Ajouter le raccourci », puis revenez ici."}},
+      "de":{"stringUnit":{"state":"translated","value":"Wähle „Kurzbefehle“, tippe auf „Kurzbefehl hinzufügen“ und komm hierher zurück."}},
+      "it":{"stringUnit":{"state":"translated","value":"Scegli «Comandi rapidi», tocca «Aggiungi comando rapido» e torna qui."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Выберите «Команды», нажмите «Добавить команду» и вернитесь сюда."}},
+      "id":{"stringUnit":{"state":"translated","value":"Pilih “Pintasan”, ketuk “Tambah Pintasan”, lalu kembali ke sini."}},
+      "hi":{"stringUnit":{"state":"translated","value":"“शॉर्टकट” चुनें, “शॉर्टकट जोड़ें” दबाएँ, फिर यहाँ लौट आएँ।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"اختر «الاختصارات» ثم اضغط «إضافة اختصار» وعُد إلى هنا."}},
+      "vi":{"stringUnit":{"state":"translated","value":"Chọn “Phím tắt”, nhấn “Thêm phím tắt”, rồi quay lại đây."}},
+      "th":{"stringUnit":{"state":"translated","value":"เลือก “คำสั่งลัด” แตะ “เพิ่มคำสั่งลัด” แล้วกลับมาที่นี่"}},
+      "tr":{"stringUnit":{"state":"translated","value":"“Kısayollar”ı seçin, “Kısayol Ekle”ye dokunun, sonra buraya dönün."}}
+    }},
+    "1. 단축어 추가": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"1. 단축어 추가"}},
+      "en":{"stringUnit":{"state":"translated","value":"1. Add the shortcut"}},
+      "ja":{"stringUnit":{"state":"translated","value":"1. ショートカットを追加"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"1. 添加快捷指令"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"1. 加入捷徑"}},
+      "es":{"stringUnit":{"state":"translated","value":"1. Añade el atajo"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"1. Adicione o atalho"}},
+      "fr":{"stringUnit":{"state":"translated","value":"1. Ajoutez le raccourci"}},
+      "de":{"stringUnit":{"state":"translated","value":"1. Kurzbefehl hinzufügen"}},
+      "it":{"stringUnit":{"state":"translated","value":"1. Aggiungi il comando rapido"}},
+      "ru":{"stringUnit":{"state":"translated","value":"1. Добавьте команду"}},
+      "id":{"stringUnit":{"state":"translated","value":"1. Tambah pintasan"}},
+      "hi":{"stringUnit":{"state":"translated","value":"1. शॉर्टकट जोड़ें"}},
+      "ar":{"stringUnit":{"state":"translated","value":"1. إضافة الاختصار"}},
+      "vi":{"stringUnit":{"state":"translated","value":"1. Thêm phím tắt"}},
+      "th":{"stringUnit":{"state":"translated","value":"1. เพิ่มคำสั่งลัด"}},
+      "tr":{"stringUnit":{"state":"translated","value":"1. Kısayolu ekleyin"}}
+    }},
+    "단축어 열기": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"단축어 열기"}},
+      "en":{"stringUnit":{"state":"translated","value":"Open Shortcuts"}},
+      "ja":{"stringUnit":{"state":"translated","value":"ショートカットを開く"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"打开快捷指令"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"打開捷徑"}},
+      "es":{"stringUnit":{"state":"translated","value":"Abrir Atajos"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Abrir Atalhos"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Ouvrir Raccourcis"}},
+      "de":{"stringUnit":{"state":"translated","value":"Kurzbefehle öffnen"}},
+      "it":{"stringUnit":{"state":"translated","value":"Apri Comandi rapidi"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Открыть «Команды»"}},
+      "id":{"stringUnit":{"state":"translated","value":"Buka Pintasan"}},
+      "hi":{"stringUnit":{"state":"translated","value":"शॉर्टकट खोलें"}},
+      "ar":{"stringUnit":{"state":"translated","value":"فتح الاختصارات"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Mở Phím tắt"}},
+      "th":{"stringUnit":{"state":"translated","value":"เปิดคำสั่งลัด"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Kısayollar’ı aç"}}
+    }},
+    "화살표(⌄)를 눌러 ‘자동화’를 켜요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"화살표(⌄)를 눌러 ‘자동화’를 켜요."}},
+      "en":{"stringUnit":{"state":"translated","value":"Tap the arrow (⌄) and turn on “Automation”."}},
+      "ja":{"stringUnit":{"state":"translated","value":"矢印（⌄）をタップして「オートメーション」をオンにします。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"点按箭头（⌄），打开“自动化”。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"點一下箭頭（⌄），開啟「自動化」。"}},
+      "es":{"stringUnit":{"state":"translated","value":"Toca la flecha (⌄) y activa «Automatización»."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Toque na seta (⌄) e ative “Automação”."}},
+      "fr":{"stringUnit":{"state":"translated","value":"Touchez la flèche (⌄) et activez « Automatisation »."}},
+      "de":{"stringUnit":{"state":"translated","value":"Tippe auf den Pfeil (⌄) und schalte „Automation“ ein."}},
+      "it":{"stringUnit":{"state":"translated","value":"Tocca la freccia (⌄) e attiva «Automazione»."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Нажмите стрелку (⌄) и включите «Автоматизацию»."}},
+      "id":{"stringUnit":{"state":"translated","value":"Ketuk panah (⌄), lalu aktifkan “Otomatisasi”."}},
+      "hi":{"stringUnit":{"state":"translated","value":"तीर (⌄) दबाएँ और “ऑटोमेशन” चालू करें।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"اضغط على السهم (⌄) وشغّل «الأتمتة»."}},
+      "vi":{"stringUnit":{"state":"translated","value":"Nhấn mũi tên (⌄) và bật “Tự động hóa”."}},
+      "th":{"stringUnit":{"state":"translated","value":"แตะลูกศร (⌄) แล้วเปิด “ระบบอัตโนมัติ”"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Oka (⌄) dokunup “Otomasyon”u açın."}}
+    }},
+    "맨 위 이름을 눌러 ‘홈 화면에 추가’를 눌러요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"맨 위 이름을 눌러 ‘홈 화면에 추가’를 눌러요."}},
+      "en":{"stringUnit":{"state":"translated","value":"Tap the name at the top, then tap “Add to Home Screen”."}},
+      "ja":{"stringUnit":{"state":"translated","value":"一番上の名前をタップして「ホーム画面に追加」をタップします。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"点按最上方的名称，再点“添加到主屏幕”。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"點一下最上方的名稱，再點「加入主畫面」。"}},
+      "es":{"stringUnit":{"state":"translated","value":"Toca el nombre de arriba y luego «Añadir a pantalla de inicio»."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Toque no nome no topo e depois em “Adicionar à Tela de Início”."}},
+      "fr":{"stringUnit":{"state":"translated","value":"Touchez le nom en haut, puis « Sur l’écran d’accueil »."}},
+      "de":{"stringUnit":{"state":"translated","value":"Tippe oben auf den Namen und dann auf „Zum Home-Bildschirm“."}},
+      "it":{"stringUnit":{"state":"translated","value":"Tocca il nome in alto, poi «Aggiungi alla schermata Home»."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Нажмите на название вверху, затем «На экран “Домой”»."}},
+      "id":{"stringUnit":{"state":"translated","value":"Ketuk nama di bagian atas, lalu “Tambah ke Layar Utama”."}},
+      "hi":{"stringUnit":{"state":"translated","value":"सबसे ऊपर के नाम को दबाएँ, फिर “होम स्क्रीन में जोड़ें” दबाएँ।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"اضغط على الاسم في الأعلى ثم «إضافة إلى الشاشة الرئيسية»."}},
+      "vi":{"stringUnit":{"state":"translated","value":"Nhấn tên ở trên cùng, rồi nhấn “Thêm vào Màn hình chính”."}},
+      "th":{"stringUnit":{"state":"translated","value":"แตะชื่อด้านบนสุด แล้วแตะ “เพิ่มไปยังหน้าจอโฮม”"}},
+      "tr":{"stringUnit":{"state":"translated","value":"En üstteki ada dokunup “Ana Ekrana Ekle”ye dokunun."}}
+    }},
+    "2. 자동화 켜고 홈 화면에 추가": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"2. 자동화 켜고 홈 화면에 추가"}},
+      "en":{"stringUnit":{"state":"translated","value":"2. Turn on Automation, add to Home Screen"}},
+      "ja":{"stringUnit":{"state":"translated","value":"2. オートメーションをオンにしてホーム画面に追加"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"2. 打开自动化并添加到主屏幕"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"2. 開啟自動化並加入主畫面"}},
+      "es":{"stringUnit":{"state":"translated","value":"2. Activa Automatización y añade a la pantalla de inicio"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"2. Ative a Automação e adicione à tela de início"}},
+      "fr":{"stringUnit":{"state":"translated","value":"2. Activez Automatisation et ajoutez à l’écran d’accueil"}},
+      "de":{"stringUnit":{"state":"translated","value":"2. Automation einschalten und zum Home-Bildschirm hinzufügen"}},
+      "it":{"stringUnit":{"state":"translated","value":"2. Attiva Automazione e aggiungi alla schermata Home"}},
+      "ru":{"stringUnit":{"state":"translated","value":"2. Включите автоматизацию и добавьте на экран «Домой»"}},
+      "id":{"stringUnit":{"state":"translated","value":"2. Aktifkan otomatisasi dan tambah ke Layar Utama"}},
+      "hi":{"stringUnit":{"state":"translated","value":"2. ऑटोमेशन चालू करें और होम स्क्रीन में जोड़ें"}},
+      "ar":{"stringUnit":{"state":"translated","value":"2. شغّل الأتمتة وأضِف إلى الشاشة الرئيسية"}},
+      "vi":{"stringUnit":{"state":"translated","value":"2. Bật tự động hóa và thêm vào Màn hình chính"}},
+      "th":{"stringUnit":{"state":"translated","value":"2. เปิดระบบอัตโนมัติและเพิ่มไปยังหน้าจอโฮม"}},
+      "tr":{"stringUnit":{"state":"translated","value":"2. Otomasyonu açın ve Ana Ekrana ekleyin"}}
+    }},
+    "이제 홈 화면의 새 아이콘으로 앱을 열면 처음부터 어두워요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"이제 홈 화면의 새 아이콘으로 앱을 열면 처음부터 어두워요."}},
+      "en":{"stringUnit":{"state":"translated","value":"Now open the app from its new Home Screen icon and it starts dark from the very first moment."}},
+      "ja":{"stringUnit":{"state":"translated","value":"ホーム画面の新しいアイコンからアプリを開くと、最初から暗い状態で開きます。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"现在从主屏幕上的新图标打开应用，一开始就是暗的。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"現在從主畫面上的新圖示開啟 App，一開始就是暗的。"}},
+      "es":{"stringUnit":{"state":"translated","value":"Ahora, si abres la app desde el nuevo icono de la pantalla de inicio, se abrirá oscura desde el principio."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Agora, ao abrir o app pelo novo ícone da tela de início, ele já abre escuro."}},
+      "fr":{"stringUnit":{"state":"translated","value":"Désormais, en ouvrant l’app depuis la nouvelle icône de l’écran d’accueil, l’écran est sombre dès le départ."}},
+      "de":{"stringUnit":{"state":"translated","value":"Wenn du die App jetzt über das neue Symbol auf dem Home-Bildschirm öffnest, ist sie von Anfang an dunkel."}},
+      "it":{"stringUnit":{"state":"translated","value":"Ora, aprendo l’app dalla nuova icona nella schermata Home, parte già scura."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Теперь, если открыть приложение через новый значок на экране «Домой», оно сразу будет тёмным."}},
+      "id":{"stringUnit":{"state":"translated","value":"Sekarang, kalau aplikasi dibuka lewat ikon baru di Layar Utama, layar sudah gelap dari awal."}},
+      "hi":{"stringUnit":{"state":"translated","value":"अब होम स्क्रीन के नए आइकन से ऐप खोलेंगे तो वह शुरू से ही मंद रहेगा।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"الآن عند فتح التطبيق من الأيقونة الجديدة على الشاشة الرئيسية، سيبدأ معتمًا من اللحظة الأولى."}},
+      "vi":{"stringUnit":{"state":"translated","value":"Giờ mở ứng dụng bằng biểu tượng mới trên Màn hình chính, màn hình sẽ tối ngay từ đầu."}},
+      "th":{"stringUnit":{"state":"translated","value":"ตอนนี้ถ้าเปิดแอปจากไอคอนใหม่บนหน้าจอโฮม หน้าจอจะมืดตั้งแต่แรก"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Artık uygulamayı Ana Ekrandaki yeni simgeden açarsanız en baştan karanlık açılır."}}
+    }},
+    "사진첩에 저장하는 중…": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"사진첩에 저장하는 중…"}},
+      "en":{"stringUnit":{"state":"translated","value":"Saving to Photos…"}},
+      "ja":{"stringUnit":{"state":"translated","value":"写真に保存中…"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"正在保存到“照片”…"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"正在儲存到照片…"}},
+      "es":{"stringUnit":{"state":"translated","value":"Guardando en Fotos…"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Salvando em Fotos…"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Enregistrement dans Photos…"}},
+      "de":{"stringUnit":{"state":"translated","value":"Wird in Fotos gesichert…"}},
+      "it":{"stringUnit":{"state":"translated","value":"Salvataggio in Foto…"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Сохраняем в «Фото»…"}},
+      "id":{"stringUnit":{"state":"translated","value":"Menyimpan ke Foto…"}},
+      "hi":{"stringUnit":{"state":"translated","value":"फ़ोटो में सहेजा जा रहा है…"}},
+      "ar":{"stringUnit":{"state":"translated","value":"جارٍ الحفظ في الصور…"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Đang lưu vào Ảnh…"}},
+      "th":{"stringUnit":{"state":"translated","value":"กำลังบันทึกลงรูปภาพ…"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Fotoğraflar’a kaydediliyor…"}}
+    }},
+    "홈 화면 아이콘에 쓸 앱 그림을 사진첩에 저장": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"홈 화면 아이콘에 쓸 앱 그림을 사진첩에 저장"}},
+      "en":{"stringUnit":{"state":"translated","value":"Save the app image for the Home Screen icon to Photos"}},
+      "ja":{"stringUnit":{"state":"translated","value":"ホーム画面アイコン用のアプリ画像を写真に保存"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"将用于主屏幕图标的应用图片保存到“照片”"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"將主畫面圖示要用的 App 圖片儲存到照片"}},
+      "es":{"stringUnit":{"state":"translated","value":"Guardar en Fotos la imagen de la app para el icono de la pantalla de inicio"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Salvar em Fotos a imagem do app para o ícone da tela de início"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Enregistrer dans Photos l’image de l’app pour l’icône de l’écran d’accueil"}},
+      "de":{"stringUnit":{"state":"translated","value":"Das App-Bild für das Home-Bildschirm-Symbol in Fotos sichern"}},
+      "it":{"stringUnit":{"state":"translated","value":"Salva in Foto l’immagine dell’app per l’icona nella schermata Home"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Сохранить в «Фото» картинку приложения для значка на экране «Домой»"}},
+      "id":{"stringUnit":{"state":"translated","value":"Simpan gambar aplikasi untuk ikon Layar Utama ke Foto"}},
+      "hi":{"stringUnit":{"state":"translated","value":"होम स्क्रीन आइकन के लिए ऐप की तस्वीर फ़ोटो में सहेजें"}},
+      "ar":{"stringUnit":{"state":"translated","value":"احفظ صورة التطبيق لأيقونة الشاشة الرئيسية في الصور"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Lưu ảnh ứng dụng làm biểu tượng Màn hình chính vào Ảnh"}},
+      "th":{"stringUnit":{"state":"translated","value":"บันทึกรูปแอปสำหรับไอคอนหน้าจอโฮมลงรูปภาพ"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Ana Ekran simgesi için uygulama görselini Fotoğraflar’a kaydet"}}
+    }},
+    "홈 화면에 추가할 때 ‘이미지’ 탭에서 이 그림을 골라요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"홈 화면에 추가할 때 ‘이미지’ 탭에서 이 그림을 골라요."}},
+      "en":{"stringUnit":{"state":"translated","value":"When adding to Home Screen, pick this picture from the “Image” tab."}},
+      "ja":{"stringUnit":{"state":"translated","value":"ホーム画面に追加するときは、「画像」タブでこの画像を選びます。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"添加到主屏幕时，在“图像”标签页里选这张图片。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"加入主畫面時，在「影像」分頁選這張圖片。"}},
+      "es":{"stringUnit":{"state":"translated","value":"Al añadir a la pantalla de inicio, elige esta imagen en la pestaña «Imagen»."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Ao adicionar à tela de início, escolha esta imagem na aba “Imagem”."}},
+      "fr":{"stringUnit":{"state":"translated","value":"Lors de l’ajout à l’écran d’accueil, choisissez cette image dans l’onglet « Image »."}},
+      "de":{"stringUnit":{"state":"translated","value":"Wähle dieses Bild beim Hinzufügen zum Home-Bildschirm im Tab „Bild“ aus."}},
+      "it":{"stringUnit":{"state":"translated","value":"Quando aggiungi alla schermata Home, scegli questa immagine nella scheda «Immagine»."}},
+      "ru":{"stringUnit":{"state":"translated","value":"При добавлении на экран «Домой» выберите эту картинку на вкладке «Изображение»."}},
+      "id":{"stringUnit":{"state":"translated","value":"Saat menambah ke Layar Utama, pilih gambar ini di tab “Gambar”."}},
+      "hi":{"stringUnit":{"state":"translated","value":"होम स्क्रीन में जोड़ते समय “इमेज” टैब में यह तस्वीर चुनें।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"عند الإضافة إلى الشاشة الرئيسية، اختر هذه الصورة من تبويب «صورة»."}},
+      "vi":{"stringUnit":{"state":"translated","value":"Khi thêm vào Màn hình chính, hãy chọn ảnh này ở tab “Hình ảnh”."}},
+      "th":{"stringUnit":{"state":"translated","value":"ตอนเพิ่มไปยังหน้าจอโฮม ให้เลือกรูปนี้ในแท็บ “รูปภาพ”"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Ana Ekrana eklerken “Görsel” sekmesinden bu görseli seçin."}}
+    }},
+    "단축어 안내": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"단축어 안내"}},
+      "en":{"stringUnit":{"state":"translated","value":"Shortcut guide"}},
+      "ja":{"stringUnit":{"state":"translated","value":"ショートカットのガイド"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"快捷指令指南"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"捷徑指南"}},
+      "es":{"stringUnit":{"state":"translated","value":"Guía del atajo"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Guia do atalho"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Guide du raccourci"}},
+      "de":{"stringUnit":{"state":"translated","value":"Anleitung zum Kurzbefehl"}},
+      "it":{"stringUnit":{"state":"translated","value":"Guida al comando rapido"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Как настроить команду"}},
+      "id":{"stringUnit":{"state":"translated","value":"Panduan pintasan"}},
+      "hi":{"stringUnit":{"state":"translated","value":"शॉर्टकट गाइड"}},
+      "ar":{"stringUnit":{"state":"translated","value":"دليل الاختصار"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Hướng dẫn phím tắt"}},
+      "th":{"stringUnit":{"state":"translated","value":"คู่มือคำสั่งลัด"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Kısayol rehberi"}}
+    }},
+    "앱 그림을 찾지 못했어요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"앱 그림을 찾지 못했어요."}},
+      "en":{"stringUnit":{"state":"translated","value":"Couldn’t find the app’s image."}},
+      "ja":{"stringUnit":{"state":"translated","value":"アプリの画像が見つかりません。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"找不到应用图片。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"找不到 App 圖片。"}},
+      "es":{"stringUnit":{"state":"translated","value":"No se encontró la imagen de la app."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Não foi possível encontrar a imagem do app."}},
+      "fr":{"stringUnit":{"state":"translated","value":"Image de l’app introuvable."}},
+      "de":{"stringUnit":{"state":"translated","value":"Das App-Bild wurde nicht gefunden."}},
+      "it":{"stringUnit":{"state":"translated","value":"Immagine dell’app non trovata."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Не удалось найти картинку приложения."}},
+      "id":{"stringUnit":{"state":"translated","value":"Gambar aplikasi tidak ditemukan."}},
+      "hi":{"stringUnit":{"state":"translated","value":"ऐप की तस्वीर नहीं मिली।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"لم يتم العثور على صورة التطبيق."}},
+      "vi":{"stringUnit":{"state":"translated","value":"Không tìm thấy ảnh ứng dụng."}},
+      "th":{"stringUnit":{"state":"translated","value":"ไม่พบรูปของแอป"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Uygulama görseli bulunamadı."}}
+    }},
+    "사진첩에 저장하지 못했어요. 사진 접근을 허용해 주세요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"사진첩에 저장하지 못했어요. 사진 접근을 허용해 주세요."}},
+      "en":{"stringUnit":{"state":"translated","value":"Couldn’t save to Photos. Please allow photo access."}},
+      "ja":{"stringUnit":{"state":"translated","value":"写真に保存できませんでした。写真へのアクセスを許可してください。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"无法保存到“照片”。请允许访问照片。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"無法儲存到照片。請允許存取照片。"}},
+      "es":{"stringUnit":{"state":"translated","value":"No se pudo guardar en Fotos. Permite el acceso a las fotos."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Não foi possível salvar em Fotos. Permita o acesso às fotos."}},
+      "fr":{"stringUnit":{"state":"translated","value":"Impossible d’enregistrer dans Photos. Autorisez l’accès aux photos."}},
+      "de":{"stringUnit":{"state":"translated","value":"Das Sichern in Fotos hat nicht geklappt. Erlaube den Zugriff auf Fotos."}},
+      "it":{"stringUnit":{"state":"translated","value":"Impossibile salvare in Foto. Consenti l’accesso alle foto."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Не удалось сохранить в «Фото». Разрешите доступ к фото."}},
+      "id":{"stringUnit":{"state":"translated","value":"Gagal menyimpan ke Foto. Izinkan akses ke foto."}},
+      "hi":{"stringUnit":{"state":"translated","value":"फ़ोटो में सहेज नहीं सके। फ़ोटो का एक्सेस दें।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"تعذّر الحفظ في الصور. اسمح بالوصول إلى الصور."}},
+      "vi":{"stringUnit":{"state":"translated","value":"Không lưu được vào Ảnh. Hãy cho phép truy cập ảnh."}},
+      "th":{"stringUnit":{"state":"translated","value":"บันทึกลงรูปภาพไม่ได้ โปรดอนุญาตการเข้าถึงรูปภาพ"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Fotoğraflar’a kaydedilemedi. Fotoğraflara erişime izin verin."}}
+    }},
+    "사진첩에 저장했어요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"사진첩에 저장했어요."}},
+      "en":{"stringUnit":{"state":"translated","value":"Saved to Photos."}},
+      "ja":{"stringUnit":{"state":"translated","value":"写真に保存しました。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"已保存到“照片”。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"已儲存到照片。"}},
+      "es":{"stringUnit":{"state":"translated","value":"Guardada en Fotos."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Salvo em Fotos."}},
+      "fr":{"stringUnit":{"state":"translated","value":"Enregistré dans Photos."}},
+      "de":{"stringUnit":{"state":"translated","value":"In Fotos gesichert."}},
+      "it":{"stringUnit":{"state":"translated","value":"Salvata in Foto."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Сохранено в «Фото»."}},
+      "id":{"stringUnit":{"state":"translated","value":"Tersimpan di Foto."}},
+      "hi":{"stringUnit":{"state":"translated","value":"फ़ोटो में सहेज लिया।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"تم الحفظ في الصور."}},
+      "vi":{"stringUnit":{"state":"translated","value":"Đã lưu vào Ảnh."}},
+      "th":{"stringUnit":{"state":"translated","value":"บันทึกลงรูปภาพแล้ว"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Fotoğraflar’a kaydedildi."}}
+    }},
+    "만들기를 누른 뒤": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"만들기를 누른 뒤"}},
+      "en":{"stringUnit":{"state":"translated","value":"After tapping Create"}},
+      "ja":{"stringUnit":{"state":"translated","value":"「作成」をタップしたあと"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"点“创建”之后"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"點「建立」之後"}},
+      "es":{"stringUnit":{"state":"translated","value":"Después de tocar «Crear»"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Depois de tocar em “Criar”"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Après avoir touché « Créer »"}},
+      "de":{"stringUnit":{"state":"translated","value":"Nach dem Tippen auf „Erstellen“"}},
+      "it":{"stringUnit":{"state":"translated","value":"Dopo aver toccato «Crea»"}},
+      "ru":{"stringUnit":{"state":"translated","value":"После нажатия «Создать»"}},
+      "id":{"stringUnit":{"state":"translated","value":"Setelah mengetuk “Buat”"}},
+      "hi":{"stringUnit":{"state":"translated","value":"“बनाएँ” दबाने के बाद"}},
+      "ar":{"stringUnit":{"state":"translated","value":"بعد الضغط على «إنشاء»"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Sau khi nhấn “Tạo”"}},
+      "th":{"stringUnit":{"state":"translated","value":"หลังแตะ “สร้าง”"}},
+      "tr":{"stringUnit":{"state":"translated","value":"“Oluştur”a dokunduktan sonra"}}
+    }},
+    "① ‘단축어’를 고르고 ‘단축어 추가’를 눌러요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"① ‘단축어’를 고르고 ‘단축어 추가’를 눌러요."}},
+      "en":{"stringUnit":{"state":"translated","value":"① Choose “Shortcuts” and tap “Add Shortcut”."}},
+      "ja":{"stringUnit":{"state":"translated","value":"① 「ショートカット」を選んで「ショートカットを追加」をタップします。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"① 选择“快捷指令”，点“添加快捷指令”。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"① 選擇「捷徑」，點「加入捷徑」。"}},
+      "es":{"stringUnit":{"state":"translated","value":"① Elige «Atajos» y toca «Añadir atajo»."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"① Escolha “Atalhos” e toque em “Adicionar Atalho”."}},
+      "fr":{"stringUnit":{"state":"translated","value":"① Choisissez « Raccourcis » et touchez « Ajouter le raccourci »."}},
+      "de":{"stringUnit":{"state":"translated","value":"① Wähle „Kurzbefehle“ und tippe auf „Kurzbefehl hinzufügen“."}},
+      "it":{"stringUnit":{"state":"translated","value":"① Scegli «Comandi rapidi» e tocca «Aggiungi comando rapido»."}},
+      "ru":{"stringUnit":{"state":"translated","value":"① Выберите «Команды» и нажмите «Добавить команду»."}},
+      "id":{"stringUnit":{"state":"translated","value":"① Pilih “Pintasan” dan ketuk “Tambah Pintasan”."}},
+      "hi":{"stringUnit":{"state":"translated","value":"① “शॉर्टकट” चुनें और “शॉर्टकट जोड़ें” दबाएँ।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"① اختر «الاختصارات» ثم اضغط «إضافة اختصار»."}},
+      "vi":{"stringUnit":{"state":"translated","value":"① Chọn “Phím tắt” và nhấn “Thêm phím tắt”."}},
+      "th":{"stringUnit":{"state":"translated","value":"① เลือก “คำสั่งลัด” แล้วแตะ “เพิ่มคำสั่งลัด”"}},
+      "tr":{"stringUnit":{"state":"translated","value":"① “Kısayollar”ı seçin ve “Kısayol Ekle”ye dokunun."}}
+    }},
+    "② 화살표(⌄)를 눌러 ‘자동화’를 켜요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"② 화살표(⌄)를 눌러 ‘자동화’를 켜요."}},
+      "en":{"stringUnit":{"state":"translated","value":"② Tap the arrow (⌄) and turn on “Automation”."}},
+      "ja":{"stringUnit":{"state":"translated","value":"② 矢印（⌄）をタップして「オートメーション」をオンにします。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"② 点按箭头（⌄），打开“自动化”。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"② 點一下箭頭（⌄），開啟「自動化」。"}},
+      "es":{"stringUnit":{"state":"translated","value":"② Toca la flecha (⌄) y activa «Automatización»."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"② Toque na seta (⌄) e ative “Automação”."}},
+      "fr":{"stringUnit":{"state":"translated","value":"② Touchez la flèche (⌄) et activez « Automatisation »."}},
+      "de":{"stringUnit":{"state":"translated","value":"② Tippe auf den Pfeil (⌄) und schalte „Automation“ ein."}},
+      "it":{"stringUnit":{"state":"translated","value":"② Tocca la freccia (⌄) e attiva «Automazione»."}},
+      "ru":{"stringUnit":{"state":"translated","value":"② Нажмите стрелку (⌄) и включите «Автоматизацию»."}},
+      "id":{"stringUnit":{"state":"translated","value":"② Ketuk panah (⌄), lalu aktifkan “Otomatisasi”."}},
+      "hi":{"stringUnit":{"state":"translated","value":"② तीर (⌄) दबाएँ और “ऑटोमेशन” चालू करें।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"② اضغط على السهم (⌄) وشغّل «الأتمتة»."}},
+      "vi":{"stringUnit":{"state":"translated","value":"② Nhấn mũi tên (⌄) và bật “Tự động hóa”."}},
+      "th":{"stringUnit":{"state":"translated","value":"② แตะลูกศร (⌄) แล้วเปิด “ระบบอัตโนมัติ”"}},
+      "tr":{"stringUnit":{"state":"translated","value":"② Oka (⌄) dokunup “Otomasyon”u açın."}}
+    }},
+    "③ 맨 위 이름을 눌러 ‘홈 화면에 추가’를 눌러요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"③ 맨 위 이름을 눌러 ‘홈 화면에 추가’를 눌러요."}},
+      "en":{"stringUnit":{"state":"translated","value":"③ Tap the name at the top, then tap “Add to Home Screen”."}},
+      "ja":{"stringUnit":{"state":"translated","value":"③ 一番上の名前をタップして「ホーム画面に追加」をタップします。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"③ 点按最上方的名称，再点“添加到主屏幕”。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"③ 點一下最上方的名稱，再點「加入主畫面」。"}},
+      "es":{"stringUnit":{"state":"translated","value":"③ Toca el nombre de arriba y luego «Añadir a pantalla de inicio»."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"③ Toque no nome no topo e depois em “Adicionar à Tela de Início”."}},
+      "fr":{"stringUnit":{"state":"translated","value":"③ Touchez le nom en haut, puis « Sur l’écran d’accueil »."}},
+      "de":{"stringUnit":{"state":"translated","value":"③ Tippe oben auf den Namen und dann auf „Zum Home-Bildschirm“."}},
+      "it":{"stringUnit":{"state":"translated","value":"③ Tocca il nome in alto, poi «Aggiungi alla schermata Home»."}},
+      "ru":{"stringUnit":{"state":"translated","value":"③ Нажмите на название вверху, затем «На экран “Домой”»."}},
+      "id":{"stringUnit":{"state":"translated","value":"③ Ketuk nama di bagian atas, lalu “Tambah ke Layar Utama”."}},
+      "hi":{"stringUnit":{"state":"translated","value":"③ सबसे ऊपर के नाम को दबाएँ, फिर “होम स्क्रीन में जोड़ें” दबाएँ।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"③ اضغط على الاسم في الأعلى ثم «إضافة إلى الشاشة الرئيسية»."}},
+      "vi":{"stringUnit":{"state":"translated","value":"③ Nhấn tên ở trên cùng, rồi nhấn “Thêm vào Màn hình chính”."}},
+      "th":{"stringUnit":{"state":"translated","value":"③ แตะชื่อด้านบนสุด แล้วแตะ “เพิ่มไปยังหน้าจอโฮม”"}},
+      "tr":{"stringUnit":{"state":"translated","value":"③ En üstteki ada dokunup “Ana Ekrana Ekle”ye dokunun."}}
+    }},
+    "④ 새 아이콘을 눌러요. 처음에만 뜨는 창 두 번은 ‘허용’, ‘항상 허용’을 눌러요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"④ 새 아이콘을 눌러요. 처음에만 뜨는 창 두 번은 ‘허용’, ‘항상 허용’을 눌러요."}},
+      "en":{"stringUnit":{"state":"translated","value":"④ Tap the new icon. The first time only, two prompts appear: tap “Allow”, then “Always Allow”."}},
+      "ja":{"stringUnit":{"state":"translated","value":"④ 新しいアイコンをタップします。初回だけ確認が2回出るので、「許可」「常に許可」をタップします。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"④ 点按新图标。仅首次会出现两次提示，依次点“允许”和“始终允许”。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"④ 點一下新圖像。僅首次會出現兩次提示，依序點「允許」和「永遠允許」。"}},
+      "es":{"stringUnit":{"state":"translated","value":"④ Toca el icono nuevo. Solo la primera vez aparecen dos avisos: toca «Permitir» y luego «Permitir siempre»."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"④ Toque no ícone novo. Só na primeira vez aparecem dois avisos: toque em “Permitir” e depois em “Sempre Permitir”."}},
+      "fr":{"stringUnit":{"state":"translated","value":"④ Touchez la nouvelle icône. La première fois seulement, deux demandes s’affichent : touchez « Autoriser », puis « Toujours autoriser »."}},
+      "de":{"stringUnit":{"state":"translated","value":"④ Tippe auf das neue Symbol. Nur beim ersten Mal erscheinen zwei Abfragen: Tippe auf „Erlauben“ und dann auf „Immer erlauben“."}},
+      "it":{"stringUnit":{"state":"translated","value":"④ Tocca la nuova icona. Solo la prima volta compaiono due richieste: tocca «Consenti», poi «Consenti sempre»."}},
+      "ru":{"stringUnit":{"state":"translated","value":"④ Нажмите новый значок. Только в первый раз появятся два запроса: нажмите «Разрешить», затем «Разрешать всегда»."}},
+      "id":{"stringUnit":{"state":"translated","value":"④ Ketuk ikon baru. Hanya pertama kali, dua permintaan muncul: ketuk “Izinkan”, lalu “Selalu Izinkan”."}},
+      "hi":{"stringUnit":{"state":"translated","value":"④ नया आइकन दबाएँ। सिर्फ़ पहली बार दो संदेश आते हैं: “अनुमति दें” और फिर “हमेशा अनुमति दें” दबाएँ।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"④ اضغط على الأيقونة الجديدة. في المرة الأولى فقط يظهر طلبان: اضغط «السماح» ثم «السماح دائمًا»."}},
+      "vi":{"stringUnit":{"state":"translated","value":"④ Nhấn biểu tượng mới. Chỉ lần đầu có hai lời nhắc: nhấn “Cho phép”, rồi “Luôn cho phép”."}},
+      "th":{"stringUnit":{"state":"translated","value":"④ แตะไอคอนใหม่ ครั้งแรกเท่านั้นจะมีข้อความถามสองครั้ง ให้แตะ “อนุญาต” แล้วแตะ “อนุญาตเสมอ”"}},
+      "tr":{"stringUnit":{"state":"translated","value":"④ Yeni simgeye dokunun. Yalnızca ilk seferde iki istem çıkar: “İzin Ver”e, sonra “Her Zaman İzin Ver”e dokunun."}}
+    }},
+    "이 앱은 더 이상 어두워지지 않아요. 단축어와 홈 화면 아이콘은 직접 지워 주세요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"이 앱은 더 이상 어두워지지 않아요. 단축어와 홈 화면 아이콘은 직접 지워 주세요."}},
+      "en":{"stringUnit":{"state":"translated","value":"This app will no longer dim. Please delete its shortcut and Home Screen icon yourself."}},
+      "ja":{"stringUnit":{"state":"translated","value":"このアプリは暗くならなくなります。ショートカットとホーム画面のアイコンはご自身で削除してください。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"此 App 不会再变暗。请自行删除快捷指令和主屏幕图标。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"此 App 不會再變暗。請自行刪除捷徑和主畫面圖像。"}},
+      "es":{"stringUnit":{"state":"translated","value":"Esta app ya no se oscurecerá. Elimina tú el atajo y el icono de la pantalla de inicio."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Este app não vai mais escurecer. Apague você mesmo o atalho e o ícone da Tela de Início."}},
+      "fr":{"stringUnit":{"state":"translated","value":"Cette app ne s’assombrira plus. Supprimez vous-même le raccourci et l’icône de l’écran d’accueil."}},
+      "de":{"stringUnit":{"state":"translated","value":"Diese App wird nicht mehr abgedunkelt. Lösche den Kurzbefehl und das Symbol auf dem Home-Bildschirm bitte selbst."}},
+      "it":{"stringUnit":{"state":"translated","value":"Questa app non verrà più oscurata. Elimina tu il comando rapido e l’icona nella schermata Home."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Это приложение больше не будет затемняться. Удалите команду и значок с экрана «Домой» самостоятельно."}},
+      "id":{"stringUnit":{"state":"translated","value":"App ini tidak akan diredupkan lagi. Hapus sendiri pintasan dan ikon Layar Utamanya."}},
+      "hi":{"stringUnit":{"state":"translated","value":"यह ऐप अब धुंधला नहीं होगा। शॉर्टकट और होम स्क्रीन आइकन ख़ुद हटा दें।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"لن يُعتَّم هذا التطبيق بعد الآن. احذف الاختصار وأيقونة الشاشة الرئيسية بنفسك."}},
+      "vi":{"stringUnit":{"state":"translated","value":"Ứng dụng này sẽ không còn bị làm tối nữa. Hãy tự xóa phím tắt và biểu tượng trên Màn hình chính."}},
+      "th":{"stringUnit":{"state":"translated","value":"แอปนี้จะไม่มืดลงอีก โปรดลบคำสั่งลัดและไอคอนบนหน้าจอโฮมด้วยตัวเอง"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Bu uygulama artık karartılmayacak. Kısayolu ve Ana Ekran simgesini kendiniz silin."}}
+    }},
     "앱 선택이 지워져요. 단축어는 직접 지워 주세요.": {
       "localizations": {
         "ko": {"stringUnit":{"state":"translated","value":"앱 선택이 지워져요. 단축어는 직접 지워 주세요."}},
@@ -178,48 +780,6 @@
         "vi": {"stringUnit":{"state":"translated","value":"Lựa chọn ứng dụng sẽ bị xóa. Bạn cần xóa các phím tắt riêng."}},
         "th": {"stringUnit":{"state":"translated","value":"แอปที่เลือกไว้จะถูกล้าง โปรดลบคำสั่งลัดแยกต่างหาก"}},
         "tr": {"stringUnit":{"state":"translated","value":"Uygulama seçimleriniz silinir. Kısayolları ayrıca silmeniz gerekir."}}
-      }
-    },
-    "화면 어둡게": {
-      "localizations": {
-        "ko": {"stringUnit":{"state":"translated","value":"화면 어둡게"}},
-        "en": {"stringUnit":{"state":"translated","value":"Dim Screen"}},
-        "ja": {"stringUnit":{"state":"translated","value":"画面を暗くする"}},
-        "zh-Hans": {"stringUnit":{"state":"translated","value":"调暗屏幕"}},
-        "zh-Hant": {"stringUnit":{"state":"translated","value":"調暗螢幕"}},
-        "es": {"stringUnit":{"state":"translated","value":"Atenuar pantalla"}},
-        "pt-BR": {"stringUnit":{"state":"translated","value":"Escurecer a Tela"}},
-        "fr": {"stringUnit":{"state":"translated","value":"Assombrir l’écran"}},
-        "de": {"stringUnit":{"state":"translated","value":"Bildschirm abdunkeln"}},
-        "it": {"stringUnit":{"state":"translated","value":"Attenua schermo"}},
-        "ru": {"stringUnit":{"state":"translated","value":"Затемнить экран"}},
-        "id": {"stringUnit":{"state":"translated","value":"Redupkan Layar"}},
-        "hi": {"stringUnit":{"state":"translated","value":"स्क्रीन की रोशनी कम करें"}},
-        "ar": {"stringUnit":{"state":"translated","value":"تعتيم الشاشة"}},
-        "vi": {"stringUnit":{"state":"translated","value":"Làm tối màn hình"}},
-        "th": {"stringUnit":{"state":"translated","value":"หรี่หน้าจอ"}},
-        "tr": {"stringUnit":{"state":"translated","value":"Ekranı Karart"}}
-      }
-    },
-    "화면을 어둡게 할지 정해요.": {
-      "localizations": {
-        "ko": {"stringUnit":{"state":"translated","value":"화면을 어둡게 할지 정해요."}},
-        "en": {"stringUnit":{"state":"translated","value":"Decides whether to dim the screen."}},
-        "ja": {"stringUnit":{"state":"translated","value":"画面を暗くするかどうかを決めます。"}},
-        "zh-Hans": {"stringUnit":{"state":"translated","value":"决定是否调暗屏幕。"}},
-        "zh-Hant": {"stringUnit":{"state":"translated","value":"決定是否調暗螢幕。"}},
-        "es": {"stringUnit":{"state":"translated","value":"Decide si se debe atenuar la pantalla."}},
-        "pt-BR": {"stringUnit":{"state":"translated","value":"Decide se a tela deve escurecer."}},
-        "fr": {"stringUnit":{"state":"translated","value":"Détermine s’il faut assombrir l’écran."}},
-        "de": {"stringUnit":{"state":"translated","value":"Entscheidet, ob der Bildschirm dunkler werden soll."}},
-        "it": {"stringUnit":{"state":"translated","value":"Decide se attenuare lo schermo."}},
-        "ru": {"stringUnit":{"state":"translated","value":"Определяет, нужно ли затемнить экран."}},
-        "id": {"stringUnit":{"state":"translated","value":"Menentukan apakah layar perlu diredupkan."}},
-        "hi": {"stringUnit":{"state":"translated","value":"तय करता है कि स्क्रीन की रोशनी कम करनी है या नहीं।"}},
-        "ar": {"stringUnit":{"state":"translated","value":"يحدّد ما إذا كان ينبغي تعتيم الشاشة."}},
-        "vi": {"stringUnit":{"state":"translated","value":"Quyết định có làm tối màn hình hay không."}},
-        "th": {"stringUnit":{"state":"translated","value":"ตัดสินใจว่าจะหรี่หน้าจอหรือไม่"}},
-        "tr": {"stringUnit":{"state":"translated","value":"Ekranın karartılıp karartılmayacağına karar verir."}}
       }
     },
     "어두운 정도는 iPhone 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기에서 정해요.": {
@@ -11778,112 +12338,6 @@
         }
       }
     },
-    "자동으로 어둡게": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Darken automatically"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "자동으로 어둡게"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自動で暗くする"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自动调暗"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自動調暗"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Atenuar automáticamente"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escurecer automaticamente"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Assombrir automatiquement"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Automatisch abdunkeln"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oscura automaticamente"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Затемнять автоматически"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Redupkan otomatis"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "स्वतः मंद करें"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "التعتيم تلقائيًا"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tự động làm tối"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "หรี่อัตโนมัติ"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otomatik kıs"
-          }
-        }
-      }
-    },
     "자동화 A에서 실행합니다. 밝기는 바꾸지 않고, 방금 릴스 알림이 왔다는 사실과 시각만 기록합니다.": {
       "localizations": {
         "en": {
@@ -13258,112 +13712,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kendiniz denetleyin"
-          }
-        }
-      }
-    },
-    "최근 기록": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "History"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "최근 기록"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "履歴"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "历史记录"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "記錄"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Historial"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Histórico"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Historique"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verlauf"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cronologia"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "История"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Riwayat"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "इतिहास"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "السجل"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lịch sử"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ประวัติการใช้งาน"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geçmiş"
           }
         }
       }
@@ -21995,113 +22343,6 @@
         }
       }
     },
-    "어둡게 할 때": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dim when"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "어둡게 할 때"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "暗くするタイミング"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "调暗时机"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "調暗時機"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cuándo oscurecer"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quando escurecer"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Moment d’assombrissement"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wann abdunkeln"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quando scurire"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Когда затемнять"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kapan digelapkan"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कब गहरा करें"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "وقت التعتيم"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Khi nào làm tối"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เวลาที่จะทำให้มืด"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ne zaman karartılsın"
-          }
-        }
-      }
-    },
     "알림이 올 때": {
       "extractionState": "manual",
       "localizations": {
@@ -22849,112 +23090,6 @@
         }
       }
     },
-    "공유": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "공유"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "共有"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "分享"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "分享"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compartir"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compartilhar"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Partager"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Teilen"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Condividi"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Поделиться"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bagikan"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "साझा करें"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مشاركة"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chia sẻ"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "แชร์"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paylaş"
-          }
-        }
-      }
-    },
     "그대로 뒀어요": {
       "localizations": {
         "en": {
@@ -23481,112 +23616,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kaydedilemedi. MolReel uygulamasından kontrol edin."
-          }
-        }
-      }
-    },
-    "기록이 아직 없어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing here yet."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "기록이 아직 없어요."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "まだ記録はありません。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "还没有记录。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "還沒有記錄。"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aún no hay nada."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ainda não há nada aqui."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rien pour l’instant."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Noch nichts vorhanden."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ancora niente qui."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Пока пусто."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Belum ada riwayat."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अभी कुछ नहीं है।"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لا يوجد شيء بعد."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chưa có gì cả."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ยังไม่มีประวัติ"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Henüz bir şey yok."
           }
         }
       }
@@ -24223,112 +24252,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shortcuts açılamadı. Uygulamanın yüklü olduğundan emin olun."
-          }
-        }
-      }
-    },
-    "단축어의 자동화는 직접 꺼 주세요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn off its automation in Shortcuts yourself."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "단축어의 자동화는 직접 꺼 주세요."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ショートカットのオートメーションは、ご自身でオフにしてください。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请自行在快捷指令中关闭对应的自动化。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "請自行在捷徑中關閉對應的自動化。"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desactiva su automatización en Atajos tú mismo."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desative a automação dele no Atalhos por conta própria."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Désactivez vous-même son automatisation dans Raccourcis."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deaktiviere die zugehörige Automation selbst in Kurzbefehle."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Disattiva tu l’automazione in Comandi rapidi."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Отключите его автоматизацию в «Командах» самостоятельно."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Matikan otomatisasinya sendiri di Shortcuts."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "इसका ऑटोमेशन Shortcuts में खुद बंद करें।"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أوقف أتمتته بنفسك من Shortcuts."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hãy tự tắt tự động hóa của nó trong Shortcuts."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ปิดระบบอัตโนมัติของแอปนี้ใน Shortcuts ด้วยตัวเอง"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otomasyonunu Shortcuts’tan kendiniz kapatın."
           }
         }
       }
@@ -29755,218 +29678,6 @@
         }
       }
     },
-    "단축어마다 이렇게 켜요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Do this for each shortcut"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "단축어마다 이렇게 켜요"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ショートカットごとにこの手順で"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "每个快捷指令都这样设置"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "每個捷徑都這樣設定"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Haz esto con cada atajo"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Faça isto em cada atalho"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "À faire pour chaque raccourci"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Für jeden Kurzbefehl so"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fai così per ogni comando"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Для каждой команды — так"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lakukan ini untuk setiap pintasan"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "हर शॉर्टकट के लिए ऐसा करें"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "افعل هذا مع كل أمر"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Làm vậy với từng lối tắt"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ทำแบบนี้กับทุกทางลัด"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Her kısayol için şöyle yapın"
-          }
-        }
-      }
-    },
-    "‘자동화’ 스위치를 켜요. 초록색이면 켜진 거예요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Switch on Automation. Green means on."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‘자동화’ 스위치를 켜요. 초록색이면 켜진 거예요"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "「オートメーション」をオン。緑ならオンです。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开启“自动化”。绿色即已开启。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開啟「自動化」。綠色即已開啟。"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Activa Automatización. En verde está activo."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ative a Automação. Verde é ativado."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Activez Automatisation. Vert = activé."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Automation einschalten. Grün heißt an."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Attiva Automazione. Verde = attivo."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Включите «Автоматизацию». Зелёный — включено."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktifkan Otomatisasi. Hijau berarti aktif."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Automation चालू करें। हरा यानी चालू।"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "شغّل «الأتمتة». الأخضر يعني أنها تعمل."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bật Tự động hóa. Màu xanh lá là đã bật."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เปิดระบบอัตโนมัติ สีเขียวคือเปิดอยู่"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otomasyon’u açın. Yeşil, açık demektir."
-          }
-        }
-      }
-    },
     "▶를 눌러 한 번 실행하고, 권한은 ‘항상 허용’": {
       "localizations": {
         "en": {
@@ -30073,112 +29784,6 @@
         }
       }
     },
-    "‘추가’ → ‘단축어’ → ‘단축어 추가’ 순서로 눌러요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap Add, then Shortcuts, then Add Shortcut."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‘추가’ → ‘단축어’ → ‘단축어 추가’ 순서로 눌러요"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "「追加」→「ショートカット」→「ショートカットを追加」の順にタップ。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "依次点按“添加”→“快捷指令”→“添加快捷指令”。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "依序點「加入」→「捷徑」→「加入捷徑」。"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toca Añadir, luego Atajos y después Añadir atajo."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toque em Adicionar, depois Atalhos e Adicionar Atalho."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Touchez Ajouter, puis Raccourcis, puis Ajouter le raccourci."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tippe auf Hinzufügen, dann auf Kurzbefehle, dann auf Kurzbefehl hinzufügen."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tocca Aggiungi, poi Comandi rapidi, poi Aggiungi comando rapido."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Нажмите «Добавить», затем «Команды», затем «Добавить команду»."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ketuk Tambah, lalu Shortcuts, lalu Tambah Pintasan."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "जोड़ें, फिर Shortcuts, फिर शॉर्टकट जोड़ें दबाएँ।"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اضغط «إضافة» ثم Shortcuts ثم «إضافة أمر»."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chạm Thêm, rồi Shortcuts, rồi Thêm lối tắt."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "แตะเพิ่ม แล้วเลือก Shortcuts แล้วแตะเพิ่มทางลัด"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ekle’ye, sonra Shortcuts’a, sonra Kısayol Ekle’ye dokunun."
-          }
-        }
-      }
-    },
     "‘편집’ 버튼이 보이면 눌러요": {
       "localizations": {
         "en": {
@@ -30281,112 +29886,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Düzenle düğmesini görürseniz dokunun."
-          }
-        }
-      }
-    },
-    "맨 위 점선 카드의 ›를 눌러요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap › on the dashed card at the top."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "맨 위 점선 카드의 ›를 눌러요"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一番上の点線カードの › をタップ。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "点按顶部虚线卡片上的 ›。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "點一下頂部虛線卡片上的 ›。"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toca › en la tarjeta de línea discontinua de arriba."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toque em › no cartão pontilhado do topo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Touchez › sur la carte en pointillés en haut."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tippe oben auf der gestrichelten Karte auf ›."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tocca › sulla scheda tratteggiata in alto."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Нажмите › на пунктирной карточке сверху."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ketuk › pada kartu garis putus-putus di atas."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सबसे ऊपर बिंदीदार कार्ड पर › दबाएँ।"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اضغط › على البطاقة المنقّطة في الأعلى."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chạm › trên thẻ nét đứt ở trên cùng."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "แตะ › ที่การ์ดเส้นประด้านบนสุด"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Üstteki kesik çizgili kartta › simgesine dokunun."
           }
         }
       }
@@ -31027,112 +30526,6 @@
         }
       }
     },
-    "알림": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notifications"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "알림"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "通知"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "通知"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "通知"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notificaciones"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notificações"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notifications"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mitteilungen"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notifiche"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Уведомления"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notifikasi"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सूचनाएँ"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الإشعارات"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Thông báo"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "การแจ้งเตือน"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bildirimler"
-          }
-        }
-      }
-    },
     "앱 빼기": {
       "localizations": {
         "en": {
@@ -31235,112 +30628,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uygulamayı kaldır"
-          }
-        }
-      }
-    },
-    "앱 열 때": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On open"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "앱 열 때"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "起動時"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打开时"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開啟時"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Al abrir"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ao abrir"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "À l’ouverture"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beim Öffnen"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All’apertura"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "При открытии"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saat dibuka"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "खुलने पर"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عند الفتح"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Khi mở"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เมื่อเปิด"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Açılışta"
           }
         }
       }

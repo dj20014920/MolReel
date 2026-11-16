@@ -33,6 +33,14 @@ final class ReelDimUITests: XCTestCase {
         button.tap()
     }
 
+    /// A list-row switch only flips when its trailing knob is hit, not its label.
+    private func flip(_ toggle: XCUIElement, to value: String) {
+        toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
+        let flipped = NSPredicate(format: "value == %@", value)
+        wait(for: [XCTNSPredicateExpectation(predicate: flipped, object: toggle)], timeout: 5)
+        XCTAssertEqual(toggle.value as? String, value)
+    }
+
     /// The app list lives on Home. The empty state uses the single picker card; with a target
     /// already present it is the inline "앱 추가" row.
     private func openAppPicker() {
@@ -43,21 +51,26 @@ final class ReelDimUITests: XCTestCase {
         }
     }
 
-    /// Instagram is set up like every other app: its open and leave shortcuts, no Reels shortcut or brightness check.
-    func testFreshInstagramUsesTheOpenAndLeaveShortcuts() {
+    /// The system share sheet opens by itself on the guide screen. It is not ours to drive: close it and go on.
+    private func closeShareSheetIfPresent() {
+        let guide = app.navigationBars["단축어 안내"]
+        XCTAssertTrue(guide.waitForExistence(timeout: 10))
+        let done = app.buttons["launcher.done"]
+        for _ in 0..<3 where !done.isHittable {
+            sleep(2)
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap()
+        }
+        XCTAssertTrue(done.isHittable)
+    }
+
+    /// A fresh store starts with no app: every app, Instagram included, gets its shortcut through the add flow.
+    func testFreshHomeStartsEmptyWithThePicker() {
         app.launch()
         XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10))
-        XCTAssertFalse(app.staticTexts["연결만 하면 끝나요"].exists)
-        XCTAssertFalse(app.buttons["home.setup"].exists)
-        for id in ["setup.install.com.burbn.instagram.App"] {
-            let install = app.buttons[id]
-            XCTAssertTrue(install.waitForExistence(timeout: 5), id)
-            for _ in 0..<6 where !install.isHittable { app.swipeUp() }
-            XCTAssertTrue(install.isHittable, id)
-        }
-        XCTAssertFalse(app.buttons["setup.install.A"].exists)
-        XCTAssertFalse(app.buttons["preview.request"].exists)
-        capture("home-default-instagram")
+        XCTAssertTrue(app.buttons["app.picker"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["targets.menu.com.instagram.android"].exists)
+        XCTAssertFalse(app.switches.firstMatch.exists)
+        capture("home-fresh-empty")
     }
 
     // Appearance-changing device checks are intentionally excluded from this suite.
@@ -69,17 +82,14 @@ final class ReelDimUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.staticTexts["준비됐어요"].exists)
-        XCTAssertTrue(app.switches.firstMatch.exists)
-        XCTAssertTrue(app.sliders["settings.brightness.slider"].exists)
-        XCTAssertTrue(app.steppers["settings.brightness.stepper"].exists)
-        XCTAssertFalse(app.buttons["preview.request"].exists)
         capture("home-ready-fixture-light")
         tap("home.settings")
-        XCTAssertTrue(app.buttons["settings.setup"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["settings.privacy"].firstMatch.waitForExistence(timeout: 5))
         capture("settings-light")
     }
 
-    func testChooseAppThenTriggersKeepsSelectionAndCancelDoesNotSave() {
+    /// Pick an app, name the shortcut, create it, close the guide: the app is on Home with its icon option.
+    func testPickNameCreateShowsGuideThenTheAppOnHome() {
         app.launch()
         openAppPicker()
         XCTAssertTrue(app.buttons["catalog.com.iwilab.KakaoTalk"].isHittable)
@@ -87,99 +97,72 @@ final class ReelDimUITests: XCTestCase {
         search.tap()
         search.typeText("쓰레드")
         XCTAssertFalse(app.buttons["catalog.com.iwilab.KakaoTalk"].exists)
+        // Choosing the app goes straight to the name screen; going back saves nothing.
         tap("catalog.com.burbn.barcelona")
-        tap("catalog.next")
+        let name = app.textFields["launcher.name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        XCTAssertEqual(name.value as? String, "스레드")
+        XCTAssertTrue(app.buttons["launcher.saveIcon"].exists)
+        capture("launcher-name")
+        app.buttons["뒤로"].tap()
+        tap("catalog.cancel")
+        XCTAssertFalse(app.descendants(matching: .any)["targets.menu.com.burbn.barcelona"].exists)
+
+        openAppPicker()
+        tap("catalog.com.burbn.barcelona")
+        XCTAssertTrue(app.textFields["launcher.name"].waitForExistence(timeout: 5))
+        tap("launcher.create")
+        closeShareSheetIfPresent()
+        XCTAssertTrue(app.buttons["launcher.install"].exists)
+        XCTAssertTrue(app.buttons["launcher.open"].exists)
+        capture("launcher-guide")
+        tap("launcher.done")
+
+        let menu = app.buttons["targets.menu.com.burbn.barcelona"]
+        XCTAssertTrue(menu.waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["스레드"].exists)
-        XCTAssertTrue(app.buttons["target.mode.notification"].exists)
-        XCTAssertTrue(app.buttons["target.mode.entry"].isSelected)
-        XCTAssertFalse(app.buttons["target.mode.reels"].exists)
-        app.buttons["취소"].tap()
-        XCTAssertFalse(app.descendants(matching: .any)["targets.mode.com.burbn.barcelona"].exists)
-        openAppPicker()
-        tap("catalog.com.burbn.barcelona")
-        tap("catalog.next")
-        tap("target.mode.notification")
-        tap("target.mode.entry")
-        tap("target.mode.apply")
-        XCTAssertTrue(app.buttons["setup.install.com.burbn.barcelona.Notification"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["setup.install.com.burbn.barcelona.App"].exists)
-        capture("app-then-notification-connection")
+        menu.tap()
+        XCTAssertTrue(app.buttons["홈 화면 아이콘 만들기"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.buttons["다시 추가"].exists)
+        XCTAssertTrue(app.buttons["앱 빼기"].exists)
+        capture("launcher-app-menu")
     }
 
-    func testNothingSelectedCannotBeApplied() {
-        app.launch()
-        openAppPicker()
-        tap("catalog.com.burbn.barcelona")
-        tap("catalog.next")
-        tap("target.mode.entry")
-        XCTAssertFalse(app.buttons["target.mode.apply"].isEnabled)
-    }
-
-    func testEntryShowsOpenAndLeaveShortcuts() {
-        app.launch()
-        openAppPicker()
-        tap("catalog.com.burbn.barcelona")
-        tap("catalog.next")
-        tap("target.mode.apply")
-        // One shortcut covers opening and leaving.
-        let both = app.buttons["setup.install.com.burbn.barcelona.App"]
-        XCTAssertTrue(both.waitForExistence(timeout: 5))
-        XCTAssertTrue(both.isEnabled)
-        XCTAssertFalse(app.buttons["setup.install.com.burbn.barcelona.Exit"].exists)
-        capture("app-then-entry-connection")
-    }
-
-    func testNotificationAndEntryTogetherAddThreeShortcuts() {
-        app.launch()
-        openAppPicker()
-        tap("catalog.com.burbn.barcelona")
-        tap("catalog.next")
-        tap("target.mode.notification")
-        capture("trigger-sheet-two-on")
-        tap("target.mode.apply")
-        for id in [
-            "setup.install.com.burbn.barcelona.Notification",
-            "setup.install.com.burbn.barcelona.App",
-        ] {
-            let install = app.buttons[id]
-            for _ in 0..<6 where !install.isHittable { app.swipeUp() }
-            XCTAssertTrue(install.waitForExistence(timeout: 5), id)
-            XCTAssertTrue(install.isEnabled, id)
-        }
-        capture("both-connection")
-    }
-
-    /// Instagram starts with "when opened" like every app; its dropdown adds the banner trigger on top.
-    func testInstagramWhenOpenedCombinesWithNotificationFromTheDropdown() {
+    /// Instagram is added like any other app: the same menu and switches, no shared shortcuts to add.
+    func testInstagramHasTheSameMenuAsEveryOtherApp() {
         app.launchEnvironment["REELDIM_UI_TEST_EMPTY"] = "1"
         app.launch()
         XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.buttons["app.picker"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.switches.firstMatch.exists)
         tap("app.picker")
         tap("catalog.com.burbn.instagram")
-        tap("catalog.next")
-        XCTAssertTrue(app.buttons["target.mode.entry"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["target.mode.entry"].isSelected)
-        XCTAssertFalse(app.buttons["target.mode.reels"].exists)
-        tap("target.mode.apply")
-        XCTAssertTrue(app.buttons["setup.install.com.burbn.instagram.App"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["setup.install.com.burbn.instagram.Notification"].exists)
-        XCTAssertFalse(app.staticTexts["연결만 하면 끝나요"].exists)
-        XCTAssertFalse(app.staticTexts["준비됐어요"].exists)
-        capture("instagram-entry-home")
+        XCTAssertTrue(app.textFields["launcher.name"].waitForExistence(timeout: 5))
+        tap("launcher.create")
+        closeShareSheetIfPresent()
+        tap("launcher.done")
 
-        let menu = app.buttons["targets.mode.com.instagram.android"]
+        let menu = app.buttons["targets.menu.com.instagram.android"]
         XCTAssertTrue(menu.waitForExistence(timeout: 5))
+        XCTAssertEqual(menu.label, "더 보기")
+        // Master and per-app switches: switching an app off keeps its row.
+        let master = app.switches["home.enabled"]
+        XCTAssertTrue(master.waitForExistence(timeout: 5))
+        XCTAssertEqual(master.value as? String, "1")
+        flip(master, to: "0")
+        flip(master, to: "1")
+        let rowSwitch = app.switches["targets.switch.com.instagram.android"]
+        XCTAssertTrue(rowSwitch.exists)
+        XCTAssertEqual(rowSwitch.value as? String, "1")
+        flip(rowSwitch, to: "0")
+        XCTAssertTrue(menu.exists)
+        flip(rowSwitch, to: "1")
         menu.tap()
-        let notification = app.descendants(matching: .any)["알림이 올 때"].firstMatch
-        XCTAssertTrue(notification.waitForExistence(timeout: 3))
-        notification.tap()
-        capture("instagram-trigger-menu")
-        if app.buttons["앱 빼기"].exists { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.08)).tap() }
-        XCTAssertTrue(app.buttons["setup.install.com.burbn.instagram.Notification"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["setup.install.A"].exists)
-        XCTAssertEqual(menu.value as? String, "알림 · 앱 열 때")
-        capture("instagram-entry-plus-notification")
+        XCTAssertTrue(app.buttons["홈 화면 아이콘 만들기"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.buttons["다시 추가"].exists)
+        XCTAssertTrue(app.buttons["앱 빼기"].exists)
+        XCTAssertFalse(app.descendants(matching: .any)["알림이 올 때"].exists)
+        capture("instagram-app-menu")
     }
 
     func testInterruptedCheckIsSettledWithoutAskingTheUser() {

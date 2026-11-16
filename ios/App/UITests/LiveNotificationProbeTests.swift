@@ -4,7 +4,6 @@ import XCTest
 /// Manual live check on the owner's iPhone. Skipped unless the runner gets
 /// `TEST_RUNNER_REELDIM_LIVE_PROBE=1`. It goes to the Home Screen, then logs every real screen
 /// brightness change while a real notification is sent from another account.
-/// - `TEST_RUNNER_REELDIM_LIVE_TURN_ON=알림이 올 때,릴스 알림` turns those Instagram rows on in the real app.
 /// - `TEST_RUNNER_REELDIM_LIVE_LEVEL_DELTA=-10` moves the dim level by that many steps first, so a dim is
 ///   visible when the screen already sits at the dim level, and moves it back at the end.
 /// - `TEST_RUNNER_REELDIM_LIVE_TAP=1` taps the banner (`REELDIM_LIVE_TAP_AFTER` seconds after it shows), then
@@ -25,21 +24,6 @@ final class LiveNotificationProbeTests: XCTestCase {
 
     private var brightness: CGFloat { UIScreen.main.brightness }
 
-    /// Turns the named trigger rows on in the real app's Instagram dropdown (the owner's store, not a fixture).
-    private func turnOn(_ labels: [String]) {
-        let menu = app.buttons["targets.mode.com.instagram.android"]
-        XCTAssertTrue(menu.waitForExistence(timeout: 10))
-        print("PROBE triggers before='\(menu.value as? String ?? "")'")
-        for label in labels {
-            menu.tap()
-            let row = app.descendants(matching: .any)[label].firstMatch
-            XCTAssertTrue(row.waitForExistence(timeout: 3), label)
-            if (row.value as? String) != "1" { row.tap() }
-            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)).tap()
-        }
-        print("PROBE triggers after='\(menu.value as? String ?? "")'")
-    }
-
     private func moveDimLevel(by delta: Int) {
         let stepper = app.steppers["settings.brightness.stepper"]
         for _ in 0..<6 where !stepper.isHittable { app.swipeUp() }
@@ -57,9 +41,6 @@ final class LiveNotificationProbeTests: XCTestCase {
         if app.buttons["recovery.restore"].waitForExistence(timeout: 3) {
             app.buttons["recovery.restore"].tap()
             print("PROBE recovery restored")
-        }
-        if let labels = env["REELDIM_LIVE_TURN_ON"], !labels.isEmpty {
-            turnOn(labels.components(separatedBy: ","))
         }
         if delta != 0 { moveDimLevel(by: delta) }
         XCUIDevice.shared.press(.home)

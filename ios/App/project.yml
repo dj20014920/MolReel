@@ -32,6 +32,7 @@ targets:
           UIApplicationSupportsMultipleScenes: true
           UISceneConfigurations: {}
         UILaunchScreen: {}
+        NSPhotoLibraryAddUsageDescription: "홈 화면 아이콘으로 쓸 앱 그림을 사진첩에 저장해요."
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
     sources:
@@ -39,19 +40,10 @@ targets:
         excludes:
           - "**/.omc/**"
           - Resources/AutomationTemplates
-          - Resources/WhitePointTemplates
-      - path: ReelDim/Resources/WhitePointTemplates
+          - Resources/LauncherTemplates
+      - path: ReelDim/Resources/LauncherTemplates
         type: folder
         buildPhase: resources
-    preBuildScripts:
-      - name: Verify signed automation templates
-        basedOnDependencyAnalysis: false
-        inputFiles:
-          - $(SRCROOT)/ReelDim/Resources/WhitePointTemplates
-          - $(SRCROOT)/../../catalog/apps.json
-          - $(SRCROOT)/../../tools/verify_whitepoint_templates.py
-        script: |
-          python3 "$SRCROOT/../../tools/verify_whitepoint_templates.py"
     dependencies:
       - package: ReelDimCore
         product: ReelDimCore
@@ -109,7 +101,10 @@ targets:
   ReelDimDeviceTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [DeviceTests]
+    sources:
+      - path: DeviceTests
+        excludes:
+          - "**/.omc/**"
     dependencies:
       - target: ReelDim
       - package: ReelDimCore
@@ -124,7 +119,10 @@ targets:
   ReelDimUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [UITests]
+    sources:
+      - path: UITests
+        excludes:
+          - "**/.omc/**"
     dependencies:
       - target: ReelDim
     settings:

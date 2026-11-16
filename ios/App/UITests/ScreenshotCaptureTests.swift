@@ -32,15 +32,14 @@ final class ScreenshotCaptureTests: XCTestCase {
         XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10))
         capture("molreel-\(language)-home")
         app.buttons["home.settings"].tap()
-        XCTAssertTrue(app.buttons["settings.setup"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["settings.privacy"].firstMatch.waitForExistence(timeout: 5))
         capture("molreel-\(language)-settings")
-        app.buttons["settings.setup"].tap()
-        if app.textFields["catalog.search"].waitForExistence(timeout: 3) {
-            app.buttons["catalog.cancel"].tap()
-        }
-        // The READY fixture records the legacy Instagram A/B/C runs, so the setup screen shows the
-        // connected app list plus the guide — not a legacy B install row that no longer exists.
-        XCTAssertTrue(app.buttons["targets.add"].waitForExistence(timeout: 5))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        // A fresh list is empty and shows the picker card instead of the inline add row.
+        let add = app.buttons["app.picker"].waitForExistence(timeout: 5) ? app.buttons["app.picker"] : app.buttons["targets.add"]
+        XCTAssertTrue(add.exists)
+        add.tap()
+        XCTAssertTrue(app.textFields["catalog.search"].waitForExistence(timeout: 5))
         capture("molreel-\(language)-setup")
     }
 
