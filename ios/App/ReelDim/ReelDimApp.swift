@@ -30,6 +30,9 @@ struct ReelDimApp: App {
             #if DEBUG
             .preferredColorScheme(DebugScreen.colorScheme)
             #endif
+            .task(id: model.state.settings.targets.map(\.id)) {
+                await WidgetIcons.sync(model.state.settings.targets.map(\.id))
+            }
             .task(id: phase) {
                 guard phase == .active else { return }
                 model.becameActive()

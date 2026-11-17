@@ -248,25 +248,6 @@
       "th":{"stringUnit":{"state":"translated","value":"หรี่อัตโนมัติ"}},
       "tr":{"stringUnit":{"state":"translated","value":"Otomatik kıs"}}
     }},
-    "켜져 있어요": {"localizations": {
-      "ko":{"stringUnit":{"state":"translated","value":"켜져 있어요"}},
-      "en":{"stringUnit":{"state":"translated","value":"On"}},
-      "ja":{"stringUnit":{"state":"translated","value":"オンです"}},
-      "zh-Hans":{"stringUnit":{"state":"translated","value":"已开启"}},
-      "zh-Hant":{"stringUnit":{"state":"translated","value":"已開啟"}},
-      "es":{"stringUnit":{"state":"translated","value":"Activado"}},
-      "pt-BR":{"stringUnit":{"state":"translated","value":"Ativado"}},
-      "fr":{"stringUnit":{"state":"translated","value":"Activé"}},
-      "de":{"stringUnit":{"state":"translated","value":"An"}},
-      "it":{"stringUnit":{"state":"translated","value":"Attivato"}},
-      "ru":{"stringUnit":{"state":"translated","value":"Включено"}},
-      "id":{"stringUnit":{"state":"translated","value":"Aktif"}},
-      "hi":{"stringUnit":{"state":"translated","value":"चालू है"}},
-      "ar":{"stringUnit":{"state":"translated","value":"قيد التشغيل"}},
-      "vi":{"stringUnit":{"state":"translated","value":"Đang bật"}},
-      "th":{"stringUnit":{"state":"translated","value":"เปิดอยู่"}},
-      "tr":{"stringUnit":{"state":"translated","value":"Açık"}}
-    }},
     "이 앱만 어둡게 하는 단축어를 만들어요.": {"localizations": {
       "ko":{"stringUnit":{"state":"translated","value":"이 앱만 어둡게 하는 단축어를 만들어요."}},
       "en":{"stringUnit":{"state":"translated","value":"Makes a shortcut that dims only this app."}},

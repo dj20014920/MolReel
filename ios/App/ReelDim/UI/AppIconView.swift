@@ -1,4 +1,6 @@
 import SwiftUI
+import UIKit
+import WidgetKit
 
 /// Square app artwork with a local monogram fallback. The image is decorative: the row keeps the app name as its label.
 struct AppIconView: View {
@@ -37,5 +39,22 @@ struct AppIconView: View {
                 .font(.system(size: size * 0.42, weight: .semibold, design: .rounded))
                 .foregroundStyle(Color.readableSecondary)
         }
+    }
+}
+
+/// Saves the selected apps' artwork where the widget can read it, once per app.
+@MainActor
+enum WidgetIcons {
+    static func sync(_ targetIds: [String]) async {
+        var saved = false
+        for id in targetIds {
+            guard let file = SharedStore.widgetIconURL(id), !FileManager.default.fileExists(atPath: file.path),
+                  let url = TargetCatalog.iconURL(forTargetId: id),
+                  let (data, _) = try? await URLSession.shared.data(from: url), UIImage(data: data) != nil
+            else { continue }
+            try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+            if (try? data.write(to: file, options: .atomic)) != nil { saved = true }
+        }
+        if saved { WidgetCenter.shared.reloadAllTimelines() }
     }
 }

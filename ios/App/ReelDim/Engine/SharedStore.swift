@@ -21,6 +21,12 @@ enum SharedStore {
         containerURL?.appendingPathComponent(markerName)
     }
 
+    /// The widget cannot download images, so the app leaves each selected app's artwork here.
+    static func widgetIconURL(_ targetId: String) -> URL? {
+        containerURL?.appendingPathComponent("widget-icons", isDirectory: true)
+            .appendingPathComponent(targetId.replacingOccurrences(of: "/", with: "-"))
+    }
+
     static var legacyStoreURL: URL? {
         (try? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
                                       appropriateFor: nil, create: true))?
