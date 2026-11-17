@@ -1,10 +1,14 @@
 import ReelDimCore
 import ReelDimEngine
 import SwiftUI
+import UIKit
 
 struct HomeView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.openURL) private var openURL
     @State private var adding = false
+    /// The first-run strength card turns into a one-line row once the user has opened iPhone's settings from it.
+    @AppStorage("dimStrengthOpened") private var strengthOpened = false
 
     var body: some View {
         let s = model.state
@@ -24,6 +28,7 @@ struct HomeView: View {
             }
             // Ready is the normal state, not a message: Home shows only the apps and what each still needs.
             if s.settings.targets.isEmpty {
+                if !strengthOpened { strengthSection }
                 Section {
                     AppPickerCard { adding = true }
                         .listRowInsets(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
@@ -38,10 +43,7 @@ struct HomeView: View {
                 }
                 TargetsSections(adding: $adding)
             }
-            Section {
-            } footer: {
-                Text(String(localized: "어두운 정도는 iPhone 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기에서 정해요."))
-            }
+            if strengthOpened || !s.settings.targets.isEmpty { strengthSection }
         }
         .navigationTitle("MolReel")
         .navigationBarTitleDisplayMode(.inline)
@@ -58,6 +60,48 @@ struct HomeView: View {
         .environment(\.defaultMinListRowHeight, 40)
         .contentMargins(.top, 0, for: .scrollContent)
         .targetPicker(isPresented: $adding)
+    }
+}
+
+extension HomeView {
+    /// How dark the screen gets is iPhone's own "Reduce White Point" slider; neither this app nor a shortcut can set it.
+    /// So the user sets it once, here, with a button that jumps straight to that screen.
+    @ViewBuilder fileprivate var strengthSection: some View {
+        Section {
+            if strengthOpened {
+                Button { openStrengthSettings() } label: {
+                    Label(String(localized: "어두운 정도 바꾸기"), systemImage: "circle.lefthalf.filled")
+                }
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("home.strength")
+            } else {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(String(localized: "어두운 정도 정하기")).font(.headline)
+                    Text(String(localized: "iPhone 설정에서 한 번만 정하면 모든 앱에 똑같이 적용돼요."))
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(String(localized: "1. 왼쪽 위 ‘<’를 눌러 설정 첫 화면으로 가요."))
+                        Text(String(localized: "2. 검색창에 ‘화이트 포인트’를 입력해 열고, 스위치를 켜요."))
+                        Text(String(localized: "3. 슬라이더로 알맞게 맞춰요. 숫자가 클수록 더 어두워요."))
+                        Text(String(localized: "4. 다 맞췄으면 스위치를 꺼요. 필요할 때 MolReel이 알아서 켜요."))
+                    }
+                    .font(.subheadline)
+                    MetalActionButton(title: String(localized: "설정 열기"), identifier: "home.strength.open") {
+                        openStrengthSettings()
+                    }
+                }
+                .padding(.vertical, 4)
+            }
+        } footer: {
+            Text(String(localized: "어두운 정도는 iPhone 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기에서 정해요."))
+        }
+    }
+
+    /// Opens iPhone Settings. Third-party apps cannot link into the Accessibility screen on iOS 27 (tested: Settings
+    /// links from an app, Safari and Shortcuts all land on Settings > Apps), so the card tells the user how to search there.
+    fileprivate func openStrengthSettings() {
+        strengthOpened = true
+        if let settings = URL(string: UIApplication.openSettingsURLString) { openURL(settings) }
     }
 }
 

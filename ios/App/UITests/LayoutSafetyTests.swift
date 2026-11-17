@@ -60,7 +60,10 @@ final class LayoutSafetyTests: XCTestCase {
             reveal(settings)
             capture("layout-\(language)-large-home")
             // A fresh list is empty and shows the picker card instead of the inline add row.
-            let add = app.buttons["app.picker"].exists ? app.buttons["app.picker"] : app.buttons["targets.add"]
+            // The first-run strength card sits above the picker, so at the largest text size the picker starts off screen.
+            let picker = app.buttons["app.picker"]
+            for _ in 0..<6 where !picker.exists { app.swipeUp() }
+            let add = picker.exists ? picker : app.buttons["targets.add"]
             reveal(add)
             XCTAssertTrue(add.isEnabled, language)
             add.tap()

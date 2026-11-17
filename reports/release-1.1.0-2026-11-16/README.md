@@ -89,3 +89,18 @@ Simpler and faster.
 • Set how dark it gets with Reduce White Point in iPhone Settings.
 If you made shortcuts with the previous version, delete them and create new ones in the app.
 ```
+
+## 8. 추가: "어두운 정도 정하기" 안내 (2026-11-17, 커밋 전)
+
+- 홈 화면에 카드 추가(앱을 아직 안 골랐으면 앱 고르기 카드 위, 골랐으면 목록 아래). 4단계 안내 + "설정 열기" 버튼. 한 번 누르면 한 줄짜리 "어두운 정도 바꾸기"로 줄어든다(`dimStrengthOpened`). 문구 8개 × 17개 언어(`strength_strings.py`).
+- **앱에서 설정의 해당 화면(화이트 포인트 줄이기)으로 바로 여는 방법은 없다.** 2026-11-17 재조사·시험 결과(12 Pro, iOS 27.2):
+  - 시스템이 직접 실행하면 된다: `settings-navigation://com.apple.Settings.Accessibility/DISPLAY_AND_TEXT/WHITE_POINT`를 개발 도구(`devicectl --payload-url`)로 설정 앱에 넘기면 디스플레이 및 텍스트 크기가 열리고 화이트 포인트 줄이기 슬라이더까지 스크롤된다. `settings-navigation://com.apple.Settings.Accessibility`는 손쉬운 사용 첫 화면, `…Settings.Search`는 설정의 "검색"(Siri 및 검색) 설정 화면이 열린다(검색창이 아님).
+  - 같은 주소를 **앱 안에서 열면(`UIApplication.open`/`openURL`) 아무 일도 일어나지 않는다**(폴백 없이 시험, 앱이 그대로 남음). `prefs:` 형식은 거부되어 앱 설정 페이지로 갔다. `App-Prefs:…` 형식은 받아들여지지만 설정 > 앱 목록 화면에 도착한다(`App-Prefs:ACCESSIBILITY`도 동일).
+  - Safari 주소창에서는 "‘설정’에서 이 페이지를 열겠습니까?"가 뜨지만 "열기" 뒤 "주소가 유효하지 않기 때문에 Safari가 해당 페이지를 열 수 없습니다"가 나온다. 단축어 앱의 "URL 열기" 동작은 실행되지만 설정 > 앱 목록 화면에 도착한다(시험용 단축어는 삭제함).
+  - 공개 SDK: 설정 앱을 여는 상수는 `openSettingsURLString`(앱 자신의 설정 페이지), 알림 설정, 기본 앱 설정 셋뿐이다. 공식 손쉬운 사용 API `AccessibilitySettings.openSettings(for:)`(iOS 18+)가 여는 화면은 Personal Voice, 통화 오디오 추가, AssistiveTouch(+기기), 응시 제어, 자막 스타일뿐이다(SDK `AXSettings.h`).
+  - Apple 개발자 포럼: iOS 18부터 이 주소들이 "설정은 열리지만 이동하지 않는다"는 보고와 Apple의 버그 신고 요청만 있고, 손쉬운 사용 화면 링크 질문에 대한 Apple 답은 위 API 안내뿐이다. 비공개 주소라 심사 지침 2.5.1 거절 사례도 있다. 다른 앱이 이동시킨다면 iOS 17 이하이거나 시스템 앱·시스템 경로에서만 가능한 것으로 보인다.
+- 그래서 버튼은 공개 방식으로 설정 앱을 열고(MolReel 설정 페이지가 뜸), 안내는 "왼쪽 위 '<'로 설정 첫 화면 → '화이트 포인트' 검색"으로 쓴다. 12 Pro에서 '<'를 두 번 누르면 설정 첫 화면이고, 검색 결과 1개(손쉬운 사용 → 디스플레이 및 텍스트 크기)가 해당 화면으로 바로 들어간다.
+- 강도는 설정의 슬라이더 25~100%(추정)이며 스위치를 꺼도 값은 유지된다(같은 값 0.8로 반복 켜짐을 로그로 확인).
+- 테스트: `AppModelBehaviorTests` 27, `ReelDimUITests` 5, `LayoutSafetyTests` 3 통과. 가장 큰 글자 크기에서 앱 고르기 카드가 화면 밖에서 시작하게 되어 `LayoutSafetyTests`의 찾는 방식을 스크롤하도록 고쳤다.
+
+출처: [prefs:root= non-public URL scheme](https://developer.apple.com/forums/thread/111324), [iOS 18 - Link to VoiceOver & Display settings](https://developer.apple.com/forums/thread/770077), [iOS 18 open settings URLs](https://developer.apple.com/forums/thread/759900), [Opening specific Accessibility settings with a deeplink?](https://developer.apple.com/forums/thread/838119).
