@@ -102,12 +102,19 @@ extension HomeView {
     fileprivate func strengthStep(_ text: String, image: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(text)
-            Image(image)
+            Image(Self.localizedPicture(image))
                 .resizable().scaledToFit()
                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(.separator))
                 .accessibilityHidden(true)
         }
+    }
+
+    /// The pictures are screenshots of iPhone Settings, so each language has its own (English when there is none).
+    /// Picked by name, not through the asset catalog's language matching, which cannot tell Simplified from Traditional Chinese.
+    fileprivate static func localizedPicture(_ name: String) -> String {
+        let language = Bundle.main.preferredLocalizations.first ?? "en"
+        return UIImage(named: "\(name)_\(language)") != nil ? "\(name)_\(language)" : "\(name)_en"
     }
 
     /// Opens iPhone Settings. Third-party apps cannot link into the Accessibility screen on iOS 27 (tested: Settings
