@@ -1,150 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
     <string name="app_name">MolReel</string>
-    <string name="ruler_cd_target">Brightness to use: %1$d%%</string>
-    <string name="ruler_cd_now">Now %1$d%%</string>
-    <string name="ruler_cd_return">Back to %1$d%% when you leave</string>
-    <string name="ruler_target">target</string>
-    <string name="ruler_return">Back to %1$d%% when you leave</string>
-    <string name="ruler_now">Now %1$d%%</string>
-    <string name="back">Back</string>
-    <string name="readiness_ready">Ready</string>
-    <string name="readiness_check">Needs a check</string>
-    <string name="readiness_recheck">Check again</string>
-    <string name="readiness_unsupported">Not available on this phone</string>
-    <string name="status_off">Off.</string>
-    <string name="status_dimmed">Returns to %1$d%% when you’re done.</string>
-    <string name="status_dimmed_unknown">Returns to your original brightness when you’re done.</string>
-    <string name="status_user_controlled">Brightness you changed yourself stays as is.</string>
-    <string name="status_bypassed">It’s already %1$d%% or lower, so I left it alone.</string>
-    <string name="status_waiting">You tapped the notification. I’ll darken the screen when the app opens.</string>
-    <string name="status_preparing">Dimming…</string>
-    <string name="status_restoring">Restoring…</string>
-    <string name="status_recovery">Restoring brightness…</string>
-    <string name="status_not_ready">Starts once setup is done.</string>
-    <string name="status_armed">A Reel notification is waiting. Tap it to open Instagram and dim to %1$d%%.</string>
-    <string name="status_idle">Dims your apps to %1$d%%, then restores when you’re done.</string>
-    <string name="auto_dim">Dim automatically</string>
-    <string name="setup">Setup</string>
-    <string name="target_brightness">Brightness to use</string>
-    <string name="footer_auto_mode">Auto-brightness pauses only while dimmed.</string>
-    <string name="auto_mode_consent">Allow turning automatic brightness off for a while</string>
-    <string name="footer_saved">Restores to %1$d%%</string>
-    <string name="footer_no_saved">No brightness to restore yet.</string>
-    <string name="testing">Checking…</string>
-    <string name="brightness_test">Brightness check</string>
-    <string name="preview_confirm_title">Check brightness?</string>
-    <string name="preview_confirm_body">The screen dims briefly, then returns to normal.</string>
-    <string name="preview_confirm_start">Check</string>
-    <string name="manual_restore">Put the original brightness back</string>
-    <string name="history">Recent history</string>
-    <string name="reset">Clear everything</string>
-    <string name="reset_confirm">Clear everything?</string>
-    <string name="erase">Erase</string>
-    <string name="cancel">Cancel</string>
-    <string name="ok">OK</string>
-    <string name="step_notification">Allow notification access</string>
-    <string name="step_notification_detail">Used to notice incoming notifications. Everything stays on this phone.</string>
-    <string name="step_write">Allow changing system settings</string>
-    <string name="step_write_detail">Needed to lower and restore the brightness.</string>
-    <string name="step_usage">Allow usage access</string>
-    <string name="step_usage_detail">Needed to know when you leave an app so brightness can be restored. Data stays on this phone.</string>
-    <string name="step_wording">Register a Reel notification</string>
-    <string name="step_wording_detail">Get a Reel from a friend, then register its notification once.</string>
-    <string name="step_test_detail">Checks that the screen dims and comes back.</string>
-    <string name="step_environment">Version check</string>
-    <string name="step_environment_revalidation_detail">The app or phone was updated. Register a new Reel notification and check the brightness again.</string>
-    <string name="step_environment_unavailable_detail">Can’t check versions, so it’s paused for now.</string>
-    <string name="environment_revalidation_required">The app or phone was updated. Please register a new Reel notification.</string>
-    <string name="environment_context_unavailable">Can’t check versions, so it’s paused for now.</string>
-    <string name="done">Done</string>
-    <string name="not_yet">Not yet</string>
-    <string name="register_wording">Register</string>
-    <string name="check_now">Check</string>
-    <string name="open_settings">Open settings</string>
-    <string name="listener_disconnected">Turn notification access off and on again.</string>
-    <string name="boot_identity_unavailable">Can’t confirm whether the phone restarted, so it’s paused.</string>
-    <string name="install_identity_unavailable">Couldn’t save app info, so it’s paused.</string>
-    <string name="notification_key_unavailable">Couldn’t save a security key, so it’s paused.</string>
-    <string name="usage_query_failed">Couldn’t read which app is open, so it’s paused. Check usage access and reopen the app.</string>
-    <string name="storage_unavailable_title">Can’t open saved data</string>
-    <string name="storage_unavailable_body">Couldn’t read saved data, so it’s paused. Reopen the app. If it keeps happening, contact us.</string>
-    <string name="wording_title">Register a Reel notification</string>
-    <string name="wording_intro">After a friend sends you a Reel, pick its notification here. It’s saved only on this phone.</string>
-    <string name="wording_empty">No Instagram notifications yet.</string>
-    <string name="wording_no_content">No text</string>
-    <string name="wording_will_save">Text to save: %1$s</string>
-    <string name="wording_sender">(sender)</string>
-    <string name="wording_register">Save</string>
-    <string name="wording_no_sender">This isn’t a Reel notification. Pick a new one.</string>
-    <string name="wording_registered">Saved notifications</string>
-    <string name="wording_revalidation_required">Some were saved on an older version. Please re-check with a new notification.</string>
-    <string name="wording_needs_reverification">Needs re-checking</string>
-    <string name="delete">Delete</string>
-    <string name="history_empty">Nothing here yet.</string>
-    <string name="o_candidate">Notification received</string>
-    <string name="o_click">Notification tapped</string>
-    <string name="o_dimmed">Dimmed</string>
-    <string name="o_restored">Restored</string>
-    <string name="o_user_kept">Left as is</string>
-    <string name="o_reset">Cleared everything</string>
-    <string name="msg_need_consent">Please allow pausing auto-brightness.</string>
-    <string name="msg_read_failed">Couldn’t read the current brightness. Nothing was changed.</string>
-    <string name="msg_test_too_dim">Too dark to check. Raise the brightness a little.</string>
-    <string name="msg_test_busy">Another task is running. Try again in a moment.</string>
-    <string name="msg_storage_unavailable">Couldn’t open saved data, so it stopped. Reopen the app.</string>
-    <string name="msg_environment_unavailable">Couldn’t check versions, so nothing was saved.</string>
-    <string name="msg_environment_changed">The app or phone was updated. Register the Reel notification again and check the brightness.</string>
-    <string name="msg_not_back">Couldn’t restore it. Set the brightness in Quick Settings.</string>
-    <string name="msg_write_failed">Couldn’t change the brightness. Check “Allow changing system settings”.</string>
+    <string name="setup_title">Just one thing to turn on</string>
+    <string name="setup_body">To dim the moment you open an app, turn on MolReel\'s accessibility permission.</string>
+    <string name="setup_body_settings">Find MolReel in the list and turn it on. If you don\'t see it, tap “Installed apps” or “Downloaded apps”.</string>
+    <string name="setup_turn_on">Turn on</string>
+    <string name="setup_open_settings">Open Settings</string>
+    <string name="disclosure_title">About the accessibility permission</string>
+    <string name="disclosure_intro">MolReel uses the Android AccessibilityService API. Please read this before you turn it on.</string>
+    <string name="disclosure_what_title">What it sees</string>
+    <string name="disclosure_what">Only which app is open on the screen (the app\'s name). It never reads what\'s on the screen, what you type, or your messages.</string>
+    <string name="disclosure_why_title">Why it\'s needed</string>
+    <string name="disclosure_why">To dim the screen the moment you open an app you chose, and bring the brightness back when you leave.</string>
+    <string name="disclosure_data_title">What happens to it</string>
+    <string name="disclosure_data">It\'s used on this phone at that moment and then discarded. It\'s never stored, sent anywhere, or shared.</string>
+    <string name="disclosure_later">If you don\'t agree, you can turn it on later. Once it\'s on, you can turn it off anytime in Settings › Accessibility.</string>
+    <string name="disclosure_agree">Agree</string>
+    <string name="disclosure_decline">Don\'t agree</string>
+    <string name="apps_title">Apps to dim</string>
+    <string name="apps_empty">No apps chosen yet.</string>
+    <string name="apps_add">Add apps</string>
+    <string name="apps_remove">Remove</string>
+    <string name="apps_remove_cd">Remove %1$s</string>
+    <string name="strength_title">Brightness when an app opens</string>
+    <string name="strength_footer">Shown on this screen while you drag. If the screen is already darker, it\'s left as is.</string>
+    <string name="enabled">Dim automatically</string>
+    <string name="enabled_footer">Opening a chosen app dims the screen right away; leaving brings it back.</string>
     <string name="privacy_policy">Privacy policy</string>
-    <string name="support">Contact us</string>
-    <string name="msg_browser_unavailable">Couldn’t open the browser. Visit molreel.pages.dev instead.</string>
-    <plurals name="readiness_steps_left">
-        <item quantity="one">%1$d step left</item>
-        <item quantity="other">%1$d steps left</item>
-    </plurals>
-    <!-- MVP2 new copy: KO/EN only; other locales deliberately use English fallback. -->
-    <string name="sender_scope">Sender</string>
-    <string name="sender_all" tools:ignore="MissingTranslation">Everyone</string>
-    <string name="sender_selected_only" tools:ignore="MissingTranslation">Only the person I choose</string>
-    <string name="sender_current_scope">Now</string>
-    <string name="sender_intro">Dims only for Reel notifications from the person you pick. If no one is picked, nothing dims.</string>
-    <string name="sender_limits">Available on Android 11 and up, for 1:1 notifications that include sender info.</string>
-    <string name="sender_empty">No notifications to pick from. Register a Reel notification, then receive a new Reel.</string>
-    <string name="sender_choose">Choose a person</string>
-    <string name="sender_remove" tools:ignore="MissingTranslation">Remove the chosen person</string>
-    <string name="sender_confirm" tools:ignore="MissingTranslation">Use %1$s?</string>
-    <string name="sender_consent">Only the name and a device-only ID are saved on this phone. Nothing is sent to a server.</string>
-    <string name="sender_use">Save and apply</string>
-    <string name="sender_change_blocked">Finish the current brightness task first.</string>
-
-    <string name="targets_title">Apps</string>
-    <string name="targets_footer">Choose apps to dim</string>
-    <string name="targets_empty">No apps selected.</string>
-    <string name="targets_add" tools:ignore="MissingTranslation">Add apps</string>
-    <string name="targets_entry" tools:ignore="MissingTranslation">When opened</string>
-    <string name="targets_notification" tools:ignore="MissingTranslation">On notification</string>
-    <string name="targets_banner">Banner time</string>
-    <string name="targets_banner_value" tools:ignore="MissingTranslation">%1$d sec</string>
-    <string name="targets_banner_footer">Brightness returns this long after a notification appears.</string>
-    <string name="targets_picker_title">Choose apps</string>
-    <string name="targets_picker_search" tools:ignore="MissingTranslation">Search apps</string>
-    <string name="targets_picker_empty">No apps available.</string>
-    <string name="targets_picker_add" tools:ignore="MissingTranslation">Next</string>
-    <string name="step_targets">Choose apps</string>
-    <string name="step_targets_detail">Choose at least one app to dim.</string>
-    <string name="targets_remove_app">Remove %1$s</string>
-    <string name="targets_mode_none" tools:ignore="MissingTranslation">Off</string>
-    <string name="targets_limit" tools:ignore="MissingTranslation">You can choose up to 20 apps.</string>
-    <string name="targets_no_results" tools:ignore="MissingTranslation">No apps found.</string>
-    <string name="monitoring_channel" tools:ignore="MissingTranslation">Watching apps</string>
-    <string name="monitoring_notification">Watching your chosen apps.</string>
-    <string name="targets_choose_when" tools:ignore="MissingTranslation">When should it darken?</string>
-    <string name="targets_apply_mode">Next</string>
-    <string name="targets_multi_hint">You can turn on more than one. Change it anytime on Home.</string>
-    <string name="msg_monitoring_failed">Couldn’t start watching apps. Keep the app open and try again.</string>
-    <string name="o_idle">Skipped</string>
-    <string name="o_failed">Failed</string>
-    <string name="o_check">Needs a check</string>
+    <string name="support">Help</string>
+    <string name="picker_title">Choose apps</string>
+    <string name="picker_search">Search</string>
+    <string name="picker_empty">No apps to choose.</string>
+    <string name="picker_no_results">No matching apps.</string>
+    <string name="picker_add">Add</string>
+    <string name="cancel">Cancel</string>
+    <string name="service_summary">Dims the screen in the apps you choose</string>
+    <string name="service_description">Dims the screen when an app you chose opens and brings the brightness back when you leave. It only checks which app is open; it never reads screen content and never stores or sends anything.</string>
+    <string name="left_dim_title">Please set your brightness back</string>
+    <string name="left_dim_body">The previous version was updated while it had the screen dimmed. Set your usual brightness again in Display settings.</string>
+    <string name="left_dim_body_auto">The previous version was updated while it had the screen dimmed. Turn adaptive brightness back on in Display settings.</string>
+    <string name="left_dim_open">Open Display settings</string>
+    <string name="left_dim_done">Done</string>
 </resources>

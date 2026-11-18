@@ -8,19 +8,22 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
@@ -29,91 +32,43 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.reeldim.R
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.graphics.vector.path
-import app.reeldim.core.Readiness
-import app.reeldim.core.RuntimeState
-import app.reeldim.core.SessionState
-import app.reeldim.core.BrightnessTestSnapshot
-import app.reeldim.engine.Requirement
-import java.text.DateFormat
-import java.util.Date
+import app.reeldim.engine.InstalledApp
 import kotlin.math.roundToInt
-
-/** Standard back arrow drawn as a path, so no icon library is pulled in for one glyph. */
-private val BackArrow = ImageVector.Builder(
-    name = "back", defaultWidth = 24.dp, defaultHeight = 24.dp,
-    viewportWidth = 24f, viewportHeight = 24f, autoMirror = true,
-).path(
-    stroke = SolidColor(androidx.compose.ui.graphics.Color.Black), strokeLineWidth = 2f, strokeLineCap = StrokeCap.Round,
-) {
-    moveTo(20f, 12f); lineTo(4f, 12f)
-    moveTo(10f, 6f); lineTo(4f, 12f); lineTo(10f, 18f)
-}.build()
-
-private fun rawToPercent(raw: Int) = (raw * 100f / 255f).roundToInt()
-
-private fun targetPercent(s: RuntimeState) = (s.settings.targetBrightness * 100).roundToInt()
-
-private fun returnPercent(s: RuntimeState, testSnapshot: BrightnessTestSnapshot? = null): Int? {
-    val session = s.session
-    if (session != null) {
-        val base = session.baseline ?: return null
-        if (session.applied.level == null && session.state != SessionState.RECOVERY_REQUIRED) return null
-        return rawToPercent(base.level)
-    }
-    val original = testSnapshot?.takeIf { it.installationId == s.installationId }?.original ?: return null
-    return original.level.takeIf { it in 0..255 }?.let(::rawToPercent)
-}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun Page(title: String, onBack: (() -> Unit)?, content: @Composable () -> Unit) {
-    Scaffold(topBar = {
-        TopAppBar(
-            title = { Text(title, fontWeight = FontWeight.SemiBold) },
-            navigationIcon = {
-                if (onBack != null) {
-                    IconButton(onClick = onBack) { Icon(BackArrow, contentDescription = stringResource(R.string.back)) }
-                }
-            },
-        )
-    }) { padding ->
+private fun Page(title: String, content: @Composable () -> Unit) {
+    Scaffold(topBar = { TopAppBar(title = { Text(title, fontWeight = FontWeight.SemiBold) }) }) { padding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = padding.calculateTopPadding() + 4.dp, bottom = padding.calculateBottomPadding() + 32.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = padding.calculateTopPadding() + 4.dp,
+                bottom = padding.calculateBottomPadding() + 32.dp),
         ) { item { Column(verticalArrangement = Arrangement.spacedBy(20.dp)) { content() } } }
     }
 }
 
-/** A grouped block: one surface, rows separated by dividers. Groups differ by content, not decoration. */
+/** A grouped block: one surface, rows separated by dividers. */
 @Composable
-internal fun Group(footer: String? = null, rows: @Composable () -> Unit) {
+private fun Group(footer: String? = null, rows: @Composable () -> Unit) {
     Column {
-        Surface(
-            shape = RoundedCornerShape(16.dp),
-            color = MaterialTheme.colorScheme.surfaceContainer,
-            modifier = Modifier.fillMaxWidth(),
-        ) { Column(Modifier.padding(horizontal = 16.dp)) { rows() } }
+        Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(horizontal = 16.dp)) { rows() }
+        }
         footer?.let {
             Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp))
@@ -122,9 +77,13 @@ internal fun Group(footer: String? = null, rows: @Composable () -> Unit) {
 }
 
 @Composable
-private fun Row2(label: String, value: String? = null, onClick: (() -> Unit)? = null, trailing: @Composable (() -> Unit)? = null) {
+private fun Divider() = HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+
+@Composable
+private fun Line(label: String, value: String? = null, onClick: (() -> Unit)? = null, trailing: @Composable (() -> Unit)? = null) {
     Row(
-        Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).padding(vertical = 14.dp),
+        Modifier.fillMaxWidth().heightIn(min = 52.dp)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
@@ -134,397 +93,181 @@ private fun Row2(label: String, value: String? = null, onClick: (() -> Unit)? = 
 }
 
 @Composable
-internal fun Divider() = HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+fun HomeScreen(ui: Ui, actions: Actions) {
+    var picking by remember { mutableStateOf(false) }
+    Page(stringResource(R.string.app_name)) {
+        ui.leftDim?.let { auto -> LeftDimCard(auto, actions) }
+        // Shown until both are true: the disclosure was agreed to and the service is on (in either order).
+        if (!ui.serviceOn || !ui.consented) SetupCard(ui.consented, actions)
 
-/** Readiness by shape and words, never by color alone (01 §9). */
-@Composable
-private fun ReadinessMark(readiness: Readiness) {
-    val ink = MaterialTheme.colorScheme.onSurface
-    Canvas(Modifier.size(12.dp)) {
-        val r = size.minDimension / 2
-        when (readiness) {
-            Readiness.READY -> drawCircle(ink, r)
-            Readiness.NEEDS_SETUP -> drawCircle(ink, r - 1.dp.toPx(), style = Stroke(1.5.dp.toPx()))
-            Readiness.DEGRADED -> {
-                drawCircle(ink, r - 1.dp.toPx(), style = Stroke(1.5.dp.toPx()))
-                drawArc(ink, 90f, 180f, true)
+        Group {
+            Text(stringResource(R.string.apps_title), style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(top = 14.dp, bottom = 4.dp))
+            if (ui.apps.isEmpty()) {
+                Text(stringResource(R.string.apps_empty), style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 8.dp))
             }
-            Readiness.UNSUPPORTED -> {
-                drawLine(ink, center.copy(x = 0f, y = 0f), center.copy(x = size.width, y = size.height), 1.5.dp.toPx())
-                drawLine(ink, center.copy(x = size.width, y = 0f), center.copy(x = 0f, y = size.height), 1.5.dp.toPx())
-            }
-        }
-    }
-}
-
-@Composable
-private fun readinessText(r: Readiness, missing: Int) = when (r) {
-    Readiness.READY -> stringResource(R.string.readiness_ready)
-    Readiness.NEEDS_SETUP ->
-        if (missing > 0) pluralStringResource(R.plurals.readiness_steps_left, missing, missing) else stringResource(R.string.readiness_check)
-    Readiness.DEGRADED -> stringResource(R.string.readiness_recheck)
-    Readiness.UNSUPPORTED -> stringResource(R.string.readiness_unsupported)
-}
-
-@Composable
-fun statusSentence(s: RuntimeState): String {
-    val target = targetPercent(s)
-    if (!s.settings.enabled && s.session == null) return stringResource(R.string.status_off)
-    s.session?.let { session ->
-        val base = session.baseline?.let { rawToPercent(it.level) }
-        return when (session.state) {
-            SessionState.DIMMED ->
-                if (base != null) stringResource(R.string.status_dimmed, base) else stringResource(R.string.status_dimmed_unknown)
-            SessionState.USER_CONTROLLED -> stringResource(R.string.status_user_controlled)
-            SessionState.BYPASSED -> stringResource(R.string.status_bypassed, target)
-            SessionState.WAITING_ENTRY -> stringResource(R.string.status_waiting)
-            SessionState.PREPARING -> stringResource(R.string.status_preparing)
-            SessionState.RESTORING -> stringResource(R.string.status_restoring)
-            SessionState.RECOVERY_REQUIRED -> stringResource(R.string.status_recovery)
-        }
-    }
-    if (s.readiness != Readiness.READY) return stringResource(R.string.status_not_ready)
-    if (s.androidCandidates.isNotEmpty()) return stringResource(R.string.status_armed, target)
-    return stringResource(R.string.status_idle, target)
-}
-
-@Composable
-fun HomeScreen(ui: UiState, actions: Actions) {
-    val s = ui.state
-    var confirmReset by remember { mutableStateOf(false) }
-    var targetSlider by remember(s.settings.targetBrightness) { mutableStateOf(targetPercent(s).toFloat()) }
-    Page(stringResource(R.string.app_name), onBack = null) {
-        if (ui.persistenceUnavailable) {
-            Group {
-                Column(Modifier.padding(vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(stringResource(R.string.storage_unavailable_title), style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(R.string.storage_unavailable_body), style = MaterialTheme.typography.bodyMedium)
+            ui.apps.forEach { app ->
+                val label = ui.installed.firstOrNull { it.packageName == app.id }?.label ?: app.label
+                Row(Modifier.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    AppIcon(app.id, label)
+                    Spacer(Modifier.width(10.dp))
+                    Text(label, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, maxLines = 1,
+                        modifier = Modifier.weight(1f))
+                    val removeLabel = stringResource(R.string.apps_remove_cd, label)
+                    TextButton(onClick = { actions.removeApp(app.id) }, modifier = Modifier.semantics { contentDescription = removeLabel }) {
+                        Text(stringResource(R.string.apps_remove))
+                    }
                 }
             }
-        }
-        // The app list lives on Home: each app's dropdown sets what dims it, with no separate page.
-        if (!ui.persistenceUnavailable) TargetsGroup(ui, actions)
-        Group {
-            Column(Modifier.padding(vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                LightRuler(targetPercent(s), ui.currentRaw?.let(::rawToPercent), returnPercent(s, ui.testSnapshot))
-                Text(statusSentence(s), style = MaterialTheme.typography.bodyMedium)
+            OutlinedButton(onClick = { picking = true }, modifier = Modifier.padding(top = 4.dp, bottom = 14.dp)) {
+                Text(stringResource(R.string.apps_add))
             }
         }
-        Group {
-            Row2(stringResource(R.string.auto_dim), trailing = {
-                Switch(checked = s.settings.enabled, enabled = !ui.persistenceUnavailable, onCheckedChange = actions::setEnabled)
-            })
-            Divider()
-            if (s.settings.targets.any { it.verifiedWording }) {
-                Row2(stringResource(R.string.sender_scope),
-                    stringResource(if (ui.senderSelection.selectedOnly) R.string.sender_selected_only else R.string.sender_all),
-                    onClick = { actions.open(Screen.SENDERS) })
-                Divider()
-            }
-            Row2(stringResource(R.string.setup), onClick = { actions.open(Screen.SETUP) }, trailing = {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    ReadinessMark(s.readiness)
-                    Spacer(Modifier.width(6.dp))
-                    Text(readinessText(s.readiness, ui.missing.size), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            })
-            Divider()
-            Row2(stringResource(R.string.target_brightness), "${targetPercent(s)}%")
-            val targetDescription = stringResource(R.string.target_brightness)
+
+        var strength by remember(ui.strength) { mutableStateOf(ui.strength.toFloat()) }
+        val strengthLabel = stringResource(R.string.strength_title)
+        val strengthValue = "${strength.roundToInt()}%"
+        Group(footer = stringResource(R.string.strength_footer)) {
+            Line(strengthLabel, strengthValue)
             Slider(
-                value = targetSlider,
-                onValueChange = { targetSlider = it },
-                onValueChangeFinished = { actions.setTarget(targetSlider.roundToInt()) },
+                value = strength,
+                onValueChange = { strength = it; actions.previewStrength(it.roundToInt()) },
+                onValueChangeFinished = { actions.setStrength(strength.roundToInt()) },
                 valueRange = 1f..100f,
-                steps = 98,
-                enabled = !ui.persistenceUnavailable,
-                modifier = Modifier.fillMaxWidth().semantics { contentDescription = targetDescription },
+                modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).semantics {
+                    contentDescription = strengthLabel
+                    stateDescription = strengthValue
+                },
             )
         }
-        Group(footer = stringResource(R.string.footer_auto_mode)) {
-            Row2(stringResource(R.string.auto_mode_consent), trailing = {
-                Switch(checked = s.settings.androidTemporaryManualConsent, enabled = !ui.persistenceUnavailable,
-                    onCheckedChange = actions::setAutoConsent)
-            })
+
+        Group(footer = stringResource(R.string.enabled_footer)) {
+            Line(stringResource(R.string.enabled), trailing = { Switch(checked = ui.enabled, onCheckedChange = actions::setEnabled) })
         }
-        Group(footer = returnPercent(s, ui.testSnapshot)?.let { stringResource(R.string.footer_saved, it) } ?: stringResource(R.string.footer_no_saved)) {
-            Row2(stringResource(if (ui.testRunning) R.string.testing else R.string.brightness_test),
-                onClick = if (ui.testRunning || ui.persistenceUnavailable) null else actions::runBrightnessTest)
+
+        Group {
+            Line(stringResource(R.string.privacy_policy), onClick = { actions.openWebsite("privacy") })
             Divider()
-            Row2(stringResource(R.string.manual_restore), onClick = if (!ui.persistenceUnavailable && returnPercent(s, ui.testSnapshot) != null) actions::manualRestore else null)
-        }
-        Group {
-            Row2(stringResource(R.string.history), onClick = { actions.open(Screen.HISTORY) })
-        }
-        Group {
-            Row2(stringResource(R.string.privacy_policy), onClick = { actions.openWebsite("privacy") })
-            Divider()
-            Row2(stringResource(R.string.support), onClick = { actions.openWebsite("support") })
-        }
-        Group {
-            Row2(stringResource(R.string.reset), onClick = if (ui.persistenceUnavailable) null else ({ confirmReset = true }))
+            Line(stringResource(R.string.support), onClick = { actions.openWebsite("support") })
         }
     }
-    if (confirmReset) {
-        AlertDialog(
-            onDismissRequest = { confirmReset = false },
-            title = { Text(stringResource(R.string.reset_confirm)) },
-            confirmButton = { TextButton(onClick = { confirmReset = false; actions.resetData() }) { Text(stringResource(R.string.erase)) } },
-            dismissButton = { TextButton(onClick = { confirmReset = false }) { Text(stringResource(R.string.cancel)) } },
-        )
+    if (picking) {
+        LaunchedEffect(Unit) { actions.loadInstalledApps() }
+        AppPicker(ui, onDismiss = { picking = false }, onAdd = { actions.addApps(it); picking = false })
     }
 }
 
-/** Errors belong to the activity, not one screen; otherwise a failure in Setup/Targets is invisible. */
+/** Brightness 1.0.1 left behind; 1.1.0 holds no permission to write it, so the user puts it back once. */
 @Composable
-fun MessageDialog(message: Int?, onDismiss: () -> Unit) {
-    if (message == null) return
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        text = { Text(stringResource(message)) },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.ok)) } },
-    )
-}
-
-@Composable
-fun BrightnessPreviewDialog(show: Boolean, actions: Actions) {
-    if (!show) return
-    AlertDialog(
-        onDismissRequest = actions::cancelBrightnessPreview,
-        title = { Text(stringResource(R.string.preview_confirm_title)) },
-        text = { Text(stringResource(R.string.preview_confirm_body)) },
-        confirmButton = {
-            TextButton(onClick = actions::confirmBrightnessPreview) { Text(stringResource(R.string.preview_confirm_start)) }
-        },
-        dismissButton = {
-            TextButton(onClick = actions::cancelBrightnessPreview) { Text(stringResource(R.string.cancel)) }
-        },
-    )
-}
-
-/** Setup really is a sequence, so its steps are numbered. */
-@Composable
-fun SetupScreen(ui: UiState, actions: Actions, onBack: () -> Unit) {
-    val steps = buildList {
-        add(Triple(Requirement.TARGETS, R.string.step_targets, R.string.step_targets_detail))
-        addAll(listOf(
-        Triple(Requirement.WRITE_SETTINGS, R.string.step_write, R.string.step_write_detail),
-        Triple(Requirement.USAGE_ACCESS, R.string.step_usage, R.string.step_usage_detail),
-        ))
-        if (ui.state.settings.targets.any { it.notification || it.verifiedWording }) {
-            add(Triple(Requirement.NOTIFICATION_ACCESS, R.string.step_notification, R.string.step_notification_detail))
-        }
-        add(Triple(Requirement.MONITORING, R.string.monitoring_channel, R.string.monitoring_notification))
-        if (ui.state.settings.targets.any { it.verifiedWording }) {
-            add(Triple(Requirement.VERIFIED_WORDING, R.string.step_wording, R.string.step_wording_detail))
-        }
-        if (ui.senderSelection.selectedOnly) {
-            add(Triple(Requirement.SENDER_SELECTION, R.string.sender_scope, R.string.sender_intro))
-        }
-        if (ui.state.settings.targets.any { it.verifiedWording } || ui.testSnapshot != null) {
-            add(Triple(Requirement.BRIGHTNESS_TEST, R.string.brightness_test, R.string.step_test_detail))
-        }
-        if (Requirement.ENVIRONMENT_REVALIDATION in ui.missing) {
-            add(Triple(Requirement.ENVIRONMENT_REVALIDATION, R.string.step_environment, R.string.step_environment_revalidation_detail))
-        }
-        if (Requirement.ENVIRONMENT_CONTEXT in ui.missing) {
-            add(Triple(Requirement.ENVIRONMENT_CONTEXT, R.string.step_environment, R.string.step_environment_unavailable_detail))
+private fun LeftDimCard(auto: Boolean, actions: Actions) {
+    Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.errorContainer, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(R.string.left_dim_title), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(if (auto) R.string.left_dim_body_auto else R.string.left_dim_body),
+                style = MaterialTheme.typography.bodyMedium)
+            Button(onClick = actions::openDisplaySettings, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.left_dim_open))
+            }
+            TextButton(onClick = actions::dismissLeftDim) { Text(stringResource(R.string.left_dim_done)) }
         }
     }
-    Page(stringResource(R.string.setup), onBack) {
-        if (ui.persistenceUnavailable) {
-            Group {
-                Column(Modifier.padding(vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(stringResource(R.string.storage_unavailable_title), style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(R.string.storage_unavailable_body), style = MaterialTheme.typography.bodyMedium)
+}
+
+/** The one thing to switch on. Before consent it leads to the disclosure; after, straight to Settings. */
+@Composable
+private fun SetupCard(consented: Boolean, actions: Actions) {
+    Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(R.string.setup_title), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(if (consented) R.string.setup_body_settings else R.string.setup_body),
+                style = MaterialTheme.typography.bodyMedium)
+            Button(onClick = actions::turnOn, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(if (consented) R.string.setup_open_settings else R.string.setup_turn_on))
+            }
+        }
+    }
+}
+
+/**
+ * Prominent disclosure for the AccessibilityService API (Play policy): in the app, before Settings, on its own,
+ * saying what is accessed, why, and how it is used, with an explicit Agree / Don't agree.
+ */
+@Composable
+fun DisclosureScreen(actions: Actions) {
+    Page(stringResource(R.string.disclosure_title)) {
+        Text(stringResource(R.string.disclosure_intro), style = MaterialTheme.typography.bodyLarge)
+        Group {
+            listOf(
+                R.string.disclosure_what_title to R.string.disclosure_what,
+                R.string.disclosure_why_title to R.string.disclosure_why,
+                R.string.disclosure_data_title to R.string.disclosure_data,
+            ).forEachIndexed { i, (title, body) ->
+                if (i > 0) Divider()
+                Column(Modifier.padding(vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(stringResource(title), style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(body), style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }
-        if (ui.state.readinessReason == "BOOT_IDENTITY_UNAVAILABLE") {
-            Text(stringResource(R.string.boot_identity_unavailable), style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.disclosure_later), style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Button(onClick = actions::agree, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text(stringResource(R.string.disclosure_agree))
         }
-        if (ui.state.readinessReason == "INSTALL_IDENTITY_UNAVAILABLE") {
-            Text(stringResource(R.string.install_identity_unavailable), style = MaterialTheme.typography.bodyMedium)
+        OutlinedButton(onClick = actions::decline, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text(stringResource(R.string.disclosure_decline))
         }
-        if (ui.state.readinessReason == "NOTIFICATION_KEY_UNAVAILABLE") {
-            Text(stringResource(R.string.notification_key_unavailable), style = MaterialTheme.typography.bodyMedium)
-        }
-        if (ui.state.readinessReason == "USAGE_QUERY_FAILED") {
-            Text(stringResource(R.string.usage_query_failed), style = MaterialTheme.typography.bodyMedium)
-        }
-        if (ui.state.readinessReason == "ENVIRONMENT_REVALIDATION_REQUIRED") {
-            Text(stringResource(R.string.environment_revalidation_required), style = MaterialTheme.typography.bodyMedium)
-        }
-        if (ui.state.readinessReason == "ENVIRONMENT_CONTEXT_UNAVAILABLE") {
-            Text(stringResource(R.string.environment_context_unavailable), style = MaterialTheme.typography.bodyMedium)
-        }
-        OutlinedButton(onClick = actions::openTargetPicker, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.targets_add))
-        }
-        steps.forEachIndexed { i, (req, title, detail) ->
-            val done = req !in ui.missing
-            Group {
-                Row(Modifier.padding(vertical = 14.dp), verticalAlignment = Alignment.Top) {
-                    Text("${i + 1}", style = MaterialTheme.typography.titleMedium, modifier = Modifier.width(28.dp))
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.weight(1f)) {
-                        Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
-                        Text(stringResource(detail), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            ReadinessMark(if (done) Readiness.READY else Readiness.NEEDS_SETUP)
-                            Spacer(Modifier.width(6.dp))
-                            Text(stringResource(if (done) R.string.done else R.string.not_yet), style = MaterialTheme.typography.bodyMedium)
-                        }
-                        if (!done) {
-                            when (req) {
-                                Requirement.TARGETS -> OutlinedButton(onClick = actions::openTargetPicker) { Text(stringResource(R.string.targets_title)) }
-                                Requirement.SENDER_SELECTION -> OutlinedButton(onClick = { actions.open(Screen.SENDERS) }) { Text(stringResource(R.string.sender_choose)) }
-                                Requirement.VERIFIED_WORDING -> OutlinedButton(onClick = { actions.open(Screen.WORDING) }) { Text(stringResource(R.string.register_wording)) }
-                                Requirement.ENVIRONMENT_REVALIDATION -> OutlinedButton(onClick = { actions.open(Screen.WORDING) }) { Text(stringResource(R.string.register_wording)) }
-                                Requirement.BRIGHTNESS_TEST -> OutlinedButton(onClick = actions::runBrightnessTest) { Text(stringResource(R.string.check_now)) }
-                                Requirement.ENVIRONMENT_CONTEXT -> Unit
-                                else -> OutlinedButton(onClick = { actions.openSystemSettings(req) }) { Text(stringResource(R.string.open_settings)) }
+    }
+}
+
+@Composable
+private fun AppPicker(ui: Ui, onDismiss: () -> Unit, onAdd: (List<InstalledApp>) -> Unit) {
+    val chosenIds = ui.apps.map { it.id }.toSet()
+    val available = remember(ui.installed, chosenIds) { ui.installed.filter { it.packageName !in chosenIds } }
+    var query by remember { mutableStateOf("") }
+    var chosen by remember { mutableStateOf(setOf<String>()) }
+    val shown = remember(available, query) {
+        val q = query.trim().lowercase()
+        if (q.isEmpty()) available else available.filter { it.label.lowercase().contains(q) || it.packageName.lowercase().contains(q) }
+    }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.picker_title)) },
+        text = {
+            Column {
+                OutlinedTextField(value = query, onValueChange = { query = it }, singleLine = true,
+                    label = { Text(stringResource(R.string.picker_search)) }, modifier = Modifier.fillMaxWidth())
+                Spacer(Modifier.height(8.dp))
+                if (shown.isEmpty()) {
+                    Text(stringResource(if (query.isBlank()) R.string.picker_empty else R.string.picker_no_results),
+                        style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(vertical = 16.dp))
+                } else {
+                    LazyColumn(Modifier.heightIn(max = 360.dp)) {
+                        items(shown, key = { it.packageName }) { app ->
+                            val checked = app.packageName in chosen
+                            Row(
+                                Modifier.fillMaxWidth().toggleable(value = checked, role = Role.Checkbox, onValueChange = { on ->
+                                    chosen = if (on) chosen + app.packageName else chosen - app.packageName
+                                }).padding(vertical = 2.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Checkbox(checked = checked, onCheckedChange = null)
+                                Spacer(Modifier.width(8.dp))
+                                AppIcon(app.packageName, app.label, size = 36.dp)
+                                Spacer(Modifier.width(10.dp))
+                                Text(app.label, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
                             }
                         }
                     }
                 }
             }
-        }
-        if (ui.missing.isEmpty() && ui.state.readiness == Readiness.DEGRADED &&
-            ui.state.readinessReason == "LISTENER_DISCONNECTED") {
-            Text(stringResource(R.string.listener_disconnected),
-                style = MaterialTheme.typography.bodyMedium)
-        }
-    }
-}
-
-@Composable
-fun WordingScreen(ui: UiState, actions: Actions, onBack: () -> Unit) {
-    Page(stringResource(R.string.wording_title), onBack) {
-        Text(stringResource(R.string.wording_intro),
-            style = MaterialTheme.typography.bodyMedium)
-        if (ui.templates.any { !it.verified }) {
-            Text(stringResource(R.string.wording_revalidation_required),
-                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        Group(footer = if (ui.recent.isEmpty()) stringResource(R.string.wording_empty) else null) {
-            ui.recent.forEachIndexed { i, item ->
-                if (i > 0) Divider()
-                val pattern = app.reeldim.notify.RecentNotifications.template(item)
-                Column(Modifier.padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(item.content.messages.lastOrNull() ?: item.content.bigText ?: item.content.text ?: stringResource(R.string.wording_no_content),
-                        style = MaterialTheme.typography.bodyLarge)
-                    if (pattern != null) {
-                        Text(stringResource(R.string.wording_will_save, pattern.replace("{*}", stringResource(R.string.wording_sender))), style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        OutlinedButton(onClick = { actions.registerWording(item) }) { Text(stringResource(R.string.wording_register)) }
-                    } else {
-                        Text(stringResource(R.string.wording_no_sender), style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
+        },
+        confirmButton = {
+            TextButton(onClick = { onAdd(available.filter { it.packageName in chosen }) }, enabled = chosen.isNotEmpty()) {
+                Text(stringResource(R.string.picker_add))
             }
-        }
-        if (ui.templates.isNotEmpty()) {
-            Text(stringResource(R.string.wording_registered), style = MaterialTheme.typography.titleMedium)
-            Group {
-                ui.templates.forEachIndexed { i, t ->
-                    if (i > 0) Divider()
-                    Column(Modifier.padding(vertical = 4.dp)) {
-                        Row2(t.pattern.replace("{*}", stringResource(R.string.wording_sender)), trailing = {
-                            TextButton(onClick = { actions.removeWording(t.id) }) { Text(stringResource(R.string.delete)) }
-                        })
-                        if (!t.verified) Text(stringResource(R.string.wording_needs_reverification),
-                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun SenderScreen(ui: UiState, actions: Actions, onBack: () -> Unit) {
-    var confirm by remember { mutableStateOf<app.reeldim.notify.RecentNotifications.Item?>(null) }
-    val editable = !ui.persistenceUnavailable && !ui.testRunning && ui.testSnapshot == null && ui.state.session == null
-    val eligible = ui.recent.filter { item ->
-        item.senderIdentity != null && item.selectionGeneration == ui.senderSelection.generation &&
-            app.reeldim.core.Classifier(ui.templates.filter { it.verified }).classify(item.content) == app.reeldim.core.Classification.REEL_SHARE
-    }.distinctBy { it.senderIdentity }
-    Page(stringResource(R.string.sender_scope), onBack) {
-        Group(footer = stringResource(R.string.sender_intro)) {
-            Row2(stringResource(R.string.sender_selected_only), trailing = {
-                Switch(checked = ui.senderSelection.selectedOnly, enabled = editable, onCheckedChange = actions::setSelectedOnly)
-            })
-            Divider()
-            Row2(stringResource(R.string.sender_current_scope), stringResource(
-                if (ui.senderSelection.selectedOnly) R.string.sender_selected_only else R.string.sender_all))
-            ui.senderSelection.sender?.let { sender ->
-                Divider()
-                Row2(sender.label, sender.digest.take(8))
-                TextButton(enabled = editable, onClick = actions::removeSender) { Text(stringResource(R.string.sender_remove)) }
-            }
-        }
-        Text(stringResource(R.string.sender_limits), style = MaterialTheme.typography.bodyMedium)
-        if (!editable) Text(stringResource(R.string.sender_change_blocked), style = MaterialTheme.typography.bodyMedium)
-        Text(stringResource(R.string.sender_choose), style = MaterialTheme.typography.titleMedium)
-        if (eligible.isEmpty()) Text(stringResource(R.string.sender_empty), style = MaterialTheme.typography.bodyMedium)
-        else Group {
-            eligible.forEachIndexed { index, item ->
-                if (index > 0) Divider()
-                val sender = requireNotNull(item.senderIdentity)
-                Row2(sender.label, sender.digest.take(8), onClick = if (editable) ({ confirm = item }) else null)
-            }
-        }
-    }
-    confirm?.let { item ->
-        AlertDialog(
-            onDismissRequest = { confirm = null },
-            title = { Text(stringResource(R.string.sender_confirm, item.senderIdentity!!.label)) },
-            text = { Text(stringResource(R.string.sender_consent)) },
-            confirmButton = { TextButton(onClick = { confirm = null; actions.selectSender(item) }) { Text(stringResource(R.string.sender_use)) } },
-            dismissButton = { TextButton(onClick = { confirm = null }) { Text(stringResource(R.string.cancel)) } },
-        )
-    }
-}
-
-@Composable
-fun HistoryScreen(ui: UiState, onBack: () -> Unit) {
-    val rows = ui.diagnostics.mapNotNull { r -> outcomeTitle(r.code)?.let { r to it } }
-    Page(stringResource(R.string.history), onBack) {
-        if (rows.isEmpty()) {
-            Text(stringResource(R.string.history_empty),
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
-        } else {
-            Group {
-                val format = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.MEDIUM)
-                rows.forEachIndexed { i, (record, title) ->
-                    if (i > 0) Divider()
-                    Column(Modifier.padding(vertical = 12.dp)) {
-                        Text(stringResource(title), style = MaterialTheme.typography.bodyLarge)
-                        Text(format.format(Date(record.wallClockMs)), style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
-            }
-        }
-    }
-}
-
-/** Results stay separate — applied, not applied, not restored — so a miss is never shown as success (FR-16). */
-fun outcomeTitle(code: String): Int? = when (code) {
-    "CANDIDATE_RECORDED" -> R.string.o_candidate
-    "CLICK_ACCEPTED" -> R.string.o_click
-    "ENTRY_DIM_ACCEPTED", "NOTIFICATION_DIM_ACCEPTED", "DIM_APPLIED" -> R.string.o_dimmed
-    "BANNER_HIDDEN", "RESTORED", "MANUAL_RESTORE_DONE" -> R.string.o_restored
-    "NOTIFICATION_CLICK_PROMOTED", "BYPASSED_ALREADY_AT_OR_BELOW_TARGET", "RESTORE_SKIPPED_EXTERNAL_CHANGE",
-    "RESTORE_SUPERSEDED_BY_EXTERNAL_CHANGE", "RECOVERY_DISMISSED_BY_USER" -> R.string.o_user_kept
-    "TARGET_NOT_CONFIGURED", "ENTRY_NOT_CONFIRMED", "CLICK_NOT_REEL_CANDIDATE", "NOTIFICATION_NOT_REEL_UNKNOWN",
-    "NOTIFICATION_GROUP_AMBIGUOUS", "CLICK_IGNORED_NOT_READY", "CANDIDATE_IGNORED_NOT_READY",
-    "AUTO_MODE_CONSENT_REQUIRED" -> R.string.o_idle
-    "BRIGHTNESS_READ_FAILED", "SNAPSHOT_PERSIST_FAILED", "DIM_FAILED_NO_EFFECT", "DIM_NO_EFFECT_OBSERVED",
-    "DIM_PARTIAL", "RESTORE_FAILED", "RESTORE_NOT_EFFECTIVE" -> R.string.o_failed
-    "OPERATION_INDETERMINATE", "OPERATION_RESULT_TIMEOUT", "PROCESS_RESTART_DURING_OPERATION",
-    "REBOOT_WITH_OPEN_SESSION" -> R.string.o_check
-    "DATA_RESET_DONE" -> R.string.o_reset
-    else -> null
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
 }
