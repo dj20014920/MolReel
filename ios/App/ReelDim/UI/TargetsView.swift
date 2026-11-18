@@ -272,21 +272,21 @@ private struct LauncherNameView: View {
                         AppIconView(url: app.iconURL, name: app.displayName(), size: 44)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(app.displayName()).font(.body.weight(.medium))
-                            Text(String(localized: "이 앱만 어둡게 하는 단축어를 만들어요."))
+                            Text(String(localized: "이 앱을 열 때만 어두워져요."))
                                 .font(.footnote).foregroundStyle(.secondary)
                         }
                     }
-                    TextField(String(localized: "단축어 이름"), text: $name)
+                    TextField(String(localized: "아이콘 이름"), text: $name)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                         .submitLabel(.done)
                         .accessibilityIdentifier("launcher.name")
                 } footer: {
-                    Text(String(localized: "홈 화면 아이콘 이름이 돼요. 나중에 바꿀 수 있어요."))
+                    Text(String(localized: "홈 화면에 보일 이름이에요."))
                 }
                 Section {
                     Button { saveIcon() } label: {
-                        Label(savingIcon ? String(localized: "사진첩에 저장하는 중…") : String(localized: "홈 화면 아이콘에 쓸 앱 그림을 사진첩에 저장"),
+                        Label(savingIcon ? String(localized: "저장하는 중…") : String(localized: "앱 그림 저장하기"),
                               systemImage: "photo.badge.plus")
                     }
                     .frame(minHeight: 44)
@@ -296,12 +296,12 @@ private struct LauncherNameView: View {
                         Text(iconMessage).font(.footnote).foregroundStyle(.secondary)
                     }
                 } footer: {
-                    Text(String(localized: "홈 화면에 추가할 때 ‘이미지’ 탭에서 이 그림을 골라요."))
+                    Text(String(localized: "③에서 ‘이미지’ 탭을 눌러 이 그림을 골라요."))
                 }
                 Section {
                     LauncherSteps()
                 } header: {
-                    Text(String(localized: "만들기를 누른 뒤"))
+                    Text(String(localized: "만든 뒤에 할 일"))
                 }
                 Section {
                     MetalActionButton(title: String(localized: "만들기"), identifier: "launcher.create") {
@@ -312,7 +312,7 @@ private struct LauncherNameView: View {
                 }
             }
             .scrollDismissesKeyboard(.immediately)   // the keyboard covers the create button
-            .navigationTitle(String(localized: "단축어 만들기"))
+            .navigationTitle(String(localized: "아이콘 만들기"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -422,7 +422,7 @@ private struct LauncherSetupView: View {
                         .listRowBackground(Color.clear)
                 }
             }
-            .navigationTitle(String(localized: "단축어 안내"))
+            .navigationTitle(String(localized: "만드는 방법"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

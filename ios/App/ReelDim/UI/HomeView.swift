@@ -181,8 +181,8 @@ struct AppPickerCard: View {
                         .strokeBorder(.white.opacity(0.75), lineWidth: 1))
                     .shadow(color: .black.opacity(0.14), radius: 2.5, y: 2)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(String(localized: "앱 단축어 만들기")).font(.subheadline.weight(.semibold))
-                    Text(String(localized: "앱을 고르면 그 앱 전용 단축어를 만들어요."))
+                    Text(String(localized: "앱 고르기")).font(.subheadline.weight(.semibold))
+                    Text(String(localized: "어둡게 할 앱을 골라요."))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(2)

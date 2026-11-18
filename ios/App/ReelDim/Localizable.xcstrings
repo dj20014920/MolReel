@@ -115,44 +115,6 @@
       "th":{"stringUnit":{"state":"translated","value":"เมื่อเปิดและออก"}},
       "tr":{"stringUnit":{"state":"translated","value":"Açılış ve çıkışta"}}
     }},
-    "앱 단축어 만들기": {"localizations": {
-      "ko":{"stringUnit":{"state":"translated","value":"앱 단축어 만들기"}},
-      "en":{"stringUnit":{"state":"translated","value":"Make app shortcuts"}},
-      "ja":{"stringUnit":{"state":"translated","value":"アプリのショートカットを作る"}},
-      "zh-Hans":{"stringUnit":{"state":"translated","value":"创建应用快捷指令"}},
-      "zh-Hant":{"stringUnit":{"state":"translated","value":"建立 App 捷徑"}},
-      "es":{"stringUnit":{"state":"translated","value":"Crear atajos de apps"}},
-      "pt-BR":{"stringUnit":{"state":"translated","value":"Criar atalhos de apps"}},
-      "fr":{"stringUnit":{"state":"translated","value":"Créer des raccourcis d’apps"}},
-      "de":{"stringUnit":{"state":"translated","value":"Kurzbefehle für Apps erstellen"}},
-      "it":{"stringUnit":{"state":"translated","value":"Crea comandi rapidi per le app"}},
-      "ru":{"stringUnit":{"state":"translated","value":"Создать команды для приложений"}},
-      "id":{"stringUnit":{"state":"translated","value":"Buat pintasan aplikasi"}},
-      "hi":{"stringUnit":{"state":"translated","value":"ऐप के शॉर्टकट बनाएँ"}},
-      "ar":{"stringUnit":{"state":"translated","value":"إنشاء اختصارات للتطبيقات"}},
-      "vi":{"stringUnit":{"state":"translated","value":"Tạo phím tắt cho ứng dụng"}},
-      "th":{"stringUnit":{"state":"translated","value":"สร้างคำสั่งลัดสำหรับแอป"}},
-      "tr":{"stringUnit":{"state":"translated","value":"Uygulama kısayolları oluştur"}}
-    }},
-    "앱을 고르면 그 앱 전용 단축어를 만들어요.": {"localizations": {
-      "ko":{"stringUnit":{"state":"translated","value":"앱을 고르면 그 앱 전용 단축어를 만들어요."}},
-      "en":{"stringUnit":{"state":"translated","value":"Pick an app and we’ll make a shortcut just for it."}},
-      "ja":{"stringUnit":{"state":"translated","value":"アプリを選ぶと、そのアプリ専用のショートカットを作ります。"}},
-      "zh-Hans":{"stringUnit":{"state":"translated","value":"选好应用，就会为它创建专属快捷指令。"}},
-      "zh-Hant":{"stringUnit":{"state":"translated","value":"選好 App，就會為它建立專屬捷徑。"}},
-      "es":{"stringUnit":{"state":"translated","value":"Elige una app y crearemos un atajo solo para ella."}},
-      "pt-BR":{"stringUnit":{"state":"translated","value":"Escolha um app e criaremos um atalho só para ele."}},
-      "fr":{"stringUnit":{"state":"translated","value":"Choisissez une app et nous créons un raccourci rien que pour elle."}},
-      "de":{"stringUnit":{"state":"translated","value":"Wähle eine App, und wir erstellen einen Kurzbefehl nur für sie."}},
-      "it":{"stringUnit":{"state":"translated","value":"Scegli un’app e creeremo un comando rapido solo per lei."}},
-      "ru":{"stringUnit":{"state":"translated","value":"Выберите приложение, и мы создадим команду только для него."}},
-      "id":{"stringUnit":{"state":"translated","value":"Pilih aplikasi, lalu kami buatkan pintasan khusus untuknya."}},
-      "hi":{"stringUnit":{"state":"translated","value":"कोई ऐप चुनें, हम उसी के लिए अलग शॉर्टकट बना देंगे।"}},
-      "ar":{"stringUnit":{"state":"translated","value":"اختر تطبيقًا وسننشئ له اختصارًا خاصًا به."}},
-      "vi":{"stringUnit":{"state":"translated","value":"Chọn một ứng dụng, mình sẽ tạo phím tắt riêng cho ứng dụng đó."}},
-      "th":{"stringUnit":{"state":"translated","value":"เลือกแอป แล้วเราจะสร้างคำสั่งลัดเฉพาะแอปนั้นให้"}},
-      "tr":{"stringUnit":{"state":"translated","value":"Bir uygulama seçin, yalnızca ona özel bir kısayol oluşturalım."}}
-    }},
     "홈 화면 아이콘 만들기": {"localizations": {
       "ko":{"stringUnit":{"state":"translated","value":"홈 화면 아이콘 만들기"}},
       "en":{"stringUnit":{"state":"translated","value":"Create a Home Screen icon"}},
@@ -247,82 +209,6 @@
       "vi":{"stringUnit":{"state":"translated","value":"Tự động làm tối"}},
       "th":{"stringUnit":{"state":"translated","value":"หรี่อัตโนมัติ"}},
       "tr":{"stringUnit":{"state":"translated","value":"Otomatik kıs"}}
-    }},
-    "이 앱만 어둡게 하는 단축어를 만들어요.": {"localizations": {
-      "ko":{"stringUnit":{"state":"translated","value":"이 앱만 어둡게 하는 단축어를 만들어요."}},
-      "en":{"stringUnit":{"state":"translated","value":"Makes a shortcut that dims only this app."}},
-      "ja":{"stringUnit":{"state":"translated","value":"このアプリだけ暗くするショートカットを作ります。"}},
-      "zh-Hans":{"stringUnit":{"state":"translated","value":"创建只让此应用变暗的快捷指令。"}},
-      "zh-Hant":{"stringUnit":{"state":"translated","value":"建立只讓此 App 變暗的捷徑。"}},
-      "es":{"stringUnit":{"state":"translated","value":"Crea un atajo que oscurece solo esta app."}},
-      "pt-BR":{"stringUnit":{"state":"translated","value":"Cria um atalho que escurece só este app."}},
-      "fr":{"stringUnit":{"state":"translated","value":"Crée un raccourci qui assombrit uniquement cette app."}},
-      "de":{"stringUnit":{"state":"translated","value":"Erstellt einen Kurzbefehl, der nur diese App abdunkelt."}},
-      "it":{"stringUnit":{"state":"translated","value":"Crea un comando rapido che scurisce solo questa app."}},
-      "ru":{"stringUnit":{"state":"translated","value":"Создаёт команду, которая затемняет только это приложение."}},
-      "id":{"stringUnit":{"state":"translated","value":"Membuat pintasan yang menggelapkan layar hanya untuk aplikasi ini."}},
-      "hi":{"stringUnit":{"state":"translated","value":"सिर्फ़ इस ऐप को मंद करने वाला शॉर्टकट बनाता है।"}},
-      "ar":{"stringUnit":{"state":"translated","value":"ينشئ اختصارًا يعتّم الشاشة لهذا التطبيق فقط."}},
-      "vi":{"stringUnit":{"state":"translated","value":"Tạo phím tắt chỉ làm tối màn hình cho ứng dụng này."}},
-      "th":{"stringUnit":{"state":"translated","value":"สร้างคำสั่งลัดที่ทำให้หน้าจอมืดเฉพาะแอปนี้"}},
-      "tr":{"stringUnit":{"state":"translated","value":"Yalnızca bu uygulamada ekranı karartan bir kısayol oluşturur."}}
-    }},
-    "단축어 이름": {"localizations": {
-      "ko":{"stringUnit":{"state":"translated","value":"단축어 이름"}},
-      "en":{"stringUnit":{"state":"translated","value":"Shortcut name"}},
-      "ja":{"stringUnit":{"state":"translated","value":"ショートカット名"}},
-      "zh-Hans":{"stringUnit":{"state":"translated","value":"快捷指令名称"}},
-      "zh-Hant":{"stringUnit":{"state":"translated","value":"捷徑名稱"}},
-      "es":{"stringUnit":{"state":"translated","value":"Nombre del atajo"}},
-      "pt-BR":{"stringUnit":{"state":"translated","value":"Nome do atalho"}},
-      "fr":{"stringUnit":{"state":"translated","value":"Nom du raccourci"}},
-      "de":{"stringUnit":{"state":"translated","value":"Name des Kurzbefehls"}},
-      "it":{"stringUnit":{"state":"translated","value":"Nome del comando rapido"}},
-      "ru":{"stringUnit":{"state":"translated","value":"Название команды"}},
-      "id":{"stringUnit":{"state":"translated","value":"Nama pintasan"}},
-      "hi":{"stringUnit":{"state":"translated","value":"शॉर्टकट का नाम"}},
-      "ar":{"stringUnit":{"state":"translated","value":"اسم الاختصار"}},
-      "vi":{"stringUnit":{"state":"translated","value":"Tên phím tắt"}},
-      "th":{"stringUnit":{"state":"translated","value":"ชื่อคำสั่งลัด"}},
-      "tr":{"stringUnit":{"state":"translated","value":"Kısayol adı"}}
-    }},
-    "단축어 만들기": {"localizations": {
-      "ko":{"stringUnit":{"state":"translated","value":"단축어 만들기"}},
-      "en":{"stringUnit":{"state":"translated","value":"Create shortcut"}},
-      "ja":{"stringUnit":{"state":"translated","value":"ショートカットを作成"}},
-      "zh-Hans":{"stringUnit":{"state":"translated","value":"创建快捷指令"}},
-      "zh-Hant":{"stringUnit":{"state":"translated","value":"建立捷徑"}},
-      "es":{"stringUnit":{"state":"translated","value":"Crear atajo"}},
-      "pt-BR":{"stringUnit":{"state":"translated","value":"Criar atalho"}},
-      "fr":{"stringUnit":{"state":"translated","value":"Créer le raccourci"}},
-      "de":{"stringUnit":{"state":"translated","value":"Kurzbefehl erstellen"}},
-      "it":{"stringUnit":{"state":"translated","value":"Crea comando rapido"}},
-      "ru":{"stringUnit":{"state":"translated","value":"Создать команду"}},
-      "id":{"stringUnit":{"state":"translated","value":"Buat pintasan"}},
-      "hi":{"stringUnit":{"state":"translated","value":"शॉर्टकट बनाएँ"}},
-      "ar":{"stringUnit":{"state":"translated","value":"إنشاء اختصار"}},
-      "vi":{"stringUnit":{"state":"translated","value":"Tạo phím tắt"}},
-      "th":{"stringUnit":{"state":"translated","value":"สร้างคำสั่งลัด"}},
-      "tr":{"stringUnit":{"state":"translated","value":"Kısayol oluştur"}}
-    }},
-    "홈 화면 아이콘 이름이 돼요. 나중에 바꿀 수 있어요.": {"localizations": {
-      "ko":{"stringUnit":{"state":"translated","value":"홈 화면 아이콘 이름이 돼요. 나중에 바꿀 수 있어요."}},
-      "en":{"stringUnit":{"state":"translated","value":"It becomes the Home Screen icon’s name. You can change it later."}},
-      "ja":{"stringUnit":{"state":"translated","value":"ホーム画面アイコンの名前になります。あとで変更できます。"}},
-      "zh-Hans":{"stringUnit":{"state":"translated","value":"这会成为主屏幕图标的名称，之后可以修改。"}},
-      "zh-Hant":{"stringUnit":{"state":"translated","value":"這會成為主畫面圖示的名稱，之後可以修改。"}},
-      "es":{"stringUnit":{"state":"translated","value":"Será el nombre del icono en la pantalla de inicio. Puedes cambiarlo después."}},
-      "pt-BR":{"stringUnit":{"state":"translated","value":"Vai ser o nome do ícone na tela de início. Você pode mudar depois."}},
-      "fr":{"stringUnit":{"state":"translated","value":"Ce sera le nom de l’icône sur l’écran d’accueil. Vous pourrez le changer plus tard."}},
-      "de":{"stringUnit":{"state":"translated","value":"Das wird der Name des Symbols auf dem Home-Bildschirm. Du kannst ihn später ändern."}},
-      "it":{"stringUnit":{"state":"translated","value":"Sarà il nome dell’icona nella schermata Home. Potrai cambiarlo più tardi."}},
-      "ru":{"stringUnit":{"state":"translated","value":"Это название значка на экране «Домой». Его можно изменить позже."}},
-      "id":{"stringUnit":{"state":"translated","value":"Ini jadi nama ikon di Layar Utama. Bisa diubah nanti."}},
-      "hi":{"stringUnit":{"state":"translated","value":"यही होम स्क्रीन आइकन का नाम बनेगा। बाद में बदल सकते हैं।"}},
-      "ar":{"stringUnit":{"state":"translated","value":"سيصبح اسم الأيقونة على الشاشة الرئيسية. يمكنك تغييره لاحقًا."}},
-      "vi":{"stringUnit":{"state":"translated","value":"Đây sẽ là tên biểu tượng trên Màn hình chính. Bạn có thể đổi sau."}},
-      "th":{"stringUnit":{"state":"translated","value":"จะเป็นชื่อไอคอนบนหน้าจอโฮม แก้ไขทีหลังได้"}},
-      "tr":{"stringUnit":{"state":"translated","value":"Ana Ekran simgesinin adı olur. Sonra değiştirebilirsiniz."}}
     }},
     "만들기": {"localizations": {
       "ko":{"stringUnit":{"state":"translated","value":"만들기"}},
@@ -495,82 +381,6 @@
       "th":{"stringUnit":{"state":"translated","value":"ตอนนี้ถ้าเปิดแอปจากไอคอนใหม่บนหน้าจอโฮม หน้าจอจะมืดตั้งแต่แรก"}},
       "tr":{"stringUnit":{"state":"translated","value":"Artık uygulamayı Ana Ekrandaki yeni simgeden açarsanız en baştan karanlık açılır."}}
     }},
-    "사진첩에 저장하는 중…": {"localizations": {
-      "ko":{"stringUnit":{"state":"translated","value":"사진첩에 저장하는 중…"}},
-      "en":{"stringUnit":{"state":"translated","value":"Saving to Photos…"}},
-      "ja":{"stringUnit":{"state":"translated","value":"写真に保存中…"}},
-      "zh-Hans":{"stringUnit":{"state":"translated","value":"正在保存到“照片”…"}},
-      "zh-Hant":{"stringUnit":{"state":"translated","value":"正在儲存到照片…"}},
-      "es":{"stringUnit":{"state":"translated","value":"Guardando en Fotos…"}},
-      "pt-BR":{"stringUnit":{"state":"translated","value":"Salvando em Fotos…"}},
-      "fr":{"stringUnit":{"state":"translated","value":"Enregistrement dans Photos…"}},
-      "de":{"stringUnit":{"state":"translated","value":"Wird in Fotos gesichert…"}},
-      "it":{"stringUnit":{"state":"translated","value":"Salvataggio in Foto…"}},
-      "ru":{"stringUnit":{"state":"translated","value":"Сохраняем в «Фото»…"}},
-      "id":{"stringUnit":{"state":"translated","value":"Menyimpan ke Foto…"}},
-      "hi":{"stringUnit":{"state":"translated","value":"फ़ोटो में सहेजा जा रहा है…"}},
-      "ar":{"stringUnit":{"state":"translated","value":"جارٍ الحفظ في الصور…"}},
-      "vi":{"stringUnit":{"state":"translated","value":"Đang lưu vào Ảnh…"}},
-      "th":{"stringUnit":{"state":"translated","value":"กำลังบันทึกลงรูปภาพ…"}},
-      "tr":{"stringUnit":{"state":"translated","value":"Fotoğraflar’a kaydediliyor…"}}
-    }},
-    "홈 화면 아이콘에 쓸 앱 그림을 사진첩에 저장": {"localizations": {
-      "ko":{"stringUnit":{"state":"translated","value":"홈 화면 아이콘에 쓸 앱 그림을 사진첩에 저장"}},
-      "en":{"stringUnit":{"state":"translated","value":"Save the app image for the Home Screen icon to Photos"}},
-      "ja":{"stringUnit":{"state":"translated","value":"ホーム画面アイコン用のアプリ画像を写真に保存"}},
-      "zh-Hans":{"stringUnit":{"state":"translated","value":"将用于主屏幕图标的应用图片保存到“照片”"}},
-      "zh-Hant":{"stringUnit":{"state":"translated","value":"將主畫面圖示要用的 App 圖片儲存到照片"}},
-      "es":{"stringUnit":{"state":"translated","value":"Guardar en Fotos la imagen de la app para el icono de la pantalla de inicio"}},
-      "pt-BR":{"stringUnit":{"state":"translated","value":"Salvar em Fotos a imagem do app para o ícone da tela de início"}},
-      "fr":{"stringUnit":{"state":"translated","value":"Enregistrer dans Photos l’image de l’app pour l’icône de l’écran d’accueil"}},
-      "de":{"stringUnit":{"state":"translated","value":"Das App-Bild für das Home-Bildschirm-Symbol in Fotos sichern"}},
-      "it":{"stringUnit":{"state":"translated","value":"Salva in Foto l’immagine dell’app per l’icona nella schermata Home"}},
-      "ru":{"stringUnit":{"state":"translated","value":"Сохранить в «Фото» картинку приложения для значка на экране «Домой»"}},
-      "id":{"stringUnit":{"state":"translated","value":"Simpan gambar aplikasi untuk ikon Layar Utama ke Foto"}},
-      "hi":{"stringUnit":{"state":"translated","value":"होम स्क्रीन आइकन के लिए ऐप की तस्वीर फ़ोटो में सहेजें"}},
-      "ar":{"stringUnit":{"state":"translated","value":"احفظ صورة التطبيق لأيقونة الشاشة الرئيسية في الصور"}},
-      "vi":{"stringUnit":{"state":"translated","value":"Lưu ảnh ứng dụng làm biểu tượng Màn hình chính vào Ảnh"}},
-      "th":{"stringUnit":{"state":"translated","value":"บันทึกรูปแอปสำหรับไอคอนหน้าจอโฮมลงรูปภาพ"}},
-      "tr":{"stringUnit":{"state":"translated","value":"Ana Ekran simgesi için uygulama görselini Fotoğraflar’a kaydet"}}
-    }},
-    "홈 화면에 추가할 때 ‘이미지’ 탭에서 이 그림을 골라요.": {"localizations": {
-      "ko":{"stringUnit":{"state":"translated","value":"홈 화면에 추가할 때 ‘이미지’ 탭에서 이 그림을 골라요."}},
-      "en":{"stringUnit":{"state":"translated","value":"When adding to Home Screen, pick this picture from the “Image” tab."}},
-      "ja":{"stringUnit":{"state":"translated","value":"ホーム画面に追加するときは、「画像」タブでこの画像を選びます。"}},
-      "zh-Hans":{"stringUnit":{"state":"translated","value":"添加到主屏幕时，在“图像”标签页里选这张图片。"}},
-      "zh-Hant":{"stringUnit":{"state":"translated","value":"加入主畫面時，在「影像」分頁選這張圖片。"}},
-      "es":{"stringUnit":{"state":"translated","value":"Al añadir a la pantalla de inicio, elige esta imagen en la pestaña «Imagen»."}},
-      "pt-BR":{"stringUnit":{"state":"translated","value":"Ao adicionar à tela de início, escolha esta imagem na aba “Imagem”."}},
-      "fr":{"stringUnit":{"state":"translated","value":"Lors de l’ajout à l’écran d’accueil, choisissez cette image dans l’onglet « Image »."}},
-      "de":{"stringUnit":{"state":"translated","value":"Wähle dieses Bild beim Hinzufügen zum Home-Bildschirm im Tab „Bild“ aus."}},
-      "it":{"stringUnit":{"state":"translated","value":"Quando aggiungi alla schermata Home, scegli questa immagine nella scheda «Immagine»."}},
-      "ru":{"stringUnit":{"state":"translated","value":"При добавлении на экран «Домой» выберите эту картинку на вкладке «Изображение»."}},
-      "id":{"stringUnit":{"state":"translated","value":"Saat menambah ke Layar Utama, pilih gambar ini di tab “Gambar”."}},
-      "hi":{"stringUnit":{"state":"translated","value":"होम स्क्रीन में जोड़ते समय “इमेज” टैब में यह तस्वीर चुनें।"}},
-      "ar":{"stringUnit":{"state":"translated","value":"عند الإضافة إلى الشاشة الرئيسية، اختر هذه الصورة من تبويب «صورة»."}},
-      "vi":{"stringUnit":{"state":"translated","value":"Khi thêm vào Màn hình chính, hãy chọn ảnh này ở tab “Hình ảnh”."}},
-      "th":{"stringUnit":{"state":"translated","value":"ตอนเพิ่มไปยังหน้าจอโฮม ให้เลือกรูปนี้ในแท็บ “รูปภาพ”"}},
-      "tr":{"stringUnit":{"state":"translated","value":"Ana Ekrana eklerken “Görsel” sekmesinden bu görseli seçin."}}
-    }},
-    "단축어 안내": {"localizations": {
-      "ko":{"stringUnit":{"state":"translated","value":"단축어 안내"}},
-      "en":{"stringUnit":{"state":"translated","value":"Shortcut guide"}},
-      "ja":{"stringUnit":{"state":"translated","value":"ショートカットのガイド"}},
-      "zh-Hans":{"stringUnit":{"state":"translated","value":"快捷指令指南"}},
-      "zh-Hant":{"stringUnit":{"state":"translated","value":"捷徑指南"}},
-      "es":{"stringUnit":{"state":"translated","value":"Guía del atajo"}},
-      "pt-BR":{"stringUnit":{"state":"translated","value":"Guia do atalho"}},
-      "fr":{"stringUnit":{"state":"translated","value":"Guide du raccourci"}},
-      "de":{"stringUnit":{"state":"translated","value":"Anleitung zum Kurzbefehl"}},
-      "it":{"stringUnit":{"state":"translated","value":"Guida al comando rapido"}},
-      "ru":{"stringUnit":{"state":"translated","value":"Как настроить команду"}},
-      "id":{"stringUnit":{"state":"translated","value":"Panduan pintasan"}},
-      "hi":{"stringUnit":{"state":"translated","value":"शॉर्टकट गाइड"}},
-      "ar":{"stringUnit":{"state":"translated","value":"دليل الاختصار"}},
-      "vi":{"stringUnit":{"state":"translated","value":"Hướng dẫn phím tắt"}},
-      "th":{"stringUnit":{"state":"translated","value":"คู่มือคำสั่งลัด"}},
-      "tr":{"stringUnit":{"state":"translated","value":"Kısayol rehberi"}}
-    }},
     "앱 그림을 찾지 못했어요.": {"localizations": {
       "ko":{"stringUnit":{"state":"translated","value":"앱 그림을 찾지 못했어요."}},
       "en":{"stringUnit":{"state":"translated","value":"Couldn’t find the app’s image."}},
@@ -628,25 +438,6 @@
       "th":{"stringUnit":{"state":"translated","value":"บันทึกลงรูปภาพแล้ว"}},
       "tr":{"stringUnit":{"state":"translated","value":"Fotoğraflar’a kaydedildi."}}
     }},
-    "만들기를 누른 뒤": {"localizations": {
-      "ko":{"stringUnit":{"state":"translated","value":"만들기를 누른 뒤"}},
-      "en":{"stringUnit":{"state":"translated","value":"After tapping Create"}},
-      "ja":{"stringUnit":{"state":"translated","value":"「作成」をタップしたあと"}},
-      "zh-Hans":{"stringUnit":{"state":"translated","value":"点“创建”之后"}},
-      "zh-Hant":{"stringUnit":{"state":"translated","value":"點「建立」之後"}},
-      "es":{"stringUnit":{"state":"translated","value":"Después de tocar «Crear»"}},
-      "pt-BR":{"stringUnit":{"state":"translated","value":"Depois de tocar em “Criar”"}},
-      "fr":{"stringUnit":{"state":"translated","value":"Après avoir touché « Créer »"}},
-      "de":{"stringUnit":{"state":"translated","value":"Nach dem Tippen auf „Erstellen“"}},
-      "it":{"stringUnit":{"state":"translated","value":"Dopo aver toccato «Crea»"}},
-      "ru":{"stringUnit":{"state":"translated","value":"После нажатия «Создать»"}},
-      "id":{"stringUnit":{"state":"translated","value":"Setelah mengetuk “Buat”"}},
-      "hi":{"stringUnit":{"state":"translated","value":"“बनाएँ” दबाने के बाद"}},
-      "ar":{"stringUnit":{"state":"translated","value":"بعد الضغط على «إنشاء»"}},
-      "vi":{"stringUnit":{"state":"translated","value":"Sau khi nhấn “Tạo”"}},
-      "th":{"stringUnit":{"state":"translated","value":"หลังแตะ “สร้าง”"}},
-      "tr":{"stringUnit":{"state":"translated","value":"“Oluştur”a dokunduktan sonra"}}
-    }},
     "① ‘단축어’를 고르고 ‘단축어 추가’를 눌러요.": {"localizations": {
       "ko":{"stringUnit":{"state":"translated","value":"① ‘단축어’를 고르고 ‘단축어 추가’를 눌러요."}},
       "en":{"stringUnit":{"state":"translated","value":"① Choose “Shortcuts” and tap “Add Shortcut”."}},
@@ -703,6 +494,215 @@
       "vi":{"stringUnit":{"state":"translated","value":"③ Nhấn tên ở trên cùng, rồi nhấn “Thêm vào Màn hình chính”."}},
       "th":{"stringUnit":{"state":"translated","value":"③ แตะชื่อด้านบนสุด แล้วแตะ “เพิ่มไปยังหน้าจอโฮม”"}},
       "tr":{"stringUnit":{"state":"translated","value":"③ En üstteki ada dokunup “Ana Ekrana Ekle”ye dokunun."}}
+    }},
+    "앱 고르기": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"앱 고르기"}},
+      "en":{"stringUnit":{"state":"translated","value":"Choose an app"}},
+      "ja":{"stringUnit":{"state":"translated","value":"アプリを選ぶ"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"选择 App"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"選擇 App"}},
+      "es":{"stringUnit":{"state":"translated","value":"Elegir app"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Escolher app"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Choisir une app"}},
+      "de":{"stringUnit":{"state":"translated","value":"App wählen"}},
+      "it":{"stringUnit":{"state":"translated","value":"Scegli un’app"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Выбрать приложение"}},
+      "id":{"stringUnit":{"state":"translated","value":"Pilih app"}},
+      "hi":{"stringUnit":{"state":"translated","value":"ऐप चुनें"}},
+      "ar":{"stringUnit":{"state":"translated","value":"اختيار تطبيق"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Chọn ứng dụng"}},
+      "th":{"stringUnit":{"state":"translated","value":"เลือกแอป"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Uygulama seç"}}
+    }},
+    "어둡게 할 앱을 골라요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"어둡게 할 앱을 골라요."}},
+      "en":{"stringUnit":{"state":"translated","value":"Pick an app to dim."}},
+      "ja":{"stringUnit":{"state":"translated","value":"暗くするアプリを選びます。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"选择要调暗的 App。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"選擇要調暗的 App。"}},
+      "es":{"stringUnit":{"state":"translated","value":"Elige una app para oscurecer."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Escolha um app para escurecer."}},
+      "fr":{"stringUnit":{"state":"translated","value":"Choisissez une app à assombrir."}},
+      "de":{"stringUnit":{"state":"translated","value":"Wähle eine App, die dunkler werden soll."}},
+      "it":{"stringUnit":{"state":"translated","value":"Scegli un’app da scurire."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Выберите приложение для затемнения."}},
+      "id":{"stringUnit":{"state":"translated","value":"Pilih app yang mau digelapkan."}},
+      "hi":{"stringUnit":{"state":"translated","value":"गहरा करने के लिए एक ऐप चुनें।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"اختر تطبيقًا لتعتيمه."}},
+      "vi":{"stringUnit":{"state":"translated","value":"Chọn ứng dụng cần làm tối."}},
+      "th":{"stringUnit":{"state":"translated","value":"เลือกแอปที่อยากให้มืด"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Karartılacak uygulamayı seçin."}}
+    }},
+    "이 앱을 열 때만 어두워져요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"이 앱을 열 때만 어두워져요."}},
+      "en":{"stringUnit":{"state":"translated","value":"Only dims when you open this app."}},
+      "ja":{"stringUnit":{"state":"translated","value":"このアプリを開いたときだけ暗くなります。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"只在打开这个 App 时变暗。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"只在打開這個 App 時變暗。"}},
+      "es":{"stringUnit":{"state":"translated","value":"Solo se oscurece al abrir esta app."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Só escurece ao abrir este app."}},
+      "fr":{"stringUnit":{"state":"translated","value":"S’assombrit uniquement à l’ouverture de cette app."}},
+      "de":{"stringUnit":{"state":"translated","value":"Wird nur beim Öffnen dieser App dunkler."}},
+      "it":{"stringUnit":{"state":"translated","value":"Si scurisce solo quando apri questa app."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Затемняет экран только при открытии этого приложения."}},
+      "id":{"stringUnit":{"state":"translated","value":"Hanya menggelap saat app ini dibuka."}},
+      "hi":{"stringUnit":{"state":"translated","value":"सिर्फ़ इस ऐप को खोलने पर गहरा होगा।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"يُعتّم الشاشة عند فتح هذا التطبيق فقط."}},
+      "vi":{"stringUnit":{"state":"translated","value":"Chỉ tối khi bạn mở ứng dụng này."}},
+      "th":{"stringUnit":{"state":"translated","value":"มืดเฉพาะตอนเปิดแอปนี้"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Yalnızca bu uygulama açılınca kararır."}}
+    }},
+    "아이콘 이름": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"아이콘 이름"}},
+      "en":{"stringUnit":{"state":"translated","value":"Icon name"}},
+      "ja":{"stringUnit":{"state":"translated","value":"アイコン名"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"图标名称"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"圖示名稱"}},
+      "es":{"stringUnit":{"state":"translated","value":"Nombre del icono"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Nome do ícone"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Nom de l’icône"}},
+      "de":{"stringUnit":{"state":"translated","value":"Name des Symbols"}},
+      "it":{"stringUnit":{"state":"translated","value":"Nome dell’icona"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Название значка"}},
+      "id":{"stringUnit":{"state":"translated","value":"Nama ikon"}},
+      "hi":{"stringUnit":{"state":"translated","value":"आइकन का नाम"}},
+      "ar":{"stringUnit":{"state":"translated","value":"اسم الأيقونة"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Tên biểu tượng"}},
+      "th":{"stringUnit":{"state":"translated","value":"ชื่อไอคอน"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Simge adı"}}
+    }},
+    "홈 화면에 보일 이름이에요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"홈 화면에 보일 이름이에요."}},
+      "en":{"stringUnit":{"state":"translated","value":"The name shown on your Home Screen."}},
+      "ja":{"stringUnit":{"state":"translated","value":"ホーム画面に表示される名前です。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"显示在主屏幕上的名称。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"顯示在主畫面上的名稱。"}},
+      "es":{"stringUnit":{"state":"translated","value":"El nombre que verás en la pantalla de inicio."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"O nome que aparece na tela de início."}},
+      "fr":{"stringUnit":{"state":"translated","value":"Le nom affiché sur l’écran d’accueil."}},
+      "de":{"stringUnit":{"state":"translated","value":"Der Name, der auf dem Home-Bildschirm erscheint."}},
+      "it":{"stringUnit":{"state":"translated","value":"Il nome mostrato nella schermata Home."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Название, которое будет на экране «Домой»."}},
+      "id":{"stringUnit":{"state":"translated","value":"Nama yang tampil di Layar Utama."}},
+      "hi":{"stringUnit":{"state":"translated","value":"होम स्क्रीन पर दिखने वाला नाम।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"الاسم الذي يظهر على الشاشة الرئيسية."}},
+      "vi":{"stringUnit":{"state":"translated","value":"Tên hiển thị trên Màn hình chính."}},
+      "th":{"stringUnit":{"state":"translated","value":"ชื่อที่แสดงบนหน้าจอโฮม"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Ana Ekran’da görünecek ad."}}
+    }},
+    "앱 그림 저장하기": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"앱 그림 저장하기"}},
+      "en":{"stringUnit":{"state":"translated","value":"Save the app’s picture"}},
+      "ja":{"stringUnit":{"state":"translated","value":"アプリの画像を保存"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"保存 App 图片"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"儲存 App 圖片"}},
+      "es":{"stringUnit":{"state":"translated","value":"Guardar la imagen de la app"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Salvar a imagem do app"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Enregistrer l’image de l’app"}},
+      "de":{"stringUnit":{"state":"translated","value":"Bild der App sichern"}},
+      "it":{"stringUnit":{"state":"translated","value":"Salva l’immagine dell’app"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Сохранить картинку приложения"}},
+      "id":{"stringUnit":{"state":"translated","value":"Simpan gambar app"}},
+      "hi":{"stringUnit":{"state":"translated","value":"ऐप की तस्वीर सहेजें"}},
+      "ar":{"stringUnit":{"state":"translated","value":"حفظ صورة التطبيق"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Lưu ảnh của ứng dụng"}},
+      "th":{"stringUnit":{"state":"translated","value":"บันทึกรูปของแอป"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Uygulama görselini kaydet"}}
+    }},
+    "저장하는 중…": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"저장하는 중…"}},
+      "en":{"stringUnit":{"state":"translated","value":"Saving…"}},
+      "ja":{"stringUnit":{"state":"translated","value":"保存中…"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"正在保存…"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"正在儲存…"}},
+      "es":{"stringUnit":{"state":"translated","value":"Guardando…"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Salvando…"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Enregistrement…"}},
+      "de":{"stringUnit":{"state":"translated","value":"Wird gesichert …"}},
+      "it":{"stringUnit":{"state":"translated","value":"Salvataggio…"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Сохранение…"}},
+      "id":{"stringUnit":{"state":"translated","value":"Menyimpan…"}},
+      "hi":{"stringUnit":{"state":"translated","value":"सहेजा जा रहा है…"}},
+      "ar":{"stringUnit":{"state":"translated","value":"جارٍ الحفظ…"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Đang lưu…"}},
+      "th":{"stringUnit":{"state":"translated","value":"กำลังบันทึก…"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Kaydediliyor…"}}
+    }},
+    "③에서 ‘이미지’ 탭을 눌러 이 그림을 골라요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"③에서 ‘이미지’ 탭을 눌러 이 그림을 골라요."}},
+      "en":{"stringUnit":{"state":"translated","value":"In step ③, tap the “Image” tab and pick this picture."}},
+      "ja":{"stringUnit":{"state":"translated","value":"③で「画像」タブをタップし、この画像を選びます。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"在③中点按“图像”标签页，选这张图片。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"在③中點一下「影像」分頁，選這張圖片。"}},
+      "es":{"stringUnit":{"state":"translated","value":"En el paso ③, toca la pestaña «Imagen» y elige esta imagen."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"No passo ③, toque na aba “Imagem” e escolha esta imagem."}},
+      "fr":{"stringUnit":{"state":"translated","value":"À l’étape ③, touchez l’onglet « Image » et choisissez cette image."}},
+      "de":{"stringUnit":{"state":"translated","value":"Tippe in Schritt ③ auf den Tab „Bild“ und wähle dieses Bild."}},
+      "it":{"stringUnit":{"state":"translated","value":"Al passo ③, tocca la scheda «Immagine» e scegli questa immagine."}},
+      "ru":{"stringUnit":{"state":"translated","value":"На шаге ③ откройте вкладку «Изображение» и выберите эту картинку."}},
+      "id":{"stringUnit":{"state":"translated","value":"Di langkah ③, ketuk tab “Gambar” lalu pilih gambar ini."}},
+      "hi":{"stringUnit":{"state":"translated","value":"चरण ③ में “इमेज” टैब दबाकर यह तस्वीर चुनें।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"في الخطوة ③ اضغط على تبويب «صورة» واختر هذه الصورة."}},
+      "vi":{"stringUnit":{"state":"translated","value":"Ở bước ③, nhấn tab “Hình ảnh” rồi chọn ảnh này."}},
+      "th":{"stringUnit":{"state":"translated","value":"ในขั้น ③ แตะแท็บ “รูปภาพ” แล้วเลือกรูปนี้"}},
+      "tr":{"stringUnit":{"state":"translated","value":"③. adımda “Görsel” sekmesine dokunup bu görseli seçin."}}
+    }},
+    "만든 뒤에 할 일": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"만든 뒤에 할 일"}},
+      "en":{"stringUnit":{"state":"translated","value":"What to do next"}},
+      "ja":{"stringUnit":{"state":"translated","value":"このあとにすること"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"接下来要做的"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"接下來要做的"}},
+      "es":{"stringUnit":{"state":"translated","value":"Lo que sigue"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"O que fazer depois"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Ensuite"}},
+      "de":{"stringUnit":{"state":"translated","value":"Danach"}},
+      "it":{"stringUnit":{"state":"translated","value":"Cosa fare dopo"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Что делать дальше"}},
+      "id":{"stringUnit":{"state":"translated","value":"Langkah berikutnya"}},
+      "hi":{"stringUnit":{"state":"translated","value":"इसके बाद क्या करें"}},
+      "ar":{"stringUnit":{"state":"translated","value":"الخطوات التالية"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Việc cần làm tiếp"}},
+      "th":{"stringUnit":{"state":"translated","value":"ขั้นตอนต่อไป"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Sonraki adımlar"}}
+    }},
+    "아이콘 만들기": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"아이콘 만들기"}},
+      "en":{"stringUnit":{"state":"translated","value":"Create icon"}},
+      "ja":{"stringUnit":{"state":"translated","value":"アイコンを作成"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"创建图标"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"建立圖示"}},
+      "es":{"stringUnit":{"state":"translated","value":"Crear icono"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Criar ícone"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Créer l’icône"}},
+      "de":{"stringUnit":{"state":"translated","value":"Symbol erstellen"}},
+      "it":{"stringUnit":{"state":"translated","value":"Crea icona"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Создать значок"}},
+      "id":{"stringUnit":{"state":"translated","value":"Buat ikon"}},
+      "hi":{"stringUnit":{"state":"translated","value":"आइकन बनाएँ"}},
+      "ar":{"stringUnit":{"state":"translated","value":"إنشاء أيقونة"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Tạo biểu tượng"}},
+      "th":{"stringUnit":{"state":"translated","value":"สร้างไอคอน"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Simge oluştur"}}
+    }},
+    "만드는 방법": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"만드는 방법"}},
+      "en":{"stringUnit":{"state":"translated","value":"How to set up"}},
+      "ja":{"stringUnit":{"state":"translated","value":"設定のしかた"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"设置方法"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"設定方法"}},
+      "es":{"stringUnit":{"state":"translated","value":"Cómo configurarlo"}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Como configurar"}},
+      "fr":{"stringUnit":{"state":"translated","value":"Comment configurer"}},
+      "de":{"stringUnit":{"state":"translated","value":"So richtest du es ein"}},
+      "it":{"stringUnit":{"state":"translated","value":"Come configurare"}},
+      "ru":{"stringUnit":{"state":"translated","value":"Как настроить"}},
+      "id":{"stringUnit":{"state":"translated","value":"Cara mengatur"}},
+      "hi":{"stringUnit":{"state":"translated","value":"सेट करने का तरीका"}},
+      "ar":{"stringUnit":{"state":"translated","value":"طريقة الإعداد"}},
+      "vi":{"stringUnit":{"state":"translated","value":"Cách thiết lập"}},
+      "th":{"stringUnit":{"state":"translated","value":"วิธีตั้งค่า"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Nasıl kurulur"}}
     }},
     "앱을 열 때 얼마나 어둡게 만들까요?": {"localizations": {
       "ko":{"stringUnit":{"state":"translated","value":"앱을 열 때 얼마나 어둡게 만들까요?"}},
@@ -26821,112 +26821,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uygulamalar"
-          }
-        }
-      }
-    },
-    "앱 고르기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose apps"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "앱 고르기"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アプリを選ぶ"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "选择应用"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "選擇 App"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elegir apps"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escolher apps"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisir des apps"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apps wählen"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scegli le app"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Выбрать приложения"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pilih aplikasi"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ऐप चुनें"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختيار التطبيقات"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chọn ứng dụng"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เลือกแอป"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uygulama seç"
           }
         }
       }

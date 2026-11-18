@@ -53,7 +53,7 @@ final class ReelDimUITests: XCTestCase {
 
     /// The system share sheet opens by itself on the guide screen. It is not ours to drive: close it and go on.
     private func closeShareSheetIfPresent() {
-        let guide = app.navigationBars["단축어 안내"]
+        let guide = app.navigationBars["만드는 방법"]
         XCTAssertTrue(guide.waitForExistence(timeout: 10))
         let done = app.buttons["launcher.done"]
         for _ in 0..<3 where !done.isHittable {
