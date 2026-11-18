@@ -79,10 +79,10 @@ extension HomeView {
                     Text(String(localized: "어두운 정도 정하기")).font(.headline)
                     Text(String(localized: "iPhone 설정에서 한 번만 정하면 모든 앱에 똑같이 적용돼요."))
                         .font(.subheadline).foregroundStyle(.secondary)
-                    VStack(alignment: .leading, spacing: 4) {
+                    VStack(alignment: .leading, spacing: 12) {
                         Text(String(localized: "1. 왼쪽 위 ‘<’를 눌러 설정 첫 화면으로 가요."))
-                        Text(String(localized: "2. 검색창에 ‘화이트 포인트’를 입력해 열고, 스위치를 켜요."))
-                        Text(String(localized: "3. 슬라이더로 알맞게 맞춰요. 숫자가 클수록 더 어두워요."))
+                        strengthStep(String(localized: "2. 검색창에 ‘화이트 포인트’를 입력해 열고, 스위치를 켜요."), image: "strengthSearch")
+                        strengthStep(String(localized: "3. 슬라이더로 알맞게 맞춰요. 숫자가 클수록 더 어두워요."), image: "strengthSlider")
                         Text(String(localized: "4. 다 맞췄으면 스위치를 꺼요. 필요할 때 MolReel이 알아서 켜요."))
                     }
                     .font(.subheadline)
@@ -94,6 +94,19 @@ extension HomeView {
             }
         } footer: {
             Text(String(localized: "어두운 정도는 iPhone 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기에서 정해요."))
+        }
+    }
+
+    /// A step with a picture of the Settings screen it refers to, so the user knows what to look for before leaving the app.
+    /// The pictures are decorative (the step text says the same), so VoiceOver skips them.
+    fileprivate func strengthStep(_ text: String, image: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(text)
+            Image(image)
+                .resizable().scaledToFit()
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(.separator))
+                .accessibilityHidden(true)
         }
     }
 
