@@ -70,20 +70,20 @@ extension HomeView {
         Section {
             if strengthOpened {
                 Button { openStrengthSettings() } label: {
-                    Label(String(localized: "어두운 정도 바꾸기"), systemImage: "circle.lefthalf.filled")
+                    Label(String(localized: "얼마나 어둡게 할지 바꾸기"), systemImage: "circle.lefthalf.filled")
                 }
                 .frame(minHeight: 44)
                 .accessibilityIdentifier("home.strength")
             } else {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text(String(localized: "어두운 정도 정하기")).font(.headline)
-                    Text(String(localized: "iPhone 설정에서 한 번만 정하면 모든 앱에 똑같이 적용돼요."))
+                    Text(String(localized: "앱을 열 때 얼마나 어둡게 만들까요?")).font(.headline)
+                    Text(String(localized: "딱 한 번만 정하면 돼요. 고른 모든 앱에 똑같이 적용돼요."))
                         .font(.subheadline).foregroundStyle(.secondary)
                     VStack(alignment: .leading, spacing: 12) {
-                        Text(String(localized: "1. 왼쪽 위 ‘<’를 눌러 설정 첫 화면으로 가요."))
-                        strengthStep(String(localized: "2. 검색창에 ‘화이트 포인트’를 입력해 열고, 스위치를 켜요."), image: "strengthSearch")
-                        strengthStep(String(localized: "3. 슬라이더로 알맞게 맞춰요. 숫자가 클수록 더 어두워요."), image: "strengthSlider")
-                        Text(String(localized: "4. 다 맞췄으면 스위치를 꺼요. 필요할 때 MolReel이 알아서 켜요."))
+                        Text(String(localized: "1. 아래 ‘설정 열기’ 버튼을 눌러요. 설정이 열리면 왼쪽 위 ‘<’를 눌러 첫 화면으로 가요."))
+                        strengthStep(String(localized: "2. 검색창에 ‘화이트 포인트’라고 쳐서, 나온 항목을 눌러요."), image: "strengthSearch")
+                        strengthStep(String(localized: "3. 스위치를 켜고, 동그라미를 좌우로 밀어 정해요. 숫자가 클수록 더 어두워요."), image: "strengthSlider")
+                        Text(String(localized: "4. 마음에 들면 스위치를 꺼요. 앱을 열 때마다 MolReel이 알아서 켜 줘요."))
                     }
                     .font(.subheadline)
                     MetalActionButton(title: String(localized: "설정 열기"), identifier: "home.strength.open") {
@@ -93,7 +93,7 @@ extension HomeView {
                 .padding(.vertical, 4)
             }
         } footer: {
-            Text(String(localized: "어두운 정도는 iPhone 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기에서 정해요."))
+            Text(String(localized: "찾기 어려우면 이 순서로 열어요: 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기"))
         }
     }
 
