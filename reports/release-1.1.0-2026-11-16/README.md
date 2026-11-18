@@ -104,3 +104,12 @@ If you made shortcuts with the previous version, delete them and create new ones
 - 테스트: `AppModelBehaviorTests` 27, `ReelDimUITests` 5, `LayoutSafetyTests` 3 통과. 가장 큰 글자 크기에서 앱 고르기 카드가 화면 밖에서 시작하게 되어 `LayoutSafetyTests`의 찾는 방식을 스크롤하도록 고쳤다.
 
 출처: [prefs:root= non-public URL scheme](https://developer.apple.com/forums/thread/111324), [iOS 18 - Link to VoiceOver & Display settings](https://developer.apple.com/forums/thread/770077), [iOS 18 open settings URLs](https://developer.apple.com/forums/thread/759900), [Opening specific Accessibility settings with a deeplink?](https://developer.apple.com/forums/thread/838119).
+
+## 9. 추가: 쉬운 말 문구·번역 점검·언어별 사진 (2026-11-18, 커밋 `717fac8`~`0771f4c`)
+
+- 안내 카드와 아이콘 만들기 흐름 문구를 쉬운 말로 다시 썼다(17개 언어). 제목은 "앱을 열 때 얼마나 어둡게 만들까요?".
+- 번역 점검: 사용 중인 문구 139개 × 17개 언어 빈 값·한글 잔재·서식 불일치 0건. 사진 권한 안내(`InfoPlist.xcstrings`)가 한국어뿐이어서 17개 언어로 추가. 위젯 이름·설명을 앱과 같은 "자동으로 어둡게"로 맞춤. 힌디어 설정 이름을 Apple 문서 기준 "ह्वाइट पॉइंट घटाएँ"로 수정(문서 요약 기준, 폰 미확인).
+- 안내 카드의 설정 화면 사진 2장을 ChatGPT Images(Aside `repl`, 공식 도움말: 바꿀 부분을 프롬프트에 명시)로 16개 언어로 번역했다. 글자를 정해 둔 문자열과 하나씩 대조했고, 첫 줄이 영어로 남은 es·pt-BR·de·id는 문장을 명시해 다시 만들었다. 요청문은 `screenshot-i18n/PROMPT.md`.
+- 앱은 `Bundle.main.preferredLocalizations`로 사진 이름(`strengthSearch_<언어>`)을 직접 고른다. 에셋 카탈로그 언어 매칭은 중국어 간체·번체를 구분하지 못했다. 사진이 없는 언어는 영어.
+- 실기기(12 Pro) 확인: 일본어·한국어·중국어 번체·아랍어. 나머지 12개 언어는 시뮬레이터.
+- 아직 남음: 단축어 앱에 보이는 옛 동작 이름(한국어뿐, `AutomationIntents.swift`), 쓰지 않는 옛 문구 196개, 15개 언어 스토어 문구·스크린샷·지원 사이트.
