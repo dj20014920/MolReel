@@ -57,8 +57,8 @@ struct AutoDimWidget: Widget {
             AutoDimWidgetView(entry: entry)
                 .containerBackground(for: .widget) { Color(uiColor: .systemBackground) }
         }
-        .configurationDisplayName(Text("자동 밝기 낮추기"))
-        .description(Text("이 앱의 자동 화면 어둡게를 잠시 꺼요."))
+        .configurationDisplayName(Text("자동으로 어둡게"))
+        .description(Text("앱별로 껐다 켤 수 있어요."))
         .supportedFamilies([.systemSmall, .systemMedium])
         .contentMarginsDisabled()
     }
@@ -112,7 +112,7 @@ private struct AutoDimWidgetView: View {
             }
             .toggleStyle(WidgetTileToggleStyle())
             .disabled(!entry.available)
-            .accessibilityLabel(Text("자동 밝기 낮추기"))
+            .accessibilityLabel(Text("자동으로 어둡게"))
 
         case .target(let target):
             Toggle(isOn: target.isOn, intent: ToggleWidgetTargetIntent(targetId: target.id)) {

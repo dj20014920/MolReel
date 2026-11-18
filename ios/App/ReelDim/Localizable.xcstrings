@@ -495,6 +495,25 @@
       "th":{"stringUnit":{"state":"translated","value":"③ แตะชื่อด้านบนสุด แล้วแตะ “เพิ่มไปยังหน้าจอโฮม”"}},
       "tr":{"stringUnit":{"state":"translated","value":"③ En üstteki ada dokunup “Ana Ekrana Ekle”ye dokunun."}}
     }},
+    "앱별로 껐다 켤 수 있어요.": {"localizations": {
+      "ko":{"stringUnit":{"state":"translated","value":"앱별로 껐다 켤 수 있어요."}},
+      "en":{"stringUnit":{"state":"translated","value":"Turn each app on or off."}},
+      "ja":{"stringUnit":{"state":"translated","value":"アプリごとにオン・オフできます。"}},
+      "zh-Hans":{"stringUnit":{"state":"translated","value":"可按 App 单独开关。"}},
+      "zh-Hant":{"stringUnit":{"state":"translated","value":"可依 App 個別開關。"}},
+      "es":{"stringUnit":{"state":"translated","value":"Activa o desactiva cada app."}},
+      "pt-BR":{"stringUnit":{"state":"translated","value":"Ligue ou desligue cada app."}},
+      "fr":{"stringUnit":{"state":"translated","value":"Activez ou désactivez chaque app."}},
+      "de":{"stringUnit":{"state":"translated","value":"Jede App einzeln ein- oder ausschalten."}},
+      "it":{"stringUnit":{"state":"translated","value":"Attiva o disattiva ogni app."}},
+      "ru":{"stringUnit":{"state":"translated","value":"Включайте и выключайте для каждого приложения."}},
+      "id":{"stringUnit":{"state":"translated","value":"Nyalakan atau matikan per app."}},
+      "hi":{"stringUnit":{"state":"translated","value":"हर ऐप को अलग से चालू या बंद करें।"}},
+      "ar":{"stringUnit":{"state":"translated","value":"شغّل كل تطبيق أو أوقفه على حدة."}},
+      "vi":{"stringUnit":{"state":"translated","value":"Bật hoặc tắt cho từng ứng dụng."}},
+      "th":{"stringUnit":{"state":"translated","value":"เปิดหรือปิดได้ทีละแอป"}},
+      "tr":{"stringUnit":{"state":"translated","value":"Her uygulamayı ayrı ayrı açıp kapatın."}}
+    }},
     "앱 고르기": {"localizations": {
       "ko":{"stringUnit":{"state":"translated","value":"앱 고르기"}},
       "en":{"stringUnit":{"state":"translated","value":"Choose an app"}},
@@ -774,7 +793,7 @@
       "it":{"stringUnit":{"state":"translated","value":"2. Scrivi «punto di bianco» nella ricerca e tocca il risultato."}},
       "ru":{"stringUnit":{"state":"translated","value":"2. Введите «точка белого» в поиске и нажмите на найденный пункт."}},
       "id":{"stringUnit":{"state":"translated","value":"2. Ketik “Titik Putih” di kolom cari, lalu ketuk hasilnya."}},
-      "hi":{"stringUnit":{"state":"translated","value":"2. खोज बॉक्स में “श्वेत बिंदु” लिखें और नतीजे को दबाएँ।"}},
+      "hi":{"stringUnit":{"state":"translated","value":"2. खोज बॉक्स में “ह्वाइट पॉइंट” लिखें और नतीजे को दबाएँ।"}},
       "ar":{"stringUnit":{"state":"translated","value":"2. اكتب «النقطة البيضاء» في البحث واضغط على النتيجة."}},
       "vi":{"stringUnit":{"state":"translated","value":"2. Gõ “điểm trắng” vào ô tìm kiếm rồi nhấn vào kết quả."}},
       "th":{"stringUnit":{"state":"translated","value":"2. พิมพ์ “แสงขาว” ในช่องค้นหา แล้วแตะผลลัพธ์ที่ขึ้นมา"}},
@@ -850,7 +869,7 @@
       "it":{"stringUnit":{"state":"translated","value":"Se non lo trovi: Impostazioni → Accessibilità → Schermo e dimensioni testo → Riduci punto di bianco"}},
       "ru":{"stringUnit":{"state":"translated","value":"Если не нашли: Настройки → Универсальный доступ → Дисплей и размер текста → Понижение точки белого"}},
       "id":{"stringUnit":{"state":"translated","value":"Kalau tidak ketemu: Pengaturan → Aksesibilitas → Layar & Ukuran Teks → Kurangi Titik Putih"}},
-      "hi":{"stringUnit":{"state":"translated","value":"न मिले तो: सेटिंग्ज़ → ऐक्सेसिबिलिटी → डिस्प्ले और टेक्स्ट आकार → श्वेत बिंदु कम करें"}},
+      "hi":{"stringUnit":{"state":"translated","value":"न मिले तो: सेटिंग्ज़ → ऐक्सेसिबिलिटी → डिस्प्ले और टेक्स्ट आकार → ह्वाइट पॉइंट घटाएँ"}},
       "ar":{"stringUnit":{"state":"translated","value":"إن لم تجده: الإعدادات ← تسهيلات الاستخدام ← الشاشة وحجم النص ← تقليل النقطة البيضاء"}},
       "vi":{"stringUnit":{"state":"translated","value":"Nếu không tìm thấy: Cài đặt → Trợ năng → Màn hình & Cỡ chữ → Giảm điểm trắng"}},
       "th":{"stringUnit":{"state":"translated","value":"ถ้าหาไม่เจอ: การตั้งค่า → การช่วยการเข้าถึง → จอภาพและขนาดข้อความ → ลดแสงขาว"}},
@@ -21919,113 +21938,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uygulamaya girişte ve bildirimlerde karartır."
-          }
-        }
-      }
-    },
-    "이 앱의 자동 화면 어둡게를 잠시 꺼요.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pause automatic dimming for this app."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "이 앱의 자동 화면 어둡게를 잠시 꺼요."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "このアプリの自動の暗さを一時的にオフにします。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "暂时关闭这个应用的自动变暗。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "暫時關閉這個 App 的自動變暗。"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pausa el oscurecimiento automático de esta app."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pausa o escurecimento automático deste app."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Met en pause l’assombrissement automatique de cette appli."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pausiert das automatische Abdunkeln für diese App."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mette in pausa lo scurimento automatico per questa app."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Приостанавливает автоматическое затемнение для этого приложения."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jeda penggelapan otomatis untuk aplikasi ini."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "इस ऐप का अपने आप गहरा होना कुछ देर रोकें।"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إيقاف التعتيم التلقائي لهذا التطبيق مؤقتًا."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tạm dừng làm tối tự động cho ứng dụng này."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "หยุดการทำให้มืดอัตโนมัติของแอปนี้ชั่วคราว"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu uygulama için otomatik karartmayı duraklatır."
           }
         }
       }
