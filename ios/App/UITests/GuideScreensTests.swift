@@ -1,0 +1,55 @@
+import XCTest
+
+/// Visual check of the first-run guide in every app language: the Home card with the Settings pictures,
+/// and the icon-making screen with the Shortcuts pictures. Attachments only; no brightness is touched.
+@MainActor
+final class GuideScreensTests: XCTestCase {
+    private let app = XCUIApplication(bundleIdentifier: "app.reeldim.ios")
+    private let languages: [(String, String)] = [
+        ("ko", "ko_KR"), ("en", "en_US"), ("ja", "ja_JP"), ("zh-Hans", "zh_CN"), ("zh-Hant", "zh_TW"),
+        ("es", "es_ES"), ("pt-BR", "pt_BR"), ("fr", "fr_FR"), ("de", "de_DE"), ("it", "it_IT"),
+        ("ru", "ru_RU"), ("id", "id_ID"), ("hi", "hi_IN"), ("ar", "ar_SA"), ("vi", "vi_VN"),
+        ("th", "th_TH"), ("tr", "tr_TR"),
+    ]
+
+    override func setUp() async throws {
+        try await super.setUp()
+        continueAfterFailure = true
+    }
+
+    private func capture(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    private func scrollAndCapture(_ prefix: String, frames: Int) {
+        capture("\(prefix)-0")
+        for i in 1..<frames {
+            app.swipeUp(velocity: .slow)
+            capture("\(prefix)-\(i)")
+        }
+    }
+
+    func testGuideScreensInEveryLanguage() {
+        for (language, locale) in languages {
+            app.terminate()
+            app.launchEnvironment["REELDIM_UI_TEST_STORE"] = UUID().uuidString
+            app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+            app.launch()
+            XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 10), language)
+            scrollAndCapture("home-\(language)", frames: 4)
+
+            let picker = app.buttons["app.picker"]
+            for _ in 0..<6 where !picker.isHittable { app.swipeUp() }
+            guard picker.isHittable else { XCTFail("picker not reachable in \(language)"); continue }
+            picker.tap()
+            let instagram = app.buttons["catalog.com.burbn.instagram"]
+            XCTAssertTrue(instagram.waitForExistence(timeout: 5), language)
+            instagram.tap()
+            XCTAssertTrue(app.textFields["launcher.name"].waitForExistence(timeout: 5), language)
+            scrollAndCapture("name-\(language)", frames: 7)
+        }
+    }
+}

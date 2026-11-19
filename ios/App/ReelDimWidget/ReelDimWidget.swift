@@ -130,7 +130,7 @@ private struct AutoDimWidgetView: View {
             }
             .toggleStyle(WidgetTileToggleStyle())
             .disabled(!entry.available)
-            .opacity(entry.enabled ? 1 : 0.55)
+            .opacity(entry.enabled ? 1 : 0.22)
             .accessibilityLabel(Text(target.label))
 
         case .add:

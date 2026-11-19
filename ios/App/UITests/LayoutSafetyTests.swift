@@ -42,8 +42,9 @@ final class LayoutSafetyTests: XCTestCase {
 
     func testFreshHomeControlsAreReachable() {
         app.launch()
+        XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10))
         let picker = app.buttons["app.picker"]
-        XCTAssertTrue(picker.waitForExistence(timeout: 10))
+        // The first-run card is taller than the screen, so the picker sits below the fold until it is scrolled to.
         reveal(picker)
         XCTAssertGreaterThanOrEqual(picker.frame.height, 44)
         capture("layout-fresh-home")

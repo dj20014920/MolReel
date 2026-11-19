@@ -80,8 +80,9 @@ extension HomeView {
                     Text(String(localized: "딱 한 번만 정하면 돼요. 고른 모든 앱에 똑같이 적용돼요."))
                         .font(.subheadline).foregroundStyle(.secondary)
                     VStack(alignment: .leading, spacing: 12) {
-                        Text(String(localized: "1. 아래 ‘설정 열기’ 버튼을 눌러요. 설정이 열리면 왼쪽 위 ‘<’를 눌러 첫 화면으로 가요."))
-                        strengthStep(String(localized: "2. 검색창에 ‘화이트 포인트’라고 쳐서, 나온 항목을 눌러요."), image: "strengthSearch")
+                        Text(String(localized: "1. 아래 ‘설정 열기’ 버튼을 눌러요. 설정이 열리면 큰 ‘설정’ 제목이 보일 때까지 왼쪽 위 ‘<’를 눌러요. (1~2번)"))
+                        strengthStep(String(localized: "2. 이 순서로 눌러요: 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기"), image: "settingsPath")
+                        strengthStep(String(localized: "또는 검색창에 ‘화이트 포인트’라고 쳐서, 나온 항목을 눌러도 돼요."), image: "strengthSearch")
                         strengthStep(String(localized: "3. 스위치를 켜고, 동그라미를 좌우로 밀어 정해요. 숫자가 클수록 더 어두워요."), image: "strengthSlider")
                         Text(String(localized: "4. 마음에 들면 스위치를 꺼요. 앱을 열 때마다 MolReel이 알아서 켜 줘요."))
                     }
@@ -92,8 +93,6 @@ extension HomeView {
                 }
                 .padding(.vertical, 4)
             }
-        } footer: {
-            Text(String(localized: "찾기 어려우면 이 순서로 열어요: 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기"))
         }
     }
 
@@ -112,9 +111,11 @@ extension HomeView {
 
     /// The pictures are screenshots of iPhone Settings, so each language has its own (English when there is none).
     /// Picked by name, not through the asset catalog's language matching, which cannot tell Simplified from Traditional Chinese.
-    fileprivate static func localizedPicture(_ name: String) -> String {
+    static func localizedPicture(_ name: String) -> String {
         let language = Bundle.main.preferredLocalizations.first ?? "en"
-        return UIImage(named: "\(name)_\(language)") != nil ? "\(name)_\(language)" : "\(name)_en"
+        // Own language, then English, then the Korean original, so a picture is never blank.
+        for suffix in [language, "en", "ko"] where UIImage(named: "\(name)_\(suffix)") != nil { return "\(name)_\(suffix)" }
+        return "\(name)_ko"
     }
 
     /// Opens iPhone Settings. Third-party apps cannot link into the Accessibility screen on iOS 27 (tested: Settings

@@ -130,7 +130,7 @@ struct TargetsSections: View {
             Toggle(name, isOn: Binding(get: { target.entry },
                                        set: { model.setTargetOn(id: target.id, on: $0) }))
                 .labelsHidden()
-                .opacity(model.state.settings.enabled ? 1 : 0.55)
+                .opacity(model.state.settings.enabled ? 1 : 0.22)
                 .disabled(model.isBusy || !model.canUseEngine)
                 .accessibilityLabel(name)
                 .accessibilityIdentifier("targets.switch.\(target.id)")
@@ -296,7 +296,7 @@ private struct LauncherNameView: View {
                         Text(iconMessage).font(.footnote).foregroundStyle(.secondary)
                     }
                 } footer: {
-                    Text(String(localized: "③에서 ‘이미지’ 탭을 눌러 이 그림을 골라요."))
+                    Text(String(localized: "⑤에서 ‘이미지’ 탭을 눌러 이 그림을 골라요."))
                 }
                 Section {
                     LauncherSteps()
@@ -359,15 +359,69 @@ private struct LauncherNameView: View {
     }
 }
 
-/// What the user does in the Shortcuts app. Shown before leaving, because iOS opens the new
-/// shortcut's editor by itself after "Add Shortcut" and the user does not come back in between.
+/// Which Shortcuts screen iOS shows right after adding or opening a shortcut depends on the iPhone (checked on both):
+/// - iPhone 12 Pro (no Apple Intelligence), iOS 27.2.1: the editor opens at once, Automation card dashed with a "›".
+/// - iPhone 16 Pro (Apple Intelligence), iOS 27.2: a summary page with an "편집" button opens first; "편집" leads to the same editor.
+/// A card can also be long-pressed in the Shortcuts library for "편집" on either. So the Edit step is shown with its
+/// picture on iPhones that can have the summary page, and as a one-line hint elsewhere.
+private enum SummaryPage {
+    /// iPhone 15 Pro and later (iPhone16,1 / 16,2 and iPhone17,x and up). Anything unknown counts as capable.
+    static var likelyShown: Bool {
+        var info = utsname()
+        uname(&info)
+        let id = withUnsafeBytes(of: &info.machine) { String(cString: $0.bindMemory(to: CChar.self).baseAddress!) }
+        guard id.hasPrefix("iPhone") else { return true }
+        let parts = id.dropFirst("iPhone".count).split(separator: ",").compactMap { Int($0) }
+        guard parts.count == 2 else { return true }
+        return parts[0] >= 17 || (parts[0] == 16 && parts[1] <= 2)
+    }
+}
+
 private struct LauncherSteps: View {
+    /// True on the screen shown after "만들기" was tapped: step ① is already done there.
+    var created = false
+
     var body: some View {
-        Text(String(localized: "① ‘단축어’를 고르고 ‘단축어 추가’를 눌러요."))
-        Text(String(localized: "② 화살표(⌄)를 눌러 ‘자동화’를 켜요."))
-        Text(String(localized: "③ 맨 위 이름을 눌러 ‘홈 화면에 추가’를 눌러요."))
+        // The "만들기" button sits under these steps on the naming screen; it opens the share sheet by itself.
+        if created {
+            Label(String(localized: "① 맨 아래 ‘만들기’를 눌러요. 그러면 공유 창이 떠요."), systemImage: "checkmark.circle.fill")
+                .foregroundStyle(.secondary)
+        } else {
+            Text(String(localized: "① 맨 아래 ‘만들기’를 눌러요. 그러면 공유 창이 떠요."))
+        }
+        step(String(localized: "② 공유 창에서 ‘단축어’를 골라요."), image: "guideShare")
+        step(String(localized: "③ 가져오기 화면에서 ‘단축어 추가’를 눌러요."), image: "guideAdd")
+        // Adding a name that already exists asks "Replace / Keep Both"; Replace opens the editor with Automation off again.
+        Text(String(localized: "같은 이름이 이미 있다고 뜨면 ‘대치’를 눌러요. 자동화는 다시 켜야 해요."))
+            .font(.footnote).foregroundStyle(.secondary)
+            .padding(.leading, 18)
+        VStack(alignment: .leading, spacing: 4) {
+            if SummaryPage.likelyShown {
+                step(String(localized: "‘편집’ 버튼이 보이면 눌러요"), image: "guideEdit", maxWidth: 240)
+            } else {
+                Text(String(localized: "‘편집’ 버튼이 보이면 눌러요"))
+            }
+            Text(String(localized: "편집 화면이 안 열렸다면 단축어 앱에서 카드를 길게 눌러 ‘편집’을 골라요."))
+                .font(.footnote).foregroundStyle(.secondary)
+        }
+        .padding(.leading, 18)
+        step(String(localized: "④ 화살표(›)를 눌러 ‘자동화’를 켜요."), image: "guideSwitch")
+        step(String(localized: "⑤ 맨 위 이름을 눌러 ‘홈 화면에 추가’를 눌러요."), image: "guideIcon")
         // iOS asks twice on a shortcut's first run: once to let it ask MolReel, once to change the setting.
-        Text(String(localized: "④ 새 아이콘을 눌러요. 처음에만 뜨는 창 두 번은 ‘허용’, ‘항상 허용’을 눌러요."))
+        step(String(localized: "⑥ 새 아이콘을 눌러요. 처음에만 뜨는 창 두 번은 ‘허용’, ‘항상 허용’을 눌러요."), image: "guideAllow")
+    }
+
+    /// The pictures are decorative (the text says the same), so VoiceOver skips them.
+    private func step(_ text: String, image: String, maxWidth: CGFloat = 320) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(text)
+            Image(HomeView.localizedPicture(image))
+                .resizable().scaledToFit()
+                .frame(maxWidth: maxWidth)
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(.separator))
+                .accessibilityHidden(true)
+        }
     }
 }
 
@@ -400,7 +454,7 @@ private struct LauncherSetupView: View {
                     }
                 }
                 Section {
-                    LauncherSteps()
+                    LauncherSteps(created: true)
                 } footer: {
                     Text(String(localized: "이제 홈 화면의 새 아이콘으로 앱을 열면 처음부터 어두워요."))
                 }

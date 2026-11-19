@@ -44,11 +44,22 @@ final class ReelDimUITests: XCTestCase {
     /// The app list lives on Home. The empty state uses the single picker card; with a target
     /// already present it is the inline "앱 추가" row.
     private func openAppPicker() {
-        if app.buttons["app.picker"].exists {
-            tap("app.picker")
-        } else {
+        if app.buttons["targets.add"].exists {
             tap("targets.add")
+        } else {
+            scrollUntilExists(app.buttons["app.picker"])
+            tap("app.picker")
         }
+    }
+
+    /// Back on Home after the guide, the list may still be scrolled down from finding the picker.
+    private func scrollUpUntilExists(_ element: XCUIElement) {
+        for _ in 0..<10 where !element.exists { app.swipeDown() }
+    }
+
+    /// The first-run card is longer than the screen, so the list does not build the picker row until it is scrolled near.
+    private func scrollUntilExists(_ element: XCUIElement) {
+        for _ in 0..<10 where !element.exists { app.swipeUp() }
     }
 
     /// The system share sheet opens by itself on the guide screen. It is not ours to drive: close it and go on.
@@ -60,6 +71,8 @@ final class ReelDimUITests: XCTestCase {
             sleep(2)
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap()
         }
+        // The step pictures make the guide longer than one screen: scroll to the Done button.
+        for _ in 0..<14 where !done.isHittable { app.swipeUp() }
         XCTAssertTrue(done.isHittable)
     }
 
@@ -67,7 +80,8 @@ final class ReelDimUITests: XCTestCase {
     func testFreshHomeStartsEmptyWithThePicker() {
         app.launch()
         XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.buttons["app.picker"].waitForExistence(timeout: 5))
+        scrollUntilExists(app.buttons["app.picker"])
+        XCTAssertTrue(app.buttons["app.picker"].exists)
         XCTAssertFalse(app.buttons["targets.menu.com.instagram.android"].exists)
         XCTAssertFalse(app.switches.firstMatch.exists)
         capture("home-fresh-empty")
@@ -119,6 +133,7 @@ final class ReelDimUITests: XCTestCase {
         tap("launcher.done")
 
         let menu = app.buttons["targets.menu.com.burbn.barcelona"]
+        scrollUpUntilExists(menu)
         XCTAssertTrue(menu.waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["스레드"].exists)
         menu.tap()
@@ -133,7 +148,8 @@ final class ReelDimUITests: XCTestCase {
         app.launchEnvironment["REELDIM_UI_TEST_EMPTY"] = "1"
         app.launch()
         XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.buttons["app.picker"].waitForExistence(timeout: 5))
+        scrollUntilExists(app.buttons["app.picker"])
+        XCTAssertTrue(app.buttons["app.picker"].exists)
         XCTAssertFalse(app.switches.firstMatch.exists)
         tap("app.picker")
         tap("catalog.com.burbn.instagram")
@@ -143,6 +159,7 @@ final class ReelDimUITests: XCTestCase {
         tap("launcher.done")
 
         let menu = app.buttons["targets.menu.com.instagram.android"]
+        scrollUpUntilExists(menu)
         XCTAssertTrue(menu.waitForExistence(timeout: 5))
         XCTAssertEqual(menu.label, "더 보기")
         // Master and per-app switches: switching an app off keeps its row.
