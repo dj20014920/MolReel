@@ -28,7 +28,6 @@ struct HomeView: View {
             }
             // Ready is the normal state, not a message: Home shows only the apps and what each still needs.
             if s.settings.targets.isEmpty {
-                if !strengthOpened { strengthSection }
                 Section {
                     AppPickerCard { adding = true }
                         .listRowInsets(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
@@ -43,7 +42,8 @@ struct HomeView: View {
                 }
                 TargetsSections(adding: $adding)
             }
-            if strengthOpened || !s.settings.targets.isEmpty { strengthSection }
+            // The strength card is a one-time extra, so it always comes after the app picker or the app list.
+            strengthSection
         }
         .navigationTitle("MolReel")
         .navigationBarTitleDisplayMode(.inline)

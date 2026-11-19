@@ -44,10 +44,27 @@ final class LayoutSafetyTests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10))
         let picker = app.buttons["app.picker"]
-        // The first-run card is taller than the screen, so the picker sits below the fold until it is scrolled to.
+        // The picker comes first, so it must be usable without any scrolling.
+        XCTAssertTrue(picker.isHittable)
         reveal(picker)
         XCTAssertGreaterThanOrEqual(picker.frame.height, 44)
         capture("layout-fresh-home")
+    }
+
+    /// The name screen only holds the name, the optional picture and "만들기": the button is reachable without scrolling.
+    func testNameScreenCreateButtonNeedsNoScrolling() {
+        app.launch()
+        XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10))
+        let picker = app.buttons["app.picker"]
+        XCTAssertTrue(picker.isHittable)
+        picker.tap()
+        let threads = app.buttons["catalog.com.burbn.barcelona"]
+        XCTAssertTrue(threads.waitForExistence(timeout: 5))
+        threads.tap()
+        XCTAssertTrue(app.textFields["launcher.name"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["launcher.saveIcon"].isHittable)
+        XCTAssertTrue(app.buttons["launcher.create"].isHittable)
+        capture("layout-name-screen")
     }
 
     func testLargeTextRTLAndLongTranslationsKeepControlsReachable() {
@@ -61,7 +78,7 @@ final class LayoutSafetyTests: XCTestCase {
             reveal(settings)
             capture("layout-\(language)-large-home")
             // A fresh list is empty and shows the picker card instead of the inline add row.
-            // The first-run strength card sits above the picker, so at the largest text size the picker starts off screen.
+            // The picker is the first card; at the largest text size it may still need a scroll.
             let picker = app.buttons["app.picker"]
             for _ in 0..<6 where !picker.exists { app.swipeUp() }
             let add = picker.exists ? picker : app.buttons["targets.add"]

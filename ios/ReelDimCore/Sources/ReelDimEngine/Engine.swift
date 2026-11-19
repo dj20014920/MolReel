@@ -523,7 +523,7 @@ public final class Engine: @unchecked Sendable {
         defer { lock.unlock() }
         let legacy = targetId == instagramTargetId ? [Setup.automationA, .automationB, .automationC].map(\.rawValue) : []
         let names = try store.automationRuns().keys.filter {
-            $0.hasPrefix("T:\(targetId):") || $0.hasPrefix("C:\(targetId):") || legacy.contains($0)
+            $0.hasPrefix("T:\(targetId):") || $0.hasPrefix("C:\(targetId):") || $0 == "L:\(targetId)" || legacy.contains($0)
         }
         try store.forgetAutomationRuns(names)
     }

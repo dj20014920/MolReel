@@ -57,7 +57,7 @@ final class ReelDimUITests: XCTestCase {
         for _ in 0..<10 where !element.exists { app.swipeDown() }
     }
 
-    /// The first-run card is longer than the screen, so the list does not build the picker row until it is scrolled near.
+    /// A long list (the strength card below the picker, or several apps) may not build a row until it is scrolled near.
     private func scrollUntilExists(_ element: XCUIElement) {
         for _ in 0..<10 where !element.exists { app.swipeUp() }
     }
@@ -115,7 +115,8 @@ final class ReelDimUITests: XCTestCase {
         tap("catalog.com.burbn.barcelona")
         let name = app.textFields["launcher.name"]
         XCTAssertTrue(name.waitForExistence(timeout: 5))
-        XCTAssertEqual(name.value as? String, "스레드")
+        // The default name differs from the real app's so the Home Screen does not end up with two identical icons.
+        XCTAssertEqual(name.value as? String, "스레드 🌙")
         XCTAssertTrue(app.buttons["launcher.saveIcon"].exists)
         capture("launcher-name")
         app.buttons["뒤로"].tap()

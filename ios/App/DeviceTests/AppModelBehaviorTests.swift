@@ -349,6 +349,55 @@ final class AppModelBehaviorTests: XCTestCase {
         XCTAssertTrue(writes.isEmpty)
     }
 
+    /// A row shows "connected" only after its own shortcut reached MolReel, and asks again when that shortcut is made again.
+    func testLauncherConnectionIsRememberedAndForgottenWhenMadeAgain() throws {
+        let model = model()
+        XCTAssertTrue(model.setTargets([]))
+        let threads = try XCTUnwrap(TargetCatalog.shared.first { $0.bundleId == "com.burbn.barcelona" })
+        let id = TargetCatalog.targetId(for: threads)
+        XCTAssertTrue(model.addLauncherTarget(threads, name: "스레드 🌙"))
+        let target = try XCTUnwrap(model.state.settings.targets.first { $0.id == id })
+        XCTAssertFalse(model.launcherConnected(target))
+
+        try engine.store.recordAutomationRun(LauncherConnection.key(id), ok: true, wallMs: 1)
+        model.refresh()
+        XCTAssertTrue(model.launcherConnected(target))
+
+        XCTAssertTrue(model.addLauncherTarget(threads, name: "스레드 🌙"))
+        XCTAssertFalse(model.launcherConnected(target))
+
+        try engine.store.recordAutomationRun(LauncherConnection.key(id), ok: true, wallMs: 1)
+        model.refresh()
+        model.removeTarget(id: id)
+        XCTAssertNil(try engine.store.automationRuns()[LauncherConnection.key(id)])
+    }
+
+    /// Setups from before per-app shortcuts keep working, so their rows must not ask for a new icon.
+    func testGlobalAutomationEvidenceCountsAsConnected() throws {
+        let model = model()
+        XCTAssertTrue(model.setTargets([]))
+        let threads = try XCTUnwrap(TargetCatalog.shared.first { $0.bundleId == "com.burbn.barcelona" })
+        XCTAssertTrue(model.addLauncherTarget(threads, name: "스레드"))
+        let target = try XCTUnwrap(model.state.settings.targets.first)
+        XCTAssertFalse(model.launcherConnected(target))
+        engine.recordAutomationRun(Setup.globalEntry)
+        model.refresh()
+        XCTAssertTrue(model.launcherConnected(target))
+    }
+
+    /// One app's proof is dropped by exact id: an id that is the start of another id must not take it along.
+    func testForgettingOneLauncherConnectionKeepsAnAppWhoseIdStartsWithIt() throws {
+        let model = model()
+        let short = "com.dearu.bubble.stars", long = "com.dearu.bubble.starship"
+        for id in [short, long] { try engine.store.recordAutomationRun(LauncherConnection.key(id), ok: true, wallMs: 1) }
+        model.forgetLauncherConnection(targetId: short)
+        let keys = Set(try engine.store.automationRuns().keys)
+        XCTAssertFalse(keys.contains(LauncherConnection.key(short)))
+        XCTAssertTrue(keys.contains(LauncherConnection.key(long)))
+        try engine.forgetAutomationRuns(targetId: short)
+        XCTAssertTrue(try engine.store.automationRuns().keys.contains(LauncherConnection.key(long)))
+    }
+
     /// Removed, shortcuts deleted, added again: the add rows must come back instead of looking connected.
     func testAppAddedAgainAsksForItsShortcutsAgain() throws {
         let model = model()

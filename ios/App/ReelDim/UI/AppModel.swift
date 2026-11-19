@@ -344,6 +344,8 @@ final class AppModel {
         guard !isBusy, canUseEngine else { return false }
         let id = TargetCatalog.targetId(for: app)
         let label = AutomationTemplate.launcherName(name, fallback: app.displayName())
+        // A shortcut made again starts unconfirmed: "Replace" in Shortcuts switches its automation off.
+        forgetLauncherConnection(targetId: id)
         var targets = state.settings.targets
         if let index = targets.firstIndex(where: { $0.id == id }) {
             targets[index].label = label
@@ -383,7 +385,24 @@ final class AppModel {
     }
 
     func removeTarget(id: String) {
+        forgetLauncherConnection(targetId: id)
         setTargets(state.settings.targets.filter { $0.id != id })
+    }
+
+    /// True once the app's own shortcut has reached MolReel. Rows set up before shortcuts per app existed
+    /// (one global automation, or an app's entry/exit pair) count as connected through their own evidence,
+    /// so a working setup is never shown as unconfirmed.
+    func launcherConnected(_ target: Target) -> Bool {
+        runs[LauncherConnection.key(target.id)] != nil
+            || runs[Setup.globalEntry] != nil
+            || Setup.isSatisfied("T:\(target.id):APP", runs: runs)
+    }
+
+    /// Drops the proof for one app so its row asks for a first tap again.
+    func forgetLauncherConnection(targetId: String) {
+        guard let engine else { return }
+        try? engine.store.forgetAutomationRuns([LauncherConnection.key(targetId)])
+        refresh()
     }
 
     func setBannerVisible(ms: Int) {

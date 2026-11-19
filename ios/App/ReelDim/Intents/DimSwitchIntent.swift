@@ -2,6 +2,12 @@ import AppIntents
 import ReelDimCore
 import ReelDimEngine
 
+/// Proof that an app's own shortcut has reached MolReel at least once. Keyed by target id, never by bundle id
+/// (Instagram's differ), and kept in the existing setup-evidence table so no schema changes.
+enum LauncherConnection {
+    static func key(_ targetId: String) -> String { "L:\(targetId)" }
+}
+
 /// The one question an app's shortcut asks MolReel before turning the filter on: 1 = dim, 0 = leave it.
 /// It never reads or writes brightness. An unreadable store answers 1 so the core feature keeps working.
 struct DimSwitchIntent: AppIntent {
@@ -16,7 +22,14 @@ struct DimSwitchIntent: AppIntent {
         if let engine = try? Engine.requireShared(),
            let state = (try? engine.store.loadState()) ?? nil,
            state.installationId == engine.installationId {
-            answer = state.settings.dims(targetId: TargetCatalog.targetId(forBundleId: appId)) ? 1 : 0
+            let targetId = TargetCatalog.targetId(forBundleId: appId)
+            answer = state.settings.dims(targetId: targetId) ? 1 : 0
+            // Written once, only for an app in the list, and never allowed to change the answer. The store call alone
+            // is used: it skips the readiness re-evaluation that the engine's own recorder would run before dimming.
+            let key = LauncherConnection.key(targetId)
+            if state.target(targetId) != nil, ((try? engine.store.automationRuns()) ?? [:])[key] == nil {
+                try? engine.store.recordAutomationRun(key, ok: true, wallMs: SystemClock.wallMs())
+            }
         }
         automationTrace.notice("MolReelTrace dimSwitch app=\(appId, privacy: .public) answer=\(answer, privacy: .public)")
         return .result(value: answer)

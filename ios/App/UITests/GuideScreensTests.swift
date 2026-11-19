@@ -42,14 +42,24 @@ final class GuideScreensTests: XCTestCase {
             scrollAndCapture("home-\(language)", frames: 4)
 
             let picker = app.buttons["app.picker"]
-            for _ in 0..<6 where !picker.isHittable { app.swipeUp() }
+            // The picker is the first card and the captures above scrolled the list down: go all the way back to the top,
+            // because a card half under the navigation bar already counts as hittable and the tap would miss it.
+            for _ in 0..<4 { app.swipeDown() }
             guard picker.isHittable else { XCTFail("picker not reachable in \(language)"); continue }
             picker.tap()
             let instagram = app.buttons["catalog.com.burbn.instagram"]
             XCTAssertTrue(instagram.waitForExistence(timeout: 5), language)
             instagram.tap()
             XCTAssertTrue(app.textFields["launcher.name"].waitForExistence(timeout: 5), language)
-            scrollAndCapture("name-\(language)", frames: 7)
+            scrollAndCapture("name-\(language)", frames: 2)
+
+            // "만들기" opens the system share sheet over the guide. The Done button sits far down a lazy list, so it
+            // cannot be waited for; give the sheet time to appear, then tap outside it (language-independent).
+            app.buttons["launcher.create"].tap()
+            sleep(4)
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap()
+            sleep(1)
+            scrollAndCapture("guide-\(language)", frames: 7)
         }
     }
 }

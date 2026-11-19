@@ -123,9 +123,29 @@ struct TargetsSections: View {
         let name = TargetCatalog.displayName(id: target.id, fallback: target.label)
         return HStack(spacing: 10) {
             AppIconView(url: TargetCatalog.iconURL(forTargetId: target.id), name: name, size: 30)
-            Text(name)
-                .font(.body.weight(.medium))
-                .lineLimit(1)
+            let connected = model.launcherConnected(target)
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 6) {
+                    Text(name)
+                        .font(.body.weight(.medium))
+                        .lineLimit(1)
+                    if connected {
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(.footnote)
+                            .foregroundStyle(.green)
+                            .accessibilityLabel(String(localized: "연결됐어요"))
+                            .accessibilityIdentifier("targets.connected.\(target.id)")
+                    }
+                }
+                // Only an app that is switched on and has not been opened through its icon yet needs a nudge.
+                if target.entry && !connected {
+                    Text(String(localized: "새 아이콘을 한 번 눌러 보세요"))
+                        .font(.caption)
+                        .foregroundStyle(Color.readableSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("targets.hint.\(target.id)")
+                }
+            }
             Spacer(minLength: 6)
             Toggle(name, isOn: Binding(get: { target.entry },
                                        set: { model.setTargetOn(id: target.id, on: $0) }))
@@ -145,13 +165,19 @@ struct TargetsSections: View {
               let app = TargetCatalog.app(forTargetId: target.id)
                 ?? TargetCatalog.shared.first(where: { $0.bundleId == target.id })
         else { return nil }
-        return { model.launcherGuide = LauncherDraft(app: app, name: name) }
+        return {
+            model.forgetLauncherConnection(targetId: target.id)
+            model.launcherGuide = LauncherDraft(app: app, name: name)
+        }
     }
 
     /// Imports this app's own shortcut again, under the name it was created with.
     private func reinstall(_ target: Target) -> (() -> Void)? {
         guard let slot = model.slots(for: target).first else { return nil }
-        return { install(slot.template, name: slot.name) }
+        return {
+            model.forgetLauncherConnection(targetId: target.id)
+            install(slot.template, name: slot.name)
+        }
     }
 
     private func install(_ template: AutomationTemplate, name: String? = nil) {
@@ -253,6 +279,9 @@ private struct LauncherNameView: View {
     let app: CatalogApp
     let onBack: () -> Void
     let onCreate: (String) -> Void
+    /// The home screen would otherwise show two icons with the same name: the real app and this one.
+    static let nameMarker = " 🌙"
+
     @State private var name: String
     @State private var savingIcon = false
     @State private var iconMessage: String?
@@ -261,7 +290,7 @@ private struct LauncherNameView: View {
         self.app = app
         self.onBack = onBack
         self.onCreate = onCreate
-        _name = State(initialValue: TargetCatalog.shortName(app.displayName()))
+        _name = State(initialValue: TargetCatalog.shortName(app.displayName()) + Self.nameMarker)
     }
 
     var body: some View {
@@ -296,12 +325,7 @@ private struct LauncherNameView: View {
                         Text(iconMessage).font(.footnote).foregroundStyle(.secondary)
                     }
                 } footer: {
-                    Text(String(localized: "⑤에서 ‘이미지’ 탭을 눌러 이 그림을 골라요."))
-                }
-                Section {
-                    LauncherSteps()
-                } header: {
-                    Text(String(localized: "만든 뒤에 할 일"))
+                    Text(String(localized: "건너뛰어도 돼요. 저장하면 다음 화면 ⑤에서 ‘이미지’로 고를 수 있어요."))
                 }
                 Section {
                     MetalActionButton(title: String(localized: "만들기"), identifier: "launcher.create") {
@@ -378,17 +402,13 @@ private enum SummaryPage {
 }
 
 private struct LauncherSteps: View {
-    /// True on the screen shown after "만들기" was tapped: step ① is already done there.
-    var created = false
-
     var body: some View {
-        // The "만들기" button sits under these steps on the naming screen; it opens the share sheet by itself.
-        if created {
-            Label(String(localized: "① 맨 아래 ‘만들기’를 눌러요. 그러면 공유 창이 떠요."), systemImage: "checkmark.circle.fill")
-                .foregroundStyle(.secondary)
-        } else {
-            Text(String(localized: "① 맨 아래 ‘만들기’를 눌러요. 그러면 공유 창이 떠요."))
-        }
+        // Shown once, on the screen after "만들기" (which opens the share sheet by itself): step ① is already done.
+        Label(String(localized: "① 맨 아래 ‘만들기’를 눌러요. 그러면 공유 창이 떠요."), systemImage: "checkmark.circle.fill")
+            .foregroundStyle(.secondary)
+        // The pictures are shared by every app, so they show example app names.
+        Text(String(localized: "사진은 예시예요. 앱 이름만 달라요."))
+            .font(.footnote).foregroundStyle(.secondary)
         step(String(localized: "② 공유 창에서 ‘단축어’를 골라요."), image: "guideShare")
         step(String(localized: "③ 가져오기 화면에서 ‘단축어 추가’를 눌러요."), image: "guideAdd")
         // Adding a name that already exists asks "Replace / Keep Both"; Replace opens the editor with Automation off again.
@@ -454,7 +474,7 @@ private struct LauncherSetupView: View {
                     }
                 }
                 Section {
-                    LauncherSteps(created: true)
+                    LauncherSteps()
                 } footer: {
                     Text(String(localized: "이제 홈 화면의 새 아이콘으로 앱을 열면 처음부터 어두워요."))
                 }
