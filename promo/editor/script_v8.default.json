@@ -1,0 +1,152 @@
+{
+  "version": "v8",
+  "duration": 21.125,
+  "fps": 24,
+  "title": {
+    "start": 0,
+    "end": 21.125,
+    "text": "릴스 알림만?\n[[이제 원하는 앱만]]"
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "end": 7,
+      "label": "X 알림 → 감광",
+      "scene": "홈 화면 + X 알림 배너 → 2.2초 탭 → X 피드 (감광)",
+      "tts": [
+        {
+          "id": "l1",
+          "start": 0.1,
+          "end": 3.2,
+          "text": "릴스 알림만? 이제 원하는 앱만 골라서 어두워져요.",
+          "audio": "audio/line1.mp3",
+          "duration": 3.1
+        },
+        {
+          "id": "l2",
+          "start": 3.6,
+          "end": 6.5,
+          "text": "X 알림을 누르면, 앱을 나갈 때까지 어두워지고요.",
+          "audio": "audio/line2.mp3",
+          "duration": 2.94
+        }
+      ],
+      "captions": [
+        {
+          "id": "c_x",
+          "start": 2.25,
+          "end": 4.55,
+          "text": "X 알림 → [[자동 감광]]"
+        },
+        {
+          "id": "c_x2",
+          "start": 4.55,
+          "end": 6.98,
+          "text": "나가면 [[원래 밝기로]]"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "start": 7,
+      "end": 10.5,
+      "label": "몰릴 설정",
+      "scene": "몰릴 앱 설정 화면 (틱톡: 앱을 열 때 / X: 알림이 올 때)",
+      "tts": [
+        {
+          "id": "l3",
+          "start": 7,
+          "end": 10.5,
+          "text": "이 앱에서 앱마다, 열 때와 알림 때를 따로 고를 수 있어요.",
+          "audio": "audio/line3.mp3",
+          "duration": 3.46
+        }
+      ],
+      "captions": [
+        {
+          "id": "c_setup",
+          "start": 7,
+          "end": 10.5,
+          "text": "몰릴에서 앱마다\n[[열 때 · 알림 때]] 설정"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "start": 10.5,
+      "end": 13,
+      "label": "틱톡 → 감광",
+      "scene": "틱톡 영상 + 댓글 키보드 (감광) → 홈 복귀",
+      "tts": [
+        {
+          "id": "l4",
+          "start": 11,
+          "end": 13.9,
+          "text": "틱톡을 열면 자동으로 어두워지고, 나가면 원래대로.",
+          "audio": "audio/line4.mp3",
+          "duration": 2.92,
+          "note": "중간 쉼 포함 3.2초"
+        }
+      ],
+      "captions": [
+        {
+          "id": "c_tt",
+          "start": 10.5,
+          "end": 12.9,
+          "text": "틱톡 열면 → [[자동 감광]]"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "start": 13,
+      "end": 15.15,
+      "label": "다른 앱은 그대로",
+      "scene": "홈 + 인스타그램 알림 (감광 없음)",
+      "tts": [
+        {
+          "id": "l5",
+          "start": 14.5,
+          "end": 15.05,
+          "text": "다른 앱은 그대로.",
+          "audio": "audio/line5.mp3",
+          "duration": 0.48
+        }
+      ],
+      "captions": [
+        {
+          "id": "c_other",
+          "start": 13,
+          "end": 15.12,
+          "text": "다른 앱은 [[그대로]]"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "start": 15.15,
+      "end": 21.125,
+      "label": "앱스토어 CTA",
+      "scene": "앱스토어 '몰릴' 검색 → MolReel 결과",
+      "tts": [
+        {
+          "id": "l6",
+          "start": 15.5,
+          "end": 17.8,
+          "text": "앱스토어에 몰릴 검색하면 바로 나와요.",
+          "audio": "audio/line6.mp3",
+          "duration": 2.3
+        }
+      ],
+      "captions": [
+        {
+          "id": "c_store",
+          "start": 15.15,
+          "end": 21.125,
+          "text": "앱스토어에 [['몰릴']] 검색"
+        }
+      ]
+    }
+  ]
+}

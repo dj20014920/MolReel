@@ -1,0 +1,167 @@
+{
+  "version": "v10",
+  "duration": 21.875,
+  "fps": 24,
+  "hookId": "b",
+  "hookVariants": [
+    {
+      "id": "a",
+      "label": "A · 숨기고 싶은 앱",
+      "title": "숨기고 싶은 앱들\n[[있으시죠??]]",
+      "tts": "숨기고 싶은 앱들 있으시죠??",
+      "audio": "audio/v9_a1.mp3",
+      "duration": 1.28,
+      "l1End": 1.5,
+      "l2Start": 1.7,
+      "l2End": 4.55,
+      "l2Audio": "audio/v9_a2.mp3",
+      "l2Duration": 2.81
+    },
+    {
+      "id": "b",
+      "label": "B · 사생활 보호 필름",
+      "title": "사생활 보호 필름 사기 귀찮은\n[[사람들은 이거 보세요!!]]",
+      "tts": "사생활 보호 필름 사기 귀찮은 사람들은 이거 보세요!!",
+      "audio": "audio/v9_b1.mp3",
+      "duration": 2.31,
+      "l1End": 2.7,
+      "l2Start": 2.7,
+      "l2End": 5,
+      "l2Audio": "audio/v9_b2.mp3",
+      "l2Duration": 2.18
+    }
+  ],
+  "title": {
+    "start": 0,
+    "end": 21.875,
+    "text": "사생활 보호 필름 사기 귀찮은\n[[사람들은 이거 보세요!!]]"
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "end": 6.2,
+      "label": "카톡 알림 → 감광",
+      "scene": "홈 + 카카오톡 알림 → 2.2초 탭 → 카카오톡 채팅 (감광)",
+      "tts": [
+        {
+          "id": "l1",
+          "start": 0.1,
+          "end": 2.7,
+          "text": "사생활 보호 필름 사기 귀찮은 사람들은 이거 보세요!!",
+          "audio": "audio/v9_b1.mp3",
+          "duration": 2.31,
+          "stale": false
+        },
+        {
+          "id": "l2",
+          "start": 2.7,
+          "end": 5,
+          "text": "이 앱 쓰면 밖에서 볼 때 몰래 안 봐도 돼요!",
+          "audio": "audio/v9_b2.mp3",
+          "duration": 2.18,
+          "stale": false
+        }
+      ],
+      "captions": [
+        {
+          "id": "c_x1",
+          "start": 2.3,
+          "end": 4.9,
+          "text": "이 앱 쓰면\n[[몰래 안 봐도 돼요]]"
+        },
+        {
+          "id": "c_kakao",
+          "start": 4.9,
+          "end": 6.15,
+          "text": "카톡 알림 → [[자동 감광]]"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "start": 6.2,
+      "end": 12.2,
+      "label": "몰릴 설정",
+      "scene": "몰릴 앱 설정 화면 (틱톡: 앱을 열 때 / 카카오톡: 알림이 올 때)",
+      "tts": [
+        {
+          "id": "l3",
+          "start": 6.2,
+          "end": 11.7,
+          "text": "앱을 골라서 앱을 킬 때부터 끌 때까지 자동으로 밝기를 낮춰줘서 다른 사람들은 잘 볼 수 없어요!",
+          "audio": "audio/v9_a3.mp3",
+          "duration": 5.5,
+          "stale": false
+        }
+      ],
+      "captions": [
+        {
+          "id": "c_setup",
+          "start": 6.2,
+          "end": 12.2,
+          "text": "앱을 골라서\n[[자동으로 밝기 DOWN]]"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "start": 12.2,
+      "end": 16.5,
+      "label": "틱톡 → 홈",
+      "scene": "틱톡 감광 → 홈 복귀",
+      "tts": [
+        {
+          "id": "l4",
+          "start": 12.3,
+          "end": 15.9,
+          "text": "설정한 앱을 열면 자동으로 어두워지고 앱을 나가면 다시 돌아와요.",
+          "audio": "audio/v9_a4.mp3",
+          "duration": 3.56,
+          "stale": false
+        }
+      ],
+      "captions": [
+        {
+          "id": "c_tt1",
+          "start": 12.2,
+          "end": 14.7,
+          "text": "설정한 앱 열면\n[[자동 감광]]"
+        },
+        {
+          "id": "c_tt2",
+          "start": 14.7,
+          "end": 16.5,
+          "text": "나가면\n[[다시 원래대로]]"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "start": 16.5,
+      "end": 21.875,
+      "label": "앱스토어 CTA",
+      "scene": "앱스토어 '몰릴' 검색 → MolReel 결과",
+      "tts": [
+        {
+          "id": "l6",
+          "start": 16.7,
+          "end": 18.8,
+          "text": "앱스토어에 몰릴 검색하면 바로 나와요.",
+          "audio": "audio/v9_a6.mp3",
+          "duration": 2.02,
+          "stale": false
+        }
+      ],
+      "captions": [
+        {
+          "id": "c_store",
+          "start": 16.5,
+          "end": 21.875,
+          "text": "앱스토어에 [['몰릴']] 검색"
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-10-28T12:02:00+09:00"
+}

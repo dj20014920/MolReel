@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MolReel v10 대본 편집</title>
+<style>
+@font-face{font-family:Jua;src:url('/assets/Jua-Regular.ttf') format('truetype');font-display:swap}
+@font-face{font-family:Pretendard;src:url('/assets/Pretendard-Medium.otf') format('opentype');font-display:swap}
+*{box-sizing:border-box}
+:root{
+  --bg:#f4f6f9;--card:#fff;--line:#e5e8ee;--text:#191f28;--muted:#8b95a1;
+  --blue:#3182f6;--blue-weak:#e8f3ff;--yellow:#ffd60a;--red:#f04452;
+}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif}
+body{padding:0 0 80px}
+header{position:sticky;top:0;z-index:20;background:rgba(244,246,249,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.hd{max-width:1440px;margin:0 auto;padding:18px 28px;display:flex;align-items:center;gap:18px}
+.brand{font-size:20px;font-weight:800;letter-spacing:-.4px}
+.brand span{color:var(--muted);font-weight:600;font-size:14px;margin-left:8px}
+.meta{color:var(--muted);font-size:13px}
+.actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+button{font-family:inherit;border:0;cursor:pointer}
+.btn{height:38px;padding:0 16px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--text)}
+.btn:hover{background:#f9fafb}
+.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.primary:hover{filter:brightness(.96)}
+.status{font-size:12px;color:var(--muted);margin-right:6px;white-space:nowrap}
+main{max-width:1440px;margin:24px auto;padding:0 28px;display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:24px;align-items:start}
+.editor{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 1px 2px rgba(20,30,50,.03)}
+.card h2{font-size:15px;margin:0 0 12px}
+.title-card .label,.block-head{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.2px}
+.title-card textarea{margin-top:8px}
+.title-preview{margin-top:12px}
+.scene{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;box-shadow:0 1px 2px rgba(20,30,50,.03);transition:border-color .2s,box-shadow .2s}
+.scene.active{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-weak)}
+.scene-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.tag{font-size:12px;font-weight:800;color:var(--blue);background:var(--blue-weak);padding:5px 9px;border-radius:8px}
+.time{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.scene-head .btn{margin-left:auto;height:30px;padding:0 10px;font-size:12px;border-radius:8px}
+.scene-desc{font-size:12px;color:var(--muted);margin:0 0 14px}
+.block{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.block-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.block-head .hint{font-weight:500;color:#b0b8c1}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) 120px;gap:10px;align-items:start;padding:8px 0}
+.row + .row{border-top:1px dashed #eef1f5}
+.row .play{width:34px;height:34px;border-radius:50%;background:var(--blue-weak);color:var(--blue);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.row .play:hover{background:#d8ebff}
+.row.playing .play{background:var(--blue);color:#fff}
+.row .time{align-self:start;padding-top:9px}
+textarea{width:100%;resize:none;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;line-height:1.5;color:var(--text);background:#fbfcfd;outline:none;min-height:42px}
+textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px var(--blue-weak)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:11px;color:var(--muted)}
+.stats .warn{color:var(--red);font-weight:700}
+.stats .muted{color:#b0b8c1}
+.badge{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:6px;background:#fff1f2;color:var(--red);font-size:10px;font-weight:800}
+.play.stale{background:#f2f4f6;color:#b0b8c1;font-size:13px;cursor:default}
+.play.stale:hover{background:#f2f4f6}
+.silent{margin-top:12px;padding:12px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:12px;text-align:center}
+.timing-note{margin-top:10px;font-size:12px;line-height:1.5;color:var(--muted);background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.timing-note.warn{background:#fff8f8;border-color:#ffd9dc;color:#b4232f}
+.hook-switch{display:flex;gap:6px;margin-left:auto}
+.hook-switch button{height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:11px;font-weight:700}
+.hook-switch button.on{background:var(--blue-weak);border-color:#cfe6ff;color:var(--blue)}
+.label-row{display:flex;align-items:center;gap:10px}
+.cap-row{grid-template-columns:minmax(0,1fr) 250px}
+.cap-row .row-main{min-width:0}
+.mini-preview{margin-top:0;background:#12142a;border-radius:12px;min-height:82px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px 10px;text-align:center;overflow:hidden}
+.caption-style{font-family:Jua,Pretendard,sans-serif;color:#fff;line-height:1.22;letter-spacing:-.2px;-webkit-text-stroke:6px #000;paint-order:stroke fill;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.caption-style .y{color:var(--yellow)}
+.caption-style div{white-space:pre-wrap}
+.mini-preview .caption-style{font-size:22px;-webkit-text-stroke:4px #000}
+.title-preview{background:linear-gradient(135deg,#151a3a,#2a2350);border-radius:14px;padding:18px;display:flex;justify-content:center}
+.title-preview .caption-style{font-size:30px;-webkit-text-stroke:5px #000}
+aside.preview{position:sticky;top:92px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.player{background:#0e1020;border-radius:18px;overflow:hidden;border:1px solid #1f2440}
+.player video{display:block;width:100%;max-height:62vh;background:#000}
+.player .bar{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#aab3c5;font-size:12px;font-variant-numeric:tabular-nums}
+.player .bar .dot{width:6px;height:6px;border-radius:50%;background:#3182f6}
+.pv-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.pv-card .label{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between}
+.pv-screen{background:linear-gradient(180deg,#151a3a 0%,#0d0f20 100%);border-radius:14px;padding:18px 12px 20px;display:flex;flex-direction:column;gap:12px;align-items:center;min-height:190px;justify-content:center}
+.pv-screen .caption-style{font-size:27px;-webkit-text-stroke:5px #000}
+.pv-title{opacity:.95}
+.pv-band{min-height:38px;display:flex;flex-direction:column;justify-content:center}
+.pv-tts{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.pv-tts .label{margin-bottom:6px}
+.pv-tts .text{font-size:13px;line-height:1.5;color:#333d4b;min-height:40px}
+.pv-tts .now{font-size:11px;color:var(--blue);font-weight:700;margin-bottom:4px}
+.hintline{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#191f28;color:#fff;font-size:13px;font-weight:600;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1100px){main{grid-template-columns:1fr}aside.preview{position:static;order:-1}.player video{max-height:52vh}}
+@media(max-width:640px){.hd{padding:14px 16px;flex-wrap:wrap}main{padding:0 14px;margin-top:14px}.scene{padding:16px}.row{grid-template-columns:34px minmax(0,1fr)}.row .time{grid-column:2;padding-top:0}.cap-row{grid-template-columns:1fr}.mini-preview{grid-column:1}.actions{width:100%;margin-left:0}.status{margin-left:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div class="brand">MolReel <span>v10 대본 편집</span></div>
+    <div class="meta">21.875초 · 24fps · 애덤 1.2배</div>
+    <div class="actions">
+      <span class="status" id="status">불러오는 중…</span>
+      <button class="btn" id="download">JSON 내려받기</button>
+      <button class="btn primary" id="save">저장</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="editor" id="editor">
+    <div class="card title-card">
+      <div class="label-row"><div class="label">상단 고정 자막 · 영상 내내 유지</div><div class="hook-switch" id="hookSwitch"></div></div>
+      <textarea id="titleText" rows="2"></textarea>
+      <div class="title-preview"><div class="caption-style" id="titlePreview"></div></div>
+      <div class="timing-note" id="timingNote"></div>
+      <div class="hintline">수정하면 <b>promo/editor/script_v8.json</b>에 자동 저장됩니다. <b>[[ ]]</b>로 감싼 부분은 노란색으로 표시됩니다. 예: <code>나가면 [[원래 밝기로]]</code></div>
+    </div>
+    <div id="scenes"></div>
+  </section>
+  <aside class="preview">
+    <div class="player">
+      <video id="vid" src="/video.mp4" controls playsinline preload="metadata"></video>
+      <div class="bar"><span class="dot"></span><span id="clock">0.0s / 21.9s</span><span style="margin-left:auto">v10 A 렌더본</span></div>
+    </div>
+    <div class="pv-card">
+      <div class="label"><span>화면 자막 미리보기</span><span id="pvScene">—</span></div>
+      <div class="pv-screen">
+        <div class="caption-style pv-title" id="pvTitle"></div>
+        <div class="caption-style pv-band" id="pvBand"></div>
+      </div>
+      <div class="pv-tts">
+        <div class="label"><span>이 구간 나레이션</span><span id="pvRange">—</span></div>
+        <div class="text" id="pvTts">—</div>
+      </div>
+      <div class="hintline">영상은 현재 v10 A 렌더본입니다. 위 미리보기는 수정 중인 자막을 실제 스타일로 보여 줍니다. 수정된 문장은 재녹음 전까지 ▶가 비활성화되고 <b>재녹음</b> 배지가 붙습니다.</div>
+    </div>
+  </aside>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (n) => Number(n).toFixed(2).replace(/0$/, '').replace(/\.$/, '.0');
+const capHTML = (text) => String(text ?? '').split('\n').map(line =>
+  `<div>${esc(line).replace(/\[\[(.+?)\]\]/g, '<span class="y">$1</span>')}</div>`).join('');
+const chars = (s) => String(s ?? '').replace(/\s/g, '').length;
+const estimate = (s) => chars(s) / 7.0;
+
+let SCRIPT = null;
+let saveTimer = null;
+let saving = false;
+let activeAudio = null;
+
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200);
+}
+function setStatus(msg, cls = '') {
+  const el = $('#status'); el.textContent = msg; el.className = 'status ' + cls;
+}
+function findLine(id) {
+  for (const s of SCRIPT.scenes) for (const l of s.tts) if (l.id === id) return l;
+  return null;
+}
+function findCap(id) {
+  for (const s of SCRIPT.scenes) for (const c of s.captions) if (c.id === id) return c;
+  return null;
+}
+function findScene(id) {
+  return SCRIPT.scenes.find(s => s.id === id) || null;
+}
+function autoGrow(ta) {
+  ta.style.height = 'auto';
+  ta.style.height = Math.max(42, ta.scrollHeight) + 'px';
+}
+function refreshStats(row) {
+  const ta = $('textarea', row);
+  if (!ta) return;
+  const kind = ta.dataset.kind;
+  const id = ta.dataset.id;
+  const obj = kind === 'tts' ? findLine(id) : findCap(id);
+  if (!obj) return;
+  const stats = $('.stats', row);
+  if (!stats) return;
+  const c = chars(obj.text);
+  const est = estimate(obj.text);
+  const slot = Math.max(0, obj.end - obj.start);
+  const stale = !!obj.stale;
+  const actual = stale ? 0 : (Number(row.dataset.duration) || 0);
+  const fit = actual ? actual <= slot + 0.1 : est <= slot + 0.1;
+  const note = row.dataset.note ? `<span class="muted">${esc(row.dataset.note)}</span>` : '';
+  const badge = stale ? '<span class="badge">재녹음</span>' : '';
+  stats.innerHTML = `<span>${c}자</span>` +
+    (kind === 'tts'
+      ? `<span class="${fit ? '' : 'warn'}">녹음 ${actual ? actual.toFixed(1) + '초' : '—'} / 슬롯 ${slot.toFixed(1)}초</span>` +
+        `<span class="muted">예상 ${est.toFixed(1)}초</span>` + note + badge
+      : `<span>슬롯 ${slot.toFixed(1)}초</span>`);
+  const mini = $('.mini-preview', row);
+  if (mini) $('.caption-style', mini).innerHTML = capHTML(obj.text);
+}
+function ttsRow(l) {
+  const stale = !!l.stale;
+  return `<div class="row tts" data-id="${l.id}" data-duration="${l.duration || ''}" data-note="${esc(l.note || '')}">
+    <button class="play ${stale ? 'stale' : ''}" ${stale ? 'disabled' : ''} data-audio="${esc(l.audio)}" data-line="${l.id}" title="${stale ? '수정된 문장 — 재녹음이 필요합니다' : '이 문장 TTS 재생'}">${stale ? '↻' : '▶'}</button>
+    <div class="row-main">
+      <textarea data-kind="tts" data-id="${l.id}" rows="2">${esc(l.text)}</textarea>
+      <div class="stats"></div>
+    </div>
+    <div class="time">${fmt(l.start)}–${fmt(l.end)}</div>
+  </div>`;
+}
+function capRow(c) {
+  return `<div class="row cap cap-row" data-id="${c.id}">
+    <div class="row-main">
+      <textarea data-kind="cap" data-id="${c.id}" rows="2">${esc(c.text)}</textarea>
+      <div class="stats"></div>
+    </div>
+    <div class="mini-preview"><div class="caption-style"></div></div>
+  </div>`;
+}
+function updateTimingNote() {
+  const all = [];
+  SCRIPT.scenes.forEach(s => s.tts.forEach(l => all.push(l)));
+  const over = all.map((l, i) => ({ l, i }))
+    .filter(({ l }) => (l.stale ? estimate(l.text) : (l.duration || estimate(l.text)))
+      > Math.max(0, l.end - l.start) + 0.1)
+    .map(({ i }) => i + 1);
+  const note = $('#timingNote');
+  if (over.length) {
+    note.className = 'timing-note warn';
+    note.innerHTML = `현재 ${SCRIPT.duration.toFixed(1)}초 영상 기준으로 <b>${over.join(' · ')}번 문장</b>이 슬롯보다 깁니다. 재생성할 때 영상 길이를 늘리거나 문장을 줄여야 합니다.`;
+  } else {
+    note.className = 'timing-note';
+    note.textContent = '현재 슬롯 기준으로 예상 길이가 모두 들어갑니다.';
+  }
+}
+function render() {
+  $('#titleText').value = SCRIPT.title.text;
+  $('#titlePreview').innerHTML = capHTML(SCRIPT.title.text);
+  $('#hookSwitch').innerHTML = (SCRIPT.hookVariants || []).map(h =>
+    `<button data-hook="${h.id}" class="${SCRIPT.hookId === h.id ? 'on' : ''}">${esc(h.label)}</button>`).join('');
+  $('#scenes').innerHTML = SCRIPT.scenes.map(s => `<section class="scene" data-scene="${s.id}">
+    <div class="scene-head"><span class="tag">${esc(s.label)}</span><span class="time">${fmt(s.start)}–${fmt(s.end)}</span>
+      <button class="btn play-scene" data-start="${s.start}">이 구간 재생</button></div>
+    <p class="scene-desc">${esc(s.scene)}</p>
+    ${s.tts.length ? `<div class="block"><div class="block-head">나레이션 <span class="hint">CapCut 애덤 1.2배</span></div>
+      ${s.tts.map(ttsRow).join('')}</div>` : ''}
+    ${s.captions.length ? `<div class="block"><div class="block-head">화면 자막 <span class="hint">[[ ]] = 노란 강조</span></div>
+      ${s.captions.map(capRow).join('')}</div>` : ''}
+    ${!s.tts.length && !s.captions.length ? '<div class="silent">무음 전환 · 나레이션/자막 없음</div>' : ''}
+  </section>`).join('');
+  $$('textarea').forEach(autoGrow);
+  $$('.row').forEach(refreshStats);
+  updateTimingNote();
+}
+async function load() {
+  try {
+    const r = await fetch('/api/script', { cache: 'no-store' });
+    if (!r.ok) throw new Error('script ' + r.status);
+    SCRIPT = await r.json();
+    render();
+    setStatus('불러옴');
+  } catch (e) {
+    setStatus('불러오기 실패', 'warn');
+    console.error(e);
+  }
+}
+function scheduleSave() {
+  setStatus('저장 중…');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 900);
+}
+async function saveNow() {
+  if (!SCRIPT || saving) return;
+  saving = true;
+  try {
+    const r = await fetch('/api/script', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(SCRIPT)
+    });
+    if (!r.ok) throw new Error('save ' + r.status);
+    const j = await r.json();
+    setStatus('저장됨 ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+  } catch (e) {
+    setStatus('저장 실패', 'warn');
+    console.error(e);
+  } finally {
+    saving = false;
+  }
+}
+function setActiveScene(id) {
+  $$('.scene').forEach(el => el.classList.toggle('active', el.dataset.scene === id));
+}
+function updatePreview(t) {
+  const s = SCRIPT.scenes.find(x => t >= x.start && t < x.end) || SCRIPT.scenes[SCRIPT.scenes.length - 1];
+  setActiveScene(s.id);
+  const caps = s.captions.filter(c => t >= c.start && t < c.end);
+  const band = caps.length ? caps[caps.length - 1] : null;
+  const lines = s.tts.filter(l => t >= l.start && t < l.end);
+  $('#pvScene').textContent = s.label;
+  $('#pvTitle').innerHTML = capHTML(SCRIPT.title.text);
+  $('#pvBand').innerHTML = band ? capHTML(band.text) : '';
+  $('#pvTts').textContent = lines.length ? lines.map(l => l.text).join(' ') : '—';
+  $('#pvRange').textContent = lines.length ? `${fmt(lines[0].start)}–${fmt(lines[lines.length - 1].end)}` : '—';
+}
+function bind() {
+  $('#hookSwitch').addEventListener('click', e => {
+    const b = e.target.closest('[data-hook]');
+    if (!b) return;
+    const h = (SCRIPT.hookVariants || []).find(x => x.id === b.dataset.hook);
+    if (!h) return;
+    SCRIPT.hookId = h.id;
+    SCRIPT.title.text = h.title;
+    const first = SCRIPT.scenes[0] && SCRIPT.scenes[0].tts[0];
+    const second = SCRIPT.scenes[0] && SCRIPT.scenes[0].tts[1];
+    if (first) {
+      first.text = h.tts; first.audio = h.audio; first.duration = h.duration;
+      first.end = h.l1End; first.stale = false;
+    }
+    if (second) { second.start = h.l2Start; second.end = h.l2End; second.audio = h.l2Audio; second.duration = h.l2Duration; }
+    render();
+    scheduleSave();
+    toast(`훅 ${h.label} 적용 — 재녹음이 필요합니다`);
+  });
+  $('#titleText').addEventListener('input', e => {
+    SCRIPT.title.text = e.target.value;
+    $('#titlePreview').innerHTML = capHTML(SCRIPT.title.text);
+    autoGrow(e.target);
+    scheduleSave();
+  });
+  $('#scenes').addEventListener('input', e => {
+    const ta = e.target.closest('textarea[data-kind]');
+    if (!ta) return;
+    const obj = ta.dataset.kind === 'tts' ? findLine(ta.dataset.id) : findCap(ta.dataset.id);
+    if (!obj) return;
+    obj.text = ta.value;
+    autoGrow(ta);
+    refreshStats(ta.closest('.row'));
+    if (ta.dataset.kind === 'cap') {
+      const mini = $('.mini-preview', ta.closest('.row'));
+      if (mini) $('.caption-style', mini).innerHTML = capHTML(obj.text);
+    }
+    if (document.querySelector('.scene.active')) updatePreview($('#vid').currentTime || 0);
+    updateTimingNote();
+    scheduleSave();
+  });
+  $('#scenes').addEventListener('click', e => {
+    const playScene = e.target.closest('.play-scene');
+    if (playScene) {
+      const v = $('#vid');
+      v.currentTime = Number(playScene.dataset.start) + 0.01;
+      v.play();
+      return;
+    }
+    const play = e.target.closest('.play[data-audio]');
+    if (play) {
+      if (activeAudio) { activeAudio.pause(); activeAudio.currentTime = 0; }
+      $$('.row.playing').forEach(r => r.classList.remove('playing'));
+      const row = play.closest('.row');
+      row.classList.add('playing');
+      activeAudio = new Audio('/' + play.dataset.audio);
+      activeAudio.play().catch(() => toast('오디오를 재생할 수 없어요'));
+      activeAudio.onended = () => row.classList.remove('playing');
+      return;
+    }
+  });
+  $('#save').addEventListener('click', saveNow);
+  $('#download').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(SCRIPT, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'script_v8.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast('script_v8.json 내려받기');
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
+      e.preventDefault(); saveNow(); toast('저장했습니다');
+    }
+  });
+  const v = $('#vid');
+  v.addEventListener('timeupdate', () => {
+    const t = v.currentTime;
+    $('#clock').textContent = `${t.toFixed(1)}s / ${(v.duration || SCRIPT.duration || 21.875).toFixed(1)}s`;
+    if (SCRIPT) updatePreview(t);
+  });
+  v.addEventListener('loadedmetadata', () => { $('#clock').textContent = `0.0s / ${v.duration.toFixed(1)}s`; });
+}
+load().then(bind);
+</script>
+</body>
+</html>
