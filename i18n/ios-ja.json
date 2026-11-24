@@ -424,6 +424,9 @@
   "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "選んだ方法で%lld%%まで暗くし、アプリを離れるか通知の設定時間が過ぎると戻します。",
   "2. Type “White Point” in the search field at the top of Settings, then tap “Reduce White Point”.": "2. 設定の一番上の検索欄に「ホワイトポイント」と入力し、出てきた「ホワイトポイントを下げる」をタップしてください。",
   "If search is tricky, you can also find it this way: Settings → Accessibility → Display & Text Size → Reduce White Point": "検索が難しければ、この順に進んでもかまいません：「設定」→「アクセシビリティ」→「画面表示とテキストサイズ」→「ホワイトポイントを下げる」",
-  "In the “Image” tab → “Choose Photo”, pick the saved app picture. (Optional)": "「画像」タブ →「写真を選択」で保存したアプリアイコンを選択します。（スキップしてもかまいません）",
-  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "選択後、右上の青いチェック（✓）をタップするとホーム画面に追加されます。"
+  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "選択後、右上の青いチェック（✓）をタップするとホーム画面に追加されます。",
+  "① Your shortcut is ready. Continue from step ②.": "① ショートカットを作成しました。②から続けてください。",
+  "In the “Image” tab → “Choose Photo”, you can pick any picture. (Optional)": "「画像」タブ →「写真を選択」で好きな写真を選べます。（スキップしてもかまいません）",
+  "When everything is done, opening the new Home Screen icon starts already dark.": "すべて終わったら、ホーム画面の新しいアイコンで開くと最初から暗くなります。",
+  "① Tap Create — the shortcut import sheet opens right away.": "① 「作成」をタップしてください。ショートカットの読み込みシートがすぐ開きます。"
 }

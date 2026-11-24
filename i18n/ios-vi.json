@@ -424,6 +424,9 @@
   "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "Làm tối đến %lld%% theo cách đã chọn, rồi khôi phục khi rời đi hoặc hết thời gian thông báo.",
   "2. Type “White Point” in the search field at the top of Settings, then tap “Reduce White Point”.": "2. Gõ “điểm trắng” vào ô tìm kiếm ở đầu Cài đặt, rồi nhấn vào “Giảm điểm trắng”.",
   "If search is tricky, you can also find it this way: Settings → Accessibility → Display & Text Size → Reduce White Point": "Nếu tìm kiếm không được, bạn cũng có thể đi theo đường này: Cài đặt → Trợ năng → Màn hình & Cỡ chữ → Giảm điểm trắng",
-  "In the “Image” tab → “Choose Photo”, pick the saved app picture. (Optional)": "Trong tab “Hình ảnh” → “Chọn ảnh”, chọn biểu tượng ứng dụng đã lưu. (Có thể bỏ qua)",
-  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "Sau khi chọn, nhấn dấu tích màu xanh lam (✓) ở góc trên bên phải để thêm vào Màn hình chính."
+  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "Sau khi chọn, nhấn dấu tích màu xanh lam (✓) ở góc trên bên phải để thêm vào Màn hình chính.",
+  "① Your shortcut is ready. Continue from step ②.": "① Phím tắt đã được tạo. Tiếp tục từ bước ②.",
+  "In the “Image” tab → “Choose Photo”, you can pick any picture. (Optional)": "Trong tab “Hình ảnh” → “Chọn ảnh”, bạn có thể chọn bất kỳ ảnh nào. (Có thể bỏ qua)",
+  "When everything is done, opening the new Home Screen icon starts already dark.": "Khi mọi thứ xong, mở bằng biểu tượng mới trên Màn hình chính sẽ tối ngay từ đầu.",
+  "① Tap Create — the shortcut import sheet opens right away.": "① Nhấn Tạo. Cửa sổ nhập phím tắt sẽ mở ngay lập tức."
 }

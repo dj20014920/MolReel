@@ -10,8 +10,8 @@ packages:
     path: ../ReelDimCore
 settings:
   base:
-    MARKETING_VERSION: "1.1.0"
-    CURRENT_PROJECT_VERSION: "11"
+    MARKETING_VERSION: "1.2.0"
+    CURRENT_PROJECT_VERSION: "12"
 targets:
   ReelDim:
     type: application
@@ -32,7 +32,6 @@ targets:
           UIApplicationSupportsMultipleScenes: true
           UISceneConfigurations: {}
         UILaunchScreen: {}
-        NSPhotoLibraryAddUsageDescription: "홈 화면 아이콘으로 쓸 앱 그림을 사진첩에 저장해요."
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
     sources:

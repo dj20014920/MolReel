@@ -51,8 +51,8 @@ final class LayoutSafetyTests: XCTestCase {
         capture("layout-fresh-home")
     }
 
-    /// The name screen only holds the name, the optional picture and "만들기": the button is reachable without scrolling.
-    func testNameScreenCreateButtonNeedsNoScrolling() {
+    /// The inline guide is long, so the create button is reached by scrolling; nothing is clipped.
+    func testIconGuideAndCreateAreReachable() {
         app.launch()
         XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10))
         let picker = app.buttons["app.picker"]
@@ -61,10 +61,12 @@ final class LayoutSafetyTests: XCTestCase {
         let threads = app.buttons["catalog.com.burbn.barcelona"]
         XCTAssertTrue(threads.waitForExistence(timeout: 5))
         threads.tap()
-        XCTAssertTrue(app.textFields["launcher.name"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["launcher.saveIcon"].isHittable)
-        XCTAssertTrue(app.buttons["launcher.create"].isHittable)
-        capture("layout-name-screen")
+        XCTAssertTrue(app.descendants(matching: .any)["launcher.guideHint"].waitForExistence(timeout: 5))
+        capture("layout-icon-guide-top")
+        let create = app.buttons["launcher.create"]
+        for _ in 0..<14 where !create.isHittable { app.swipeUp() }
+        XCTAssertTrue(create.isHittable)
+        capture("layout-icon-guide-create")
     }
 
     func testLargeTextRTLAndLongTranslationsKeepControlsReachable() {

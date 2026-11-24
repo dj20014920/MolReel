@@ -424,6 +424,9 @@
   "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "ทำให้มืดถึง %lld%% ตามวิธีที่เลือก แล้วคืนค่าเมื่อออกหรือเมื่อหมดเวลาการแจ้งเตือน",
   "2. Type “White Point” in the search field at the top of Settings, then tap “Reduce White Point”.": "2. พิมพ์ “แสงขาว” ในช่องค้นหาที่ด้านบนของการตั้งค่า แล้วแตะ “ลดแสงขาว”",
   "If search is tricky, you can also find it this way: Settings → Accessibility → Display & Text Size → Reduce White Point": "ถ้าค้นหาไม่เจอ ก็ไปตามลำดับนี้ได้เช่นกัน: การตั้งค่า → การช่วยการเข้าถึง → จอภาพและขนาดข้อความ → ลดแสงขาว",
-  "In the “Image” tab → “Choose Photo”, pick the saved app picture. (Optional)": "ในแท็บ “รูปภาพ” → “เลือกรูปภาพ” ให้เลือกรูปภาพแอปที่บันทึกไว้ (ข้ามได้)",
-  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "หลังจากเลือกแล้ว ให้แตะเครื่องหมายถูกสีน้ำเงิน (✓) ที่มุมขวาบนเพื่อเพิ่มไปยังหน้าจอโฮม"
+  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "หลังจากเลือกแล้ว ให้แตะเครื่องหมายถูกสีน้ำเงิน (✓) ที่มุมขวาบนเพื่อเพิ่มไปยังหน้าจอโฮม",
+  "① Your shortcut is ready. Continue from step ②.": "① สร้างคำสั่งลัดแล้ว ทำต่อตั้งแต่ขั้น ②",
+  "In the “Image” tab → “Choose Photo”, you can pick any picture. (Optional)": "ในแท็บ “รูปภาพ” → “เลือกรูปภาพ” เลือกภาพใดก็ได้ (ข้ามได้)",
+  "When everything is done, opening the new Home Screen icon starts already dark.": "เมื่อทำครบทุกขั้นแล้ว เปิดด้วยไอคอนใหม่บนหน้าจอโฮมจะมืดตั้งแต่แรก",
+  "① Tap Create — the shortcut import sheet opens right away.": "① แตะ สร้าง แล้วหน้าต่างนำเข้าช็อตคัตจะเปิดขึ้นทันที"
 }

@@ -424,6 +424,9 @@
   "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "Затемняет до %lld%% выбранным способом и возвращает яркость при выходе или по окончании времени уведомления.",
   "2. Type “White Point” in the search field at the top of Settings, then tap “Reduce White Point”.": "2. Введите «точка белого» в поиске вверху «Настроек» и нажмите «Понижение точки белого».",
   "If search is tricky, you can also find it this way: Settings → Accessibility → Display & Text Size → Reduce White Point": "Если поиск не помог, можно пройти так: Настройки → Универсальный доступ → Дисплей и размер текста → Понижение точки белого",
-  "In the “Image” tab → “Choose Photo”, pick the saved app picture. (Optional)": "Во вкладке «Изображение» → «Выбрать фото» выберите сохранённый значок. (Необязательно)",
-  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "После выбора нажмите синюю галочку (✓) в правом верхнем углу, чтобы добавить на экран «Домой»."
+  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "После выбора нажмите синюю галочку (✓) в правом верхнем углу, чтобы добавить на экран «Домой».",
+  "① Your shortcut is ready. Continue from step ②.": "① Ярлык создан. Продолжите с шага ②.",
+  "In the “Image” tab → “Choose Photo”, you can pick any picture. (Optional)": "Во вкладке «Изображение» → «Выбрать фото» можно выбрать любое изображение. (Необязательно)",
+  "When everything is done, opening the new Home Screen icon starts already dark.": "Когда всё будет готово, запуск с нового значка на экране «Домой» сразу будет приглушён.",
+  "① Tap Create — the shortcut import sheet opens right away.": "① Нажмите «Создать». Лист импорта ярлыка откроется сразу."
 }

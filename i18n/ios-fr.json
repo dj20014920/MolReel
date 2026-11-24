@@ -424,6 +424,9 @@
   "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "Assombrit jusqu’à %lld%% selon le mode choisi, puis rétablit en quittant ou à la fin du délai de notification.",
   "2. Type “White Point” in the search field at the top of Settings, then tap “Reduce White Point”.": "2. Saisissez « point blanc » dans la recherche en haut de Réglages, puis touchez « Réduire le point blanc ».",
   "If search is tricky, you can also find it this way: Settings → Accessibility → Display & Text Size → Reduce White Point": "Si la recherche ne marche pas, vous pouvez aussi suivre ce chemin : Réglages → Accessibilité → Affichage et taille du texte → Réduire le point blanc",
-  "In the “Image” tab → “Choose Photo”, pick the saved app picture. (Optional)": "Dans l’onglet « Image » → « Choisir une photo », sélectionnez l’icône enregistrée. (Facultatif)",
-  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "Après avoir choisi, appuyez sur la coche bleue (✓) en haut à droite pour l’ajouter à l’écran d’accueil."
+  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "Après avoir choisi, appuyez sur la coche bleue (✓) en haut à droite pour l’ajouter à l’écran d’accueil.",
+  "① Your shortcut is ready. Continue from step ②.": "① Le raccourci est créé. Continuez à l’étape ②.",
+  "In the “Image” tab → “Choose Photo”, you can pick any picture. (Optional)": "Dans l’onglet « Image » → « Choisir une photo », vous pouvez prendre n’importe quelle image. (Facultatif)",
+  "When everything is done, opening the new Home Screen icon starts already dark.": "Une fois tout terminé, ouvrir la nouvelle icône de l’écran d’accueil démarre déjà assombri.",
+  "① Tap Create — the shortcut import sheet opens right away.": "① Appuie sur Créer. La feuille d'importation du raccourci s'ouvre aussitôt."
 }

@@ -62,18 +62,19 @@ final class ReelDimUITests: XCTestCase {
         for _ in 0..<10 where !element.exists { app.swipeUp() }
     }
 
-    /// The system share sheet opens by itself on the guide screen. It is not ours to drive: close it and go on.
+    /// The shortcut import sheet opens from LauncherNameView when 만들기 is tapped.
+    /// It is not ours to drive: close it, then wait until the whole flow dismisses to Home.
+    /// Home still exists behind a fullScreenCover, so the icon screen is the thing to watch.
     private func closeShareSheetIfPresent() {
-        let guide = app.navigationBars["만드는 방법"]
-        XCTAssertTrue(guide.waitForExistence(timeout: 10))
-        let done = app.buttons["launcher.done"]
-        for _ in 0..<3 where !done.isHittable {
+        let iconScreen = app.navigationBars["아이콘 만들기"]
+        for _ in 0..<4 where iconScreen.exists {
             sleep(2)
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap()
+            sleep(1)
         }
-        // The step pictures make the guide longer than one screen: scroll to the Done button.
-        for _ in 0..<14 where !done.isHittable { app.swipeUp() }
-        XCTAssertTrue(done.isHittable)
+        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: iconScreen)
+        wait(for: [gone], timeout: 8)
+        XCTAssertFalse(iconScreen.exists)
     }
 
     /// A fresh store starts with no app: every app, Instagram included, gets its shortcut through the add flow.
@@ -111,13 +112,11 @@ final class ReelDimUITests: XCTestCase {
         search.tap()
         search.typeText("쓰레드")
         XCTAssertFalse(app.buttons["catalog.com.iwilab.KakaoTalk"].exists)
-        // Choosing the app goes straight to the name screen; going back saves nothing.
+        // Choosing the app goes straight to the icon screen; going back saves nothing.
         tap("catalog.com.burbn.barcelona")
-        let name = app.textFields["launcher.name"]
-        XCTAssertTrue(name.waitForExistence(timeout: 5))
-        // The default name differs from the real app's so the Home Screen does not end up with two identical icons.
-        XCTAssertEqual(name.value as? String, "스레드 🌙")
-        XCTAssertTrue(app.buttons["launcher.saveIcon"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["launcher.guideHint"].waitForExistence(timeout: 5))
+        scrollUntilExists(app.buttons["launcher.create"])
+        // Guide steps are now shown inline on this screen, above the create button.
         capture("launcher-name")
         app.buttons["뒤로"].tap()
         tap("catalog.cancel")
@@ -125,13 +124,11 @@ final class ReelDimUITests: XCTestCase {
 
         openAppPicker()
         tap("catalog.com.burbn.barcelona")
-        XCTAssertTrue(app.textFields["launcher.name"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["launcher.guideHint"].waitForExistence(timeout: 5))
         tap("launcher.create")
         closeShareSheetIfPresent()
-        XCTAssertTrue(app.buttons["launcher.install"].exists)
-        XCTAssertTrue(app.buttons["launcher.open"].exists)
-        capture("launcher-guide")
-        tap("launcher.done")
+        // After the installer sheet closes the flow dismisses automatically; app is now in the list.
+        capture("launcher-added")
 
         let menu = app.buttons["targets.menu.com.burbn.barcelona"]
         scrollUpUntilExists(menu)
@@ -154,10 +151,10 @@ final class ReelDimUITests: XCTestCase {
         XCTAssertFalse(app.switches.firstMatch.exists)
         tap("app.picker")
         tap("catalog.com.burbn.instagram")
-        XCTAssertTrue(app.textFields["launcher.name"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["launcher.guideHint"].waitForExistence(timeout: 5))
         tap("launcher.create")
         closeShareSheetIfPresent()
-        tap("launcher.done")
+        // Flow dismisses automatically after installer closes; app is added to the list.
 
         let menu = app.buttons["targets.menu.com.instagram.android"]
         scrollUpUntilExists(menu)

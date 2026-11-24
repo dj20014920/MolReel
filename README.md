@@ -72,8 +72,8 @@ Instagram 릴스 공유 알림 뒤 Instagram에 들어가면 화면 밝기를 15
 | `catalog/` | iOS 대상 카탈로그(App Store KR/US 차트 + 검수 시드) |
 | `fixtures/` | 분류기 입력과 합성 문구 템플릿(모두 `verified=false`) |
 | `ios/ReelDimCore/` | Swift 패키지: 리듀서·분류기, SQLite 엔진, 시뮬레이터·퍼저, `reeldim-replay` |
-| `ios/App/` | SwiftUI 앱과 App Intents (`xcodegen generate`로 프로젝트 생성). UI는 한국어·영어(String Catalog) |
-| `android/` | Kotlin 코어(JVM)와 Compose 앱, 알림 리스너·전경 감시·밝기 어댑터. UI는 한국어·영어(문자열 리소스) |
+| `ios/App/` | SwiftUI 앱과 App Intents (`xcodegen generate`로 프로젝트 생성). UI는 17개 언어(String Catalog) |
+| `android/` | Kotlin 코어(JVM)와 Compose 앱, 알림 리스너·전경 감시·밝기 어댑터. UI는 17개 언어(문자열 리소스) |
 | `shortcuts/README.md` | 완성 자동화 A/B/C 설치·서명 생성·실기기 확인 범위 |
 | `reports/qa-live-2026-10-11/README.md` | 실제 릴스/일반 DM·알림 삭제 시험과 설치기 회귀 검사 |
 | `reports/ux-2026-10-12/README.md` | 밝기 반복 변경 조사, 사전 확인·화면 개선과 실제 밝기를 쓰지 않는 후속 검사 |

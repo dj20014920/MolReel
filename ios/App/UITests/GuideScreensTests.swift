@@ -50,16 +50,18 @@ final class GuideScreensTests: XCTestCase {
             let instagram = app.buttons["catalog.com.burbn.instagram"]
             XCTAssertTrue(instagram.waitForExistence(timeout: 5), language)
             instagram.tap()
-            XCTAssertTrue(app.textFields["launcher.name"].waitForExistence(timeout: 5), language)
-            scrollAndCapture("name-\(language)", frames: 2)
+            XCTAssertTrue(app.descendants(matching: .any)["launcher.guideHint"].waitForExistence(timeout: 5), language)
+            // The guide and its pictures sit above the create button: capture them before leaving this screen.
+            scrollAndCapture("guide-\(language)", frames: 9)
 
-            // "만들기" opens the system share sheet over the guide. The Done button sits far down a lazy list, so it
-            // cannot be waited for; give the sheet time to appear, then tap outside it (language-independent).
-            app.buttons["launcher.create"].tap()
+            // 만들기 opens the shortcut import sheet. Close it; the whole flow then dismisses to Home.
+            let create = app.buttons["launcher.create"]
+            for _ in 0..<14 where !create.isHittable { app.swipeUp() }
+            XCTAssertTrue(create.isHittable, language)
+            create.tap()
             sleep(4)
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap()
             sleep(1)
-            scrollAndCapture("guide-\(language)", frames: 7)
         }
     }
 }

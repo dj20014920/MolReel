@@ -424,6 +424,9 @@
   "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "Dunkelt im gewählten Modus auf %lld%% ab und stellt beim Verlassen oder nach Ablauf der Benachrichtigungszeit wieder her.",
   "2. Type “White Point” in the search field at the top of Settings, then tap “Reduce White Point”.": "2. Gib oben in den Einstellungen „Weißpunkt“ in die Suche ein und tippe auf „Weißpunkt reduzieren“.",
   "If search is tricky, you can also find it this way: Settings → Accessibility → Display & Text Size → Reduce White Point": "Falls die Suche nicht klappt, geht es auch so: Einstellungen → Bedienungshilfen → Anzeige & Textgröße → Weißpunkt reduzieren",
-  "In the “Image” tab → “Choose Photo”, pick the saved app picture. (Optional)": "Wähle unter „Bild“ → „Foto auswählen“ das gespeicherte App-Symbol. (Optional)",
-  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "Tippe danach oben rechts auf das blaue Häkchen (✓), um es zum Home-Bildschirm hinzuzufügen."
+  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "Tippe danach oben rechts auf das blaue Häkchen (✓), um es zum Home-Bildschirm hinzuzufügen.",
+  "① Your shortcut is ready. Continue from step ②.": "① Der Kurzbefehl ist erstellt. Fahre mit Schritt ② fort.",
+  "In the “Image” tab → “Choose Photo”, you can pick any picture. (Optional)": "Wähle unter „Bild“ → „Foto auswählen“ ein beliebiges Bild. (Optional)",
+  "When everything is done, opening the new Home Screen icon starts already dark.": "Wenn alles fertig ist, startet die App über das neue Symbol auf dem Home-Bildschirm schon gedimmt.",
+  "① Tap Create — the shortcut import sheet opens right away.": "① Tippe auf „Erstellen\". Das Importfenster öffnet sich sofort."
 }

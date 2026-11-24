@@ -2864,112 +2864,6 @@
         }
       }
     },
-    "① 맨 아래 ‘만들기’를 눌러 주세요. 곧 공유 창이 열려요.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "① اضغط «إنشاء» في الأسفل. ستظهر ورقة المشاركة."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "① Tippe ganz unten auf „Erstellen“. Das Teilen-Menü öffnet sich."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "① Tap “Create” at the bottom. A share sheet will open."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "① Toca «Crear» al final. Se abrirá la hoja de compartir."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "① Touchez « Créer » tout en bas. La feuille de partage s’ouvre."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "① सबसे नीचे “बनाएँ” दबाएँ। शेयर शीट खुलेगी।"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "① Ketuk “Buat” di paling bawah. Lembar bagikan akan terbuka."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "① Tocca «Crea» in basso. Si apre il foglio di condivisione."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "① 一番下の「作成」をタップします。共有シートが開きます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "① 맨 아래 ‘만들기’를 눌러 주세요. 곧 공유 창이 열려요."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "① Toque em “Criar” na parte de baixo. A folha de compartilhamento vai abrir."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "① Нажмите «Создать» внизу. Откроется меню «Поделиться»."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "① แตะ “สร้าง” ที่ด้านล่างสุด แผ่นแชร์จะเปิดขึ้น"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "① En alttaki “Oluştur”a dokunun. Paylaşım sayfası açılır."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "① Nhấn “Tạo” ở dưới cùng. Bảng chia sẻ sẽ mở ra."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "① 点按最下方的“创建”，会弹出共享面板。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "① 點一下最下方的「建立」，會跳出分享面板。"
-          }
-        }
-      }
-    },
     "② 공유 창에서 ‘단축어’를 눌러 주세요.": {
       "localizations": {
         "ar": {
@@ -7262,112 +7156,6 @@
         }
       }
     },
-    "건너뛰어도 괜찮아요. 저장하면 다음 화면 ⑤에서 ‘이미지’로 고를 수 있어요.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يمكنك التخطي. إذا حفظتها، يمكنك اختيارها من «صورة» في الخطوة ⑤ بالشاشة التالية."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das kannst du überspringen. Wenn du es sicherst, kannst du es in Schritt ⑤ auf der nächsten Seite unter „Bild“ auswählen."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You can skip this. If you save it, you can pick it as “Image” in step ⑤ on the next screen."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Puedes omitirlo. Si la guardas, podrás elegirla como «Imagen» en el paso ⑤ de la siguiente pantalla."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vous pouvez passer cette étape. Si vous l’enregistrez, vous pourrez la choisir dans « Image » à l’étape ⑤ de l’écran suivant."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आप इसे छोड़ सकते हैं। सेव करने पर अगली स्क्रीन के चरण ⑤ में “इमेज” से इसे चुन सकते हैं।"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Boleh dilewati. Jika disimpan, Anda bisa memilihnya di “Gambar” pada langkah ⑤ di layar berikutnya."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Puoi saltare. Se la salvi, potrai sceglierla in “Immagine” al passaggio ⑤ della schermata successiva."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "スキップしてもOKです。保存すると、次の画面の⑤で「イメージ」から選べます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "건너뛰어도 괜찮아요. 저장하면 다음 화면 ⑤에서 ‘이미지’로 고를 수 있어요."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Você pode pular. Se salvar, poderá escolhê-la em “Imagem” no passo ⑤ da próxima tela."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Можно пропустить. Если сохранить, её можно выбрать во вкладке «Изображение» на шаге ⑤ на следующем экране."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ข้ามได้ หากบันทึกไว้ จะเลือกได้ใน “รูปภาพ” ที่ขั้นตอน ⑤ ในหน้าถัดไป"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Atlayabilirsin. Kaydedersen sonraki ekranda ⑤. adımda “Görsel” sekmesinden seçebilirsin."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bạn có thể bỏ qua. Nếu lưu, bạn có thể chọn ở mục “Hình ảnh” ở bước ⑤ trên màn hình tiếp theo."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "可以跳过。保存后，可在下一页的步骤⑤中选择“图像”。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "可以略過。儲存後，可在下一頁的步驟⑤中選擇「圖像」。"
-          }
-        }
-      }
-    },
     "검색이 어렵다면 이 순서로 찾아가도 돼요: 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기": {
       "localizations": {
         "ar": {
@@ -10032,112 +9820,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "匯出"
-          }
-        }
-      }
-    },
-    "다 됐어요! 홈 화면의 새 아이콘으로 열면 처음부터 어두워요.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الآن عند فتح التطبيق من الأيقونة الجديدة على الشاشة الرئيسية، سيبدأ معتمًا من اللحظة الأولى."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wenn du die App jetzt über das neue Symbol auf dem Home-Bildschirm öffnest, ist sie von Anfang an dunkel."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All set! Open the app from its new Home Screen icon and it starts dark."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ahora, si abres la app desde el nuevo icono de la pantalla de inicio, se abrirá oscura desde el principio."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Désormais, en ouvrant l’app depuis la nouvelle icône de l’écran d’accueil, l’écran est sombre dès le départ."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अब होम स्क्रीन के नए आइकन से ऐप खोलेंगे तो वह शुरू से ही मंद रहेगा।"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sekarang, kalau aplikasi dibuka lewat ikon baru di Layar Utama, layar sudah gelap dari awal."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ora, aprendo l’app dalla nuova icona nella schermata Home, parte già scura."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ホーム画面の新しいアイコンからアプリを開くと、最初から暗い状態で開きます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "다 됐어요! 홈 화면의 새 아이콘으로 열면 처음부터 어두워요."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Agora, ao abrir o app pelo novo ícone da tela de início, ele já abre escuro."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Теперь, если открыть приложение через новый значок на экране «Домой», оно сразу будет тёмным."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ตอนนี้ถ้าเปิดแอปจากไอคอนใหม่บนหน้าจอโฮม หน้าจอจะมืดตั้งแต่แรก"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Artık uygulamayı Ana Ekrandaki yeni simgeden açarsanız en baştan karanlık açılır."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Giờ mở ứng dụng bằng biểu tượng mới trên Màn hình chính, màn hình sẽ tối ngay từ đầu."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "现在从主屏幕上的新图标打开应用，一开始就是暗的。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "現在從主畫面上的新圖示開啟 App，一開始就是暗的。"
           }
         }
       }
@@ -18389,218 +18071,6 @@
         }
       }
     },
-    "사진첩에 저장하지 못했어요. 사진 접근을 허용해 주세요.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تعذّر الحفظ في الصور. اسمح بالوصول إلى الصور."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das Sichern in Fotos hat nicht geklappt. Erlaube den Zugriff auf Fotos."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couldn’t save to Photos. Please allow photo access."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se pudo guardar en Fotos. Permite el acceso a las fotos."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Impossible d’enregistrer dans Photos. Autorisez l’accès aux photos."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "फ़ोटो में सहेज नहीं सके। फ़ोटो का एक्सेस दें।"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gagal menyimpan ke Foto. Izinkan akses ke foto."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Impossibile salvare in Foto. Consenti l’accesso alle foto."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "写真に保存できませんでした。写真へのアクセスを許可してください。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "사진첩에 저장하지 못했어요. 사진 접근을 허용해 주세요."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não foi possível salvar em Fotos. Permita o acesso às fotos."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не удалось сохранить в «Фото». Разрешите доступ к фото."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "บันทึกลงรูปภาพไม่ได้ โปรดอนุญาตการเข้าถึงรูปภาพ"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fotoğraflar’a kaydedilemedi. Fotoğraflara erişime izin verin."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Không lưu được vào Ảnh. Hãy cho phép truy cập ảnh."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无法保存到“照片”。请允许访问照片。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "無法儲存到照片。請允許存取照片。"
-          }
-        }
-      }
-    },
-    "사진첩에 저장했어요.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تم الحفظ في الصور."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In Fotos gesichert."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saved to Photos."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guardada en Fotos."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enregistré dans Photos."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "फ़ोटो में सहेज लिया।"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tersimpan di Foto."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salvata in Foto."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "写真に保存しました。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "사진첩에 저장했어요."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salvo em Fotos."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сохранено в «Фото»."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "บันทึกลงรูปภาพแล้ว"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fotoğraflar’a kaydedildi."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đã lưu vào Ảnh."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已保存到“照片”。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已儲存到照片。"
-          }
-        }
-      }
-    },
     "상태 %@ %@": {
       "localizations": {
         "ar": {
@@ -20413,112 +19883,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "建立圖示"
-          }
-        }
-      }
-    },
-    "아이콘 이름": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اسم الأيقونة"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Name des Symbols"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Icon name"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nombre del icono"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nom de l’icône"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आइकन का नाम"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nama ikon"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nome dell’icona"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アイコン名"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "아이콘 이름"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nome do ícone"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Название значка"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ชื่อไอคอน"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Simge adı"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tên biểu tượng"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "图标名称"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "圖示名稱"
           }
         }
       }
@@ -23627,218 +22991,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "選擇 App"
-          }
-        }
-      }
-    },
-    "앱 그림 저장하기": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حفظ صورة التطبيق"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bild der App sichern"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save the app’s picture"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guardar la imagen de la app"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enregistrer l’image de l’app"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ऐप की तस्वीर सहेजें"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Simpan gambar app"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salva l’immagine dell’app"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アプリの画像を保存"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "앱 그림 저장하기"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salvar a imagem do app"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сохранить картинку приложения"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "บันทึกรูปของแอป"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uygulama görselini kaydet"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lưu ảnh của ứng dụng"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "保存 App 图片"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "儲存 App 圖片"
-          }
-        }
-      }
-    },
-    "앱 그림을 찾지 못했어요.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لم يتم العثور على صورة التطبيق."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das App-Bild wurde nicht gefunden."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couldn’t find the app’s image."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se encontró la imagen de la app."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Image de l’app introuvable."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ऐप की तस्वीर नहीं मिली।"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gambar aplikasi tidak ditemukan."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Immagine dell’app non trovata."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アプリの画像が見つかりません。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "앱 그림을 찾지 못했어요."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não foi possível encontrar a imagem do app."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не удалось найти картинку приложения."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ไม่พบรูปของแอป"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uygulama görseli bulunamadı."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Không tìm thấy ảnh ứng dụng."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "找不到应用图片。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "找不到 App 圖片。"
           }
         }
       }
@@ -31440,112 +30592,6 @@
         }
       }
     },
-    "저장하는 중…": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جارٍ الحفظ…"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wird gesichert …"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saving…"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guardando…"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enregistrement…"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सहेजा जा रहा है…"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Menyimpan…"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salvataggio…"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "保存中…"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "저장하는 중…"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salvando…"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сохранение…"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "กำลังบันทึก…"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kaydediliyor…"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đang lưu…"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在保存…"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在儲存…"
-          }
-        }
-      }
-    },
     "정보 공유를 물으면 ‘항상 허용’을 선택하세요. 알림 언어가 다르면 단축어의 ‘릴스를 보냈습니다’를 실제 알림 문구로 바꿔주세요.": {
       "extractionState": "stale",
       "localizations": {
@@ -35173,112 +34219,6 @@
         }
       }
     },
-    "홈 화면에 보일 이름이에요.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الاسم الذي يظهر على الشاشة الرئيسية."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Der Name, der auf dem Home-Bildschirm erscheint."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The name shown on your Home Screen."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El nombre que verás en la pantalla de inicio."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le nom affiché sur l’écran d’accueil."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "होम स्क्रीन पर दिखने वाला नाम।"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nama yang tampil di Layar Utama."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il nome mostrato nella schermata Home."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ホーム画面に表示される名前です。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "홈 화면에 보일 이름이에요."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O nome que aparece na tela de início."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Название, которое будет на экране «Домой»."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ชื่อที่แสดงบนหน้าจอโฮม"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ana Ekran’da görünecek ad."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tên hiển thị trên Màn hình chính."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "显示在主屏幕上的名称。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "顯示在主畫面上的名稱。"
-          }
-        }
-      }
-    },
     "홈의 ‘밝기 바꾸기 확인’을 눌러 이 iPhone에서 밝기를 낮췄다가 되돌릴 수 있는지 봅니다.": {
       "extractionState": "stale",
       "localizations": {
@@ -37305,112 +36245,6 @@
         }
       }
     },
-    "‘이미지’ 탭 → ‘사진 선택’에서 저장한 앱 그림을 골라 주세요. (건너뛰어도 괜찮아요)": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‘이미지’ 탭 → ‘사진 선택’에서 저장한 앱 그림을 골라 주세요. (건너뛰어도 괜찮아요)"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In the “Image” tab → “Choose Photo”, pick the saved app picture. (Optional)"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "「画像」タブ →「写真を選択」で保存したアプリアイコンを選択します。（スキップしてもかまいません）"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在“图像”标签页 →“选取照片”中选择已保存的 App 图标。（也可跳过）"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在「影像」標籤頁 →「選擇照片」中選取已儲存的 App 圖像。（亦可略過）"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En la pestaña «Imagen» → «Seleccionar foto», elige el icono guardado. (Opcional)"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Na aba “Imagem” → “Escolher Foto”, selecione a imagem do app salva. (Opcional)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dans l’onglet « Image » → « Choisir une photo », sélectionnez l’icône enregistrée. (Facultatif)"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wähle unter „Bild“ → „Foto auswählen“ das gespeicherte App-Symbol. (Optional)"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nel pannello «Immagine» → «Scegli foto», seleziona l’icona dell’app salvata. (Facoltativo)"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Во вкладке «Изображение» → «Выбрать фото» выберите сохранённый значок. (Необязательно)"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Di tab “Gambar” → “Pilih Foto”, pilih gambar app yang disimpan. (Boleh dilewati)"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“छवि” टैब → “फ़ोटो चुनें” में सहेजे गए ऐप चित्र को चुनें। (छोड़ भी सकते हैं)"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "في علامة تبويب «الصورة» ← «اختيار صورة»، اختر صورة التطبيق المحفوظة. (اختياري)"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trong tab “Hình ảnh” → “Chọn ảnh”, chọn biểu tượng ứng dụng đã lưu. (Có thể bỏ qua)"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ในแท็บ “รูปภาพ” → “เลือกรูปภาพ” ให้เลือกรูปภาพแอปที่บันทึกไว้ (ข้ามได้)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“Resim” sekmesi → “Fotoğraf Seç”ten kaydedilen uygulama simgesini seçin. (İsteğe bağlı)"
-          }
-        }
-      }
-    },
     "사진을 고른 뒤 오른쪽 위 파란색 체크(✓)를 누르면 홈 화면에 추가돼요.": {
       "localizations": {
         "ko": {
@@ -37513,6 +36347,430 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seçtikten sonra Ana Ekrana eklemek için sağ üstteki mavi onay işaretine (✓) dokunun."
+          }
+        }
+      }
+    },
+    "① ‘만들기’를 눌러 주세요. 곧 단축어 가져오기 창이 열려요.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① اضغط على «إنشاء»، سيفتح نافذة استيراد الاختصار فوراً."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① Tippe auf „Erstellen\". Das Importfenster öffnet sich sofort."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① Tap Create — the shortcut import sheet opens right away."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① Pulsa Crear. Se abrirá la ventana de importación del acceso directo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① Appuie sur Créer. La feuille d'importation du raccourci s'ouvre aussitôt."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① बनाएँ पर टैप करें। शॉर्टकट इंपोर्ट शीट तुरंत खुल जाएगी।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① Ketuk Buat. Lembar impor pintasan akan langsung terbuka."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① Tocca Crea. Il pannello di importazione del collegamento si aprirà subito."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① 「作成」をタップしてください。ショートカットの読み込みシートがすぐ開きます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① ‘만들기’를 눌러 주세요. 곧 단축어 가져오기 창이 열려요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① Toque em Criar. A tela de importação do atalho abrirá na hora."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① Нажмите «Создать». Лист импорта ярлыка откроется сразу."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① แตะ สร้าง แล้วหน้าต่างนำเข้าช็อตคัตจะเปิดขึ้นทันที"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① Oluştur'a dokun. Kısayol içe aktarma sayfası hemen açılacak."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① Nhấn Tạo. Cửa sổ nhập phím tắt sẽ mở ngay lập tức."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① 点击「制作」，快捷指令导入窗口会立即打开。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① 點選「製作」，捷徑匯入視窗會立刻開啟。"
+          }
+        }
+      }
+    },
+    "① 단축어를 만들었어요. ②부터 이어서 해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① Your shortcut is ready. Continue from step ②."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① 단축어를 만들었어요. ②부터 이어서 해 주세요."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① ショートカットを作成しました。②から続けてください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① 快捷指令已创建，请从第 ② 步继续。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① 捷徑已建立，請從第 ② 步繼續。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① El atajo ya está creado. Continúa desde el paso ②."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① Le raccourci est créé. Continuez à l’étape ②."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① Der Kurzbefehl ist erstellt. Fahre mit Schritt ② fort."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① Il comando è pronto. Continua dal passaggio ②."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① O atalho foi criado. Continue a partir do passo ②."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① Ярлык создан. Продолжите с шага ②."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① Pintasan sudah dibuat. Lanjutkan dari langkah ②."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① शॉर्टकट बन गया। चरण ② से आगे बढ़ें।"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① تم إنشاء الاختصار. تابع من الخطوة ②."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① Phím tắt đã được tạo. Tiếp tục từ bước ②."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① สร้างคำสั่งลัดแล้ว ทำต่อตั้งแต่ขั้น ②"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "① Kısayol oluşturuldu. ②. adımdan devam edin."
+          }
+        }
+      }
+    },
+    "‘이미지’ 탭 → ‘사진 선택’에서 원하는 사진을 고를 수 있어요. (건너뛰어도 괜찮아요)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the “Image” tab → “Choose Photo”, you can pick any picture. (Optional)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘이미지’ 탭 → ‘사진 선택’에서 원하는 사진을 고를 수 있어요. (건너뛰어도 괜찮아요)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「画像」タブ →「写真を選択」で好きな写真を選べます。（スキップしてもかまいません）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在“图像”标签页 →“选取照片”中可以选择任意图片。（也可跳过）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在「影像」標籤頁 →「選擇照片」中可選擇任何圖片。（亦可略過）"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la pestaña «Imagen» → «Seleccionar foto», puedes elegir cualquier imagen. (Opcional)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans l’onglet « Image » → « Choisir une photo », vous pouvez prendre n’importe quelle image. (Facultatif)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle unter „Bild“ → „Foto auswählen“ ein beliebiges Bild. (Optional)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nel pannello «Immagine» → «Scegli foto», puoi scegliere qualsiasi immagine. (Facoltativo)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na aba “Imagem” → “Escolher Foto”, você pode escolher qualquer imagem. (Opcional)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Во вкладке «Изображение» → «Выбрать фото» можно выбрать любое изображение. (Необязательно)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di tab “Gambar” → “Pilih Foto”, kamu bisa memilih gambar apa pun. (Boleh dilewati)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“छवि” टैब → “फ़ोटो चुनें” में कोई भी तस्वीर चुन सकते हैं। (छोड़ भी सकते हैं)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في علامة تبويب «الصورة» → «اختيار صورة»، يمكنك اختيار أي صورة. (اختياري)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trong tab “Hình ảnh” → “Chọn ảnh”, bạn có thể chọn bất kỳ ảnh nào. (Có thể bỏ qua)"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ในแท็บ “รูปภาพ” → “เลือกรูปภาพ” เลือกภาพใดก็ได้ (ข้ามได้)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Resim” sekmesi → “Fotoğraf Seç”te istediğiniz görseli seçebilirsiniz. (İsteğe bağlı)"
+          }
+        }
+      }
+    },
+    "모두 마치면 홈 화면의 새 아이콘으로 열 때 처음부터 어두워져요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When everything is done, opening the new Home Screen icon starts already dark."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모두 마치면 홈 화면의 새 아이콘으로 열 때 처음부터 어두워져요."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべて終わったら、ホーム画面の新しいアイコンで開くと最初から暗くなります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部完成后，用主屏幕上的新图标打开时一开始就是暗的。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部完成後，用主畫面上的新圖示開啟時一開始就是暗的。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando termines, abrir el nuevo icono de la pantalla de inicio empezará ya atenuado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une fois tout terminé, ouvrir la nouvelle icône de l’écran d’accueil démarre déjà assombri."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn alles fertig ist, startet die App über das neue Symbol auf dem Home-Bildschirm schon gedimmt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando hai finito, aprendo la nuova icona nella schermata Home l’app parte già attenuata."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando terminar, abrir o novo ícone na Tela de Início já começa escurecido."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Когда всё будет готово, запуск с нового значка на экране «Домой» сразу будет приглушён."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setelah semuanya selesai, membuka ikon baru di Layar Utama akan langsung meredup."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सब पूरा होने पर होम स्क्रीन के नए आइकन से खोलते ही स्क्रीन शुरू से मंद रहेगी।"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بعد إتمام كل شيء، فتح الأيقونة الجديدة على الشاشة الرئيسية يبدأ معتمًا من البداية."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khi mọi thứ xong, mở bằng biểu tượng mới trên Màn hình chính sẽ tối ngay từ đầu."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เมื่อทำครบทุกขั้นแล้ว เปิดด้วยไอคอนใหม่บนหน้าจอโฮมจะมืดตั้งแต่แรก"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her şey bittiğinde Ana Ekrandaki yeni simgeyle açılış baştan karanlık olur."
           }
         }
       }

@@ -424,6 +424,9 @@
   "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "Menggelap ke %lld%% dengan cara yang dipilih, lalu kembali saat keluar atau setelah waktu notifikasi selesai.",
   "2. Type “White Point” in the search field at the top of Settings, then tap “Reduce White Point”.": "2. Ketik “Titik Putih” di kolom cari di bagian atas Pengaturan, lalu ketuk “Kurangi Titik Putih”.",
   "If search is tricky, you can also find it this way: Settings → Accessibility → Display & Text Size → Reduce White Point": "Jika pencarian sulit, kamu juga bisa lewat jalur ini: Pengaturan → Aksesibilitas → Layar & Ukuran Teks → Kurangi Titik Putih",
-  "In the “Image” tab → “Choose Photo”, pick the saved app picture. (Optional)": "Di tab “Gambar” → “Pilih Foto”, pilih gambar app yang disimpan. (Boleh dilewati)",
-  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "Setelah memilih, ketuk centang biru (✓) di kanan atas untuk menambahkannya ke Layar Utama."
+  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "Setelah memilih, ketuk centang biru (✓) di kanan atas untuk menambahkannya ke Layar Utama.",
+  "① Your shortcut is ready. Continue from step ②.": "① Pintasan sudah dibuat. Lanjutkan dari langkah ②.",
+  "In the “Image” tab → “Choose Photo”, you can pick any picture. (Optional)": "Di tab “Gambar” → “Pilih Foto”, kamu bisa memilih gambar apa pun. (Boleh dilewati)",
+  "When everything is done, opening the new Home Screen icon starts already dark.": "Setelah semuanya selesai, membuka ikon baru di Layar Utama akan langsung meredup.",
+  "① Tap Create — the shortcut import sheet opens right away.": "① Ketuk Buat. Lembar impor pintasan akan langsung terbuka."
 }

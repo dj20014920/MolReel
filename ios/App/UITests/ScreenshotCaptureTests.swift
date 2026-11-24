@@ -68,8 +68,8 @@ final class ScreenshotCaptureTests: XCTestCase {
         let instagram = app.buttons["catalog.com.burbn.instagram"]
         XCTAssertTrue(instagram.waitForExistence(timeout: 5))
         instagram.tap()
-        XCTAssertTrue(app.textFields["launcher.name"].waitForExistence(timeout: 5))
-        capture("flow-\(tag)-name")
+        XCTAssertTrue(app.descendants(matching: .any)["launcher.guideHint"].waitForExistence(timeout: 5))
+        capture("flow-\(tag)-guide")
     }
 
     func testFlowKoLight() { captureFlow(language: "ko", locale: "ko_KR", dark: false) }

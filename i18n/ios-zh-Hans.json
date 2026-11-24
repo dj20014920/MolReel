@@ -424,6 +424,9 @@
   "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "按所选方式降到 %lld%%，离开应用或通知的设定时间过后恢复。",
   "2. Type “White Point” in the search field at the top of Settings, then tap “Reduce White Point”.": "2. 在“设置”顶部的搜索栏输入“白点”，然后点按搜索结果中的“降低白点值”。",
   "If search is tricky, you can also find it this way: Settings → Accessibility → Display & Text Size → Reduce White Point": "如果搜索不方便，也可以按此顺序找到：设置 → 辅助功能 → 显示与文字大小 → 降低白点值",
-  "In the “Image” tab → “Choose Photo”, pick the saved app picture. (Optional)": "在“图像”标签页 →“选取照片”中选择已保存的 App 图标。（也可跳过）",
-  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "选好后，轻点右上角的蓝色勾选标记（✓）即可添加到主屏幕。"
+  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "选好后，轻点右上角的蓝色勾选标记（✓）即可添加到主屏幕。",
+  "① Your shortcut is ready. Continue from step ②.": "① 快捷指令已创建，请从第 ② 步继续。",
+  "In the “Image” tab → “Choose Photo”, you can pick any picture. (Optional)": "在“图像”标签页 →“选取照片”中可以选择任意图片。（也可跳过）",
+  "When everything is done, opening the new Home Screen icon starts already dark.": "全部完成后，用主屏幕上的新图标打开时一开始就是暗的。",
+  "① Tap Create — the shortcut import sheet opens right away.": "① 点击「制作」，快捷指令导入窗口会立即打开。"
 }

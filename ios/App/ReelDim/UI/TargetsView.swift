@@ -1,5 +1,4 @@
 import Foundation
-import Photos
 import ReelDimCore
 import ReelDimEngine
 import SwiftUI
@@ -252,17 +251,13 @@ struct TargetSelectionFlow: View {
     let existing: Set<String>
     let onApply: (CatalogApp, String) -> Bool
     @State private var selectedApp: CatalogApp?
-    @State private var guide: LauncherDraft?
 
     var body: some View {
-        if let guide {
-            LauncherSetupView(app: guide.app, name: guide.name) { dismiss() }
-        } else if let app = selectedApp {
-            LauncherNameView(app: app, onBack: { selectedApp = nil }) { name in
-                if onApply(app, name) {
-                    guide = LauncherDraft(app: app, name: name)
-                }
-            }
+        if let app = selectedApp {
+            // Guide + installer are now inline in LauncherNameView; onDone dismisses the whole flow.
+            LauncherNameView(app: app, onBack: { selectedApp = nil },
+                             onCreate: { onApply(app, $0) },
+                             onDone: { dismiss() })
         } else {
             TargetCatalogSheet(existing: existing) { selectedApp = $0 }
         }
@@ -278,24 +273,23 @@ struct LauncherDraft: Identifiable {
 private struct LauncherNameView: View {
     let app: CatalogApp
     let onBack: () -> Void
-    let onCreate: (String) -> Void
+    /// Called once the user confirms: adds the target to the model. False keeps this screen open.
+    let onCreate: (String) -> Bool
+    /// Dismisses the entire fullScreenCover once the installer sheet closes.
+    let onDone: () -> Void
     /// The home screen would otherwise show two icons with the same name: the real app and this one.
     static let nameMarker = " 🌙"
 
-    @State private var name: String
-    @State private var savingIcon = false
-    @State private var iconMessage: String?
-
-    init(app: CatalogApp, onBack: @escaping () -> Void, onCreate: @escaping (String) -> Void) {
-        self.app = app
-        self.onBack = onBack
-        self.onCreate = onCreate
-        _name = State(initialValue: TargetCatalog.shortName(app.displayName()) + Self.nameMarker)
+    private var defaultName: String {
+        TargetCatalog.shortName(app.displayName()) + Self.nameMarker
     }
+
+    @State private var showingInstaller = false
 
     var body: some View {
         NavigationStack {
-            Form {
+            List {
+                // ── App card ──────────────────────────────────────────────
                 Section {
                     HStack(spacing: 12) {
                         AppIconView(url: app.iconURL, name: app.displayName(), size: 44)
@@ -305,37 +299,23 @@ private struct LauncherNameView: View {
                                 .font(.footnote).foregroundStyle(.secondary)
                         }
                     }
-                    TextField(String(localized: "아이콘 이름"), text: $name)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .submitLabel(.done)
-                        .accessibilityIdentifier("launcher.name")
-                } footer: {
-                    Text(String(localized: "홈 화면에 보일 이름이에요."))
                 }
+                // ── Guide steps (inline, no extra screen) ─────────────────
                 Section {
-                    Button { saveIcon() } label: {
-                        Label(savingIcon ? String(localized: "저장하는 중…") : String(localized: "앱 그림 저장하기"),
-                              systemImage: "photo.badge.plus")
-                    }
-                    .frame(minHeight: 44)
-                    .disabled(savingIcon)
-                    .accessibilityIdentifier("launcher.saveIcon")
-                    if let iconMessage {
-                        Text(iconMessage).font(.footnote).foregroundStyle(.secondary)
-                    }
+                    LauncherSteps(step1Done: false)
                 } footer: {
-                    Text(String(localized: "건너뛰어도 괜찮아요. 저장하면 다음 화면 ⑤에서 ‘이미지’로 고를 수 있어요."))
+                    Text(String(localized: "모두 마치면 홈 화면의 새 아이콘으로 열 때 처음부터 어두워져요."))
                 }
+                // ── Create button ─────────────────────────────────────────
                 Section {
                     MetalActionButton(title: String(localized: "만들기"), identifier: "launcher.create") {
-                        onCreate(AutomationTemplate.launcherName(name, fallback: app.displayName()))
+                        let name = AutomationTemplate.launcherName(defaultName, fallback: app.displayName())
+                        if onCreate(name) { showingInstaller = true }
                     }
                     .listRowInsets(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
                     .listRowBackground(Color.clear)
                 }
             }
-            .scrollDismissesKeyboard(.immediately)   // the keyboard covers the create button
             .navigationTitle(String(localized: "아이콘 만들기"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -343,41 +323,12 @@ private struct LauncherNameView: View {
                     Button(String(localized: "뒤로")) { onBack() }
                 }
             }
-        }
-    }
-
-    private nonisolated static func addToPhotos(_ data: Data) async throws {
-        try await PHPhotoLibrary.shared().performChanges {
-            PHAssetCreationRequest.forAsset().addResource(with: .photo, data: data, options: nil)
-        }
-    }
-
-    private func saveIcon() {
-        guard !savingIcon else { return }
-        // The catalog lists a 200 px thumbnail; the home screen wants a sharper one.
-        guard let small = app.iconURL,
-              let url = URL(string: small.absoluteString.replacingOccurrences(of: "200x200bb", with: "512x512bb"))
-        else {
-            iconMessage = String(localized: "앱 그림을 찾지 못했어요.")
-            return
-        }
-        savingIcon = true
-        iconMessage = nil
-        Task { @MainActor in
-            defer { savingIcon = false }
-            do {
-                let (data, response) = try await URLSession.shared.data(from: url)
-                guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode),
-                      UIImage(data: data) != nil else { throw URLError(.badServerResponse) }
-                let status = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
-                guard status == .authorized || status == .limited else {
-                    iconMessage = String(localized: "사진첩에 저장하지 못했어요. 사진 접근을 허용해 주세요.")
-                    return
+            // Installer opens immediately when 만들기 is tapped; dismiss the whole flow when done.
+            .sheet(isPresented: $showingInstaller, onDismiss: { onDone() }) {
+                if let url = AutomationTemplate.launcher(bundleId: app.bundleId).url(named: defaultName) {
+                    ShortcutInstaller(url: url) { _ in showingInstaller = false }
+                        .presentationDetents([.medium])
                 }
-                try await Self.addToPhotos(data)
-                iconMessage = String(localized: "사진첩에 저장했어요.")
-            } catch {
-                iconMessage = String(localized: "사진첩에 저장하지 못했어요. 사진 접근을 허용해 주세요.")
             }
         }
     }
@@ -402,10 +353,22 @@ private enum SummaryPage {
 }
 
 private struct LauncherSteps: View {
+    /// true  → shown after 만들기 was already tapped (menu re-setup path): step ① is done.
+    /// false → shown before 만들기 is tapped (new inline flow): step ① is a pending instruction.
+    var step1Done: Bool = true
+
     var body: some View {
-        // Shown once, on the screen after "만들기" (which opens the share sheet by itself): step ① is already done.
-        Label(String(localized: "① 맨 아래 ‘만들기’를 눌러 주세요. 곧 공유 창이 열려요."), systemImage: "checkmark.circle.fill")
-            .foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 4) {
+            if step1Done {
+                // Already tapped 만들기; show ① as completed.
+                Label(String(localized: "① 단축어를 만들었어요. ②부터 이어서 해 주세요."), systemImage: "checkmark.circle.fill")
+                    .foregroundStyle(.secondary)
+            } else {
+                // ① is the very next action — shown as a plain pending step.
+                Text(String(localized: "① ‘만들기’를 눌러 주세요. 곧 단축어 가져오기 창이 열려요."))
+            }
+        }
+        .accessibilityIdentifier("launcher.guideHint")
         // The pictures are shared by every app, so they show example app names.
         Text(String(localized: "아래 사진은 예시예요. 고른 앱에 따라 이름만 달라져요."))
             .font(.footnote).foregroundStyle(.secondary)
@@ -428,7 +391,7 @@ private struct LauncherSteps: View {
         step(String(localized: "④ 화살표(›)를 눌러 ‘자동화’를 켜 주세요."), image: "guideSwitch")
         step(String(localized: "⑤ 맨 위 이름을 눌러, ‘홈 화면에 추가’를 선택해 주세요."), image: "guideIcon")
         VStack(alignment: .leading, spacing: 4) {
-            Text(String(localized: "‘이미지’ 탭 → ‘사진 선택’에서 저장한 앱 그림을 골라 주세요. (건너뛰어도 괜찮아요)"))
+            Text(String(localized: "‘이미지’ 탭 → ‘사진 선택’에서 원하는 사진을 고를 수 있어요. (건너뛰어도 괜찮아요)"))
             Text(String(localized: "사진을 고른 뒤 오른쪽 위 파란색 체크(✓)를 누르면 홈 화면에 추가돼요."))
         }
         .font(.footnote).foregroundStyle(.secondary)
@@ -482,7 +445,7 @@ private struct LauncherSetupView: View {
                 Section {
                     LauncherSteps()
                 } footer: {
-                    Text(String(localized: "다 됐어요! 홈 화면의 새 아이콘으로 열면 처음부터 어두워요."))
+                    Text(String(localized: "모두 마치면 홈 화면의 새 아이콘으로 열 때 처음부터 어두워져요."))
                 }
                 Section {
                     Button { showingInstaller = true } label: {
