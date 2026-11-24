@@ -421,5 +421,9 @@
   "Dim on app entry and notifications.": "アプリの起動と通知の両方に適用します。",
   "Pause automatic dimming for this app.": "このアプリの自動の暗さを一時的にオフにします。",
   "The actions are ready. Import them below, then turn on Automation at the top of each shortcut.": "アクションはすべて用意しました。下のボタンで読み込んでから、各ショートカットの上部にある「オートメーション」だけをオンにしてください。",
-  "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "選んだ方法で%lld%%まで暗くし、アプリを離れるか通知の設定時間が過ぎると戻します。"
+  "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "選んだ方法で%lld%%まで暗くし、アプリを離れるか通知の設定時間が過ぎると戻します。",
+  "2. Type “White Point” in the search field at the top of Settings, then tap “Reduce White Point”.": "2. 設定の一番上の検索欄に「ホワイトポイント」と入力し、出てきた「ホワイトポイントを下げる」をタップしてください。",
+  "If search is tricky, you can also find it this way: Settings → Accessibility → Display & Text Size → Reduce White Point": "検索が難しければ、この順に進んでもかまいません：「設定」→「アクセシビリティ」→「画面表示とテキストサイズ」→「ホワイトポイントを下げる」",
+  "In the “Image” tab → “Choose Photo”, pick the saved app picture. (Optional)": "「画像」タブ →「写真を選択」で保存したアプリアイコンを選択します。（スキップしてもかまいません）",
+  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "選択後、右上の青いチェック（✓）をタップするとホーム画面に追加されます。"
 }

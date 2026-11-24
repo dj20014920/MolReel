@@ -421,5 +421,9 @@
   "Dim on app entry and notifications.": "Затемняет при входе в приложение и по уведомлениям.",
   "Pause automatic dimming for this app.": "Приостанавливает автоматическое затемнение для этого приложения.",
   "The actions are ready. Import them below, then turn on Automation at the top of each shortcut.": "Действия готовы. Импортируйте их ниже, затем включите только «Автоматизация» вверху каждой команды.",
-  "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "Затемняет до %lld%% выбранным способом и возвращает яркость при выходе или по окончании времени уведомления."
+  "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "Затемняет до %lld%% выбранным способом и возвращает яркость при выходе или по окончании времени уведомления.",
+  "2. Type “White Point” in the search field at the top of Settings, then tap “Reduce White Point”.": "2. Введите «точка белого» в поиске вверху «Настроек» и нажмите «Понижение точки белого».",
+  "If search is tricky, you can also find it this way: Settings → Accessibility → Display & Text Size → Reduce White Point": "Если поиск не помог, можно пройти так: Настройки → Универсальный доступ → Дисплей и размер текста → Понижение точки белого",
+  "In the “Image” tab → “Choose Photo”, pick the saved app picture. (Optional)": "Во вкладке «Изображение» → «Выбрать фото» выберите сохранённый значок. (Необязательно)",
+  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "После выбора нажмите синюю галочку (✓) в правом верхнем углу, чтобы добавить на экран «Домой»."
 }

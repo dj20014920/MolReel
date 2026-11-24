@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:390px;height:844px;overflow:hidden;background:transparent;font-family:-apple-system,"SF Pro Text","Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
+#scr{position:relative;width:390px;height:844px;overflow:hidden}
+.sb{position:absolute;top:0;left:0;right:0;height:50px;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 46px;font-weight:600;font-size:17px;z-index:50;color:#fff}
+.sb.dk{color:#000}
+.sb .r{display:flex;gap:6px;align-items:center}
+.bat{width:27px;height:13px;border-radius:4px;border:1.2px solid currentColor;position:relative;display:flex;align-items:center;padding:1.5px}
+.bat i{display:block;height:100%;width:64%;background:currentColor;border-radius:2px}
+.homeind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:139px;height:5px;border-radius:3px;z-index:60;background:#fff}
+.homeind.dk{background:#000}
+.wall{position:absolute;inset:0;background:radial-gradient(120% 80% at 20% 10%,#f6b26b 0%,#e0607e 40%,#5b3a8c 75%,#241a4a 100%)}
+.wall:after{content:"";position:absolute;inset:0;background:radial-gradient(70% 50% at 85% 85%,rgba(120,200,255,.35),transparent 70%)}
+.grid{position:absolute;top:70px;left:20px;right:20px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:24px;justify-items:center}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;width:80px}
+.ic{width:62px;height:62px;border-radius:15px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.ic img{width:100%;height:100%;object-fit:cover}
+.lbl{color:#fff;font-size:12px;font-weight:500;text-shadow:0 1px 2px rgba(0,0,0,.4);white-space:nowrap}
+.dock{position:absolute;bottom:18px;left:12px;right:12px;height:92px;border-radius:34px;background:rgba(255,255,255,.22);display:flex;justify-content:space-around;align-items:center;padding:0 10px;border:1px solid rgba(255,255,255,.2)}
+.dock .ic{width:60px;height:60px}
+.pill{position:absolute;bottom:126px;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:16px;background:rgba(255,255,255,.22);color:#fff;font-size:13px;font-weight:600}
+.ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.xx{background:#000}
+.tt{background:#000}
+.ka{background:#fee500}
+.wh{background:#fff}
+.gr{background:linear-gradient(180deg,#8e8e93,#5a5a5e)}
+.gn{background:linear-gradient(180deg,#5ef07a,#25c447)}
+.bl{background:linear-gradient(180deg,#1fc8fd,#1a74e8)}
+.yt{background:#fff}
+.mp{background:linear-gradient(135deg,#7ad0ff,#6be38a 60%,#ffe27a)}
+.wt{background:linear-gradient(180deg,#3a8ff0,#7cc1ff)}
+.nt{background:linear-gradient(180deg,#fff 0,#fff 28%,#ffd60a 28%,#ffd60a 30%,#fff 30%)}
+.mu{background:linear-gradient(180deg,#fa5c74,#f8243f)}
+/* control center */
+.ccbg{position:absolute;inset:0;backdrop-filter:blur(24px) saturate(1.3);background:rgba(20,20,28,.42)}
+.cc{position:absolute;top:110px;left:28px;right:28px;display:grid;grid-template-columns:repeat(4,72px);grid-auto-rows:72px;gap:14px;justify-content:center}
+.tile{border-radius:22px;background:rgba(60,60,70,.55);display:flex;align-items:center;justify-content:center;color:#fff}
+.t2{grid-column:span 2;grid-row:span 2;border-radius:28px;display:grid;grid-template-columns:1fr 1fr;padding:12px;gap:10px}
+.dot{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin:auto}
+.dot.on{background:#0a84ff}
+.dot.og{background:#30d158}
+.vs{grid-row:span 2;border-radius:24px;background:rgba(60,60,70,.55);position:relative;overflow:hidden}
+.vs .f{position:absolute;left:0;right:0;bottom:0;background:#fff}
+.vs svg{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2}
+.music{grid-column:span 2;grid-row:span 2;border-radius:28px;background:rgba(60,60,70,.55);padding:16px;color:#fff;font-size:14px;font-weight:600}
+.small{font-size:12px;opacity:.7;font-weight:500}
+/* X */
+.xbg{position:absolute;inset:0;background:#000;color:#e7e9ea}
+.xtop{position:absolute;top:50px;left:0;right:0;height:96px;border-bottom:.5px solid #2f3336}
+.xtop .lg{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:26px;font-weight:800}
+.xtabs{position:absolute;bottom:0;left:0;right:0;display:flex;font-size:15px;font-weight:600;color:#71767b}
+.xtabs div{flex:1;text-align:center;padding:12px 0;position:relative}
+.xtabs .a{color:#e7e9ea}
+.xtabs .a:after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:56px;height:4px;border-radius:2px;background:#1d9bf0}
+.post{display:flex;gap:10px;padding:12px 14px;border-bottom:.5px solid #2f3336}
+.pav{width:40px;height:40px;border-radius:50%;flex:none}
+.pn{font-size:15px;font-weight:700}
+.pn span{font-weight:400;color:#71767b}
+.pt{font-size:15px;line-height:1.35;margin-top:2px}
+.pimg{margin-top:9px;border-radius:16px;height:170px;overflow:hidden;border:.5px solid #2f3336}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.pact{display:flex;justify-content:space-between;color:#71767b;font-size:13px;margin-top:9px;padding-right:20px}
+.xnav{position:absolute;bottom:0;left:0;right:0;height:84px;border-top:.5px solid #2f3336;background:#000;display:flex;justify-content:space-around;padding-top:14px}
+/* reels / tiktok overlays */
+.rcol{position:absolute;right:10px;bottom:120px;display:flex;flex-direction:column;align-items:center;gap:18px;color:#fff;font-size:12px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.rcol div{display:flex;flex-direction:column;align-items:center;gap:3px}
+.rbottom{position:absolute;left:14px;right:74px;bottom:104px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.rbottom .u{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14px}
+.rbottom .u img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,.7)}
+.fol{border:1px solid rgba(255,255,255,.85);border-radius:8px;padding:3px 9px;font-size:13px}
+.cap{font-size:14px;margin-top:9px}
+.rtop{position:absolute;top:58px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:700;font-size:21px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.navb{position:absolute;bottom:0;left:0;right:0;height:84px;background:#000;display:flex;justify-content:space-around;padding-top:16px}
+.ttop{position:absolute;top:56px;left:0;right:0;display:flex;justify-content:center;gap:22px;color:rgba(255,255,255,.7);font-size:17px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.ttop .a{color:#fff;position:relative}
+.ttop .a:after{content:"";position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);width:26px;height:3px;background:#fff;border-radius:2px}
+.tav{width:48px;height:48px;border-radius:50%;border:2px solid #fff;overflow:hidden;position:relative}
+.tav img{width:100%;height:100%;object-fit:cover}
+.disc{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#555 0 30%,#111 31%);border:8px solid #222}
+/* picker taps */
+.full{position:absolute;inset:0}
+.full img{width:100%;height:100%;object-fit:cover;object-position:top}
+.hl{position:absolute;left:12px;right:12px;height:54px;border-radius:12px;background:rgba(0,0,0,.10)}
+.chk{position:absolute;right:28px;width:26px;height:26px;border-radius:50%;background:#e0a23c;display:flex;align-items:center;justify-content:center}
+/* app store */
+.asbg{position:absolute;inset:0;background:#fff;color:#000}
+.ash{position:absolute;top:54px;left:16px;right:16px;display:flex;gap:10px;align-items:center}
+.asf{flex:1;height:38px;border-radius:12px;background:#eeeef0;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:17px;color:#000}
+.asf .ph{color:#8e8e93}
+.caret{display:inline-block;width:2px;height:20px;background:#0a84ff;vertical-align:-4px}
+.cancel{color:#0a84ff;font-size:17px}
+.res{position:absolute;top:110px;left:16px;right:16px}
+.rrow{display:flex;gap:12px;align-items:center}
+.rrow .ai{width:62px;height:62px;border-radius:14px;overflow:hidden;border:.5px solid #ddd}
+.rrow .ai img{width:100%;height:100%}
+.rrow .nm{font-size:17px;font-weight:600}
+.rrow .sub{font-size:13px;color:#8e8e93;margin-top:2px}
+.rrow .st{font-size:12px;color:#8e8e93;margin-top:3px}
+.get{margin-left:auto;background:#eeeef0;color:#0a84ff;font-weight:700;font-size:15px;border-radius:15px;padding:6px 20px}
+.shots{display:flex;gap:8px;margin-top:14px}
+.shots img{width:calc((100% - 16px)/3);border-radius:12px;border:.5px solid #ddd}
+.sugg{position:absolute;top:104px;left:16px;right:16px;font-size:17px}
+.sugg div{padding:12px 0;border-bottom:.5px solid #e5e5ea;display:flex;gap:12px;align-items:center}
+.asnav{position:absolute;bottom:0;left:0;right:0;height:84px;border-top:.5px solid #ddd;background:rgba(250,250,252,.95);display:flex;justify-content:space-around;padding-top:10px;font-size:10px;color:#8e8e93}
+.asnav .a{color:#0a84ff}
+.kb{position:absolute;left:0;right:0;bottom:0;height:291px;background:#d1d3d9;padding:8px 3px 0}
+.kr{display:flex;justify-content:center;gap:6px;margin-bottom:11px}
+.k{height:43px;flex:0 0 33px;border-radius:5px;background:#fff;box-shadow:0 1px 0 #898a8d;display:flex;align-items:center;justify-content:center;font-size:20px;color:#000}
+.k.g{background:#abb0bc;font-size:15px;flex:0 0 46px}
+.k.sp{flex:0 0 180px;font-size:15px}
+.k.bl2{flex:0 0 88px;background:#0a84ff;color:#fff;font-size:15px}
+.toast{position:absolute;left:50%;transform:translateX(-50%);bottom:110px;background:rgba(30,30,30,.92);color:#fff;border-radius:18px;padding:10px 16px;font-size:14px;font-weight:600;white-space:nowrap}
+</style></head><body><div id="scr"></div>
+<script>
+const IMG = window.__IMG || {};
+const SB = (dark)=>`<div class="sb ${dark?'dk':''}"><span>6:42</span><span class="r">
+<svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+<b style="font-size:15px">5G</b><span class="bat"><i></i></span></span></div>`;
+const XLOGO = (s=34,c='#fff')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path fill="${c}" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg>`;
+const IGLOGO = (s=34)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="#fff" stroke="none"/></svg>`;
+const TTLOGO = (s=34)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.5 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1 0-5.18c.28 0 .54.04.79.12V9.69a5.7 5.7 0 0 0-.79-.05 5.68 5.68 0 1 0 5.68 5.68V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.2-1.48z" fill="#25f4ee" transform="translate(-.6,-.4)"/><path d="M16.6 5.82A4.28 4.28 0 0 1 15.5 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1 0-5.18c.28 0 .54.04.79.12V9.69a5.7 5.7 0 0 0-.79-.05 5.68 5.68 0 1 0 5.68 5.68V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.2-1.48z" fill="#fe2c55" transform="translate(.6,.4)"/><path d="M16.6 5.82A4.28 4.28 0 0 1 15.5 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1 0-5.18c.28 0 .54.04.79.12V9.69a5.7 5.7 0 0 0-.79-.05 5.68 5.68 0 1 0 5.68 5.68V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.2-1.48z" fill="#fff"/></svg>`;
+const KALOGO = `<svg width="40" height="40" viewBox="0 0 24 24"><ellipse cx="12" cy="11" rx="9" ry="7.2" fill="#3a1d1d"/><path d="M7 16l-1 4 4-2.6z" fill="#3a1d1d"/></svg>`;
+const icon = (cls, inner) => `<div class="ic ${cls}">${inner||''}</div>`;
+const app = (cls, inner, lbl) => `<div class="app">${icon(cls, inner)}<div class="lbl">${lbl}</div></div>`;
+const G = (t)=>`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${t}</svg>`;
+function home(after){
+  const moon = after ? ' 🌙' : '';
+  return `<div class="wall"></div>${SB()}<div class="grid">
+  ${app('ka', KALOGO, '카카오톡')}
+  ${app('wh', '<svg width="40" height="40" viewBox="0 0 24 24"><g transform="translate(12 12)">'+[0,45,90,135,180,225,270,315].map((a,i)=>`<ellipse rx="3.2" ry="6.5" cy="-4.5" fill="${['#f9c23c','#f68a1e','#e63d3d','#c03ba0','#6a4cc2','#2f8ae5','#2dbf74','#9ccc3c'][i]}" opacity=".85" transform="rotate(${a})"/>`).join('')+'</g></svg>', '사진')}
+  ${app('gr', G('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'), '카메라')}
+  ${app('gr', G('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'), '설정')}
+  ${app('xx', XLOGO(30), (after?'엑스':'X')+moon)}
+  ${app('ig', IGLOGO(36), '인스타그램'+moon)}
+  ${app('tt', TTLOGO(36), '틱톡'+moon)}
+  ${after ? app('', '<img src="'+IMG.molreel+'">', 'MolReel') : app('mp', G('<path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>'), '지도')}
+  ${app('wt', '<svg width="40" height="40" viewBox="0 0 24 24"><circle cx="9" cy="9" r="4" fill="#ffd60a"/><path d="M7 18h10a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.6A2.8 2.8 0 0 0 7 18z" fill="#fff"/></svg>', '날씨')}
+  ${app('nt', '', '메모')}
+  ${app('yt', '<svg width="40" height="40" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff0000"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>', 'YouTube')}
+  ${app('bl', '<svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M4 4h16v12H8l-4 4z"/></svg>', '쿠팡')}
+  </div><div class="pill">🔍 검색</div><div class="dock">
+  ${icon('gn', G('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="#fff" stroke="none"/>'))}
+  ${icon('wh', '<svg width="44" height="44" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1a8cff"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#fff"/><path d="M15.5 8.5l-5 2 3 3z" fill="#ff3b30"/></svg>')}
+  ${icon('gn', '<svg width="36" height="36" viewBox="0 0 24 24"><path d="M12 4c5 0 9 3.1 9 7s-4 7-9 7c-1 0-2-.1-2.9-.4L5 19.5l1-3.5C4.2 14.6 3 12.9 3 11c0-3.9 4-7 9-7z" fill="#fff"/></svg>')}
+  ${icon('mu', '<svg width="30" height="30" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" stroke="#fff" stroke-width="2" fill="none"/><circle cx="7" cy="18" r="2.5" fill="#fff"/><circle cx="17" cy="16" r="2.5" fill="#fff"/></svg>')}
+  </div><div class="homeind"></div>`;
+}
+function cc(level){
+  return home(false) + `<div class="ccbg"></div>${SB()}<div class="cc">
+  <div class="tile t2"><div class="dot on">${G('<path d="M2 12h20M12 2v20" />')}</div><div class="dot og">${G('<path d="M5 12.5a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="18.5" r=".8" fill="#fff"/>')}</div><div class="dot on">${G('<path d="M2 9.5a15 15 0 0 1 20 0M5.5 13a10 10 0 0 1 13 0M9 16.5a5 5 0 0 1 6 0"/>')}</div><div class="dot on">${G('<path d="M7 7l10 10-5 5V2l5 5L7 17"/>')}</div></div>
+  <div class="music">음악 재생 안 함<div class="small" style="margin-top:6px">⏮ ▶︎ ⏭</div></div>
+  <div class="tile">${G('<rect x="6" y="10" width="12" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>')}</div>
+  <div class="tile">${G('<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>')}</div>
+  <div class="vs"><div class="f" style="height:${Math.round(level*100)}%"></div>
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${level>0.18?'#333':'#fff'}" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
+  <div class="vs"><div class="f" style="height:55%"></div>
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="#333"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6" stroke="#333" stroke-width="2" fill="none"/></svg></div>
+  <div class="tile">${G('<path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/>')}</div>
+  <div class="tile">${G('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}</div>
+  <div class="tile">${G('<path d="M9 3h6l-1 7h4l-8 11 1-8H7z"/>')}</div>
+  <div class="tile">${G('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/>')}</div>
+  </div><div class="homeind"></div>`;
+}
+function xfeed(){
+  const P = [
+    ['#f4a261','민지','@mj_daily · 3분','퇴근길 지하철에서 이거 보다가 웃음 참느라 죽는 줄 ㅋㅋㅋㅋ',null],
+    ['#2a9d8f','개발하는 고양이','@devcat · 12분','다들 폰 화면 밝기 몇 %로 쓰세요? 저 밖에선 무조건 최저로 내림', null],
+    ['#e76f51','오늘의 짤','@today_zzal · 25분','이 고양이들 진짜 리듬 타는 거 맞음?? 🐱🐱🐱', IMG.cats],
+    ['#8ab17d','준호','@junho_k · 1시간','남의 폰 훔쳐보는 사람 진짜 많다… 오늘도 옆에서 계속 봄', null],
+  ];
+  return `<div class="xbg">${SB()}<div class="xtop"><div class="lg">${XLOGO(28,'#e7e9ea')}</div><div class="xtabs"><div class="a">추천</div><div>팔로우 중</div></div></div>
+  <div style="position:absolute;top:146px;left:0;right:0">${P.map(p=>`<div class="post"><div class="pav" style="background:${p[0]}"></div><div style="flex:1"><div class="pn">${p[1]} <span>${p[2]}</span></div><div class="pt">${p[3]}</div>${p[4]?`<div class="pimg"><img src="${p[4]}"></div>`:''}<div class="pact"><span>💬 24</span><span>🔁 81</span><span>♡ 1.2천</span><span>📊 3.4만</span></div></div></div>`).join('')}</div>
+  <div class="xnav">${G('<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>')}${G('<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>')}${G('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/>')}${G('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')}</div></div><div class="homeind"></div>`;
+}
+function igReel(){
+  return `${SB()}<div class="rtop"><span>릴스 ⌄</span>${G('<rect x="4" y="7" width="16" height="13" rx="3"/><path d="M8 7l2-3h4l2 3"/><circle cx="12" cy="13.5" r="3.2"/>')}</div>
+  <div class="rcol"><div>${G('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>')}<span>4.8만</span></div><div>${G('<path d="M4 12a8 8 0 1 1 3 6.3L4 20l1-3.4A8 8 0 0 1 4 12z"/>')}<span>612</span></div><div>${G('<path d="M4 12l16-8-6 16-2.5-6.5z"/>')}<span>2,104</span></div><div>${G('<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>')}</div></div>
+  <div class="rbottom"><div class="u"><img src="${IMG.cats}"><span>meow.dance.club</span><span class="fol">팔로우</span></div><div class="cap">냥냥 댄스 챌린지 🐱 소리 켜고 보세요</div></div>
+  <div class="navb">${G('<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>')}${G('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 9l5 3-5 3z"/>')}${G('<path d="M4 12l16-8-6 16-2.5-6.5z"/>')}${G('<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>')}<div style="width:28px;height:28px;border-radius:50%;background:#888"></div></div><div class="homeind"></div>`;
+}
+function ttVideo(){
+  return `${SB()}<div class="ttop"><span>팔로잉</span><span class="a">추천</span></div>
+  <div class="rcol" style="bottom:110px"><div class="tav"><img src="${IMG.dance}"></div><div>${G('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="#fff"/>')}<span>31.2만</span></div><div>${G('<path d="M4 12a8 8 0 1 1 3 6.3L4 20l1-3.4A8 8 0 0 1 4 12z" fill="#fff"/>')}<span>2,841</span></div><div>${G('<path d="M6 4h12v17l-6-4-6 4z" fill="#fff"/>')}<span>1.1만</span></div><div>${G('<path d="M14 5l7 7-7 7v-4c-6 0-9 2-11 5 1-6 4-10 11-11z" fill="#fff"/>')}<span>9,320</span></div><div class="disc"></div></div>
+  <div class="rbottom" style="bottom:100px"><div class="u" style="font-size:16px">@dance.yuna</div><div class="cap">이 안무 3초 만에 외워짐 #댄스챌린지 #fyp</div><div class="cap" style="font-size:13px">♫ original sound - dance.yuna</div></div>
+  <div class="navb" style="color:#fff;font-size:10px">${G('<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="#fff"/>')}${G('<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14 20a5 5 0 0 1 7-4"/>')}<div style="width:46px;height:30px;border-radius:9px;background:#fff;box-shadow:-3px 0 0 #25f4ee,3px 0 0 #fe2c55;display:flex;align-items:center;justify-content:center;color:#000;font-size:22px;font-weight:700">+</div>${G('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 10h8M8 14h5"/>')}${G('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>')}</div><div class="homeind"></div>`;
+}
+function picker(sel){
+  // rows (390 wide image, height ~848): 인스타그램 y~255, 틱톡 ~398, 엑스 ~469
+  const Y = {ig:229, tt:372, x:443};
+  return `<div class="full"><img src="${IMG.picker}"></div><div style="position:absolute;top:0;left:0;right:0;height:50px;background:#f2f2f7"></div>${SB(true)}` + sel.map(k=>`<div class="hl" style="top:${Y[k]}px"></div><div class="chk" style="top:${Y[k]+14}px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>`).join('') + `<div class="homeind dk"></div>`;
+}
+function store(step){
+  const typed = step==='empty' ? '<span class="ph">게임, 앱, 스토리 등</span>' : (step==='typing' ? '몰<span class="caret"></span>' : '몰릴');
+  let body = '';
+  if (step==='result') body = `<div class="res"><div class="rrow"><div class="ai"><img src="${IMG.molreel}"></div><div><div class="nm">MolReel</div><div class="sub">고른 앱만 자동으로 어둡게</div><div class="st">★★★★★ · 유틸리티</div></div><div class="get">받기</div></div><div class="shots"><img src="${IMG.shot1}"><img src="${IMG.shot2}"><img src="${IMG.shot3}"></div></div>
+  <div class="asnav"><div>투데이</div><div>게임</div><div>앱</div><div>Arcade</div><div class="a">검색</div></div>`;
+  else body = `<div class="sugg"><div>🔍 몰릴</div><div>🔍 몰릴 밝기</div><div>🔍 몰래 보기</div></div>` + kb();
+  return `<div class="asbg">${SB(true)}<div class="ash"><div class="asf">${G('<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>').replace('stroke="#fff"','stroke="#8e8e93"')}${typed}</div><div class="cancel">취소</div></div>${body}</div><div class="homeind dk"></div>`;
+}
+function kb(){
+  const r=(s)=>s.split('').map(c=>`<div class="k">${c}</div>`).join('');
+  return `<div class="kb"><div class="kr">${r('ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ')}</div><div class="kr">${r('ㅁㄴㅇㄹㅎㅗㅓㅏㅣ')}</div><div class="kr"><div class="k g">⇧</div>${r('ㅋㅌㅊㅍㅠㅜㅡ')}<div class="k g">⌫</div></div><div class="kr"><div class="k g">123</div><div class="k g">🌐</div><div class="k sp">스페이스</div><div class="k bl2">검색</div></div></div>`;
+}
+const STATES = {
+  home_before: ()=>home(false),
+  home_after: ()=>home(true),
+  x_feed: xfeed,
+  ig_reel: igReel,
+  tt_video: ttVideo,
+  picker0: ()=>picker([]),
+  picker1: ()=>picker(['ig']),
+  picker2: ()=>picker(['ig','tt']),
+  picker3: ()=>picker(['ig','tt','x']),
+  store_empty: ()=>store('empty'),
+  store_typing: ()=>store('typing'),
+  store_typed: ()=>store('typed'),
+  store_result: ()=>store('result'),
+};
+for (const l of [1,0.9,0.8,0.7,0.6,0.5,0.4,0.3,0.2,0.12,0.06]) STATES['cc_'+Math.round(l*100)] = ()=>cc(l);
+window.render = (n)=>{ document.getElementById('scr').innerHTML = STATES[n](); };
+window.STATE_NAMES = Object.keys(STATES);
+</script></body></html>

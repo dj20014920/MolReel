@@ -421,5 +421,9 @@
   "Dim on app entry and notifications.": "ऐप में प्रवेश और सूचनाओं, दोनों पर लागू करें।",
   "Pause automatic dimming for this app.": "इस ऐप का अपने आप गहरा होना कुछ देर रोकें।",
   "The actions are ready. Import them below, then turn on Automation at the top of each shortcut.": "क्रियाएँ तैयार हैं। नीचे से आयात करें, फिर हर शॉर्टकट के ऊपर सिर्फ़ “ऑटोमेशन” चालू करें।",
-  "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "चुने तरीके से %lld%% तक गहरा करें, फिर बाहर निकलने या सूचना का समय खत्म होने पर वापस लाएँ।"
+  "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "चुने तरीके से %lld%% तक गहरा करें, फिर बाहर निकलने या सूचना का समय खत्म होने पर वापस लाएँ।",
+  "2. Type “White Point” in the search field at the top of Settings, then tap “Reduce White Point”.": "2. सेटिंग्ज़ के सबसे ऊपर खोज बॉक्स में “ह्वाइट पॉइंट” लिखें और “ह्वाइट पॉइंट घटाएँ” दबाएँ।",
+  "If search is tricky, you can also find it this way: Settings → Accessibility → Display & Text Size → Reduce White Point": "अगर खोजना मुश्किल लगे, तो इस रास्ते से भी जा सकते हैं: सेटिंग्ज़ → ऐक्सेसिबिलिटी → डिस्प्ले और टेक्स्ट आकार → ह्वाइट पॉइंट घटाएँ",
+  "In the “Image” tab → “Choose Photo”, pick the saved app picture. (Optional)": "“छवि” टैब → “फ़ोटो चुनें” में सहेजे गए ऐप चित्र को चुनें। (छोड़ भी सकते हैं)",
+  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "चुनने के बाद, होम स्क्रीन में जोड़ने के लिए ऊपर दाईं ओर नीले टिक (✓) को दबाएँ।"
 }

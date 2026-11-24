@@ -76,15 +76,15 @@ extension HomeView {
                 .accessibilityIdentifier("home.strength")
             } else {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text(String(localized: "앱을 열 때 얼마나 어둡게 만들까요?")).font(.headline)
-                    Text(String(localized: "딱 한 번만 정하면 돼요. 고른 모든 앱에 똑같이 적용돼요."))
+                    Text(String(localized: "화면을 얼마나 어둡게 할까요?")).font(.headline)
+                    Text(String(localized: "처음 한 번만 정해 두면 돼요. 고른 모든 앱에 똑같이 적용돼요."))
                         .font(.subheadline).foregroundStyle(.secondary)
                     VStack(alignment: .leading, spacing: 12) {
-                        Text(String(localized: "1. 아래 ‘설정 열기’ 버튼을 눌러요. 설정이 열리면 큰 ‘설정’ 제목이 보일 때까지 왼쪽 위 ‘<’를 눌러요. (1~2번)"))
-                        strengthStep(String(localized: "2. 이 순서로 눌러요: 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기"), image: "settingsPath")
-                        strengthStep(String(localized: "또는 검색창에 ‘화이트 포인트’라고 쳐서, 나온 항목을 눌러도 돼요."), image: "strengthSearch")
-                        strengthStep(String(localized: "3. 스위치를 켜고, 동그라미를 좌우로 밀어 정해요. 숫자가 클수록 더 어두워요."), image: "strengthSlider")
-                        Text(String(localized: "4. 마음에 들면 스위치를 꺼요. 앱을 열 때마다 MolReel이 알아서 켜 줘요."))
+                        Text(String(localized: "1. 아래 ‘설정 열기’를 눌러 주세요. 설정이 열리면 큰 ‘설정’ 글씨가 보일 때까지 왼쪽 위 ‘<’를 눌러 주세요."))
+                        strengthStep(String(localized: "2. 설정 맨 위 검색창에 ‘화이트 포인트’를 입력하고, 나온 ‘화이트 포인트 줄이기’를 눌러 주세요."), image: "strengthSearch")
+                        strengthStep(String(localized: "검색이 어렵다면 이 순서로 찾아가도 돼요: 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기"), image: "settingsPath")
+                        strengthStep(String(localized: "3. 스위치를 켜고 동그라미를 밀어 밝기를 골라 주세요. 숫자가 클수록 더 어두워요."), image: "strengthSlider")
+                        Text(String(localized: "4. 마음에 드는 정도를 찾았다면 스위치는 꺼 주세요. 앱을 열 때마다 MolReel이 알아서 켜 드려요."))
                     }
                     .font(.subheadline)
                     MetalActionButton(title: String(localized: "설정 열기"), identifier: "home.strength.open") {
@@ -128,7 +128,7 @@ extension HomeView {
 
 enum StatusText {
     static func title(_ s: RuntimeState) -> String {
-        if s.settings.targets.isEmpty { return String(localized: "어플을 골라요") }
+        if s.settings.targets.isEmpty { return String(localized: "앱을 골라 주세요") }
         if !s.settings.enabled { return String(localized: "꺼져 있어요") }
         switch s.readiness {
         case .needsSetup: return String(localized: "연결만 하면 끝나요")

@@ -325,7 +325,7 @@ private struct LauncherNameView: View {
                         Text(iconMessage).font(.footnote).foregroundStyle(.secondary)
                     }
                 } footer: {
-                    Text(String(localized: "건너뛰어도 돼요. 저장하면 다음 화면 ⑤에서 ‘이미지’로 고를 수 있어요."))
+                    Text(String(localized: "건너뛰어도 괜찮아요. 저장하면 다음 화면 ⑤에서 ‘이미지’로 고를 수 있어요."))
                 }
                 Section {
                     MetalActionButton(title: String(localized: "만들기"), identifier: "launcher.create") {
@@ -404,31 +404,37 @@ private enum SummaryPage {
 private struct LauncherSteps: View {
     var body: some View {
         // Shown once, on the screen after "만들기" (which opens the share sheet by itself): step ① is already done.
-        Label(String(localized: "① 맨 아래 ‘만들기’를 눌러요. 그러면 공유 창이 떠요."), systemImage: "checkmark.circle.fill")
+        Label(String(localized: "① 맨 아래 ‘만들기’를 눌러 주세요. 곧 공유 창이 열려요."), systemImage: "checkmark.circle.fill")
             .foregroundStyle(.secondary)
         // The pictures are shared by every app, so they show example app names.
-        Text(String(localized: "사진은 예시예요. 앱 이름만 달라요."))
+        Text(String(localized: "아래 사진은 예시예요. 고른 앱에 따라 이름만 달라져요."))
             .font(.footnote).foregroundStyle(.secondary)
-        step(String(localized: "② 공유 창에서 ‘단축어’를 골라요."), image: "guideShare")
-        step(String(localized: "③ 가져오기 화면에서 ‘단축어 추가’를 눌러요."), image: "guideAdd")
+        step(String(localized: "② 공유 창에서 ‘단축어’를 눌러 주세요."), image: "guideShare")
+        step(String(localized: "③ 이어지는 화면에서 ‘단축어 추가’를 눌러 주세요."), image: "guideAdd")
         // Adding a name that already exists asks "Replace / Keep Both"; Replace opens the editor with Automation off again.
-        Text(String(localized: "같은 이름이 이미 있다고 뜨면 ‘대치’를 눌러요. 자동화는 다시 켜야 해요."))
+        Text(String(localized: "‘같은 이름이 있어요’라고 나오면 ‘대치’를 누르고, ④에서 ‘자동화’를 다시 켜 주세요."))
             .font(.footnote).foregroundStyle(.secondary)
             .padding(.leading, 18)
         VStack(alignment: .leading, spacing: 4) {
             if SummaryPage.likelyShown {
-                step(String(localized: "‘편집’ 버튼이 보이면 눌러요"), image: "guideEdit", maxWidth: 240)
+                step(String(localized: "‘편집’ 버튼이 보이면 눌러 주세요"), image: "guideEdit", maxWidth: 240)
             } else {
-                Text(String(localized: "‘편집’ 버튼이 보이면 눌러요"))
+                Text(String(localized: "‘편집’ 버튼이 보이면 눌러 주세요"))
             }
-            Text(String(localized: "편집 화면이 안 열렸다면 단축어 앱에서 카드를 길게 눌러 ‘편집’을 골라요."))
+            Text(String(localized: "편집 화면이 열리지 않았다면, 단축어 앱에서 카드를 꾹 눌러 ‘편집’을 골라 주세요."))
                 .font(.footnote).foregroundStyle(.secondary)
         }
         .padding(.leading, 18)
-        step(String(localized: "④ 화살표(›)를 눌러 ‘자동화’를 켜요."), image: "guideSwitch")
-        step(String(localized: "⑤ 맨 위 이름을 눌러 ‘홈 화면에 추가’를 눌러요."), image: "guideIcon")
+        step(String(localized: "④ 화살표(›)를 눌러 ‘자동화’를 켜 주세요."), image: "guideSwitch")
+        step(String(localized: "⑤ 맨 위 이름을 눌러, ‘홈 화면에 추가’를 선택해 주세요."), image: "guideIcon")
+        VStack(alignment: .leading, spacing: 4) {
+            Text(String(localized: "‘이미지’ 탭 → ‘사진 선택’에서 저장한 앱 그림을 골라 주세요. (건너뛰어도 괜찮아요)"))
+            Text(String(localized: "사진을 고른 뒤 오른쪽 위 파란색 체크(✓)를 누르면 홈 화면에 추가돼요."))
+        }
+        .font(.footnote).foregroundStyle(.secondary)
+        .padding(.leading, 18)
         // iOS asks twice on a shortcut's first run: once to let it ask MolReel, once to change the setting.
-        step(String(localized: "⑥ 새 아이콘을 눌러요. 처음에만 뜨는 창 두 번은 ‘허용’, ‘항상 허용’을 눌러요."), image: "guideAllow")
+        step(String(localized: "⑥ 새 아이콘을 눌러 보세요. 처음에만 뜨는 창 두 개는 ‘허용’, ‘항상 허용’을 눌러 주세요."), image: "guideAllow")
     }
 
     /// The pictures are decorative (the text says the same), so VoiceOver skips them.
@@ -476,7 +482,7 @@ private struct LauncherSetupView: View {
                 Section {
                     LauncherSteps()
                 } footer: {
-                    Text(String(localized: "이제 홈 화면의 새 아이콘으로 앱을 열면 처음부터 어두워요."))
+                    Text(String(localized: "다 됐어요! 홈 화면의 새 아이콘으로 열면 처음부터 어두워요."))
                 }
                 Section {
                     Button { showingInstaller = true } label: {

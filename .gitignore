@@ -48,6 +48,7 @@ signing.env
 # Local agent/tool state
 .opencode/
 .commandcode/
+.serena/
 
 # Large promo media (keep documents only)
 /promo/*.mp4

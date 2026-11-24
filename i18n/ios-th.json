@@ -421,5 +421,9 @@
   "Dim on app entry and notifications.": "ทำให้มืดเมื่อเข้าแอปและเมื่อมีการแจ้งเตือน",
   "Pause automatic dimming for this app.": "หยุดการทำให้มืดอัตโนมัติของแอปนี้ชั่วคราว",
   "The actions are ready. Import them below, then turn on Automation at the top of each shortcut.": "การทำงานพร้อมแล้ว นำเข้าด้านล่าง แล้วเปิดเฉพาะ “อัตโนมัติ” ที่ด้านบนของแต่ละทางลัด",
-  "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "ทำให้มืดถึง %lld%% ตามวิธีที่เลือก แล้วคืนค่าเมื่อออกหรือเมื่อหมดเวลาการแจ้งเตือน"
+  "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "ทำให้มืดถึง %lld%% ตามวิธีที่เลือก แล้วคืนค่าเมื่อออกหรือเมื่อหมดเวลาการแจ้งเตือน",
+  "2. Type “White Point” in the search field at the top of Settings, then tap “Reduce White Point”.": "2. พิมพ์ “แสงขาว” ในช่องค้นหาที่ด้านบนของการตั้งค่า แล้วแตะ “ลดแสงขาว”",
+  "If search is tricky, you can also find it this way: Settings → Accessibility → Display & Text Size → Reduce White Point": "ถ้าค้นหาไม่เจอ ก็ไปตามลำดับนี้ได้เช่นกัน: การตั้งค่า → การช่วยการเข้าถึง → จอภาพและขนาดข้อความ → ลดแสงขาว",
+  "In the “Image” tab → “Choose Photo”, pick the saved app picture. (Optional)": "ในแท็บ “รูปภาพ” → “เลือกรูปภาพ” ให้เลือกรูปภาพแอปที่บันทึกไว้ (ข้ามได้)",
+  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "หลังจากเลือกแล้ว ให้แตะเครื่องหมายถูกสีน้ำเงิน (✓) ที่มุมขวาบนเพื่อเพิ่มไปยังหน้าจอโฮม"
 }

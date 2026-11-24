@@ -1,112 +1,137 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "NSPhotoLibraryAddUsageDescription": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "홈 화면 아이콘에 쓸 앱 그림을 사진첩에 저장해요."
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "MolReel"
+          }
+        }
+      }
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "ReelDim"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription" : {
+      "comment" : "Privacy - Photo Library Additions Usage Description",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحفظ صورة التطبيق في الصور لاستخدامها كأيقونة على الشاشة الرئيسية."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saves the app’s picture to Photos so you can use it as a Home Screen icon."
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichert das Bild der App in Fotos, damit du es als Symbol auf dem Home-Bildschirm nutzen kannst."
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ホーム画面のアイコンに使うアプリの画像を「写真」に保存します。"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saves the app’s picture to Photos so you can use it as a Home Screen icon."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "将 App 图片保存到“照片”，用作主屏幕图标。"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda la imagen de la app en Fotos para usarla como icono de la pantalla de inicio."
           }
         },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "將 App 圖片儲存到「照片」，用作主畫面圖示。"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistre l’image de l’app dans Photos pour l’utiliser comme icône de l’écran d’accueil."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guarda la imagen de la app en Fotos para usarla como icono de la pantalla de inicio."
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप की तस्वीर को फ़ोटो में सहेजता है, ताकि उसे होम स्क्रीन आइकन के लिए इस्तेमाल किया जा सके।"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salva a imagem do app em Fotos para usar como ícone da tela de início."
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menyimpan gambar app ke Foto untuk dipakai sebagai ikon Layar Utama."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enregistre l’image de l’app dans Photos pour l’utiliser comme icône de l’écran d’accueil."
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva l’immagine dell’app in Foto per usarla come icona nella schermata Home."
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sichert das Bild der App in Fotos, damit du es als Symbol auf dem Home-Bildschirm nutzen kannst."
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホーム画面のアイコンに使うアプリの画像を「写真」に保存します。"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salva l’immagine dell’app in Foto per usarla come icona nella schermata Home."
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "홈 화면 아이콘에 쓸 앱 그림을 사진첩에 저장해요."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сохраняет картинку приложения в «Фото», чтобы использовать её как значок на экране «Домой»."
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva a imagem do app em Fotos para usar como ícone da tela de início."
           }
         },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Menyimpan gambar app ke Foto untuk dipakai sebagai ikon Layar Utama."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохраняет картинку приложения в «Фото», чтобы использовать её как значок на экране «Домой»."
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ऐप की तस्वीर को फ़ोटो में सहेजता है, ताकि उसे होम स्क्रीन आइकन के लिए इस्तेमाल किया जा सके।"
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บันทึกรูปของแอปลงในรูปภาพ เพื่อใช้เป็นไอคอนบนหน้าจอโฮม"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يحفظ صورة التطبيق في الصور لاستخدامها كأيقونة على الشاشة الرئيسية."
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulamanın görselini, Ana Ekran simgesi olarak kullanmanız için Fotoğraflar’a kaydeder."
           }
         },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lưu ảnh của ứng dụng vào Ảnh để dùng làm biểu tượng trên Màn hình chính."
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lưu ảnh của ứng dụng vào Ảnh để dùng làm biểu tượng trên Màn hình chính."
           }
         },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "บันทึกรูปของแอปลงในรูปภาพ เพื่อใช้เป็นไอคอนบนหน้าจอโฮม"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 App 图片保存到“照片”，用作主屏幕图标。"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uygulamanın görselini, Ana Ekran simgesi olarak kullanmanız için Fotoğraflar’a kaydeder."
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將 App 圖片儲存到「照片」，用作主畫面圖示。"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

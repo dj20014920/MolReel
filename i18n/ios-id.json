@@ -421,5 +421,9 @@
   "Dim on app entry and notifications.": "Gelapkan saat masuk aplikasi dan saat ada notifikasi.",
   "Pause automatic dimming for this app.": "Jeda penggelapan otomatis untuk aplikasi ini.",
   "The actions are ready. Import them below, then turn on Automation at the top of each shortcut.": "Tindakan sudah siap. Impor di bawah, lalu aktifkan hanya “Otomasi” di bagian atas setiap pintasan.",
-  "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "Menggelap ke %lld%% dengan cara yang dipilih, lalu kembali saat keluar atau setelah waktu notifikasi selesai."
+  "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "Menggelap ke %lld%% dengan cara yang dipilih, lalu kembali saat keluar atau setelah waktu notifikasi selesai.",
+  "2. Type “White Point” in the search field at the top of Settings, then tap “Reduce White Point”.": "2. Ketik “Titik Putih” di kolom cari di bagian atas Pengaturan, lalu ketuk “Kurangi Titik Putih”.",
+  "If search is tricky, you can also find it this way: Settings → Accessibility → Display & Text Size → Reduce White Point": "Jika pencarian sulit, kamu juga bisa lewat jalur ini: Pengaturan → Aksesibilitas → Layar & Ukuran Teks → Kurangi Titik Putih",
+  "In the “Image” tab → “Choose Photo”, pick the saved app picture. (Optional)": "Di tab “Gambar” → “Pilih Foto”, pilih gambar app yang disimpan. (Boleh dilewati)",
+  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "Setelah memilih, ketuk centang biru (✓) di kanan atas untuk menambahkannya ke Layar Utama."
 }

@@ -421,5 +421,9 @@
   "Dim on app entry and notifications.": "Oscurece al entrar en la app y con las notificaciones.",
   "Pause automatic dimming for this app.": "Pausa el oscurecimiento automático de esta app.",
   "The actions are ready. Import them below, then turn on Automation at the top of each shortcut.": "Las acciones están listas. Impórtalas abajo y activa solo «Automatización» en la parte superior de cada atajo.",
-  "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "Baja a %lld%% con el modo elegido y restaura al salir o cuando termina el tiempo de la notificación."
+  "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "Baja a %lld%% con el modo elegido y restaura al salir o cuando termina el tiempo de la notificación.",
+  "2. Type “White Point” in the search field at the top of Settings, then tap “Reduce White Point”.": "2. Escribe «punto blanco» en el buscador de la parte superior de Ajustes y toca «Reducir punto blanco».",
+  "If search is tricky, you can also find it this way: Settings → Accessibility → Display & Text Size → Reduce White Point": "Si la búsqueda te cuesta, también puedes ir por aquí: Ajustes → Accesibilidad → Pantalla y tamaño del texto → Reducir punto blanco",
+  "In the “Image” tab → “Choose Photo”, pick the saved app picture. (Optional)": "En la pestaña «Imagen» → «Seleccionar foto», elige el icono guardado. (Opcional)",
+  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "Tras elegirlo, toca la marca azul (✓) arriba a la derecha para añadirlo a la pantalla de inicio."
 }

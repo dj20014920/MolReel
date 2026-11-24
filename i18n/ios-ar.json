@@ -421,5 +421,9 @@
   "Dim on app entry and notifications.": "تعتيم عند دخول التطبيق وعند الإشعارات.",
   "Pause automatic dimming for this app.": "إيقاف التعتيم التلقائي لهذا التطبيق مؤقتًا.",
   "The actions are ready. Import them below, then turn on Automation at the top of each shortcut.": "الإجراءات جاهزة. استوردها أدناه، ثم فعّل «الأتمتة» فقط أعلى كل اختصار.",
-  "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "تعتّم إلى %lld%% بالطريقة المختارة، ثم تعيد عند الخروج أو بعد انتهاء وقت الإشعار."
+  "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "تعتّم إلى %lld%% بالطريقة المختارة، ثم تعيد عند الخروج أو بعد انتهاء وقت الإشعار.",
+  "2. Type “White Point” in the search field at the top of Settings, then tap “Reduce White Point”.": "2. اكتب «النقطة البيضاء» في حقل البحث أعلى الإعدادات، ثم اضغط على «تقليل النقطة البيضاء».",
+  "If search is tricky, you can also find it this way: Settings → Accessibility → Display & Text Size → Reduce White Point": "إذا تعذّر البحث، يمكنك أيضًا الوصول عبر هذا المسار: الإعدادات ← تسهيلات الاستخدام ← الشاشة وحجم النص ← تقليل النقطة البيضاء",
+  "In the “Image” tab → “Choose Photo”, pick the saved app picture. (Optional)": "في علامة تبويب «الصورة» ← «اختيار صورة»، اختر صورة التطبيق المحفوظة. (اختياري)",
+  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "بعد الاختيار، اضغط على علامة الاختيار الزرقاء (✓) في أعلى اليسار لإضافته إلى الشاشة الرئيسية."
 }

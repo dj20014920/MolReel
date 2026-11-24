@@ -421,5 +421,9 @@
   "Dim on app entry and notifications.": "套用於 App 進入和通知。",
   "Pause automatic dimming for this app.": "暫時關閉這個 App 的自動變暗。",
   "The actions are ready. Import them below, then turn on Automation at the top of each shortcut.": "動作都準備好了。用下方按鈕匯入，然後只要開啟每個捷徑最上方的「自動化」。",
-  "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "依所選方式降到 %lld%%，離開 App 或通知的設定時間過後恢復。"
+  "Dims to %lld%% using your chosen mode, then restores on exit or after the notification timer.": "依所選方式降到 %lld%%，離開 App 或通知的設定時間過後恢復。",
+  "2. Type “White Point” in the search field at the top of Settings, then tap “Reduce White Point”.": "2. 在「設定」最上方的搜尋欄輸入「白點」，然後點一下搜尋結果中的「降低白點值」。",
+  "If search is tricky, you can also find it this way: Settings → Accessibility → Display & Text Size → Reduce White Point": "如果搜尋不方便，也可以依此順序找到：「設定」→「輔助使用」→「顯示與文字大小」→「降低白點值」",
+  "In the “Image” tab → “Choose Photo”, pick the saved app picture. (Optional)": "在「影像」標籤頁 →「選擇照片」中選取已儲存的 App 圖像。（亦可略過）",
+  "After choosing, tap the blue checkmark (✓) at the top right to add it to your Home Screen.": "選取後，點一下右上角的藍色勾號（✓）即可加入主畫面。"
 }
