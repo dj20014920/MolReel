@@ -1,0 +1,256 @@
+"locale","app_name","short_description","full_description"
+"en-US","MolReel","Dim the app you choose the moment it opens. Leave and your brightness returns.","Open a chosen app and the screen dims right away. Leave it and your own brightness comes back.
+
+HOW IT WORKS
+Choose the apps to dim (for example, Instagram, X, TikTok or other short-video and social apps) and the brightness to use inside them (1–100%, default 15%). Opening a chosen app from its icon, a notification, or Recents dims the screen within a fraction of a second. Leaving it restores your brightness. If the screen is already darker, MolReel leaves it as it is. Move the brightness slider inside a chosen app and MolReel leaves the screen to you until you leave.
+
+ONE PERMISSION: ACCESSIBILITY SERVICE
+MolReel uses the Android AccessibilityService API for one purpose: to know which app is on screen, so it can dim the moment a chosen app opens and restore brightness when you leave. It receives only window-change events (which app is in front). It does not read screen content, what you type, messages, or notifications, and it does not perform actions for you. This information is used on the device at that moment and discarded; it is never stored, sent, or shared. The app explains this and asks for your consent before you turn the service on, and does nothing without it. You can turn it off anytime in Settings › Accessibility.
+
+YOUR BRIGHTNESS STAYS YOURS
+MolReel never changes your brightness setting or adaptive brightness. It asks Android for a lower brightness only while a chosen app is on screen, so turning the service off or uninstalling restores everything at once.
+
+FREE AND LOCAL
+No ads, subscriptions, account, analytics, or internet permission. Your chosen apps and brightness stay on the device.
+
+MolReel does not detect video playback, disable HDR, or promise health benefits. It is independent and not affiliated with the apps you choose. Available in 17 languages. Requires Android 10 or later. Support: studio@cdjstudio.xyz"
+"ko-KR","MolReel","고른 앱을 여는 순간 어둡게. 나가면 원래 밝기로 돌아와요.","고른 앱을 여는 순간 화면이 바로 어두워지고, 나가면 원래 밝기로 돌아와요.
+
+이렇게 동작해요
+어둡게 할 앱(예: Instagram, X, TikTok 같은 짧은 영상·SNS 앱)과 그 안에서 쓸 밝기(1–100%, 기본 15%)를 골라요. 아이콘·알림·최근 앱 어디서 열든 1초도 안 돼 어두워지고, 나가면 원래 밝기로 돌아와요. 화면이 이미 더 어두우면 그대로 둬요. 고른 앱 안에서 밝기 막대를 움직이면 그 앱에서 나갈 때까지 그대로 둬요.
+
+필요한 권한은 하나: 접근성 서비스
+MolReel은 Android 접근성 서비스(AccessibilityService) API를 한 가지 목적에만 써요. 지금 화면에 어떤 앱이 열려 있는지 알아, 고른 앱을 여는 순간 어둡게 하고 나가면 되돌리기 위해서예요. 받는 정보는 화면 전환 이벤트(앞에 있는 앱)뿐이며, 화면 내용·입력한 글·메시지·알림은 읽지 않고 사용자를 대신해 조작하지도 않아요. 이 정보는 기기 안에서 그때그때 쓰고 버리며 저장·전송·공유하지 않아요. 켜기 전에 앱 안에서 이 내용을 알리고 동의를 받으며, 동의 없이는 동작하지 않아요. 설정 › 접근성에서 언제든 끌 수 있어요.
+
+내 밝기 설정은 그대로
+밝기 설정과 자동 밝기는 바꾸지 않아요. 고른 앱이 화면에 있을 때만 더 낮은 밝기를 요청하므로, 서비스를 끄거나 앱을 지우면 바로 원래대로예요.
+
+무료, 기기 안에서만
+광고·구독·계정·분석 도구·인터넷 권한이 없어요. 고른 앱과 밝기는 기기에만 저장돼요.
+
+영상 재생을 감지하거나 HDR을 끄지 않으며 건강 효과를 약속하지 않아요. 고른 앱과 제휴하지 않은 독립 앱이에요. 17개 언어 지원, Android 10 이상. 문의: studio@cdjstudio.xyz"
+"ja-JP","MolReel","選んだアプリを開いた瞬間に暗く。離れると元の明るさに戻ります。","選んだアプリを開くと、画面がすぐに暗くなります。アプリを離れると、元の明るさに戻ります。
+
+仕組み
+暗くするアプリ（例：Instagram、X、TikTok などの短尺動画・SNS アプリ）と、その中で使う明るさ（1〜100%、初期値15%）を選びます。アイコン、通知、最近使ったアプリのどこから開いても、1秒かからずに暗くなります。離れると元の明るさに戻ります。画面がすでにそれより暗い場合は、そのままにします。選んだアプリの中で明るさスライダーを動かすと、アプリを離れるまで操作を優先します。
+
+必要な権限は1つ：アクセシビリティサービス
+MolReelはAndroidのAccessibilityService APIを1つの目的にだけ使います。いま画面にあるアプリを知り、選んだアプリを開いた瞬間に暗くし、離れたときに明るさを戻すためです。受け取るのはウィンドウ変更イベント（前面のアプリ）だけです。画面の内容、入力した文字、メッセージ、通知は読み取らず、操作を代行しません。この情報は端末内でその場で使って破棄し、保存・送信・共有しません。サービスをオンにする前にアプリ内で説明し、同意を得ます。同意なしには動作しません。設定 › アクセシビリティでいつでもオフにできます。
+
+明るさの設定はそのまま
+MolReelは端末の明るさ設定や自動明るさを変更しません。選んだアプリが画面にある間だけ、より低い明るさをAndroidに要求します。そのため、サービスをオフにしたりアプリを削除したりすると、すぐに元に戻ります。
+
+無料・端末内で完結
+広告、サブスクリプション、アカウント、解析、インターネット権限はありません。選んだアプリと明るさは端末内にだけ保存されます。
+
+MolReelは動画再生の検出、HDRの無効化、健康効果の約束はしません。選んだアプリとは関係のない独立したアプリです。17言語に対応。Android 10以降が必要です。サポート: studio@cdjstudio.xyz"
+"zh-CN","MolReel","打开所选应用即刻变暗，离开后恢复原亮度。","打开所选应用，屏幕立即变暗；离开应用后，恢复你自己的亮度。
+
+工作原理
+选择要变暗的应用（例如 Instagram、X、TikTok 等短视频或社交应用），以及在应用内使用的亮度（1–100%，默认 15%）。无论从图标、通知还是最近任务打开，所选应用都会在不到一秒内变暗；离开后恢复你的亮度。如果屏幕本来就更暗，MolReel 会保持原样。在所选应用内移动亮度滑块时，MolReel 会把屏幕交给你，直到你离开该应用。
+
+只需一项权限：无障碍服务
+MolReel 仅将 Android AccessibilityService API 用于一个目的：了解当前屏幕上的应用，以便在所选应用打开时立即变暗，并在离开时恢复亮度。它只接收窗口变化事件（哪个应用位于前台），不会读取屏幕内容、输入文字、消息或通知，也不会替你执行操作。这些信息仅在设备上即时使用后丢弃，绝不存储、发送或共享。应用会在你开启服务前说明用途并征得同意，未同意时不会执行任何操作。你可以随时在“设置 › 无障碍”中关闭。
+
+你的亮度仍由你掌控
+MolReel 不会更改你的亮度设置或自动亮度。它只在所选应用显示时向 Android 请求更低的亮度，因此关闭服务或卸载应用后，一切会立即恢复。
+
+免费且仅在本地
+没有广告、订阅、账号、分析工具或网络权限。所选应用和亮度只保存在设备上。
+
+MolReel 不检测视频播放、不关闭 HDR，也不承诺健康效果。它与所选应用无关，是独立应用。支持 17 种语言，需要 Android 10 或更高版本。支持：studio@cdjstudio.xyz"
+"zh-TW","MolReel","開啟所選 App 即刻變暗，離開後恢復原亮度。","開啟所選 App，螢幕立即變暗；離開後，恢復你自己的亮度。
+
+運作方式
+選擇要變暗的 App（例如 Instagram、X、TikTok 等短影音或社群 App），以及 App 內要使用的亮度（1–100%，預設 15%）。無論從圖示、通知或最近使用的 App 開啟，所選 App 都會在不到一秒內變暗；離開後恢復你的亮度。如果螢幕本來就更暗，MolReel 會維持原樣。在所選 App 內拖動亮度滑桿時，MolReel 會把螢幕交給你，直到你離開該 App。
+
+只需一項權限：無障礙服務
+MolReel 僅將 Android AccessibilityService API 用於一個目的：得知目前螢幕上的 App，以便在所選 App 開啟時立即變暗，並在離開時恢復亮度。它只接收視窗變更事件（哪個 App 在前景），不會讀取螢幕內容、輸入文字、訊息或通知，也不會替你執行操作。這些資訊只在裝置上即時使用後丟棄，絕不儲存、傳送或分享。App 會在開啟服務前說明用途並取得你的同意，未同意時不會執行任何操作。你可以隨時在「設定 › 無障礙」中關閉。
+
+你的亮度仍由你掌控
+MolReel 不會變更你的亮度設定或自動亮度。它只在所選 App 顯示時向 Android 要求較低的亮度，因此關閉服務或解除安裝後，一切會立即恢復。
+
+免費且僅在本機
+沒有廣告、訂閱、帳號、分析工具或網路權限。所選 App 與亮度只保存在裝置上。
+
+MolReel 不偵測影片播放、不關閉 HDR，也不承諾健康效果。它與所選 App 無關，是獨立 App。支援 17 種語言，需要 Android 10 或以上版本。支援：studio@cdjstudio.xyz"
+"es-ES","MolReel","Atenúa al abrir la app que elijas y recupera tu brillo al salir.","Abre una app elegida y la pantalla se atenúa al instante. Al salir, vuelve tu propio brillo.
+
+CÓMO FUNCIONA
+Elige las apps que quieres atenuar (por ejemplo, Instagram, X, TikTok u otras apps de vídeo corto y redes sociales) y el brillo que quieres dentro de ellas (1–100 %, 15 % por defecto). Al abrir una app elegida desde su icono, una notificación o Recientes, la pantalla se atenúa en una fracción de segundo. Al salir, se restaura tu brillo. Si la pantalla ya está más oscura, MolReel la deja como está. Si mueves el control de brillo dentro de una app elegida, MolReel te deja el control hasta que salgas.
+
+UN SOLO PERMISO: SERVICIO DE ACCESIBILIDAD
+MolReel usa la API AccessibilityService de Android para un único fin: saber qué app está en pantalla, para atenuarla en cuanto abres una app elegida y restaurar el brillo al salir. Solo recibe eventos de cambio de ventana (qué app está en primer plano). No lee el contenido de la pantalla, lo que escribes, tus mensajes ni las notificaciones, y no realiza acciones por ti. Esta información se usa en el dispositivo en ese momento y se descarta; nunca se guarda, envía ni comparte. La app lo explica y pide tu consentimiento antes de activar el servicio, y no hace nada sin él. Puedes desactivarlo cuando quieras en Ajustes › Accesibilidad.
+
+TU BRILLO SIGUE SIENDO TUYO
+MolReel nunca cambia tu ajuste de brillo ni el brillo automático. Solo pide a Android un brillo más bajo mientras una app elegida está en pantalla, así que al desactivar el servicio o desinstalar la app todo vuelve a la vez.
+
+GRATIS Y LOCAL
+Sin anuncios, suscripciones, cuenta, analíticas ni permiso de internet. Las apps elegidas y el brillo se quedan en el dispositivo.
+
+MolReel no detecta la reproducción de vídeo, no desactiva HDR ni promete beneficios para la salud. Es independiente y no está afiliada a las apps que elijas. Disponible en 17 idiomas. Requiere Android 10 o posterior. Soporte: studio@cdjstudio.xyz"
+"pt-BR","MolReel","Escurece o app escolhido ao abrir e restaura o brilho quando você sai.","Abra um app escolhido e a tela escurece na hora. Ao sair, o seu brilho volta.
+
+COMO FUNCIONA
+Escolha os apps para escurecer (por exemplo, Instagram, X, TikTok ou outros apps de vídeos curtos e redes sociais) e o brilho a usar dentro deles (1–100%, 15% padrão). Ao abrir um app escolhido pelo ícone, por uma notificação ou pelos recentes, a tela escurece em uma fração de segundo. Ao sair, o seu brilho é restaurado. Se a tela já estiver mais escura, o MolReel a deixa como está. Se você mover o controle de brilho dentro de um app escolhido, o MolReel deixa a tela com você até sair.
+
+UMA PERMISSÃO: SERVIÇO DE ACESSIBILIDADE
+O MolReel usa a API AccessibilityService do Android para um único propósito: saber qual app está na tela, para escurecer assim que um app escolhido abrir e restaurar o brilho ao sair. Ele recebe apenas eventos de mudança de janela (qual app está em primeiro plano). Não lê o conteúdo da tela, o que você digita, mensagens ou notificações, e não executa ações por você. Essas informações são usadas no dispositivo naquele momento e descartadas; nunca são armazenadas, enviadas ou compartilhadas. O app explica isso e pede o seu consentimento antes de ativar o serviço, e não faz nada sem ele. Você pode desativá-lo a qualquer momento em Configurações › Acessibilidade.
+
+O SEU BRILHO CONTINUA SEU
+O MolReel nunca altera o ajuste de brilho nem o brilho automático. Ele pede ao Android um brilho mais baixo apenas enquanto um app escolhido está na tela; desativar o serviço ou desinstalar o app restaura tudo na hora.
+
+GRÁTIS E LOCAL
+Sem anúncios, assinaturas, conta, análise ou permissão de internet. Os apps escolhidos e o brilho ficam no dispositivo.
+
+O MolReel não detecta reprodução de vídeo, não desativa HDR e não promete benefícios à saúde. É independente e não tem vínculo com os apps que você escolher. Disponível em 17 idiomas. Requer Android 10 ou superior. Suporte: studio@cdjstudio.xyz"
+"fr-FR","MolReel","Assombrit l’appli choisie dès l’ouverture, puis rétablit la luminosité.","Ouvrez une appli choisie : l’écran s’assombrit aussitôt. En sortant, votre luminosité revient.
+
+COMMENT ÇA MARCHE
+Choisissez les applis à assombrir (par exemple Instagram, X, TikTok ou d’autres applis de vidéos courtes et réseaux sociaux) et la luminosité à utiliser dedans (1–100 %, 15 % par défaut). Que vous ouvriez une appli choisie depuis son icône, une notification ou les applis récentes, l’écran s’assombrit en une fraction de seconde. En sortant, votre luminosité est rétablie. Si l’écran est déjà plus sombre, MolReel le laisse tel quel. Si vous déplacez le curseur de luminosité dans une appli choisie, MolReel vous laisse la main jusqu’à ce que vous en sortiez.
+
+UNE SEULE AUTORISATION : SERVICE D’ACCESSIBILITÉ
+MolReel utilise l’API AccessibilityService d’Android dans un seul but : savoir quelle appli est à l’écran, pour assombrir dès qu’une appli choisie s’ouvre et rétablir la luminosité en sortant. Elle ne reçoit que des événements de changement de fenêtre (quelle appli est au premier plan). Elle ne lit pas le contenu de l’écran, ce que vous tapez, vos messages ni vos notifications, et n’agit pas à votre place. Ces informations sont utilisées sur l’appareil à cet instant puis jetées ; elles ne sont jamais stockées, envoyées ni partagées. L’appli l’explique et demande votre consentement avant d’activer le service, et ne fait rien sans lui. Vous pouvez le désactiver à tout moment dans Réglages › Accessibilité.
+
+VOTRE LUMINOSITÉ RESTE LA VÔTRE
+MolReel ne modifie jamais votre réglage de luminosité ni la luminosité automatique. Elle demande à Android une luminosité plus faible uniquement pendant qu’une appli choisie est à l’écran ; désactiver le service ou désinstaller l’appli rétablit donc tout immédiatement.
+
+GRATUIT ET LOCAL
+Aucune publicité, aucun abonnement, aucun compte, aucune analyse et aucune autorisation internet. Les applis choisies et la luminosité restent sur l’appareil.
+
+MolReel ne détecte pas la lecture vidéo, ne désactive pas le HDR et ne promet aucun bienfait pour la santé. Elle est indépendante et sans lien avec les applis que vous choisissez. Disponible en 17 langues. Nécessite Android 10 ou version ultérieure. Assistance : studio@cdjstudio.xyz"
+"de-DE","MolReel","Wähle eine App: Sie wird beim Öffnen dunkel, beim Verlassen wieder hell.","Öffne eine gewählte App und der Bildschirm wird sofort dunkler. Beim Verlassen kommt deine eigene Helligkeit zurück.
+
+SO FUNKTIONIERT ES
+Wähle die Apps zum Dimmen (zum Beispiel Instagram, X, TikTok oder andere Kurzvideo- und Social-Media-Apps) und die Helligkeit darin (1–100 %, Standard 15 %). Öffnest du eine gewählte App über ihr Symbol, eine Mitteilung oder „Zuletzt verwendet“, wird der Bildschirm in Sekundenbruchteilen dunkler. Beim Verlassen wird deine Helligkeit wiederhergestellt. Ist der Bildschirm schon dunkler, lässt MolReel ihn so. Bewegst du den Helligkeitsregler in einer gewählten App, überlässt MolReel dir den Bildschirm, bis du sie verlässt.
+
+EINE BERECHTIGUNG: BEDIENUNGSHILFEN-DIENST
+MolReel nutzt die Android-API AccessibilityService für nur einen Zweck: zu wissen, welche App auf dem Bildschirm ist, um beim Öffnen einer gewählten App sofort zu dimmen und beim Verlassen die Helligkeit wiederherzustellen. Es erhält nur Fensterwechsel-Ereignisse (welche App im Vordergrund ist). Es liest keine Bildschirminhalte, keine Eingaben, Nachrichten oder Mitteilungen und führt keine Aktionen für dich aus. Diese Information wird auf dem Gerät in diesem Moment genutzt und verworfen; sie wird nie gespeichert, gesendet oder geteilt. Die App erklärt dies und fragt vor dem Einschalten des Dienstes um deine Zustimmung; ohne sie tut sie nichts. Du kannst den Dienst jederzeit in Einstellungen › Bedienungshilfen ausschalten.
+
+DEINE HELLIGKEIT BLEIBT DEINE
+MolReel ändert nie deine Helligkeitseinstellung oder die automatische Helligkeit. Es fordert von Android nur eine niedrigere Helligkeit an, solange eine gewählte App auf dem Bildschirm ist. Ausschalten des Dienstes oder Deinstallieren stellt daher alles sofort wieder her.
+
+KOSTENLOS UND LOKAL
+Keine Werbung, Abos, Konten, Analysen oder Internetberechtigung. Deine gewählten Apps und die Helligkeit bleiben auf dem Gerät.
+
+MolReel erkennt keine Videowiedergabe, deaktiviert kein HDR und verspricht keine Gesundheitseffekte. Es ist unabhängig und nicht mit den gewählten Apps verbunden. In 17 Sprachen verfügbar. Erfordert Android 10 oder neuer. Support: studio@cdjstudio.xyz"
+"it-IT","MolReel","Scurisce l’app scelta all’apertura e ripristina la luminosità quando esci.","Apri un’app scelta e lo schermo si scurisce subito. Quando esci, torna la tua luminosità.
+
+COME FUNZIONA
+Scegli le app da scurire (per esempio Instagram, X, TikTok o altre app di video brevi e social) e la luminosità da usare al loro interno (1–100%, 15% predefinito). Aprendo un’app scelta dalla sua icona, da una notifica o dai recenti, lo schermo si scurisce in una frazione di secondo. Uscendo, la tua luminosità viene ripristinata. Se lo schermo è già più scuro, MolReel lo lascia com’è. Se muovi il cursore della luminosità dentro un’app scelta, MolReel ti lascia lo schermo fino a quando esci.
+
+UNA SOLA AUTORIZZAZIONE: SERVIZIO DI ACCESSIBILITÀ
+MolReel usa l’API AccessibilityService di Android per un solo scopo: sapere quale app è sullo schermo, così da scurire appena si apre un’app scelta e ripristinare la luminosità quando esci. Riceve solo eventi di cambio finestra (quale app è in primo piano). Non legge il contenuto dello schermo, ciò che digiti, i messaggi o le notifiche, e non esegue azioni al posto tuo. Queste informazioni vengono usate sul dispositivo in quel momento e poi scartate; non vengono mai salvate, inviate o condivise. L’app lo spiega e chiede il tuo consenso prima di attivare il servizio, e senza di esso non fa nulla. Puoi disattivarlo in qualsiasi momento in Impostazioni › Accessibilità.
+
+LA TUA LUMINOSITÀ RESTA TUA
+MolReel non modifica mai la tua impostazione di luminosità o la luminosità automatica. Chiede ad Android una luminosità più bassa solo mentre un’app scelta è sullo schermo; disattivando il servizio o disinstallando l’app tutto torna subito.
+
+GRATIS E LOCALE
+Nessuna pubblicità, abbonamento, account, analisi o autorizzazione internet. Le app scelte e la luminosità restano sul dispositivo.
+
+MolReel non rileva la riproduzione video, non disattiva HDR e non promette benefici per la salute. È indipendente e non affiliata alle app che scegli. Disponibile in 17 lingue. Richiede Android 10 o successivo. Assistenza: studio@cdjstudio.xyz"
+"ru-RU","MolReel","Затемняет выбранное приложение при открытии и возвращает яркость.","Откройте выбранное приложение — экран сразу станет тусклее. Выйдете — вернётся ваша яркость.
+
+КАК ЭТО РАБОТАЕТ
+Выберите приложения для затемнения (например, Instagram, X, TikTok и другие приложения с короткими видео и соцсети) и яркость внутри них (1–100%, по умолчанию 15%). При открытии выбранного приложения с иконки, из уведомления или из недавних экран тускнеет за долю секунды. При выходе ваша яркость возвращается. Если экран уже темнее, MolReel оставляет его как есть. Если вы двигаете ползунок яркости внутри выбранного приложения, MolReel не вмешивается до выхода из него.
+
+ОДНО РАЗРЕШЕНИЕ: СЛУЖБА СПЕЦИАЛЬНЫХ ВОЗМОЖНОСТЕЙ
+MolReel использует API AccessibilityService Android только для одной цели: знать, какое приложение на экране, чтобы затемнять экран сразу при открытии выбранного приложения и возвращать яркость при выходе. Он получает только события смены окна (какое приложение на переднем плане). Он не читает содержимое экрана, введённый текст, сообщения или уведомления и не выполняет действия за вас. Эти сведения используются на устройстве в этот момент и сразу отбрасываются; они никогда не сохраняются, не отправляются и не передаются. Приложение объясняет это и запрашивает согласие до включения службы; без согласия оно ничего не делает. Службу можно отключить в любой момент в «Настройки › Специальные возможности».
+
+ВАША ЯРКОСТЬ ОСТАЁТСЯ ВАШЕЙ
+MolReel никогда не меняет вашу настройку яркости или автояркость. Он запрашивает у Android пониженную яркость только пока выбранное приложение на экране; поэтому отключение службы или удаление приложения сразу всё восстанавливает.
+
+БЕСПЛАТНО И ЛОКАЛЬНО
+Без рекламы, подписок, аккаунта, аналитики и доступа в интернет. Выбранные приложения и яркость остаются на устройстве.
+
+MolReel не определяет воспроизведение видео, не отключает HDR и не обещает пользы для здоровья. Это независимое приложение, не связанное с выбранными приложениями. Доступно на 17 языках. Требуется Android 10 или новее. Поддержка: studio@cdjstudio.xyz"
+"id","MolReel","Redupkan aplikasi pilihan saat dibuka, kembalikan kecerahan saat keluar.","Buka aplikasi pilihan dan layar langsung meredup. Saat keluar, kecerahan Anda kembali.
+
+CARA KERJANYA
+Pilih aplikasi yang ingin diredupkan (misalnya Instagram, X, TikTok, atau aplikasi video pendek dan media sosial lain) dan kecerahan yang dipakai di dalamnya (1–100%, bawaan 15%). Membuka aplikasi pilihan dari ikon, notifikasi, atau terbaru akan meredupkan layar dalam sepersekian detik. Saat keluar, kecerahan Anda dipulihkan. Jika layar sudah lebih gelap, MolReel membiarkannya. Jika Anda menggeser pengatur kecerahan di dalam aplikasi pilihan, MolReel menyerahkan layar kepada Anda sampai keluar.
+
+SATU IZIN: LAYANAN AKSESIBILITAS
+MolReel memakai API AccessibilityService Android untuk satu tujuan: mengetahui aplikasi apa yang ada di layar, agar bisa meredupkan saat aplikasi pilihan dibuka dan memulihkan kecerahan saat keluar. MolReel hanya menerima peristiwa perubahan jendela (aplikasi mana yang di depan). MolReel tidak membaca isi layar, yang Anda ketik, pesan, atau notifikasi, dan tidak melakukan tindakan untuk Anda. Informasi ini dipakai di perangkat saat itu lalu dibuang; tidak pernah disimpan, dikirim, atau dibagikan. Aplikasi menjelaskan hal ini dan meminta persetujuan sebelum layanan diaktifkan, dan tidak melakukan apa pun tanpanya. Anda bisa mematikannya kapan saja di Setelan › Aksesibilitas.
+
+KECERAHAN ANDA TETAP MILIK ANDA
+MolReel tidak pernah mengubah pengaturan kecerahan atau kecerahan otomatis Anda. MolReel hanya meminta kecerahan lebih rendah ke Android selama aplikasi pilihan ada di layar, jadi mematikan layanan atau menghapus aplikasi langsung memulihkan semuanya.
+
+GRATIS DAN LOKAL
+Tanpa iklan, langganan, akun, analitik, atau izin internet. Aplikasi pilihan dan kecerahan tetap di perangkat.
+
+MolReel tidak mendeteksi pemutaran video, tidak menonaktifkan HDR, dan tidak menjanjikan manfaat kesehatan. MolReel independen dan tidak berafiliasi dengan aplikasi yang Anda pilih. Tersedia dalam 17 bahasa. Butuh Android 10 atau lebih baru. Dukungan: studio@cdjstudio.xyz"
+"hi-IN","MolReel","चुना हुआ ऐप खुलते ही स्क्रीन मंद, बाहर निकलते ही brightness वापस।","चुना हुआ ऐप खोलें और स्क्रीन तुरंत मंद हो जाती है। बाहर निकलते ही आपकी अपनी चमक वापस आ जाती है।
+
+यह कैसे काम करता है
+जिन ऐप्स को मंद करना है (जैसे Instagram, X, TikTok या दूसरे छोटे वीडियो और सोशल ऐप) और उनके अंदर की चमक (1–100%, डिफ़ॉल्ट 15%) चुनें। चुना हुआ ऐप आइकन, नोटिफ़िकेशन या हाल ही वाले ऐप्स से खोलने पर स्क्रीन एक सेकंड से भी कम में मंद हो जाती है। बाहर निकलते ही आपकी चमक वापस आ जाती है। अगर स्क्रीन पहले से ज़्यादा मंद है, तो MolReel उसे वैसा ही रखता है। चुने हुए ऐप के अंदर चमक स्लाइडर हिलाने पर MolReel बाहर निकलने तक स्क्रीन आपको सौंप देता है।
+
+सिर्फ़ एक अनुमति: एक्सेसिबिलिटी सेवा
+MolReel Android के AccessibilityService API का इस्तेमाल सिर्फ़ एक मक़सद के लिए करता है: यह जानना कि स्क्रीन पर कौन-सा ऐप है, ताकि चुना हुआ ऐप खुलते ही मंद हो सके और बाहर निकलने पर चमक वापस आ सके। इसे सिर्फ़ विंडो बदलने की घटनाएँ मिलती हैं (कौन-सा ऐप सामने है)। यह स्क्रीन की सामग्री, आपके टाइप किए हुए, संदेश या नोटिफ़िकेशन नहीं पढ़ता और आपके लिए कोई कार्रवाई नहीं करता। यह जानकारी उसी समय डिवाइस पर इस्तेमाल होकर हटा दी जाती है; इसे कभी सेव नहीं किया जाता, भेजा नहीं जाता और साझा नहीं किया जाता। सेवा चालू करने से पहले ऐप यह समझाता है और आपकी सहमति लेता है, और सहमति के बिना कुछ नहीं करता। आप इसे कभी भी सेटिंग्स › एक्सेसिबिलिटी में बंद कर सकते हैं।
+
+आपकी चमक आपकी ही रहती है
+MolReel आपकी चमक सेटिंग या ऑटो-ब्राइटनेस कभी नहीं बदलता। यह Android से कम चमक सिर्फ़ तब मांगता है जब चुना हुआ ऐप स्क्रीन पर हो, इसलिए सेवा बंद करने या ऐप हटाने पर सब कुछ तुरंत वापस आ जाता है।
+
+मुफ़्त और लोकल
+कोई विज्ञापन, सब्सक्रिप्शन, अकाउंट, एनालिटिक्स या इंटरनेट अनुमति नहीं। चुने हुए ऐप और चमक डिवाइस पर ही रहते हैं।
+
+MolReel वीडियो प्लेबैक नहीं पहचानता, HDR बंद नहीं करता और स्वास्थ्य लाभ का वादा नहीं करता। यह आपके चुने हुए ऐप्स से अलग, स्वतंत्र ऐप है। 17 भाषाओं में उपलब्ध। Android 10 या नया चाहिए। सहायता: studio@cdjstudio.xyz"
+"ar","MolReel","يخفّت التطبيق الذي تختاره عند فتحه ويعيد سطوعك عند الخروج.","افتح تطبيقًا اخترته وستخفت الشاشة فورًا. وعند الخروج يعود سطوعك الخاص.
+
+كيف يعمل
+اختر التطبيقات التي تريد تخفيتَها (مثل Instagram وX وTikTok أو تطبيقات الفيديو القصير والتواصل الاجتماعي الأخرى) ودرجة السطوع داخلها (1–100%، والافتراضي 15%). عند فتح تطبيق مختار من أيقونته أو من إشعار أو من التطبيقات الأخيرة، تخفت الشاشة في جزء من الثانية. وعند الخروج يُستعاد سطوعك. إذا كانت الشاشة أغمق أصلًا، يتركها MolReel كما هي. وإذا حرّكت شريط السطوع داخل تطبيق مختار، يترك لك MolReel الشاشة حتى تخرج منه.
+
+إذن واحد: خدمة إمكانية الوصول
+يستخدم MolReel واجهة AccessibilityService في Android لغرض واحد: معرفة التطبيق المعروض على الشاشة، ليخفّت الشاشة فور فتح تطبيق مختار ويعيد السطوع عند الخروج. لا يتلقى إلا أحداث تغيير النافذة (أي تطبيق في المقدمة). لا يقرأ محتوى الشاشة ولا ما تكتبه ولا الرسائل أو الإشعارات، ولا ينفّذ إجراءات بدلًا عنك. تُستخدم هذه المعلومات على الجهاز في تلك اللحظة ثم تُهمل؛ ولا تُخزَّن أو تُرسَل أو تُشارَك أبدًا. يشرح التطبيق ذلك ويطلب موافقتك قبل تشغيل الخدمة، ولا يفعل شيئًا بدونها. يمكنك إيقافها في أي وقت من الإعدادات › إمكانية الوصول.
+
+سطوعك يبقى لك
+لا يغيّر MolReel إعداد السطوع أو السطوع التلقائي أبدًا. يطلب من Android سطوعًا أقل فقط أثناء وجود تطبيق مختار على الشاشة، لذا فإن إيقاف الخدمة أو إزالة التطبيق يعيد كل شيء فورًا.
+
+مجاني وعلى الجهاز
+بلا إعلانات أو اشتراكات أو حساب أو تحليلات أو إذن إنترنت. تبقى التطبيقات المختارة والسطوع على الجهاز.
+
+لا يكتشف MolReel تشغيل الفيديو، ولا يعطّل HDR، ولا يَعِد بفوائد صحية. إنه مستقل وغير تابع للتطبيقات التي تختارها. متوفر بـ 17 لغة. يتطلب Android 10 أو أحدث. الدعم: studio@cdjstudio.xyz"
+"vi","MolReel","Làm tối ứng dụng bạn chọn ngay khi mở và trả lại độ sáng khi thoát.","Mở ứng dụng đã chọn và màn hình tối ngay. Khi thoát, độ sáng của bạn trở lại.
+
+CÁCH HOẠT ĐỘNG
+Chọn ứng dụng muốn làm tối (ví dụ Instagram, X, TikTok hoặc ứng dụng video ngắn và mạng xã hội khác) và độ sáng dùng bên trong (1–100%, mặc định 15%). Mở ứng dụng đã chọn từ biểu tượng, thông báo hoặc ứng dụng gần đây, màn hình sẽ tối trong tích tắc. Khi thoát, độ sáng của bạn được khôi phục. Nếu màn hình vốn đã tối hơn, MolReel giữ nguyên. Nếu bạn di chuyển thanh độ sáng trong ứng dụng đã chọn, MolReel nhường màn hình cho bạn cho đến khi thoát.
+
+MỘT QUYỀN DUY NHẤT: DỊCH VỤ TRỢ NĂNG
+MolReel dùng API AccessibilityService của Android cho một mục đích duy nhất: biết ứng dụng nào đang ở trên màn hình, để làm tối ngay khi mở ứng dụng đã chọn và khôi phục độ sáng khi thoát. Ứng dụng chỉ nhận sự kiện thay đổi cửa sổ (ứng dụng nào đang ở phía trước). Ứng dụng không đọc nội dung màn hình, nội dung bạn nhập, tin nhắn hay thông báo, và không thực hiện hành động thay bạn. Thông tin này được dùng trên thiết bị ngay lúc đó rồi bỏ đi; không bao giờ được lưu, gửi hay chia sẻ. Ứng dụng giải thích điều này và xin sự đồng ý trước khi bật dịch vụ, và không làm gì nếu không có sự đồng ý. Bạn có thể tắt bất cứ lúc nào trong Cài đặt › Trợ năng.
+
+ĐỘ SÁNG CỦA BẠN VẪN LÀ CỦA BẠN
+MolReel không bao giờ thay đổi cài đặt độ sáng hay độ sáng tự động của bạn. Ứng dụng chỉ yêu cầu Android giảm độ sáng khi ứng dụng đã chọn ở trên màn hình, nên tắt dịch vụ hoặc gỡ ứng dụng sẽ khôi phục mọi thứ ngay.
+
+MIỄN PHÍ VÀ CỤC BỘ
+Không quảng cáo, đăng ký, tài khoản, phân tích hay quyền truy cập internet. Ứng dụng đã chọn và độ sáng chỉ lưu trên thiết bị.
+
+MolReel không phát hiện phát lại video, không tắt HDR và không hứa hẹn lợi ích sức khỏe. Đây là ứng dụng độc lập, không liên kết với các ứng dụng bạn chọn. Có 17 ngôn ngữ. Cần Android 10 trở lên. Hỗ trợ: studio@cdjstudio.xyz"
+"th","MolReel","หรี่แอปที่เลือกทันทีที่เปิด และคืนความสว่างเมื่อออก","เปิดแอปที่เลือกแล้วหน้าจอจะหรี่ลงทันที ออกมาแล้วความสว่างของคุณจะกลับมา
+
+วิธีการทำงาน
+เลือกแอปที่จะหรี่ (เช่น Instagram, X, TikTok หรือแอปวิดีโอสั้นและโซเชียลอื่น ๆ) และความสว่างที่ใช้ในแอปนั้น (1–100% ค่าเริ่มต้น 15%) การเปิดแอปที่เลือกจากไอคอน การแจ้งเตือน หรือแอปที่ใช้ล่าสุด จะหรี่หน้าจอภายในเสี้ยววินาที เมื่อออก ความสว่างของคุณจะกลับมา ถ้าหน้าจอมืดอยู่แล้ว MolReel จะปล่อยไว้ตามเดิม ถ้าคุณเลื่อนแถบความสว่างในแอปที่เลือก MolReel จะให้คุณควบคุมหน้าจอจนกว่าจะออก
+
+สิทธิ์เดียว: บริการการช่วยการเข้าถึง
+MolReel ใช้ API AccessibilityService ของ Android เพื่อจุดประสงค์เดียว: รู้ว่าแอปใดอยู่บนหน้าจอ เพื่อหรี่ทันทีเมื่อเปิดแอปที่เลือกและคืนความสว่างเมื่อออก ระบบได้รับเฉพาะเหตุการณ์เปลี่ยนหน้าต่าง (แอปใดอยู่ด้านหน้า) ไม่ได้อ่านเนื้อหาหน้าจอ ข้อความที่พิมพ์ ข้อความหรือการแจ้งเตือน และไม่ได้ลงมือทำแทนคุณ ข้อมูลนี้ใช้บนเครื่องในขณะนั้นแล้วทิ้งไป ไม่ถูกบันทึก ส่ง หรือแชร์ แอปอธิบายเรื่องนี้และขอความยินยอมก่อนเปิดบริการ และจะไม่ทำอะไรหากไม่ได้รับความยินยอม คุณปิดได้ทุกเมื่อในการตั้งค่า › การช่วยการเข้าถึง
+
+ความสว่างของคุณยังเป็นของคุณ
+MolReel ไม่เปลี่ยนการตั้งค่าความสว่างหรือความสว่างอัตโนมัติของคุณเลย จะขอความสว่างที่ต่ำกว่าจาก Android เฉพาะขณะที่แอปที่เลือกอยู่บนหน้าจอ ดังนั้นการปิดบริการหรือถอนการติดตั้งจะคืนทุกอย่างทันที
+
+ฟรีและอยู่ในเครื่อง
+ไม่มีโฆษณา การสมัครสมาชิก บัญชี การวิเคราะห์ หรือสิทธิ์อินเทอร์เน็ต แอปที่เลือกและความสว่างเก็บไว้ในเครื่องเท่านั้น
+
+MolReel ไม่ตรวจจับการเล่นวิดีโอ ไม่ปิด HDR และไม่สัญญาผลดีต่อสุขภาพ เป็นแอปอิสระที่ไม่เกี่ยวข้องกับแอปที่คุณเลือก รองรับ 17 ภาษา ต้องใช้ Android 10 ขึ้นไป ติดต่อ: studio@cdjstudio.xyz"
+"tr-TR","MolReel","Seçtiğiniz uygulama açılınca kararır, çıkınca parlaklığınız geri gelir.","Seçtiğiniz bir uygulamayı açın, ekran hemen kararsın. Çıkınca kendi parlaklığınız geri gelir.
+
+NASIL ÇALIŞIR
+Karartılacak uygulamaları (örneğin Instagram, X, TikTok veya diğer kısa video ve sosyal uygulamalar) ve içlerinde kullanılacak parlaklığı (1–100%, varsayılan 15%) seçin. Seçtiğiniz uygulamayı simgesinden, bildirimden veya son kullanılanlardan açtığınızda ekran saniyenin çok küçük bir bölümünde kararır. Çıkınca parlaklığınız geri yüklenir. Ekran zaten daha koyuysa MolReel onu olduğu gibi bırakır. Seçtiğiniz uygulama içinde parlaklık kaydırıcısını hareket ettirirseniz MolReel, siz çıkana kadar ekranı size bırakır.
+
+TEK İZİN: ERİŞİLEBİLİRLİK HİZMETİ
+MolReel, Android AccessibilityService API'sini tek bir amaç için kullanır: ekranda hangi uygulamanın olduğunu bilmek, böylece seçtiğiniz uygulama açılınca hemen karartmak ve çıkınca parlaklığı geri yüklemek. Yalnızca pencere değişikliği olaylarını (hangi uygulamanın önde olduğunu) alır. Ekran içeriğini, yazdıklarınızı, mesajları veya bildirimleri okumaz ve sizin yerinize işlem yapmaz. Bu bilgi cihazda o anda kullanılıp atılır; asla saklanmaz, gönderilmez veya paylaşılmaz. Uygulama bunu açıklar ve hizmeti açmadan önce onayınızı ister; onay olmadan hiçbir şey yapmaz. Hizmeti istediğiniz zaman Ayarlar › Erişilebilirlik bölümünden kapatabilirsiniz.
+
+PARLAKLIĞINIZ SİZDE KALIR
+MolReel parlaklık ayarınızı veya otomatik parlaklığı asla değiştirmez. Android'den daha düşük parlaklığı yalnızca seçtiğiniz uygulama ekrandayken ister; bu yüzden hizmeti kapatmak veya uygulamayı kaldırmak her şeyi hemen geri getirir.
+
+ÜCRETSİZ VE YEREL
+Reklam, abonelik, hesap, analiz veya internet izni yok. Seçtiğiniz uygulamalar ve parlaklık cihazda kalır.
+
+MolReel video oynatmayı algılamaz, HDR'yi kapatmaz ve sağlık yararı vaat etmez. Seçtiğiniz uygulamalardan bağımsızdır. 17 dilde kullanılabilir. Android 10 veya üzeri gerekir. Destek: studio@cdjstudio.xyz"
