@@ -33,5 +33,12 @@
  "store_empty": {},
  "store_typing": {},
  "store_typed": {},
- "store_result": {}
+ "store_result": {},
+ "store_empty_ko": {},
+ "store_ko1": {},
+ "store_ko2": {},
+ "store_res_ko": {},
+ "store_en1": {},
+ "store_en2": {},
+ "store_res_en": {}
 }

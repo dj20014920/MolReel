@@ -272,17 +272,19 @@ function picker(sel){
   const Y = {ig:227, tt:372, ka:588};
   return `<div class="full"><img src="${IMG.picker}"></div><div style="position:absolute;top:0;left:0;right:0;height:50px;background:#f2f2f7"></div>${SB(true)}` + sel.map(k=>`<div class="hl" style="top:${Y[k]}px"></div><div class="chk" style="top:${Y[k]+14}px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>`).join('') + `<div class="homeind dk"></div>`;
 }
-function store(step){
-  const typed = step==='empty' ? '<span class="ph">게임, 앱, 스토리 등</span>' : (step==='typing' ? 'Mol<span class="caret"></span>' : 'MolReel');
+// q: what is in the search field; ko: Korean keyboard; result: show the MolReel result instead of suggestions
+function store(q, ko, result){
+  const typed = q==='' ? '<span class="ph">게임, 앱, 스토리 등</span>' : (result ? q : q + '<span class="caret"></span>');
   let body = '';
-  if (step==='result') body = `<div class="res"><div class="rrow"><div class="ai"><img src="${IMG.molreel}"></div><div><div class="nm">MolReel</div><div class="sub">고른 앱만 자동으로 어둡게</div><div class="st">★★★★★ · 유틸리티</div></div><div class="get">받기</div></div><div class="shots"><img src="${IMG.shot1}"><img src="${IMG.shot2}"><img src="${IMG.shot3}"></div></div>
+  if (result) body = `<div class="res"><div class="rrow"><div class="ai"><img src="${IMG.molreel}"></div><div><div class="nm">MolReel</div><div class="sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px">옆 사람은 못 읽게, 내 화면은 나만 보게</div><div class="st">★★★★★ · 유틸리티</div></div><div class="get">받기</div></div><div class="shots"><img src="${IMG.shot1}"><img src="${IMG.shot2}"><img src="${IMG.shot3}"></div></div>
   <div class="asnav"><div>투데이</div><div>게임</div><div>앱</div><div>Arcade</div><div class="a">검색</div></div>`;
-  else body = `<div class="sugg"><div>🔍 molreel</div><div>🔍 molreel 밝기</div><div>🔍 mol</div></div>` + kb();
+  else body = (q ? `<div class="sugg"><div>🔍 ${ko ? '몰릴' : 'molreel'}</div><div>🔍 ${ko ? '몰릴 어둡게' : 'molreel 밝기'}</div></div>` : '') + kb(ko);
   return `<div class="asbg">${SB(true)}<div class="ash"><div class="asf">${G('<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>').replace('stroke="#fff"','stroke="#8e8e93"')}${typed}</div><div class="cancel">취소</div></div>${body}</div><div class="homeind dk"></div>`;
 }
-function kb(){
+function kb(ko){
   const r=(s)=>s.split('').map(c=>`<div class="k">${c}</div>`).join('');
-  return `<div class="kb"><div class="kr">${r('qwertyuiop')}</div><div class="kr">${r('asdfghjkl')}</div><div class="kr"><div class="k g">⇧</div>${r('zxcvbnm')}<div class="k g">⌫</div></div><div class="kr"><div class="k g">123</div><div class="k g">🌐</div><div class="k sp">space</div><div class="k bl2">검색</div></div></div>`;
+  const rows = ko ? ['ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ','ㅁㄴㅇㄹㅎㅗㅓㅏㅣ','ㅋㅌㅊㅍㅠㅜㅡ'] : ['qwertyuiop','asdfghjkl','zxcvbnm'];
+  return `<div class="kb"><div class="kr">${r(rows[0])}</div><div class="kr">${r(rows[1])}</div><div class="kr"><div class="k g">⇧</div>${r(rows[2])}<div class="k g">⌫</div></div><div class="kr"><div class="k g">123</div><div class="k g">🌐</div><div class="k sp">${ko ? '스페이스' : 'space'}</div><div class="k bl2">검색</div></div></div>`;
 }
 const STATES = {
   home_moon: homeMoon,
@@ -297,10 +299,13 @@ const STATES = {
   picker1: ()=>picker(['ig']),
   picker2: ()=>picker(['ig','tt']),
   picker3: ()=>picker(['ig','tt','ka']),
-  store_empty: ()=>store('empty'),
-  store_typing: ()=>store('typing'),
-  store_typed: ()=>store('typed'),
-  store_result: ()=>store('result'),
+  store_empty_ko: ()=>store('', true),
+  store_ko1: ()=>store('몰', true),
+  store_ko2: ()=>store('몰릴', true),
+  store_res_ko: ()=>store('몰릴', true, true),
+  store_en1: ()=>store('Mol', false),
+  store_en2: ()=>store('MolReel', false),
+  store_res_en: ()=>store('MolReel', false, true),
 };
 window.render = (n)=>{ document.getElementById('scr').innerHTML = STATES[n](); };
 window.STATE_NAMES = Object.keys(STATES);

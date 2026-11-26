@@ -40,12 +40,14 @@ for t in plan['flash']: put(fx, whoosh(0.34), t - 0.17)
 for t in (4.10, 4.53, 4.96): put(fx, click(), t); put(fx, ding(1760), t + 0.02, 0.25)
 put(fx, click(), 6.24); put(fx, thud(), 6.26, 0.9)
 for t in (8.45, 8.92, 9.44): put(fx, whoosh(0.22), t - 0.11, 0.8)
-for i in range(9): put(fx, key(), 0.5 + i * 0.36, 0.5)   # brightness slider ticks while the first shot dims
+for i in range(8): put(fx, key(), 0.2 + i * 0.075, 0.55)   # quick brightness slider ticks as the first shot drops dark
 put(fx, whoosh(0.4), 11.40); put(fx, rise(), 11.55)
 put(fx, click(), 14.60); put(fx, toggle(), 14.62)
 put(fx, whoosh(0.3), 15.25)
-for t in (17.25, 17.38, 17.5, 17.62, 17.72): put(fx, key(), t)
-put(fx, click(), 18.56); put(fx, ding(), 18.64)
+for t in (17.45, 17.6, 17.95, 18.15): put(fx, key(), t)
+put(fx, click(), 19.16); put(fx, ding(), 19.24)
+for t in (20.05, 20.15, 20.22, 20.3): put(fx, key(), t)
+put(fx, click(), 20.62); put(fx, ding(1480), 20.70)
 content = np.zeros(N, np.float32)
 for t0, t1, ss, g in [(0.0, 3.70, 0.0, -24), (6.26, 8.50, 2.0, -30), (9.44, 11.70, 4.0, -30), (15.40, 16.45, 5.0, -24)]:
     x = fade(load(CAT, ss, t1 - t0)[:int((t1 - t0) * SR)])
