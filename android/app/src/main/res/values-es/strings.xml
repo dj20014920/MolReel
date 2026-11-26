@@ -41,4 +41,8 @@
     <string name="left_dim_body_auto">La versión anterior se actualizó con la pantalla oscurecida. Vuelve a activar el brillo automático en Ajustes de pantalla.</string>
     <string name="left_dim_open">Abrir ajustes de pantalla</string>
     <string name="left_dim_done">Listo</string>
+    <!-- Home screen widget -->
+    <string name="widget_name">Atenuar automáticamente</string>
+    <string name="widget_desc">Activa o desactiva cada app.</string>
+    <string name="widget_add">Añadir aplicaciones</string>
 </resources>

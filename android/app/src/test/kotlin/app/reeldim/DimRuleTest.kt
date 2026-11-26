@@ -43,4 +43,21 @@ class DimRuleTest {
 
     @Test
     fun unknownBrightnessIsLeftAlone() = assertNull(DimRule.level(null, 255, 15))
+
+    @Test
+    fun anAppSwitchedOffIsNotATarget() {
+        val chosen = setOf("com.instagram.android", "com.google.android.youtube")
+        val active = DimRule.activeTargets(chosen, off = setOf("com.instagram.android"))
+        assertEquals(setOf("com.google.android.youtube"), active)
+        assertEquals(Move.UNDIM, DimRule.onWindow("com.instagram.android", true, active, enabled = true))
+        assertEquals(Move.DIM, DimRule.onWindow("com.google.android.youtube", true, active, enabled = true))
+    }
+
+    @Test
+    fun nothingSwitchedOffMeansEveryChosenAppDims() =
+        assertEquals(targets, DimRule.activeTargets(targets, off = emptySet()))
+
+    @Test
+    fun anOffSwitchForAnAppThatIsNotChosenAddsNothing() =
+        assertEquals(targets, DimRule.activeTargets(targets, off = setOf("com.removed.app")))
 }

@@ -41,4 +41,8 @@
     <string name="left_dim_body_auto">Die vorherige Version wurde aktualisiert, während der Bildschirm abgedunkelt war. Schalte die automatische Helligkeit in den Display-Einstellungen wieder ein.</string>
     <string name="left_dim_open">Display-Einstellungen öffnen</string>
     <string name="left_dim_done">Erledigt</string>
+    <!-- Home screen widget -->
+    <string name="widget_name">Automatisch abdunkeln</string>
+    <string name="widget_desc">Jede App einzeln ein- oder ausschalten.</string>
+    <string name="widget_add">Apps hinzufügen</string>
 </resources>

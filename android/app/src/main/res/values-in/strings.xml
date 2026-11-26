@@ -41,4 +41,8 @@
     <string name="left_dim_body_auto">Versi sebelumnya diperbarui saat layar sedang diredupkan. Aktifkan lagi kecerahan otomatis di setelan Layar.</string>
     <string name="left_dim_open">Buka setelan Layar</string>
     <string name="left_dim_done">Selesai</string>
+    <!-- Home screen widget -->
+    <string name="widget_name">Redupkan otomatis</string>
+    <string name="widget_desc">Nyalakan atau matikan per app.</string>
+    <string name="widget_add">Tambah aplikasi</string>
 </resources>

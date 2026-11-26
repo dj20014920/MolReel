@@ -41,4 +41,8 @@
     <string name="left_dim_body_auto">舊版本在螢幕調暗時被更新了。請在顯示設定中重新開啟自動調整亮度。</string>
     <string name="left_dim_open">開啟顯示設定</string>
     <string name="left_dim_done">完成</string>
+    <!-- Home screen widget -->
+    <string name="widget_name">自動調暗</string>
+    <string name="widget_desc">可依 App 個別開關。</string>
+    <string name="widget_add">加入應用程式</string>
 </resources>

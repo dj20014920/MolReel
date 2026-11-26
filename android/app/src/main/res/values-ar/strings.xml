@@ -41,4 +41,8 @@
     <string name="left_dim_body_auto">تم تحديث الإصدار السابق بينما كانت الشاشة معتّمة. أعِد تفعيل السطوع التلقائي من إعدادات الشاشة.</string>
     <string name="left_dim_open">فتح إعدادات الشاشة</string>
     <string name="left_dim_done">تم</string>
+    <!-- Home screen widget -->
+    <string name="widget_name">التعتيم تلقائيًا</string>
+    <string name="widget_desc">شغّل كل تطبيق أو أوقفه على حدة.</string>
+    <string name="widget_add">إضافة تطبيقات</string>
 </resources>

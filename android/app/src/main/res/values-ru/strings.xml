@@ -41,4 +41,8 @@
     <string name="left_dim_body_auto">Прошлая версия обновилась, пока экран был затемнён. Снова включите автояркость в настройках экрана.</string>
     <string name="left_dim_open">Открыть настройки экрана</string>
     <string name="left_dim_done">Готово</string>
+    <!-- Home screen widget -->
+    <string name="widget_name">Затемнять автоматически</string>
+    <string name="widget_desc">Включайте и выключайте для каждого приложения.</string>
+    <string name="widget_add">Добавить приложения</string>
 </resources>

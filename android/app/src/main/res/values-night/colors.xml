@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="icon_background">#000000</color>
+    <!-- Home screen widget -->
+    <color name="widget_bg">#1C1C1E</color>
+    <color name="widget_tile">#2C2C2E</color>
+    <color name="widget_primary">#FFFFFF</color>
+    <color name="widget_secondary">#A1A1A6</color>
+    <color name="widget_dash">#48484A</color>
+    <color name="widget_mono_bg">#3A3A3C</color>
 </resources>

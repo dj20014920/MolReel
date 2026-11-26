@@ -41,4 +41,8 @@
     <string name="left_dim_body_auto">A versão anterior foi atualizada com a tela escurecida. Ative de novo o brilho automático nas configurações de tela.</string>
     <string name="left_dim_open">Abrir configurações de tela</string>
     <string name="left_dim_done">Pronto</string>
+    <!-- Home screen widget -->
+    <string name="widget_name">Escurecer automaticamente</string>
+    <string name="widget_desc">Ligue ou desligue cada app.</string>
+    <string name="widget_add">Adicionar aplicativos</string>
 </resources>

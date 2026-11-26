@@ -41,4 +41,8 @@
     <string name="left_dim_body_auto">The previous version was updated while it had the screen dimmed. Turn adaptive brightness back on in Display settings.</string>
     <string name="left_dim_open">Open Display settings</string>
     <string name="left_dim_done">Done</string>
+    <!-- Home screen widget -->
+    <string name="widget_name">Darken automatically</string>
+    <string name="widget_desc">Turn each app on or off.</string>
+    <string name="widget_add">Add apps</string>
 </resources>

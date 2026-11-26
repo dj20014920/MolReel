@@ -39,6 +39,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -95,6 +96,10 @@ private fun Line(label: String, value: String? = null, onClick: (() -> Unit)? = 
 @Composable
 fun HomeScreen(ui: Ui, actions: Actions) {
     var picking by remember { mutableStateOf(false) }
+    // The widget's "add" tile opens the app straight at the picker.
+    LaunchedEffect(ui.openPicker) {
+        if (ui.openPicker) { picking = true; actions.pickerShown() }
+    }
     Page(stringResource(R.string.app_name)) {
         ui.leftDim?.let { auto -> LeftDimCard(auto, actions) }
         // Shown until both are true: the disclosure was agreed to and the service is on (in either order).
@@ -109,11 +114,16 @@ fun HomeScreen(ui: Ui, actions: Actions) {
             }
             ui.apps.forEach { app ->
                 val label = ui.installed.firstOrNull { it.packageName == app.id }?.label ?: app.label
+                val on = app.id !in ui.offIds
                 Row(Modifier.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     AppIcon(app.id, label)
                     Spacer(Modifier.width(10.dp))
                     Text(label, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, maxLines = 1,
+                        color = if (on) Color.Unspecified else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f))
+                    // The same switch as the widget tile: off keeps the app in the list but never dims it.
+                    Switch(checked = on, onCheckedChange = { actions.setAppOn(app.id, it) },
+                        modifier = Modifier.semantics { contentDescription = label })
                     val removeLabel = stringResource(R.string.apps_remove_cd, label)
                     TextButton(onClick = { actions.removeApp(app.id) }, modifier = Modifier.semantics { contentDescription = removeLabel }) {
                         Text(stringResource(R.string.apps_remove))

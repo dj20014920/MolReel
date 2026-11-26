@@ -41,4 +41,8 @@
     <string name="left_dim_body_auto">Önceki sürüm ekran karartılmışken güncellendi. Ekran ayarlarından otomatik parlaklığı tekrar aç.</string>
     <string name="left_dim_open">Ekran ayarlarını aç</string>
     <string name="left_dim_done">Tamam</string>
+    <!-- Home screen widget -->
+    <string name="widget_name">Otomatik kıs</string>
+    <string name="widget_desc">Her uygulamayı ayrı ayrı açıp kapatın.</string>
+    <string name="widget_add">Uygulama ekle</string>
 </resources>

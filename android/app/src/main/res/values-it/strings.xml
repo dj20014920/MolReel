@@ -41,4 +41,8 @@
     <string name="left_dim_body_auto">La versione precedente è stata aggiornata con lo schermo scurito. Riattiva la luminosità automatica nelle impostazioni dello schermo.</string>
     <string name="left_dim_open">Apri impostazioni schermo</string>
     <string name="left_dim_done">Fatto</string>
+    <!-- Home screen widget -->
+    <string name="widget_name">Oscura automaticamente</string>
+    <string name="widget_desc">Attiva o disattiva ogni app.</string>
+    <string name="widget_add">Aggiungi app</string>
 </resources>

@@ -41,4 +41,8 @@
     <string name="left_dim_body_auto">पिछला वर्शन स्क्रीन मंद रहते हुए अपडेट हो गया। डिस्प्ले सेटिंग्स में अपने-आप चमक फिर से चालू करें।</string>
     <string name="left_dim_open">डिस्प्ले सेटिंग्स खोलें</string>
     <string name="left_dim_done">हो गया</string>
+    <!-- Home screen widget -->
+    <string name="widget_name">स्वतः मंद करें</string>
+    <string name="widget_desc">हर ऐप को अलग से चालू या बंद करें।</string>
+    <string name="widget_add">ऐप जोड़ें</string>
 </resources>

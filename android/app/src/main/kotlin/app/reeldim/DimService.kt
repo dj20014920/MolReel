@@ -49,14 +49,14 @@ class DimService : AccessibilityService() {
         provisional = null
         apply()
     }
-    /** Chosen apps, cached so a window event does not parse settings. */
+    /** Chosen apps that are switched on, cached so a window event does not parse settings. */
     private var targets: Set<String> = emptySet()
     /** Brightness setting when the screen was dimmed, and when; a later different value is the user's own change. */
     private var dimmedFrom: Pair<Int?, Int?>? = null
     private var dimmedAt = 0L
 
     private val onPrefs = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-        targets = prefs.ids()
+        targets = prefs.activeIds()
         apply()
     }
 
@@ -80,7 +80,7 @@ class DimService : AccessibilityService() {
 
     override fun onServiceConnected() {
         prefs = Prefs(this)
-        targets = prefs.ids()
+        targets = prefs.activeIds()
         prefs.listen(onPrefs)
         contentResolver.registerContentObserver(Settings.System.getUriFor(Settings.System.SCREEN_BRIGHTNESS), false, onBrightness)
         contentResolver.registerContentObserver(Settings.System.getUriFor(Settings.System.SCREEN_BRIGHTNESS_MODE), false, onBrightness)

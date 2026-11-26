@@ -41,4 +41,8 @@
     <string name="left_dim_body_auto">La version précédente a été mise à jour alors que l\'écran était assombri. Réactivez la luminosité automatique dans les paramètres d\'affichage.</string>
     <string name="left_dim_open">Ouvrir les paramètres d\'affichage</string>
     <string name="left_dim_done">C\'est fait</string>
+    <!-- Home screen widget -->
+    <string name="widget_name">Assombrir automatiquement</string>
+    <string name="widget_desc">Activez ou désactivez chaque app.</string>
+    <string name="widget_add">Ajouter des applications</string>
 </resources>

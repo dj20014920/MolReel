@@ -4,6 +4,9 @@ enum class Move { DIM, UNDIM, KEEP }
 
 /** Pure decisions, so the rules are host-testable without a device. */
 object DimRule {
+    /** Chosen apps that dim: the ones the user has not switched off (in the app or on the widget). */
+    fun activeTargets(chosen: Set<String>, off: Set<String>): Set<String> = chosen - off
+
     /**
      * What a newly shown window means. Only a full app screen (an activity) switches apps; the shade, keyboards,
      * pop-ups and other apps' floating bubbles are not activities and leave the current state alone.

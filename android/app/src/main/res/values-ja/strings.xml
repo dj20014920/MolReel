@@ -41,4 +41,8 @@
     <string name="left_dim_body_auto">前のバージョンが画面を暗くしたまま更新されました。ディスプレイ設定で明るさの自動調節をもう一度オンにしてください。</string>
     <string name="left_dim_open">ディスプレイ設定を開く</string>
     <string name="left_dim_done">完了</string>
+    <!-- Home screen widget -->
+    <string name="widget_name">自動で暗くする</string>
+    <string name="widget_desc">アプリごとにオン・オフできます。</string>
+    <string name="widget_add">アプリを追加</string>
 </resources>

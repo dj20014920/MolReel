@@ -41,4 +41,8 @@
     <string name="left_dim_body_auto">이전 버전이 화면을 어둡게 한 채로 업데이트됐어요. 디스플레이 설정에서 자동 밝기(밝기 최적화)를 다시 켜 주세요.</string>
     <string name="left_dim_open">디스플레이 설정 열기</string>
     <string name="left_dim_done">다 했어요</string>
+    <!-- Home screen widget -->
+    <string name="widget_name">자동으로 어둡게</string>
+    <string name="widget_desc">앱별로 껐다 켤 수 있어요.</string>
+    <string name="widget_add">앱 추가</string>
 </resources>

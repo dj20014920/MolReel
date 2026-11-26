@@ -15,6 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
 import app.reeldim.ChosenApp
 import app.reeldim.DimService
+import app.reeldim.DimWidget
 import app.reeldim.Prefs
 import app.reeldim.engine.InstalledApp
 import app.reeldim.engine.InstalledApps
@@ -29,6 +30,10 @@ data class Ui(
     val enabled: Boolean,
     val strength: Int,
     val apps: List<ChosenApp>,
+    /** Chosen apps the user switched off (they stay in the list but do not dim). */
+    val offIds: Set<String>,
+    /** The widget's "add" tile asked for the app picker; cleared once it is shown. */
+    val openPicker: Boolean,
     val installed: List<InstalledApp>,
     val showDisclosure: Boolean,
     /** 1.0.1 was updated while holding the screen dark: non-null while it still is; true if auto-brightness was on. */
@@ -40,12 +45,14 @@ class MainActivity : ComponentActivity() {
     private var ui by mutableStateOf<Ui?>(null)
     private var showDisclosure = false
     private var installed: List<InstalledApp> = emptyList()
+    private var openPicker = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         prefs = Prefs(this)
         showDisclosure = savedInstanceState?.getBoolean(DISCLOSURE) ?: false
+        if (savedInstanceState == null) openPicker = intent.getBooleanExtra(DimWidget.EXTRA_ADD_APPS, false)
         setContent {
             ReelDimTheme {
                 val current = ui ?: return@ReelDimTheme
@@ -57,6 +64,15 @@ class MainActivity : ComponentActivity() {
                     HomeScreen(current, actions)
                 }
             }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.getBooleanExtra(DimWidget.EXTRA_ADD_APPS, false)) {
+            openPicker = true
+            refresh()
         }
     }
 
@@ -99,6 +115,8 @@ class MainActivity : ComponentActivity() {
             enabled = prefs.enabled,
             strength = prefs.strength,
             apps = prefs.apps,
+            offIds = prefs.offIds,
+            openPicker = openPicker,
             installed = installed,
             showDisclosure = showDisclosure,
             leftDim = leftDim(),
@@ -157,6 +175,10 @@ class MainActivity : ComponentActivity() {
             refresh()
         }
 
+        override fun setAppOn(id: String, on: Boolean) { prefs.setAppOn(id, on); refresh() }
+
+        override fun pickerShown() { openPicker = false; refresh() }
+
         override fun removeApp(id: String) { prefs.apps = prefs.apps.filterNot { it.id == id }; refresh() }
 
         override fun openDisplaySettings() {
@@ -180,6 +202,8 @@ interface Actions {
     fun setStrength(percent: Int)
     fun loadInstalledApps()
     fun addApps(apps: List<InstalledApp>)
+    fun setAppOn(id: String, on: Boolean)
+    fun pickerShown()
     fun removeApp(id: String)
     fun openDisplaySettings()
     fun dismissLeftDim()

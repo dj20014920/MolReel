@@ -18,7 +18,7 @@ class Prefs(context: Context) {
 
     var enabled: Boolean
         get() = p.getBoolean(ENABLED, true)
-        set(v) = p.edit().putBoolean(ENABLED, v).apply()
+        set(v) { p.edit().putBoolean(ENABLED, v).apply(); DimWidget.refresh(app) }
 
     /** Screen brightness to use inside a chosen app, 1–100 % of the system scale. */
     var strength: Int
@@ -32,9 +32,27 @@ class Prefs(context: Context) {
 
     var apps: List<ChosenApp>
         get() = decode(p.getString(APPS, null))
-        set(v) = p.edit().putString(APPS, encode(v.distinctBy { it.id })).apply()
+        set(v) {
+            val list = v.distinctBy { it.id }
+            // A removed app forgets its switch, so adding it again later starts on.
+            val off = offIds.intersect(list.mapTo(HashSet()) { it.id })
+            p.edit().putString(APPS, encode(list)).putStringSet(OFF, off).apply()
+            DimWidget.refresh(app)
+        }
+
+    /** Chosen apps the user switched off. Nothing stored = every chosen app is on, so older installs need no migration. */
+    var offIds: Set<String>
+        get() = p.getStringSet(OFF, null)?.toSet() ?: emptySet()
+        set(v) { p.edit().putStringSet(OFF, v.toSet()).apply(); DimWidget.refresh(app) }
+
+    fun isOn(id: String): Boolean = id !in offIds
+
+    fun setAppOn(id: String, on: Boolean) { offIds = if (on) offIds - id else offIds + id }
 
     fun ids(): Set<String> = apps.mapTo(HashSet()) { it.id }
+
+    /** Chosen apps that dim right now: chosen and not switched off. */
+    fun activeIds(): Set<String> = DimRule.activeTargets(ids(), offIds)
 
     /**
      * 1.0.1 wrote the system brightness itself. If it was updated while the screen was held dark, the old level and
@@ -109,6 +127,7 @@ class Prefs(context: Context) {
         private const val STRENGTH = "strength"
         private const val CONSENT = "a11yConsent"
         private const val APPS = "apps"
+        private const val OFF = "offApps"
         private const val MIGRATED = "migrated101"
         private const val LEFT_LEVEL = "leftDimLevel"
         private const val LEFT_AUTO = "leftDimAuto"
