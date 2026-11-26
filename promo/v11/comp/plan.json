@@ -1,0 +1,441 @@
+{
+ "fps": 24,
+ "duration": 21.0,
+ "ui_dir": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/ui/ui2",
+ "expand": 1.015,
+ "sources": {
+  "C": {
+   "video": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/src/C_shoulder_surf.mp4",
+   "track": "track_C.json",
+   "crop": [
+    100,
+    211,
+    985
+   ]
+  },
+  "D": {
+   "video": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/src/D_tap_standing.mp4",
+   "track": "track_D.json",
+   "crop": [
+    114,
+    89,
+    1000
+   ]
+  },
+  "H": {
+   "video": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/src/H2.mp4",
+   "track": "track_H2.json",
+   "crop": [
+    77,
+    138,
+    1000
+   ]
+  },
+  "S": {
+   "video": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/src/S_swipe.mp4",
+   "track": "track_S.json",
+   "crop": [
+    100,
+    188,
+    1000
+   ]
+  }
+ },
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 3.7,
+   "src": "C",
+   "st0": 1.2
+  },
+  {
+   "t0": 3.7,
+   "t1": 5.45,
+   "insert": true,
+   "bg_src": "D",
+   "bg_st": 0.0
+  },
+  {
+   "t0": 5.45,
+   "t1": 10.75,
+   "src": "D",
+   "st0": 0.0700000000000004
+  },
+  {
+   "t0": 10.75,
+   "t1": 13.3,
+   "src": "S",
+   "st0": 0.8500000000000005
+  },
+  {
+   "t0": 13.3,
+   "t1": 16.45,
+   "src": "H",
+   "st0": 0.1800000000000015
+  },
+  {
+   "t0": 16.45,
+   "t1": 18.3,
+   "src": "D",
+   "st0": 4.55
+  },
+  {
+   "t0": 18.3,
+   "t1": 22.0,
+   "src": "C",
+   "st0": 5.15
+  }
+ ],
+ "screen": [
+  {
+   "t0": 0,
+   "t1": 3.7,
+   "video": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/src/cat_tiktok.mp4",
+   "overlay": "ig_reel",
+   "dt": 0.0
+  },
+  {
+   "t0": 3.7,
+   "t1": 5.45,
+   "seq": [
+    [
+     3.7,
+     "picker0"
+    ],
+    [
+     4.12,
+     "picker1"
+    ],
+    [
+     4.55,
+     "picker2"
+    ],
+    [
+     4.98,
+     "picker3"
+    ]
+   ]
+  },
+  {
+   "t0": 5.45,
+   "t1": 6.26,
+   "ui": "home_moon"
+  },
+  {
+   "t0": 6.26,
+   "t1": 8.45,
+   "video": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/src/cat_tiktok.mp4",
+   "overlay": "ig_reel",
+   "dt": 2.0
+  },
+  {
+   "t0": 8.45,
+   "t1": 8.92,
+   "ui": "ka_chat"
+  },
+  {
+   "t0": 8.92,
+   "t1": 9.44,
+   "ui": "x_feed"
+  },
+  {
+   "t0": 9.44,
+   "t1": 11.52,
+   "video": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/src/cat_tiktok.mp4",
+   "overlay": "tt_video",
+   "dt": 4.0
+  },
+  {
+   "t0": 11.52,
+   "t1": 13.3,
+   "exit": {
+    "video": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/src/cat_tiktok.mp4",
+    "overlay": "tt_video",
+    "dt": 6.08
+   },
+   "home": "home_moon",
+   "icon": [
+    151,
+    543
+   ],
+   "ts": 11.52,
+   "dur": 0.38,
+   "b0": 0.3
+  },
+  {
+   "t0": 13.3,
+   "t1": 14.62,
+   "ui": "home_w_on"
+  },
+  {
+   "t0": 14.62,
+   "t1": 15.4,
+   "ui": "home_w_off"
+  },
+  {
+   "t0": 15.4,
+   "t1": 16.45,
+   "video": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/src/cat_tiktok.mp4",
+   "overlay": "ig_reel",
+   "dt": 5.0
+  },
+  {
+   "t0": 16.45,
+   "t1": 18.3,
+   "seq": [
+    [
+     16.45,
+     "store_empty"
+    ],
+    [
+     17.25,
+     "store_typing"
+    ],
+    [
+     17.75,
+     "store_typed"
+    ]
+   ]
+  },
+  {
+   "t0": 18.3,
+   "t1": 22.0,
+   "seq": [
+    [
+     18.3,
+     "store_typed"
+    ],
+    [
+     18.62,
+     "store_result"
+    ]
+   ]
+  }
+ ],
+ "taps": [
+  {
+   "t": 4.1,
+   "x": 195,
+   "y": 254
+  },
+  {
+   "t": 4.53,
+   "x": 195,
+   "y": 399
+  },
+  {
+   "t": 4.96,
+   "x": 195,
+   "y": 615
+  },
+  {
+   "t": 6.24,
+   "x": 174,
+   "y": 431
+  },
+  {
+   "t": 14.6,
+   "x": 170,
+   "y": 360
+  },
+  {
+   "t": 18.58,
+   "x": 340,
+   "y": 800
+  }
+ ],
+ "bright": [
+  [
+   0,
+   1
+  ],
+  [
+   0.35,
+   1
+  ],
+  [
+   1.4,
+   0.72
+  ],
+  [
+   2.6,
+   0.45
+  ],
+  [
+   3.55,
+   0.3
+  ],
+  [
+   3.69,
+   0.3
+  ],
+  [
+   3.7,
+   1
+  ],
+  [
+   6.25,
+   1
+  ],
+  [
+   6.27,
+   0.24
+  ],
+  [
+   8.91,
+   0.24
+  ],
+  [
+   8.93,
+   0.45
+  ],
+  [
+   9.43,
+   0.45
+  ],
+  [
+   9.45,
+   0.32
+  ],
+  [
+   11.51,
+   0.32
+  ],
+  [
+   11.53,
+   1
+  ],
+  [
+   22.0,
+   1
+  ]
+ ],
+ "punch": [
+  [
+   6.26,
+   0.06,
+   0.45
+  ],
+  [
+   8.45,
+   0.04,
+   0.3
+  ],
+  [
+   8.92,
+   0.04,
+   0.3
+  ],
+  [
+   9.44,
+   0.04,
+   0.3
+  ],
+  [
+   14.62,
+   0.05,
+   0.4
+  ],
+  [
+   15.4,
+   0.04,
+   0.35
+  ],
+  [
+   18.62,
+   0.04,
+   0.4
+  ]
+ ],
+ "flash": [
+  3.7,
+  10.75,
+  13.3,
+  16.45
+ ],
+ "captions": {
+  "hook": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/caps/v11/hook.png",
+  "subs": [
+   {
+    "t0": 3.74,
+    "t1": 5.45,
+    "png": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/caps/v11/sub_00.png"
+   },
+   {
+    "t0": 5.5,
+    "t1": 6.62,
+    "png": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/caps/v11/sub_01.png"
+   },
+   {
+    "t0": 6.66,
+    "t1": 7.78,
+    "png": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/caps/v11/sub_02.png"
+   },
+   {
+    "t0": 7.8,
+    "t1": 8.45,
+    "png": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/caps/v11/sub_03.png"
+   },
+   {
+    "t0": 8.45,
+    "t1": 8.92,
+    "png": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/caps/v11/sub_04.png"
+   },
+   {
+    "t0": 8.92,
+    "t1": 9.44,
+    "png": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/caps/v11/sub_05.png"
+   },
+   {
+    "t0": 9.44,
+    "t1": 10.75,
+    "png": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/caps/v11/sub_06.png"
+   },
+   {
+    "t0": 10.8,
+    "t1": 11.72,
+    "png": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/caps/v11/sub_07.png"
+   },
+   {
+    "t0": 11.74,
+    "t1": 13.3,
+    "png": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/caps/v11/sub_08.png"
+   },
+   {
+    "t0": 13.35,
+    "t1": 14.45,
+    "png": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/caps/v11/sub_09.png"
+   },
+   {
+    "t0": 14.45,
+    "t1": 15.4,
+    "png": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/caps/v11/sub_10.png"
+   },
+   {
+    "t0": 15.4,
+    "t1": 16.45,
+    "png": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/caps/v11/sub_11.png"
+   },
+   {
+    "t0": 16.48,
+    "t1": 18.22,
+    "png": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/caps/v11/sub_12.png"
+   },
+   {
+    "t0": 18.22,
+    "t1": 21.0,
+    "png": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/caps/v11/sub_13.png"
+   }
+  ],
+  "notes": [
+   {
+    "t0": 13.35,
+    "t1": 16.45,
+    "png": "/Users/dj/Desktop/\ubab0\ub9b4/promo/v11/caps/v11/note_widget.png",
+    "cy": 1590
+   }
+  ]
+ },
+ "hook_cy": 255,
+ "sub_cy": 1470
+}

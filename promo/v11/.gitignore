@@ -1,0 +1,19 @@
+# Derived or private outputs: regenerate with the scripts (see promo/README.md v11)
+video_v11.mp4
+src/H2.mp4
+peek/
+caps/
+ui/out/
+ui/ui2/
+ui/render.js
+ui/render_log.txt
+audio/vo.wav
+audio/mix*.wav
+comp/track_*.json
+comp/compose.log
+comp/test_caps.json
+**/__pycache__/
+*_log.txt
+*_result.json
+store_check.json
+play_edit.json

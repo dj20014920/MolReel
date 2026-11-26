@@ -1,0 +1,37 @@
+{
+ "home_moon": {
+  "t_ig": [
+   303,
+   860
+  ],
+  "t_tt": [
+   303,
+   1087
+  ]
+ },
+ "home_w_on": {
+  "t_all": [
+   316,
+   712
+  ]
+ },
+ "home_w_off": {
+  "t_all": [
+   316,
+   712
+  ]
+ },
+ "x_feed": {},
+ "ig_reel": {},
+ "tt_video": {},
+ "yt_watch": {},
+ "ka_chat": {},
+ "picker0": {},
+ "picker1": {},
+ "picker2": {},
+ "picker3": {},
+ "store_empty": {},
+ "store_typing": {},
+ "store_typed": {},
+ "store_result": {}
+}
