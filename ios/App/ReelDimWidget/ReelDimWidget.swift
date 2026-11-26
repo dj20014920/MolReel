@@ -120,7 +120,8 @@ private struct AutoDimWidgetView: View {
                     artwork(target)
                         .grayscale(target.isOn ? 0 : 1)
                         .opacity(target.isOn ? 1 : 0.5)
-                    Text(target.label)
+                    // The home screen icon's name carries a " 🌙" marker; the tile is too small for it.
+                    Text(target.label.replacingOccurrences(of: " 🌙", with: ""))
                         .font(.system(size: 10, weight: .semibold))
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)

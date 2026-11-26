@@ -119,7 +119,7 @@ struct TargetsSections: View {
     }
 
     private func appRow(_ target: Target) -> some View {
-        let name = TargetCatalog.displayName(id: target.id, fallback: target.label)
+        let name = TargetCatalog.shortName(TargetCatalog.displayName(id: target.id, fallback: target.label))
         return HStack(spacing: 10) {
             AppIconView(url: TargetCatalog.iconURL(forTargetId: target.id), name: name, size: 30)
             let connected = model.launcherConnected(target)
@@ -164,10 +164,8 @@ struct TargetsSections: View {
               let app = TargetCatalog.app(forTargetId: target.id)
                 ?? TargetCatalog.shared.first(where: { $0.bundleId == target.id })
         else { return nil }
-        return {
-            model.forgetLauncherConnection(targetId: target.id)
-            model.launcherGuide = LauncherDraft(app: app, name: name)
-        }
+        // Opening the steps only shows them; importing again happens on the guide's own button.
+        return { model.launcherGuide = LauncherDraft(app: app, name: name) }
     }
 
     /// Imports this app's own shortcut again, under the name it was created with.
@@ -217,6 +215,7 @@ private struct TriggerMenu: View {
         }
         .disabled(model.isBusy || !model.canUseEngine)
         .accessibilityLabel(String(localized: "더 보기"))
+        .accessibilityValue(Text(TargetCatalog.shortName(TargetCatalog.displayName(id: target.id, fallback: target.label))))
         .accessibilityIdentifier("targets.menu.\(target.id)")
     }
 }
@@ -303,18 +302,17 @@ private struct LauncherNameView: View {
                 // ── Guide steps (inline, no extra screen) ─────────────────
                 Section {
                     LauncherSteps(step1Done: false)
-                } footer: {
-                    Text(String(localized: "모두 마치면 홈 화면의 새 아이콘으로 열 때 처음부터 어두워져요."))
                 }
-                // ── Create button ─────────────────────────────────────────
-                Section {
-                    MetalActionButton(title: String(localized: "만들기"), identifier: "launcher.create") {
-                        let name = AutomationTemplate.launcherName(defaultName, fallback: app.displayName())
-                        if onCreate(name) { showingInstaller = true }
-                    }
-                    .listRowInsets(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
-                    .listRowBackground(Color.clear)
+            }
+            // ── Create button: pinned so it is reachable without scrolling past the pictures ──
+            .safeAreaInset(edge: .bottom) {
+                MetalActionButton(title: String(localized: "만들기"), identifier: "launcher.create") {
+                    let name = AutomationTemplate.launcherName(defaultName, fallback: app.displayName())
+                    if onCreate(name) { showingInstaller = true }
                 }
+                .padding(.horizontal, 20)
+                .padding(.vertical, 8)
+                .background(.bar)
             }
             .navigationTitle(String(localized: "아이콘 만들기"))
             .navigationBarTitleDisplayMode(.inline)
@@ -369,9 +367,6 @@ private struct LauncherSteps: View {
             }
         }
         .accessibilityIdentifier("launcher.guideHint")
-        // The pictures are shared by every app, so they show example app names.
-        Text(String(localized: "아래 사진은 예시예요. 고른 앱에 따라 이름만 달라져요."))
-            .font(.footnote).foregroundStyle(.secondary)
         step(String(localized: "② 공유 창에서 ‘단축어’를 눌러 주세요."), image: "guideShare")
         step(String(localized: "③ 이어지는 화면에서 ‘단축어 추가’를 눌러 주세요."), image: "guideAdd")
         // Adding a name that already exists asks "Replace / Keep Both"; Replace opens the editor with Automation off again.
@@ -390,12 +385,9 @@ private struct LauncherSteps: View {
         .padding(.leading, 18)
         step(String(localized: "④ 화살표(›)를 눌러 ‘자동화’를 켜 주세요."), image: "guideSwitch")
         step(String(localized: "⑤ 맨 위 이름을 눌러, ‘홈 화면에 추가’를 선택해 주세요."), image: "guideIcon")
-        VStack(alignment: .leading, spacing: 4) {
-            Text(String(localized: "‘이미지’ 탭 → ‘사진 선택’에서 원하는 사진을 고를 수 있어요. (건너뛰어도 괜찮아요)"))
-            Text(String(localized: "사진을 고른 뒤 오른쪽 위 파란색 체크(✓)를 누르면 홈 화면에 추가돼요."))
-        }
-        .font(.footnote).foregroundStyle(.secondary)
-        .padding(.leading, 18)
+        Text(String(localized: "사진을 고른 뒤 오른쪽 위 파란색 체크(✓)를 누르면 홈 화면에 추가돼요."))
+            .font(.footnote).foregroundStyle(.secondary)
+            .padding(.leading, 18)
         // iOS asks twice on a shortcut's first run: once to let it ask MolReel, once to change the setting.
         step(String(localized: "⑥ 새 아이콘을 눌러 보세요. 처음에만 뜨는 창 두 개는 ‘허용’, ‘항상 허용’을 눌러 주세요."), image: "guideAllow")
     }
@@ -418,9 +410,9 @@ private struct LauncherSetupView: View {
     let app: CatalogApp
     let name: String
     let onDone: () -> Void
+    @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
     @State private var showingInstaller = false
-    @State private var offeredInstaller = false
 
     /// An imported shortcut takes its name from the file name, which iOS stores decomposed;
     /// Shortcuts matches the link's name byte for byte.
@@ -444,11 +436,13 @@ private struct LauncherSetupView: View {
                 }
                 Section {
                     LauncherSteps()
-                } footer: {
-                    Text(String(localized: "모두 마치면 홈 화면의 새 아이콘으로 열 때 처음부터 어두워져요."))
                 }
                 Section {
-                    Button { showingInstaller = true } label: {
+                    Button {
+                        // Importing again may replace the shortcut and switch its automation off, so the app must be checked again.
+                        model.forgetLauncherConnection(targetId: TargetCatalog.targetId(for: app))
+                        showingInstaller = true
+                    } label: {
                         Label(String(localized: "단축어 추가"), systemImage: "plus.app")
                     }
                     .frame(minHeight: 44)
@@ -471,11 +465,6 @@ private struct LauncherSetupView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(String(localized: "닫기")) { onDone() }
                 }
-            }
-            .onAppear {
-                guard !offeredInstaller else { return }
-                offeredInstaller = true
-                showingInstaller = true
             }
             .sheet(isPresented: $showingInstaller) {
                 if let url = AutomationTemplate.launcher(bundleId: app.bundleId).url(named: name) {
@@ -531,17 +520,27 @@ struct TargetCatalogSheet: View {
                     Text(String(localized: "앱은 최대 20개까지 선택할 수 있어요."))
                         .font(.footnote).foregroundStyle(Color.readableSecondary)
                 }
+                if groups.isEmpty && !query.isEmpty {
+                    ContentUnavailableView.search(text: query)
+                        .listRowBackground(Color.clear)
+                }
                 ForEach(groups) { group in
                     Section(group.id) {
                         ForEach(group.apps) { app in
+                            let added = existing.contains(TargetCatalog.targetId(for: app))
                             Button { onAdd(app) } label: {
                                 HStack(spacing: 12) {
                                     AppIconView(url: app.iconURL, name: app.displayName(), size: 36)
                                     Text(app.displayName())
+                                    if added {
+                                        Spacer(minLength: 6)
+                                        Image(systemName: "checkmark").foregroundStyle(.tint)
+                                    }
                                 }
                                 .frame(minHeight: 44)
                             }
                             .disabled(isFull(app))
+                            .accessibilityAddTraits(added ? .isSelected : [])
                             .accessibilityIdentifier("catalog.\(app.bundleId)")
                         }
                     }

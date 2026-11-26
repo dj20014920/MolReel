@@ -77,19 +77,18 @@ extension HomeView {
             } else {
                 VStack(alignment: .leading, spacing: 10) {
                     Text(String(localized: "화면을 얼마나 어둡게 할까요?")).font(.headline)
-                    Text(String(localized: "처음 한 번만 정해 두면 돼요. 고른 모든 앱에 똑같이 적용돼요."))
-                        .font(.subheadline).foregroundStyle(.secondary)
                     VStack(alignment: .leading, spacing: 12) {
                         Text(String(localized: "1. 아래 ‘설정 열기’를 눌러 주세요. 설정이 열리면 큰 ‘설정’ 글씨가 보일 때까지 왼쪽 위 ‘<’를 눌러 주세요."))
+                        // Right under step 1, so the button is on the first screen instead of below three pictures.
+                        MetalActionButton(title: String(localized: "설정 열기"), identifier: "home.strength.open") {
+                            openStrengthSettings()
+                        }
                         strengthStep(String(localized: "2. 설정 맨 위 검색창에 ‘화이트 포인트’를 입력하고, 나온 ‘화이트 포인트 줄이기’를 눌러 주세요."), image: "strengthSearch")
                         strengthStep(String(localized: "검색이 어렵다면 이 순서로 찾아가도 돼요: 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기"), image: "settingsPath")
                         strengthStep(String(localized: "3. 스위치를 켜고 동그라미를 밀어 밝기를 골라 주세요. 숫자가 클수록 더 어두워요."), image: "strengthSlider")
                         Text(String(localized: "4. 마음에 드는 정도를 찾았다면 스위치는 꺼 주세요. 앱을 열 때마다 MolReel이 알아서 켜 드려요."))
                     }
                     .font(.subheadline)
-                    MetalActionButton(title: String(localized: "설정 열기"), identifier: "home.strength.open") {
-                        openStrengthSettings()
-                    }
                 }
                 .padding(.vertical, 4)
             }

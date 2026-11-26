@@ -20,12 +20,11 @@ struct ReelDimApp: App {
             }
             .environment(model)
             .tint(.lamp)
-            .alert(String(localized: "확인을 마치지 못했어요"), isPresented: Binding(
+            // The message itself is the title: errors here range from the 20-app limit to a pending restore.
+            .alert(model.lastError ?? "", isPresented: Binding(
                 get: { model.canUseEngine && model.lastError != nil },
                 set: { if !$0 { model.lastError = nil } })) {
                 Button(String(localized: "닫기"), role: .cancel) {}
-            } message: {
-                Text(model.lastError ?? "")
             }
             #if DEBUG
             .preferredColorScheme(DebugScreen.colorScheme)
