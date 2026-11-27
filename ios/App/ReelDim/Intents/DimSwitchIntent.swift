@@ -23,7 +23,13 @@ struct DimSwitchIntent: AppIntent {
            let state = (try? engine.store.loadState()) ?? nil,
            state.installationId == engine.installationId {
             let targetId = TargetCatalog.targetId(forBundleId: appId)
-            answer = state.settings.dims(targetId: targetId) ? 1 : 0
+            // The paid rule lives here and nowhere else: whatever switched an app on (the list, the widget),
+            // an app beyond the free one answers "leave it" until Pro is active.
+            let now = ProFile.now
+            answer = ProFile.update { pro in
+                _ = pro.see(now)
+                return pro.dims(state.settings, targetId: targetId, at: now)
+            } ? 1 : 0
             // Written once, only for an app in the list, and never allowed to change the answer. The store call alone
             // is used: it skips the readiness re-evaluation that the engine's own recorder would run before dimming.
             let key = LauncherConnection.key(targetId)

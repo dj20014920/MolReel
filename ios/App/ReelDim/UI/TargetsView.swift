@@ -84,7 +84,10 @@ struct TargetsSections: View {
             ForEach(targets, id: \.id) { target in
                 appRow(target)
             }
-            Button { adding = true } label: {
+            Button {
+                // A free user already has the one app: the next one is a Pro question, not a picker.
+                if model.freePlaceTaken() { model.paywall = PaywallContext() } else { adding = true }
+            } label: {
                 Label(String(localized: "앱 추가"), systemImage: "plus")
                     .font(.subheadline.weight(.medium))
             }
@@ -123,6 +126,7 @@ struct TargetsSections: View {
         return HStack(spacing: 10) {
             AppIconView(url: TargetCatalog.iconURL(forTargetId: target.id), name: name, size: 30)
             let connected = model.launcherConnected(target)
+            let locked = model.isLocked(target)
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
                     Text(name)
@@ -136,8 +140,17 @@ struct TargetsSections: View {
                             .accessibilityIdentifier("targets.connected.\(target.id)")
                     }
                 }
-                // Only an app that is switched on and has not been opened through its icon yet needs a nudge.
-                if target.entry && !connected {
+                if locked {
+                    HStack(spacing: 4) {
+                        Image(systemName: "lock.fill")
+                        Text(String(localized: "Pro에서 어두워져요"))
+                    }
+                    .font(.caption)
+                    .foregroundStyle(Color.readableSecondary)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("targets.locked.\(target.id)")
+                } else if target.entry && !connected {
+                    // Only an app that is switched on and has not been opened through its icon yet needs a nudge.
                     Text(String(localized: "새 아이콘을 한 번 눌러 보세요"))
                         .font(.caption)
                         .foregroundStyle(Color.readableSecondary)
@@ -146,8 +159,15 @@ struct TargetsSections: View {
                 }
             }
             Spacer(minLength: 6)
-            Toggle(name, isOn: Binding(get: { target.entry },
-                                       set: { model.setTargetOn(id: target.id, on: $0) }))
+            // The switch shows what really happens: an app waiting for Pro reads as off, and switching it on asks.
+            Toggle(name, isOn: Binding(get: { target.entry && !locked },
+                                       set: { on in
+                                           if on, model.freePlaceTaken(by: target.id) {
+                                               model.paywall = PaywallContext(targetId: target.id)
+                                           } else {
+                                               model.setTargetOn(id: target.id, on: on)
+                                           }
+                                       }))
                 .labelsHidden()
                 .opacity(model.state.settings.enabled ? 1 : 0.22)
                 .disabled(model.isBusy || !model.canUseEngine)

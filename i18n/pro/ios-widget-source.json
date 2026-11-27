@@ -1,0 +1,20 @@
+{
+ "위젯 꾸미기": "Customize Widget",
+ "칸을 눌러 넣을 것을 골라 주세요.": "Tap a tile to choose what goes there.",
+ "작은 위젯은 앞의 네 칸을 써요.": "The small widget uses the first four tiles.",
+ "위젯을 길게 눌러 ‘위젯 편집’을 고르면 그 위젯만 다르게 꾸밀 수 있어요.": "Touch and hold a widget and choose Edit Widget to set up just that one.",
+ "자동": "Automatic",
+ "전체 스위치": "All Apps Switch",
+ "외출 모드": "Away Mode",
+ "비워 두기": "Leave Empty",
+ "앱 설정 따르기": "Same as in the App",
+ "기본 배치로 되돌리기": "Reset to Default",
+ "칸 %lld": "Tile %lld",
+ "앱": "Apps",
+ "칸마다 넣을 것을 고를 수 있어요.": "Choose what each tile shows.",
+ "작은 위젯": "Small Widget",
+ "중간 위젯": "Medium Widget",
+ "처음 한 번은 허용을 묻는 창이 떠요. ‘항상 허용’을 눌러야 무음 모드로 바뀌어요.": "The first time, iPhone asks for permission. Tap Always Allow, or it cannot switch to silent mode.",
+ "꺼져 있어요. 켜면 앱마다 정해 둔 대로 다시 어두워져요.": "It's off. Turn it on and each app dims again the way you set it.",
+ "켜 둔 앱이 없어요. 어둡게 할 앱을 켜 주세요.": "No app is switched on. Switch on the apps you want dimmed."
+}

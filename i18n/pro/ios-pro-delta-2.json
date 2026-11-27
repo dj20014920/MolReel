@@ -1,0 +1,146 @@
+[
+ [
+  "밖에서만 화면 어둡게",
+  "Dim only away from home"
+ ],
+ [
+  "외출할 때 알아서 조용히",
+  "Quiet by itself when you go out"
+ ],
+ [
+  "소리 끄기, 무음, 방해금지 중에 골라요. 집에 오면 원래대로예요.",
+  "Choose sound off, silent mode or Do Not Disturb. Back home, it's as it was."
+ ],
+ [
+  "무료 체험은 7일이에요. 끝나면 앱 1개만 계속 어두워지고 외출 모드는 멈춰요. 자동으로 결제되지 않아요. 계속 쓰려면 %@을 한 번 결제하면 돼요.",
+  "The free trial lasts 7 days. After that, only one app keeps dimming and away mode stops. You are never charged automatically. To keep Pro, pay %@ once."
+ ],
+ [
+  "앱 20개, 외출 모드. 7일 무료로 써 볼 수 있어요.",
+  "20 apps and away mode. Free for 7 days."
+ ],
+ [
+  "외출 모드",
+  "Away mode"
+ ],
+ [
+  "소리만 꺼요",
+  "Sound off only"
+ ],
+ [
+  "무음 모드로 바꿔요",
+  "Switch to silent mode"
+ ],
+ [
+  "방해금지 모드를 켜요",
+  "Turn on Do Not Disturb"
+ ],
+ [
+  "영상과 음악 소리만 꺼요. 벨소리와 알람은 그대로예요.",
+  "Only video and music sound is turned off. Ringtone and alarms stay as they are."
+ ],
+ [
+  "영상·음악 소리를 끄고 무음 모드로 바꿔요. 전화는 진동으로 알려 줘요(iPhone 설정을 따라요).",
+  "Turns off video and music sound and switches to silent mode. Calls vibrate, following your iPhone's settings."
+ ],
+ [
+  "영상·음악 소리를 끄고 방해금지 모드를 켜요. 전화와 알림이 조용히 와요.",
+  "Turns off video and music sound and turns on Do Not Disturb. Calls and notifications arrive quietly."
+ ],
+ [
+  "%@ 외출했어요.",
+  "%@ Went out."
+ ],
+ [
+  "%@ 외출해서 소리를 껐어요.",
+  "%@ Went out, sound turned off."
+ ],
+ [
+  "%@ 외출해서 무음 모드로 바꿨어요.",
+  "%@ Went out, switched to silent mode."
+ ],
+ [
+  "%@ 외출해서 방해금지 모드를 켰어요.",
+  "%@ Went out, Do Not Disturb turned on."
+ ],
+ [
+  "%@ 집에 와서 원래대로 되돌렸어요.",
+  "%@ Arrived home, everything put back."
+ ],
+ [
+  "외출할 때 조용히",
+  "Quiet when I go out"
+ ],
+ [
+  "어떻게 할까요?",
+  "How?"
+ ],
+ [
+  "집에 오면 원래대로",
+  "Put it back when I get home"
+ ],
+ [
+  "밖에서 직접 바꾼 건 집에 와도 그대로 둬요.",
+  "Anything you changed yourself while out is left as it is."
+ ],
+ [
+  "출근하거나 외출할 때 휴대폰을 알아서 조용하게 해요. 소리 끄기, 무음, 방해금지 중에 고를 수 있어요.",
+  "Makes your phone quiet by itself when you leave for work or go out. Choose sound off, silent mode or Do Not Disturb."
+ ],
+ [
+  "외출할 때",
+  "When I go out"
+ ],
+ [
+  "이 기능을 완전히 없애려면 단축어 앱에서 ‘%@’, ‘%@’ 두 개를 지워 주세요. 여기서 스위치를 꺼도 단축어는 iPhone에 남아 있어요.",
+  "To remove this completely, delete the two shortcuts “%1$@” and “%2$@” in the Shortcuts app. Switching it off here leaves the shortcuts on your iPhone."
+ ],
+ [
+  "꺼 뒀어요",
+  "Switched off"
+ ],
+ [
+  "① ‘추가’를 누르고, 열리는 창에서 ‘단축어 추가’를 눌러 주세요.",
+  "① Tap Add, then tap Add Shortcut in the sheet that opens."
+ ],
+ [
+  "② 맨 위의 ‘위치’를 눌러 우리 집을 골라 주세요.",
+  "② Tap Location at the top and choose your home."
+ ],
+ [
+  "③ 화살표(›)를 눌러 ‘자동화’를 켜 주세요.",
+  "③ Tap the arrow (›) and turn Automation on."
+ ],
+ [
+  "④ ‘집에 올 때’도 같은 방법으로 해 주세요.",
+  "④ Do the same for “When I arrive home”."
+ ],
+ [
+  "위치는 iPhone의 단축어 앱이 확인해요. MolReel은 위치를 받지 않아요.",
+  "The Shortcuts app on your iPhone checks the location. MolReel never receives it."
+ ],
+ [
+  "외출한 것을 MolReel에 알려요.",
+  "Tells MolReel that you went out."
+ ],
+ [
+  "외출할 때 휴대폰 모드",
+  "Phone mode when going out"
+ ],
+ [
+  "외출할 때 어떤 모드로 바꿀지 알려 줘요.",
+  "Tells the shortcut which mode to switch to when you go out."
+ ],
+ [
+  "집에 올 때 휴대폰 모드",
+  "Phone mode when arriving home"
+ ],
+ [
+  "집에 왔을 때 어떤 모드를 되돌릴지 알려 줘요.",
+  "Tells the shortcut which mode to put back when you arrive home."
+ ],
+ [
+  "외출",
+  "Out"
+ ]
+]

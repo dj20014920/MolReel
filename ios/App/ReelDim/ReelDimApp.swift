@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct ReelDimApp: App {
     @State private var model = AppModel()
+    @State private var store = ProStore()
     @State private var showWidgetTargets = false
     @Environment(\.scenePhase) private var phase
 
@@ -15,11 +16,29 @@ struct ReelDimApp: App {
                     }
             }
             .onOpenURL { url in
-                guard url.scheme == "molreel", url.host == "targets" else { return }
-                showWidgetTargets = true
+                guard url.scheme == "molreel" else { return }
+                if url.host == "pro" { model.paywall = PaywallContext() }
+                if url.host == "targets" {
+                    if model.freePlaceTaken() { model.paywall = PaywallContext() } else { showWidgetTargets = true }
+                }
             }
             .environment(model)
+            .environment(store)
             .tint(.lamp)
+            .sheet(item: Binding(get: { model.paywall }, set: { model.paywall = $0 })) { context in
+                PaywallView(context: context)
+                    .environment(model)
+                    .environment(store)
+                    .tint(.lamp)
+            }
+            .task {
+                #if DEBUG
+                ProDebug.apply()
+                #endif
+                store.onChange = { model.reloadPro() }
+                store.start()
+                model.reloadPro()
+            }
             // The message itself is the title: errors here range from the 20-app limit to a pending restore.
             .alert(model.lastError ?? "", isPresented: Binding(
                 get: { model.canUseEngine && model.lastError != nil },

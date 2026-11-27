@@ -19,6 +19,12 @@ final class AppModel {
     var isBusy: Bool { testRunning || recovering }
     var lastError: String?
     private(set) var persistenceError: String?
+    /// Paid state and Pro settings. The shortcuts read the same file, so this is only the screen's copy.
+    private(set) var pro = ProFile.load()
+    /// Non-nil shows the paywall. Set wherever a free user reaches for something Pro.
+    var paywall: PaywallContext?
+    var hasPro: Bool { pro.hasPro(at: ProFile.now) }
+    var trialDaysLeft: Int? { pro.trialDaysLeft(at: ProFile.now) }
     var canUseEngine: Bool { engine != nil && persistenceError == nil }
 
     private var engine: Engine?
@@ -52,6 +58,44 @@ final class AppModel {
         }
         let brightness = screenActuator.read().flatMap { $0.isFinite && (0...1).contains($0) ? $0 : nil }
         if screenBrightness != brightness { screenBrightness = brightness }
+        reloadPro()
+    }
+
+    // MARK: - Pro
+
+    /// The shortcuts and the store write the file behind the screen's back; pick their changes up.
+    func reloadPro() {
+        let saved = ProFile.load()
+        if pro != saved { pro = saved }
+    }
+
+    func updatePro(_ change: (inout ProState) -> Void) {
+        ProFile.update(change)
+        reloadPro()
+        reloadWidgets()
+    }
+
+    /// Switched on, but waiting for Pro.
+    func isLocked(_ target: Target) -> Bool {
+        pro.locked(state.settings, targetId: target.id, at: ProFile.now)
+    }
+
+    /// A free user may add or switch on an app only while no other app is using the free place.
+    func freePlaceTaken(by id: String? = nil) -> Bool {
+        guard !hasPro, let free = pro.freeTarget(in: state.settings) else { return false }
+        return free != id
+    }
+
+    /// Free users keep one app: make it this one.
+    func chooseFreeTarget(id: String) {
+        updatePro { $0.freeTargetId = id }
+        setTargetOn(id: id, on: true)
+    }
+
+    /// Pro settings sit behind the paywall; switching one off is always allowed.
+    func setProSetting(_ on: Bool, _ change: (inout ProState) -> Void) {
+        guard hasPro || !on else { paywall = PaywallContext(); return }
+        updatePro(change)
     }
 
     func retryEngine() {
@@ -343,6 +387,8 @@ final class AppModel {
     func addLauncherTarget(_ app: CatalogApp, name: String) -> Bool {
         guard !isBusy, canUseEngine else { return false }
         let id = TargetCatalog.targetId(for: app)
+        // Every way into the picker ends here (Home, the app list, the widget's plus button).
+        guard !freePlaceTaken(by: id) else { paywall = PaywallContext(); return false }
         let label = AutomationTemplate.launcherName(name, fallback: app.displayName())
         // A shortcut made again starts unconfirmed: "Replace" in Shortcuts switches its automation off.
         forgetLauncherConnection(targetId: id)

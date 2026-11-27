@@ -94,6 +94,70 @@ final class LayoutSafetyTests: XCTestCase {
         }
     }
 
+    /// The Pro screens carry the longest new sentences (trial terms, home-mode steps).
+    func testProScreensStayReachableInLargeTextAndLongTranslations() {
+        app.launchEnvironment["REELDIM_UI_TEST_READY"] = "1"
+        app.launchEnvironment["REELDIM_UI_TEST_TWO_APPS"] = "1"
+        app.launchEnvironment["REELDIM_UI_TEST_PRO"] = "free"
+        for (language, locale) in [("ar", "ar_SA"), ("de", "de_DE"), ("ru", "ru_RU"), ("th", "th_TH"), ("ko", "ko_KR")] {
+            app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale,
+                                   "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+            app.launch()
+            XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10), language)
+            reveal(app.buttons["pro.open"])
+            capture("layout-\(language)-large-pro-row")
+            app.buttons["pro.open"].tap()
+            XCTAssertTrue(app.buttons["paywall.close"].waitForExistence(timeout: 5), language)
+            capture("layout-\(language)-large-paywall")
+            reveal(app.buttons["paywall.restore"])
+            for _ in 0..<6 where !app.buttons["paywall.close"].isHittable { app.swipeDown() }
+            app.buttons["paywall.close"].tap()
+            reveal(app.buttons["pro.home"])
+            app.buttons["pro.home"].tap()
+            // At the largest text size the switches start below the fold; the list only builds rows once scrolled to.
+            XCTAssertTrue(app.descendants(matching: .any)["home.place"].firstMatch.waitForExistence(timeout: 5), language)
+            capture("layout-\(language)-large-home-mode")
+            reveal(app.switches["home.mute"])
+            reveal(app.switches["home.awayOnly"])
+            reveal(app.buttons["home.install.arrive"])
+            reveal(app.descendants(matching: .any)["home.removal"].firstMatch)
+            app.terminate()
+        }
+    }
+
+    /// Eight small tiles and a chooser with long names: every control must still be reachable.
+    func testWidgetLayoutScreenStaysReachableInLargeTextAndLongTranslations() {
+        app.launchEnvironment["REELDIM_UI_TEST_READY"] = "1"
+        app.launchEnvironment["REELDIM_UI_TEST_TWO_APPS"] = "1"
+        app.launchEnvironment["REELDIM_UI_TEST_PRO"] = "free"
+        for (language, locale) in [("ar", "ar_SA"), ("de", "de_DE"), ("ru", "ru_RU"), ("th", "th_TH"), ("ko", "ko_KR")] {
+            app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale,
+                                   "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+            app.launch()
+            XCTAssertTrue(app.navigationBars["MolReel"].waitForExistence(timeout: 10), language)
+            reveal(app.buttons["home.settings"])
+            app.buttons["home.settings"].tap()
+            let row = app.descendants(matching: .any)["settings.widget"].firstMatch
+            XCTAssertTrue(row.waitForExistence(timeout: 5), language)
+            reveal(row)
+            row.tap()
+            let small = app.descendants(matching: .any)["widget.small.slot.3"].firstMatch
+            XCTAssertTrue(small.waitForExistence(timeout: 5), language)
+            capture("layout-\(language)-large-widget-layout")
+            reveal(small)
+            reveal(app.descendants(matching: .any)["widget.slot.7"].firstMatch)
+            reveal(app.descendants(matching: .any)["widget.reset"].firstMatch)
+            let first = app.descendants(matching: .any)["widget.slot.0"].firstMatch
+            for _ in 0..<6 where !(first.exists && first.isHittable) { app.swipeDown() }
+            first.tap()
+            XCTAssertTrue(app.descendants(matching: .any)["widget.choice.auto"].firstMatch.waitForExistence(timeout: 5), language)
+            capture("layout-\(language)-large-widget-chooser")
+            reveal(app.descendants(matching: .any)["widget.choice.empty"].firstMatch)
+            reveal(app.descendants(matching: .any)["widget.choice.app:com.zhiliaoapp.musically"].firstMatch)
+            app.terminate()
+        }
+    }
+
     func testSettingsLinksAreReachable() {
         app.launchEnvironment["REELDIM_UI_TEST_READY"] = "1"
         app.launch()

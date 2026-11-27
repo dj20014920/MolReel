@@ -40,7 +40,11 @@ targets:
           - "**/.omc/**"
           - Resources/AutomationTemplates
           - Resources/LauncherTemplates
+          - Resources/HomeTemplates
       - path: ReelDim/Resources/LauncherTemplates
+        type: folder
+        buildPhase: resources
+      - path: ReelDim/Resources/HomeTemplates
         type: folder
         buildPhase: resources
     dependencies:
@@ -79,6 +83,10 @@ targets:
       - path: ReelDim/Engine/SharedStore.swift
       - path: ReelDim/Intents/ToggleAutoDimIntent.swift
       - path: ReelDim/Intents/ToggleWidgetTargetIntent.swift
+      - path: ReelDim/Engine/ProFile.swift
+      - path: ReelDim/Intents/ToggleLeaveQuietIntent.swift
+      - path: ReelDim/Engine/WidgetLayoutFile.swift
+      - path: ReelDim/Intents/WidgetSlotsIntent.swift
       - path: ReelDim/Localizable.xcstrings
         buildPhase: resources
     dependencies:
@@ -104,6 +112,8 @@ targets:
       - path: DeviceTests
         excludes:
           - "**/.omc/**"
+      - path: Config/Pro.storekit
+        buildPhase: resources
     dependencies:
       - target: ReelDim
       - package: ReelDimCore

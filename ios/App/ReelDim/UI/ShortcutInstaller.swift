@@ -8,6 +8,7 @@ enum AutomationTemplate: Identifiable {
     case globalEntry, globalNotification, bannerEnd
     case target(bundleId: String)
     case launcher(bundleId: String)
+    case homeLeave, homeArrive
 
     var id: String {
         switch self {
@@ -19,6 +20,8 @@ enum AutomationTemplate: Identifiable {
         case .bannerEnd: "ReelDim-C-Banner"
         case .target(let bundleId): "Target-\(bundleId)-Notification"
         case .launcher(let bundleId): "Launcher-\(bundleId)"
+        case .homeLeave: HomeShortcuts.modes.contains(.silent) ? "Home-Leave-Silent" : "Home-Leave"
+        case .homeArrive: HomeShortcuts.modes.contains(.silent) ? "Home-Arrive-Silent" : "Home-Arrive"
         }
     }
 
@@ -46,13 +49,14 @@ enum AutomationTemplate: Identifiable {
     /// Launcher imports are renamed here, not inside the signed workflow. iOS uses the file name
     /// for both the imported shortcut name and the default home-screen icon name.
     func url(named name: String?) -> URL? {
-        let isLauncher: Bool = {
-            if case .launcher = self { return true }
-            return false
-        }()
+        let folder: String? = switch self {
+        case .launcher: "LauncherTemplates"
+        case .homeLeave, .homeArrive: "HomeTemplates"
         // Old graphs stay in Git for rollback, not in the shipped app or its import flow.
-        guard isLauncher,
-              let source = Bundle.main.url(forResource: id, withExtension: "shortcut", subdirectory: "LauncherTemplates")
+        default: nil
+        }
+        guard let folder,
+              let source = Bundle.main.url(forResource: id, withExtension: "shortcut", subdirectory: folder)
         else { return nil }
         let fileName: String
         switch self {
@@ -69,6 +73,8 @@ enum AutomationTemplate: Identifiable {
         case .launcher(let bundleId):
             let app = TargetCatalog.shared.first(where: { $0.bundleId == bundleId })
             fileName = Self.launcherName(name, fallback: app?.displayName() ?? bundleId)
+        case .homeLeave: fileName = "MolReel - " + String(localized: "외출할 때")
+        case .homeArrive: fileName = "MolReel - " + String(localized: "집에 올 때")
         }
         // A friendly import name; signed workflow bytes remain unchanged. No customer document saving.
         let directory = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]

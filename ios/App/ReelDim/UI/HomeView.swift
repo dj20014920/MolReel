@@ -39,8 +39,14 @@ struct HomeView: View {
                         get: { s.settings.enabled }, set: { model.setEnabled($0) }))
                         .disabled(model.isBusy || !model.canUseEngine)
                         .accessibilityIdentifier("home.enabled")
+                } footer: {
+                    // Only when nothing will dim: the list below still shows switches, so say why they do nothing.
+                    if let note = StatusText.masterNote(s) {
+                        Text(note).accessibilityIdentifier("home.enabled.note")
+                    }
                 }
                 TargetsSections(adding: $adding)
+                ProSection()
             }
             // The strength card is a one-time extra, so it always comes after the app picker or the app list.
             strengthSection
@@ -126,6 +132,14 @@ extension HomeView {
 }
 
 enum StatusText {
+    /// Why no app is dimming although apps are listed. The master switch and each app's own switch are separate:
+    /// switching everything off keeps what each app was set to.
+    static func masterNote(_ s: RuntimeState) -> String? {
+        if !s.settings.enabled { return String(localized: "꺼져 있어요. 켜면 앱마다 정해 둔 대로 다시 어두워져요.") }
+        if !s.settings.targets.contains(where: \.entry) { return String(localized: "켜 둔 앱이 없어요. 어둡게 할 앱을 켜 주세요.") }
+        return nil
+    }
+
     static func title(_ s: RuntimeState) -> String {
         if s.settings.targets.isEmpty { return String(localized: "앱을 골라 주세요") }
         if !s.settings.enabled { return String(localized: "꺼져 있어요") }

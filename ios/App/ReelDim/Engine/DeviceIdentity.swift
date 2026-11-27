@@ -73,6 +73,13 @@ extension Engine {
                 let result = engine.dispatch(.settingsChanged(SettingsPatch(targets: [])), actuator: .shortcut(observed: nil))
                 guard result.didCommit else { throw EngineInitializationError.savedStateUnavailable }
             }
+            // Pro screens need more than one app in the list: two switched-on apps, X first in id order.
+            if environment["REELDIM_UI_TEST_TWO_APPS"] == "1" {
+                let targets = [Target(id: "com.atebits.Tweetie2", label: "X", entry: true),
+                               Target(id: "com.zhiliaoapp.musically", label: "TikTok", entry: true)]
+                let result = engine.dispatch(.settingsChanged(SettingsPatch(targets: targets)), actuator: .shortcut(observed: nil))
+                guard result.didCommit else { throw EngineInitializationError.savedStateUnavailable }
+            }
             return engine
         }
         #endif

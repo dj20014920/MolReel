@@ -373,6 +373,10 @@ struct HandleConfiguredAppIntent: AppIntent {
                   event == .entry ? target.entry || target.verifiedWording : target.notification else {
                 return skip("TRIGGER_OFF")
             }
+            // Shortcuts from older builds dim through this path. They follow the same paid rule as the new ones.
+            if event == .entry, !ProFile.load().dims(state.settings, targetId: id, at: ProFile.now) {
+                return skip("PRO_RULE")
+            }
             if globalTrigger {
                 if runs[globalKey] == nil {
                     engine.recordAutomationRun(globalKey)
