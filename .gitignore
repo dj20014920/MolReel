@@ -5,6 +5,7 @@ ios/App/build-device/
 ios/build-device/
 ios/build-device-16/
 ios/build-sim/
+ios/build-archive/
 ios/App/ReelDim.xcodeproj/
 android/.gradle/
 android/build/

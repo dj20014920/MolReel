@@ -10,8 +10,8 @@ packages:
     path: ../ReelDimCore
 settings:
   base:
-    MARKETING_VERSION: "1.2.1"
-    CURRENT_PROJECT_VERSION: "13"
+    MARKETING_VERSION: "1.3.0"
+    CURRENT_PROJECT_VERSION: "14"
 targets:
   ReelDim:
     type: application
