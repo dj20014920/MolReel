@@ -21,8 +21,8 @@ android {
         applicationId = "app.reeldim"
         minSdk = 29
         targetSdk = 36
-        versionCode = 10
-        versionName = "1.1.0"
+        versionCode = 13
+        versionName = "1.2.0"
     }
 
     buildFeatures { compose = true }
@@ -59,5 +59,14 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.activity:activity-compose:1.10.1")
+    // Play Billing 9.1.0 (8 is the Play minimum for new uploads), Block Store for the reinstall-proof trial start,
+    // and Play services location for the home geofence.
+    implementation("com.android.billingclient:billing:9.1.0")
+    implementation("com.google.android.gms:play-services-auth-blockstore:16.4.0")
+    implementation("com.google.android.gms:play-services-location:21.4.0")
+    // Play services pull in Fragment 1.0, too old for the permission-request contract the home setup uses.
+    implementation("androidx.fragment:fragment:1.8.9")
     testImplementation("junit:junit:4.13.2")
+    // The unit-test android.jar only has stubs of org.json; ProState saves itself as JSON.
+    testImplementation("org.json:json:20250517")
 }

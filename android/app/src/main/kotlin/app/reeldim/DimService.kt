@@ -51,13 +51,20 @@ class DimService : AccessibilityService() {
     }
     /** Chosen apps that are switched on, cached so a window event does not parse settings. */
     private var targets: Set<String> = emptySet()
+    /** When the free Pro week next changes what may dim (a day passes, or it ends): [targets] is rebuilt then, with no setting touched. */
+    private var recheckAt = Long.MAX_VALUE
     /** Brightness setting when the screen was dimmed, and when; a later different value is the user's own change. */
     private var dimmedFrom: Pair<Int?, Int?>? = null
     private var dimmedAt = 0L
 
     private val onPrefs = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-        targets = prefs.activeIds()
+        refreshTargets()
         apply()
+    }
+
+    private fun refreshTargets() {
+        targets = prefs.activeIds()
+        recheckAt = prefs.pro.nextTrialChange(System.currentTimeMillis()) ?: Long.MAX_VALUE
     }
 
     private val onBrightness = object : ContentObserver(main) {
@@ -80,8 +87,9 @@ class DimService : AccessibilityService() {
 
     override fun onServiceConnected() {
         prefs = Prefs(this)
-        targets = prefs.activeIds()
+        refreshTargets()
         prefs.listen(onPrefs)
+        HomeMode.sync(this) // geofences are dropped on reboot; the service starts with the phone
         contentResolver.registerContentObserver(Settings.System.getUriFor(Settings.System.SCREEN_BRIGHTNESS), false, onBrightness)
         contentResolver.registerContentObserver(Settings.System.getUriFor(Settings.System.SCREEN_BRIGHTNESS_MODE), false, onBrightness)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) attach()
@@ -89,6 +97,10 @@ class DimService : AccessibilityService() {
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
         if (event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED || !::prefs.isInitialized) return
+        if (System.currentTimeMillis() >= recheckAt) {
+            refreshTargets()
+            DimWidget.refresh(this)
+        }
         val pkg = event.packageName?.toString() ?: return
         val activity = isActivity(pkg, event.className?.toString())
         val move = DimRule.onWindow(pkg, activity, targets, prefs.enabled)

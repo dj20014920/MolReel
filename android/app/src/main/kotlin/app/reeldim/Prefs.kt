@@ -47,12 +47,67 @@ class Prefs(context: Context) {
 
     fun isOn(id: String): Boolean = id !in offIds
 
-    fun setAppOn(id: String, on: Boolean) { offIds = if (on) offIds - id else offIds + id }
+    /** Switches an app on or off. False when it stayed as it was because it needs Pro (the caller shows the paywall). */
+    fun setAppOn(id: String, on: Boolean): Boolean {
+        if (on && id in gatedIds()) return false
+        offIds = if (on) offIds - id else offIds + id
+        return true
+    }
 
-    fun ids(): Set<String> = apps.mapTo(HashSet()) { it.id }
+    /** The user's own order: it decides which app is the free one. */
+    private fun onIds(): List<String> = apps.map { it.id }.filter { it !in offIds }
 
-    /** Chosen apps that dim right now: chosen and not switched off. */
-    fun activeIds(): Set<String> = DimRule.activeTargets(ids(), offIds)
+    /** Paid state. Reading it also moves the "latest time seen" mark, so a clock set back cannot reopen an ended trial. */
+    var pro: ProState
+        get() {
+            val saved = ProState.decode(p.getString(PRO, null))
+            val now = saved.seen(System.currentTimeMillis())
+            if (now != saved) p.edit().putString(PRO, now.encode()).apply()
+            return now
+        }
+        set(v) { p.edit().putString(PRO, v.encode()).apply(); DimWidget.refresh(app) }
+
+    /** Apps that wait for Pro: they cannot be switched on (or, if they are on, they do not dim). Empty with Pro. */
+    fun gatedIds(): Set<String> {
+        val on = onIds()
+        val pro = pro
+        val now = System.currentTimeMillis()
+        return apps.mapNotNullTo(HashSet()) { app -> app.id.takeIf { pro.gated(on, it, now) } }
+    }
+
+    /** Makes this the one app that dims without Pro, and switches it on. */
+    fun makeFree(id: String) {
+        offIds = offIds - id
+        pro = pro.copy(freeTargetId = id)
+    }
+
+    /** Chosen apps that dim right now: chosen, switched on, and allowed by Pro (or the one free app). */
+    fun activeIds(): Set<String> = DimRule.activeTargets(apps.map { it.id }, offIds, pro, System.currentTimeMillis())
+
+    /** The saved place of home, or null while none is set. Only ever stored here; it is never sent anywhere. */
+    /** The "how to remove away mode completely" note was shown once, when the switch was first turned off. */
+    var offHintShown: Boolean
+        get() = p.getBoolean(OFF_HINT, false)
+        set(v) = p.edit().putBoolean(OFF_HINT, v).apply()
+
+    /** What the widget tiles show by default (all widgets); damaged or missing reads as all automatic. */
+    var widgetLayout: List<String>
+        get() = WidgetLayout.decode(p.getString(WIDGET_LAYOUT, null))
+        set(v) { p.edit().putString(WIDGET_LAYOUT, WidgetLayout.encode(WidgetLayout.clean(v))).apply(); DimWidget.refresh(app) }
+
+    /** One widget's own tiles ("follow" = the app's), or null while it follows the app everywhere. */
+    fun widgetOverride(id: Int): List<String>? = WidgetLayout.decodeOverride(p.getString("$WIDGET_OVERRIDE$id", null))
+
+    fun setWidgetOverride(id: Int, codes: List<String>?) {
+        val e = p.edit()
+        if (codes == null) e.remove("$WIDGET_OVERRIDE$id") else e.putString("$WIDGET_OVERRIDE$id", WidgetLayout.encode(codes))
+        e.apply()
+        DimWidget.refresh(app)
+    }
+
+    var home: Pair<Double, Double>?
+        get() = p.getString(HOME, null)?.split(',')?.mapNotNull { it.toDoubleOrNull() }?.takeIf { it.size == 2 }?.let { it[0] to it[1] }
+        set(v) = p.edit().apply { if (v == null) remove(HOME) else putString(HOME, "${v.first},${v.second}") }.apply()
 
     /**
      * 1.0.1 wrote the system brightness itself. If it was updated while the screen was held dark, the old level and
@@ -123,11 +178,18 @@ class Prefs(context: Context) {
 
     companion object {
         const val DEFAULT_STRENGTH = 15
+        /** Most apps in the list (Pro; without it only one of them dims). */
+        const val MAX_APPS = 20
         private const val ENABLED = "enabled"
         private const val STRENGTH = "strength"
         private const val CONSENT = "a11yConsent"
         private const val APPS = "apps"
         private const val OFF = "offApps"
+        private const val PRO = "pro"
+        private const val HOME = "homeLatLon"
+        private const val OFF_HINT = "offHintShown"
+        private const val WIDGET_LAYOUT = "widgetLayout"
+        private const val WIDGET_OVERRIDE = "widgetOverride."
         private const val MIGRATED = "migrated101"
         private const val LEFT_LEVEL = "leftDimLevel"
         private const val LEFT_AUTO = "leftDimAuto"

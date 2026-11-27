@@ -2,7 +2,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- No permissions: the accessibility service the user turns on is the only access MolReel needs. -->
+    <!-- Only home mode (Pro) asks for these, each after an in-app explanation, and the rest of the app works without them.
+         The libraries add BILLING, INTERNET and ACCESS_NETWORK_STATE (Play purchases); MolReel itself never uses the network. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <!-- Lets "away mode" switch silent mode or Do Not Disturb, once the user allows it in Settings (a normal permission, not a prompt). -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
 
     <queries>
         <!-- Launcher apps for the app picker, and the home screen, so the service can tell a full app screen
@@ -38,6 +44,15 @@
             </intent-filter>
         </activity>
 
+        <!-- A widget's own settings (long press on the widget). The system starts it, so it has to be exported. -->
+        <activity
+            android:name=".ui.WidgetConfigActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
         <!-- Home screen widget. Taps come back to the small one as explicit broadcasts, so neither receiver is exported. -->
         <receiver
             android:name=".DimWidgetSmall"
@@ -57,6 +72,11 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_medium" />
         </receiver>
+
+        <!-- Home geofence enter/exit from Google Play services (explicit intent, not exported). -->
+        <receiver
+            android:name=".HomeFenceReceiver"
+            android:exported="false" />
 
         <service
             android:name=".DimService"

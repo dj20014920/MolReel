@@ -44,10 +44,13 @@ class DimRuleTest {
     @Test
     fun unknownBrightnessIsLeftAlone() = assertNull(DimRule.level(null, 255, 15))
 
+    private val pro = ProState(owned = true)
+    private val now = 1_800_000_000_000L
+
     @Test
     fun anAppSwitchedOffIsNotATarget() {
-        val chosen = setOf("com.instagram.android", "com.google.android.youtube")
-        val active = DimRule.activeTargets(chosen, off = setOf("com.instagram.android"))
+        val chosen = listOf("com.instagram.android", "com.google.android.youtube")
+        val active = DimRule.activeTargets(chosen, off = setOf("com.instagram.android"), pro = pro, now = now)
         assertEquals(setOf("com.google.android.youtube"), active)
         assertEquals(Move.UNDIM, DimRule.onWindow("com.instagram.android", true, active, enabled = true))
         assertEquals(Move.DIM, DimRule.onWindow("com.google.android.youtube", true, active, enabled = true))
@@ -55,9 +58,30 @@ class DimRuleTest {
 
     @Test
     fun nothingSwitchedOffMeansEveryChosenAppDims() =
-        assertEquals(targets, DimRule.activeTargets(targets, off = emptySet()))
+        assertEquals(targets, DimRule.activeTargets(targets.toList(), off = emptySet(), pro = pro, now = now))
 
     @Test
     fun anOffSwitchForAnAppThatIsNotChosenAddsNothing() =
-        assertEquals(targets, DimRule.activeTargets(targets, off = setOf("com.removed.app")))
+        assertEquals(targets, DimRule.activeTargets(targets.toList(), off = setOf("com.removed.app"), pro = pro, now = now))
+
+    @Test
+    fun masterOffWinsOverEverythingElse() {
+        assertEquals(MasterNote.OFF, DimRule.masterNote(false, listOf("a", "b"), emptySet()))
+        assertEquals(MasterNote.OFF, DimRule.masterNote(false, listOf("a"), setOf("a")))
+        assertEquals(MasterNote.OFF, DimRule.masterNote(false, emptyList(), emptySet()))
+    }
+
+    @Test
+    fun masterOnWithEveryAppSwitchedOffSaysNoAppIsOn() {
+        assertEquals(MasterNote.NO_APP_ON, DimRule.masterNote(true, listOf("a", "b"), setOf("a", "b")))
+        // An off switch for an app that is no longer in the list does not count.
+        assertEquals(MasterNote.NO_APP_ON, DimRule.masterNote(true, listOf("a"), setOf("a", "gone")))
+    }
+
+    @Test
+    fun masterOnWithSomeAppOnOrNoAppsAtAllIsNormal() {
+        assertEquals(MasterNote.NORMAL, DimRule.masterNote(true, listOf("a", "b"), setOf("a")))
+        assertEquals(MasterNote.NORMAL, DimRule.masterNote(true, listOf("a"), emptySet()))
+        assertEquals(MasterNote.NORMAL, DimRule.masterNote(true, emptyList(), emptySet()))
+    }
 }

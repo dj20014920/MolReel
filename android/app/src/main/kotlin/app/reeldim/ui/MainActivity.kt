@@ -1,5 +1,7 @@
 package app.reeldim.ui
 
+import android.Manifest
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
@@ -8,6 +10,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toUri
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,10 +18,20 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
 import app.reeldim.ChosenApp
 import app.reeldim.DimService
+import app.reeldim.BillingUi
 import app.reeldim.DimWidget
+import app.reeldim.HomeMode
+import app.reeldim.LeaveMode
+import app.reeldim.Place
 import app.reeldim.Prefs
+import app.reeldim.ProBilling
+import app.reeldim.ProState
+import app.reeldim.R
+import app.reeldim.TrialStore
 import app.reeldim.engine.InstalledApp
 import app.reeldim.engine.InstalledApps
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.Priority
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -38,6 +51,29 @@ data class Ui(
     val showDisclosure: Boolean,
     /** 1.0.1 was updated while holding the screen dark: non-null while it still is; true if auto-brightness was on. */
     val leftDim: Boolean?,
+    val pro: ProState,
+    /** The time [pro] was judged at (trial days left and the lock state are relative to it). */
+    val now: Long,
+    /** Chosen apps that wait for Pro: shown with a lock, reading as off. */
+    val gated: Set<String>,
+    val billing: BillingUi,
+    val paywall: Boolean,
+    /** The app whose switch (or add) opened the paywall; the paywall can make it the free one. */
+    val paywallApp: String?,
+    /** One plain line under the paywall or home mode, or null. */
+    val notice: Int?,
+    /** 0 = none, 1 / 2 = the location disclosure before the foreground / background permission. */
+    val locStep: Int,
+    val homeSet: Boolean,
+    /** Home is set and both location permissions are given, so the geofence is being watched. */
+    val watching: Boolean,
+    val placePicker: Boolean,
+    /** Do Not Disturb access is granted (silent mode and Do Not Disturb need it). */
+    val access: Boolean,
+    /** The note on removing away mode completely is showing. */
+    val offHint: Boolean,
+    /** The "customize widget" screen is open. */
+    val widgetLayout: Boolean,
 )
 
 class MainActivity : ComponentActivity() {
@@ -46,13 +82,44 @@ class MainActivity : ComponentActivity() {
     private var showDisclosure = false
     private var installed: List<InstalledApp> = emptyList()
     private var openPicker = false
+    private lateinit var billing: ProBilling
+    private var billingUi = BillingUi()
+    private var paywall = false
+    private var paywallApp: String? = null
+    private var notice: Int? = null
+    private var locStep = 0
+    private var placePicker = false
+    private var offHint = false
+    private var widgetLayout = false
+
+    private val askLocation = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        if (HomeMode.fineGranted(this)) fixHome() else { notice = R.string.home_denied; refresh() }
+    }
+    private val askAlways = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+        HomeMode.sync(this)
+        if (!HomeMode.alwaysGranted(this)) notice = R.string.home_denied
+        refresh()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         prefs = Prefs(this)
+        billing = ProBilling(this, prefs, { billingUi = it; refresh() }, { notice = it; refresh() })
         showDisclosure = savedInstanceState?.getBoolean(DISCLOSURE) ?: false
-        if (savedInstanceState == null) openPicker = intent.getBooleanExtra(DimWidget.EXTRA_ADD_APPS, false)
+        paywall = savedInstanceState?.getBoolean(PAYWALL) ?: false
+        paywallApp = savedInstanceState?.getString(PAYWALL_APP)
+        locStep = savedInstanceState?.getInt(LOC_STEP) ?: 0
+        if (savedInstanceState == null) {
+            openPicker = intent.getBooleanExtra(DimWidget.EXTRA_ADD_APPS, false)
+            intent.getStringExtra(DimWidget.EXTRA_PAYWALL_APP)?.let { paywall = true; paywallApp = it }
+            if (intent.getBooleanExtra(DimWidget.EXTRA_PAYWALL, false)) paywall = true
+        }
+        // First launch after a (re)install: a trial that started before is still in Block Store, and it wins.
+        TrialStore.read(this) { stored ->
+            val local = prefs.pro.trialStartedAt
+            if (stored != null && (local == null || stored < local)) { prefs.pro = prefs.pro.copy(trialStartedAt = stored); refresh() }
+        }
         setContent {
             ReelDimTheme {
                 val current = ui ?: return@ReelDimTheme
@@ -60,6 +127,15 @@ class MainActivity : ComponentActivity() {
                     // Leaving the disclosure any other way than "Agree" is not consent (Play User Data policy).
                     BackHandler { actions.decline() }
                     DisclosureScreen(actions)
+                } else if (current.locStep != 0) {
+                    BackHandler { actions.locDecline() }
+                    LocationDisclosureScreen(current.locStep, actions)
+                } else if (current.widgetLayout) {
+                    BackHandler { actions.closeWidgetLayout() }
+                    WidgetLayoutScreen(null, 4, onDone = actions::closeWidgetLayout)
+                } else if (current.paywall) {
+                    BackHandler { actions.closePaywall() }
+                    PaywallScreen(current, actions)
                 } else {
                     HomeScreen(current, actions)
                 }
@@ -74,16 +150,30 @@ class MainActivity : ComponentActivity() {
             openPicker = true
             refresh()
         }
+        intent.getStringExtra(DimWidget.EXTRA_PAYWALL_APP)?.let { showPaywall(it) }
+        if (intent.getBooleanExtra(DimWidget.EXTRA_PAYWALL, false)) showPaywall(null)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putBoolean(DISCLOSURE, showDisclosure)
+        outState.putBoolean(PAYWALL, paywall)
+        outState.putString(PAYWALL_APP, paywallApp)
+        outState.putInt(LOC_STEP, locStep)
     }
 
     override fun onResume() {
         super.onResume()
+        // Every resume: a refund, or a purchase made on another phone, shows up here. Geofences are dropped on reboot.
+        billing.refresh()
+        HomeMode.sync(this)
+        DimWidget.refresh(this)
         refresh()
+    }
+
+    override fun onDestroy() {
+        billing.close()
+        super.onDestroy()
     }
 
     override fun onPause() {
@@ -109,6 +199,8 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun refresh() {
+        // A purchase went through (here, or on another phone): the paywall's job is done.
+        if (paywall && prefs.pro.owned) return unlock()
         ui = Ui(
             serviceOn = DimService.isOn(this),
             consented = prefs.consented,
@@ -120,7 +212,59 @@ class MainActivity : ComponentActivity() {
             installed = installed,
             showDisclosure = showDisclosure,
             leftDim = leftDim(),
+            pro = prefs.pro,
+            now = System.currentTimeMillis(),
+            gated = prefs.gatedIds(),
+            billing = billingUi,
+            paywall = paywall,
+            paywallApp = paywallApp,
+            notice = notice,
+            locStep = locStep,
+            homeSet = prefs.home != null,
+            watching = prefs.home != null && HomeMode.fineGranted(this) && HomeMode.alwaysGranted(this),
+            placePicker = placePicker,
+            access = HomeMode.accessGranted(this),
+            offHint = offHint,
+            widgetLayout = widgetLayout,
         )
+    }
+
+    private fun showPaywall(app: String?) {
+        paywall = true
+        paywallApp = app
+        notice = null
+        billing.refresh()
+        refresh()
+    }
+
+    private fun closePaywall() {
+        paywall = false
+        paywallApp = null
+        notice = null
+        refresh()
+    }
+
+    /** The app that asked for Pro is switched on once Pro (or the free place) is there. */
+    private fun unlock() {
+        paywallApp?.let { prefs.setAppOn(it, true) }
+        closePaywall()
+    }
+
+    /** One fix of where the phone is now becomes home. Nothing else is read, and nothing is sent. */
+    @SuppressLint("MissingPermission") // only called once the fine-location permission is granted
+    private fun fixHome() {
+        LocationServices.getFusedLocationProviderClient(this).getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null)
+            .addOnSuccessListener { place ->
+                if (place == null) {
+                    notice = R.string.home_fix_failed
+                } else {
+                    HomeMode.setHome(this, place.latitude, place.longitude)
+                    notice = null
+                    if (!HomeMode.alwaysGranted(this)) locStep = 2
+                }
+                refresh()
+            }
+            .addOnFailureListener { notice = R.string.home_fix_failed; refresh() }
     }
 
     /** Shows the chosen level on this screen while the slider moves; the service is idle while MolReel is in front. */
@@ -171,11 +315,17 @@ class MainActivity : ComponentActivity() {
         }
 
         override fun addApps(apps: List<InstalledApp>) {
-            prefs.apps = prefs.apps + apps.map { ChosenApp(it.packageName, it.label) }
-            refresh()
+            val before = prefs.apps.size
+            prefs.apps = prefs.apps + apps.map { ChosenApp(it.packageName, it.label) }.take(Prefs.MAX_APPS - before)
+            // Without Pro only one app works: the others join the list switched off, and the paywall says why.
+            val waiting = prefs.apps.drop(before).map { it.id }.filter { it in prefs.gatedIds() }
+            waiting.forEach { prefs.setAppOn(it, false) }
+            if (waiting.isNotEmpty()) showPaywall(waiting.first()) else refresh()
         }
 
-        override fun setAppOn(id: String, on: Boolean) { prefs.setAppOn(id, on); refresh() }
+        override fun setAppOn(id: String, on: Boolean) {
+            if (prefs.setAppOn(id, on)) refresh() else showPaywall(id)
+        }
 
         override fun pickerShown() { openPicker = false; refresh() }
 
@@ -186,6 +336,93 @@ class MainActivity : ComponentActivity() {
         }
 
         override fun dismissLeftDim() { prefs.leftDim = null; refresh() }
+
+        override fun openPaywall() = showPaywall(null)
+
+        override fun closePaywall() = this@MainActivity.closePaywall()
+
+        override fun startTrial() {
+            // Block Store first: a start from before a reinstall wins, so the week cannot be taken twice.
+            TrialStore.read(this@MainActivity) { stored ->
+                val pro = prefs.pro
+                val now = System.currentTimeMillis()
+                val earlier = listOfNotNull(stored, pro.trialStartedAt).minOrNull()
+                if (earlier == null) {
+                    prefs.pro = pro.copy(trialStartedAt = now)
+                    TrialStore.write(this@MainActivity, now)
+                    HomeMode.sync(this@MainActivity)
+                    unlock()
+                } else {
+                    prefs.pro = pro.copy(trialStartedAt = earlier)
+                    if (prefs.pro.hasPro(now)) unlock() else { notice = R.string.paywall_trial_used; refresh() }
+                }
+            }
+        }
+
+        override fun buy() = billing.buy(this@MainActivity)
+
+        override fun restore() { notice = null; billing.restore() }
+
+        override fun freeThisApp() {
+            paywallApp?.let { prefs.makeFree(it) }
+            closePaywall()
+        }
+
+        override fun setAwayOnly(on: Boolean) { prefs.pro = prefs.pro.copy(awayOnly = on); refresh() }
+
+        override fun setMuteOnLeave(on: Boolean) {
+            prefs.pro = prefs.pro.copy(muteOnLeave = on)
+            // The first time it is switched off, say how to remove the feature completely.
+            if (!on && !prefs.offHintShown) { prefs.offHintShown = true; offHint = true }
+            refresh()
+        }
+
+        override fun setLeaveMode(mode: LeaveMode) {
+            prefs.pro = prefs.pro.copy(leaveMode = mode)
+            if (HomeMode.needsAccess(mode) && !HomeMode.accessGranted(this@MainActivity)) openAccess()
+            refresh()
+        }
+
+        override fun openAccess() {
+            runCatching { startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) }
+        }
+
+        override fun openAppSettings() {
+            offHint = false
+            runCatching { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri())) }
+            refresh()
+        }
+
+        override fun dismissOffHint() { offHint = false; refresh() }
+
+        override fun openWidgetLayout() { widgetLayout = true; refresh() }
+
+        override fun closeWidgetLayout() { widgetLayout = false; refresh() }
+
+        override fun setRestoreOnArrive(on: Boolean) { prefs.pro = prefs.pro.copy(restoreOnArrive = on); refresh() }
+
+        override fun pickPlace(open: Boolean) { placePicker = open; refresh() }
+
+        override fun setPlace(place: Place) {
+            prefs.pro = prefs.pro.copy(place = place)
+            placePicker = false
+            refresh()
+        }
+
+        override fun setHome() {
+            notice = null
+            if (HomeMode.fineGranted(this@MainActivity)) fixHome() else { locStep = 1; refresh() }
+        }
+
+        override fun locAgree() {
+            val step = locStep
+            locStep = 0
+            refresh()
+            if (step == 1) askLocation.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+            else askAlways.launch(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
+        }
+
+        override fun locDecline() { locStep = 0; notice = R.string.home_denied; refresh() }
 
         override fun openWebsite(section: String) {
             runCatching { startActivity(Intent(Intent.ACTION_VIEW, "https://molreel.pages.dev/#$section".toUri())) }
@@ -208,6 +445,31 @@ interface Actions {
     fun openDisplaySettings()
     fun dismissLeftDim()
     fun openWebsite(section: String)
+    fun openPaywall()
+    fun closePaywall()
+    fun startTrial()
+    fun buy()
+    fun restore()
+    /** Make the app that opened the paywall the one free app. */
+    fun freeThisApp()
+    fun setAwayOnly(on: Boolean)
+    fun setMuteOnLeave(on: Boolean)
+    fun setLeaveMode(mode: LeaveMode)
+    fun openAccess()
+    fun openAppSettings()
+    fun dismissOffHint()
+    fun openWidgetLayout()
+    fun closeWidgetLayout()
+    fun setRestoreOnArrive(on: Boolean)
+    fun pickPlace(open: Boolean)
+    fun setPlace(place: Place)
+    /** "Use where I am now": walks through the two location steps, then saves one fix as home. */
+    fun setHome()
+    fun locAgree()
+    fun locDecline()
 }
 
 private const val DISCLOSURE = "disclosure"
+private const val PAYWALL = "paywall"
+private const val PAYWALL_APP = "paywallApp"
+private const val LOC_STEP = "locStep"

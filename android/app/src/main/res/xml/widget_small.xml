@@ -9,4 +9,6 @@
     android:description="@string/widget_desc"
     android:previewLayout="@layout/widget_small"
     android:initialLayout="@layout/widget_small"
+    android:configure="app.reeldim.ui.WidgetConfigActivity"
+    android:widgetFeatures="reconfigurable|configuration_optional"
     android:widgetCategory="home_screen" />

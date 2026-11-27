@@ -39,6 +39,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -47,13 +48,16 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import app.reeldim.DimRule
+import app.reeldim.MasterNote
+import app.reeldim.Prefs
 import app.reeldim.R
 import app.reeldim.engine.InstalledApp
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun Page(title: String, content: @Composable () -> Unit) {
+internal fun Page(title: String, content: @Composable () -> Unit) {
     Scaffold(topBar = { TopAppBar(title = { Text(title, fontWeight = FontWeight.SemiBold) }) }) { padding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
@@ -65,7 +69,7 @@ private fun Page(title: String, content: @Composable () -> Unit) {
 
 /** A grouped block: one surface, rows separated by dividers. */
 @Composable
-private fun Group(footer: String? = null, rows: @Composable () -> Unit) {
+internal fun Group(footer: String? = null, rows: @Composable () -> Unit) {
     Column {
         Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(horizontal = 16.dp)) { rows() }
@@ -78,10 +82,10 @@ private fun Group(footer: String? = null, rows: @Composable () -> Unit) {
 }
 
 @Composable
-private fun Divider() = HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+internal fun Divider() = HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
 
 @Composable
-private fun Line(label: String, value: String? = null, onClick: (() -> Unit)? = null, trailing: @Composable (() -> Unit)? = null) {
+internal fun Line(label: String, value: String? = null, onClick: (() -> Unit)? = null, trailing: @Composable (() -> Unit)? = null) {
     Row(
         Modifier.fillMaxWidth().heightIn(min = 52.dp)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
@@ -104,6 +108,16 @@ fun HomeScreen(ui: Ui, actions: Actions) {
         ui.leftDim?.let { auto -> LeftDimCard(auto, actions) }
         // Shown until both are true: the disclosure was agreed to and the service is on (in either order).
         if (!ui.serviceOn || !ui.consented) SetupCard(ui.consented, actions)
+        ProRow(ui, actions)
+
+        val note = DimRule.masterNote(ui.enabled, ui.apps.map { it.id }, ui.offIds)
+        Group(footer = stringResource(when (note) {
+            MasterNote.OFF -> R.string.enabled_footer_off
+            MasterNote.NO_APP_ON -> R.string.enabled_footer_none
+            MasterNote.NORMAL -> R.string.enabled_footer
+        })) {
+            Line(stringResource(R.string.enabled), trailing = { Switch(checked = ui.enabled, onCheckedChange = actions::setEnabled) })
+        }
 
         Group {
             Text(stringResource(R.string.apps_title), style = MaterialTheme.typography.titleMedium,
@@ -114,16 +128,20 @@ fun HomeScreen(ui: Ui, actions: Actions) {
             }
             ui.apps.forEach { app ->
                 val label = ui.installed.firstOrNull { it.packageName == app.id }?.label ?: app.label
-                val on = app.id !in ui.offIds
+                // An app waiting for Pro reads as off: it is not dimming, and switching it on opens the paywall.
+                val waiting = app.id in ui.gated
+                val on = app.id !in ui.offIds && !waiting
                 Row(Modifier.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     AppIcon(app.id, label)
                     Spacer(Modifier.width(10.dp))
                     Text(label, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, maxLines = 1,
                         color = if (on) Color.Unspecified else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f))
+                    if (waiting) LockMark()
                     // The same switch as the widget tile: off keeps the app in the list but never dims it.
+                    // With the master switch off the switches fade (as on the widget) but still work: each app's choice is kept.
                     Switch(checked = on, onCheckedChange = { actions.setAppOn(app.id, it) },
-                        modifier = Modifier.semantics { contentDescription = label })
+                        modifier = Modifier.alpha(if (ui.enabled) 1f else 0.22f).semantics { contentDescription = label })
                     val removeLabel = stringResource(R.string.apps_remove_cd, label)
                     TextButton(onClick = { actions.removeApp(app.id) }, modifier = Modifier.semantics { contentDescription = removeLabel }) {
                         Text(stringResource(R.string.apps_remove))
@@ -152,11 +170,11 @@ fun HomeScreen(ui: Ui, actions: Actions) {
             )
         }
 
-        Group(footer = stringResource(R.string.enabled_footer)) {
-            Line(stringResource(R.string.enabled), trailing = { Switch(checked = ui.enabled, onCheckedChange = actions::setEnabled) })
-        }
+        HomeModeGroup(ui, actions)
 
         Group {
+            Line(stringResource(R.string.widget_layout_title), onClick = actions::openWidgetLayout)
+            Divider()
             Line(stringResource(R.string.privacy_policy), onClick = { actions.openWebsite("privacy") })
             Divider()
             Line(stringResource(R.string.support), onClick = { actions.openWebsite("support") })
@@ -237,6 +255,8 @@ private fun AppPicker(ui: Ui, onDismiss: () -> Unit, onAdd: (List<InstalledApp>)
     val available = remember(ui.installed, chosenIds) { ui.installed.filter { it.packageName !in chosenIds } }
     var query by remember { mutableStateOf("") }
     var chosen by remember { mutableStateOf(setOf<String>()) }
+    // Pro holds up to MAX_APPS; boxes beyond the room left stay empty.
+    val room = Prefs.MAX_APPS - ui.apps.size
     val shown = remember(available, query) {
         val q = query.trim().lowercase()
         if (q.isEmpty()) available else available.filter { it.label.lowercase().contains(q) || it.packageName.lowercase().contains(q) }
@@ -258,7 +278,7 @@ private fun AppPicker(ui: Ui, onDismiss: () -> Unit, onAdd: (List<InstalledApp>)
                             val checked = app.packageName in chosen
                             Row(
                                 Modifier.fillMaxWidth().toggleable(value = checked, role = Role.Checkbox, onValueChange = { on ->
-                                    chosen = if (on) chosen + app.packageName else chosen - app.packageName
+                                    chosen = if (!on) chosen - app.packageName else if (chosen.size < room) chosen + app.packageName else chosen
                                 }).padding(vertical = 2.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
