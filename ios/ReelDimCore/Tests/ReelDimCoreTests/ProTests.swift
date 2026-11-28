@@ -22,6 +22,23 @@ private func settings(_ ids: [String], enabled: Bool = true) -> Settings {
         #expect(!pro.locked(s, targetId: "a", at: t0))
     }
 
+    /// The lock must not depend on whether a waiting app happens to be switched on: every app but the free one needs Pro.
+    @Test func withoutProEveryAppButTheFreeOneIsGatedWhetherOnOrOff() {
+        let pro = ProState()
+        var s = settings(["a", "b", "c"])
+        s.targets[2].entry = false
+        #expect(!pro.gated(s, targetId: "a", at: t0))
+        #expect(pro.gated(s, targetId: "b", at: t0))
+        #expect(pro.gated(s, targetId: "c", at: t0))
+        // Nothing switched on: the free place is open, so nothing is gated.
+        for index in s.targets.indices { s.targets[index].entry = false }
+        #expect(!pro.gated(s, targetId: "c", at: t0))
+        // With Pro nothing is gated.
+        var owned = ProState()
+        owned.owned = true
+        #expect(!owned.gated(settings(["a", "b"]), targetId: "b", at: t0))
+    }
+
     @Test func freeAppCanBeChosenAndFallsBackWhenSwitchedOff() {
         var pro = ProState()
         pro.freeTargetId = "b"

@@ -115,6 +115,13 @@ public struct ProState: Equatable, Sendable, Codable {
             && targetId != freeTarget(in: settings)
     }
 
+    /// Without Pro and another app is the working one: this app cannot be switched on (or is waiting, if it is on).
+    /// This is what a lock on the screen means, so an app that is switched off is locked like one that is waiting.
+    public func gated(_ settings: Settings, targetId: String, at now: Int) -> Bool {
+        guard !hasPro(at: now), let free = freeTarget(in: settings) else { return false }
+        return free != targetId
+    }
+
     /// Move the high-water mark. Returns true when it moved far enough to be worth saving.
     public mutating func see(_ now: Int) -> Bool {
         guard now > latestSeenAt + 3_600_000 else { return false }

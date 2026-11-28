@@ -75,9 +75,9 @@ final class AppModel {
         reloadWidgets()
     }
 
-    /// Switched on, but waiting for Pro.
+    /// Needs Pro: another app has the free place, whether this one is switched on or off.
     func isLocked(_ target: Target) -> Bool {
-        pro.locked(state.settings, targetId: target.id, at: ProFile.now)
+        pro.gated(state.settings, targetId: target.id, at: ProFile.now)
     }
 
     /// A free user may add or switch on an app only while no other app is using the free place.

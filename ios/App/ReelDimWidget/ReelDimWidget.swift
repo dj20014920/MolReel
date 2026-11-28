@@ -64,7 +64,7 @@ struct AutoDimProvider: AppIntentTimelineProvider {
         let pro = ProFile.load()
         let now = Int(date.timeIntervalSince1970 * 1000)
         let targets = state.settings.targets.map {
-            let locked = pro.locked(state.settings, targetId: $0.id, at: now)
+            let locked = pro.gated(state.settings, targetId: $0.id, at: now)
             return WidgetTarget(id: $0.id, label: $0.label, isOn: $0.entry && !locked, locked: locked,
                                 icon: SharedStore.widgetIconURL($0.id).flatMap { UIImage(contentsOfFile: $0.path) })
         }
