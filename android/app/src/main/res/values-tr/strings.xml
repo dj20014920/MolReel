@@ -23,7 +23,7 @@
     <string name="apps_remove">Kaldır</string>
     <string name="apps_remove_cd">%1$s kaldır</string>
     <string name="strength_title">Uygulama açılınca parlaklık</string>
-    <string name="strength_footer">Sürüklerken bu ekranda önizlenir. Ekran zaten daha karanlıksa olduğu gibi kalır.</string>
+    <string name="strength_footer">Önizleme için kaydırıcıyı sürükleyin; bu ekranda hemen görürsünüz. Ekran zaten daha karanlıksa olduğu gibi kalır.</string>
     <string name="enabled">Otomatik karart</string>
     <string name="enabled_footer">Seçilen bir uygulamayı açınca hemen kararır; çıkınca eski haline döner.</string>
     <string name="privacy_policy">Gizlilik politikası</string>
@@ -57,7 +57,7 @@
     <string name="paywall_perk_apps">20 uygulamaya kadar karart (ücretsiz: 1 uygulama)</string>
     <string name="paywall_perk_away">Yalnızca dışarıdayken karart</string>
     <string name="paywall_perk_sound">Dışarı çıkınca kendiliğinden sessizleşir: sesi kapat, sessiz, titreşim veya Rahatsız Etmeyin. Eve gelince her şey eski haline döner.</string>
-    <string name="paywall_trial_terms">Pro\'nun her şeyini 7 gün ücretsiz deneyin. 7 günün sonunda yalnızca bir uygulama karartılmaya devam eder ve ev modu durur. Otomatik olarak hiçbir ücret alınmaz. Pro\'yu korumak isterseniz Google Play\'in gösterdiği fiyattan bir kez ödersiniz.</string>
+    <string name="paywall_trial_terms">Pro\'nun her şeyini 7 gün ücretsiz deneyin. 7 günün sonunda yalnızca bir uygulama karartılmaya devam eder ve Dışarıda modu durur. Otomatik olarak hiçbir ücret alınmaz. Pro\'yu korumak isterseniz Google Play\'in gösterdiği fiyattan bir kez ödersiniz.</string>
     <string name="paywall_trial_button">7 gün ücretsiz dene</string>
     <string name="paywall_trial_used">Ücretsiz haftanızı zaten kullandınız.</string>
     <string name="paywall_pending">Satın alma işleminiz onay bekliyor. Onaylanır onaylanmaz Pro açılır.</string>
@@ -79,7 +79,7 @@
     <string name="loc2_what">MolReel kapalıyken bile evin yakınında (yaklaşık 150 m) olup olmadığınız. Bunun için konum izni “Her zaman izin ver” olmalıdır.</string>
     <string name="loc2_why">Evden çıktığınızı ya da geldiğinizi fark etmek için; böylece yalnızca dışarıdayken karartır ve çıkarken telefonu sessize alır (ses kapalı, sessiz, titreşim veya Rahatsız Etmeyin).</string>
     <string name="loc2_data">Kontrolü bu telefonda Google Play hizmetleri yapar. MolReel yalnızca evin koordinatlarını ve “evde” veya “dışarıda” bilgisini saklar; asla göndermez ya da paylaşmaz.</string>
-    <string name="loc_later">Kabul etmezseniz MolReel\'in geri kalanı her zamanki gibi çalışır. Ev modunu daha sonra ayarlayabilirsiniz.</string>
+    <string name="loc_later">Kabul etmezseniz MolReel\'in geri kalanı her zamanki gibi çalışır. Dışarıda modunu daha sonra ayarlayabilirsiniz.</string>
     <string name="home_title">Dışarıda modu</string>
     <string name="home_place">Şu an neredesiniz</string>
     <string name="home_place_home">Evde</string>
@@ -91,14 +91,14 @@
     <string name="home_restore">Eve gelince eski haline döndür</string>
     <string name="home_set">Evimi ayarla</string>
     <string name="home_status_none">Henüz ayarlanmadı</string>
-    <string name="home_status_on">İzleniyor</string>
+    <string name="home_status_on">Ayarlandı</string>
     <string name="home_status_no_always">“Her zaman izin ver” gerekir</string>
     <string name="home_event_left">Dışarı çıkıldı, %1$s</string>
     <string name="home_event_left_muted">Dışarı çıkıldı ve ses kapatıldı, %1$s</string>
     <string name="home_event_arrived">Eve gelindi, %1$s</string>
     <string name="home_event_arrived_restored">Eve gelindi, her şey eski haline döndü, %1$s</string>
     <string name="home_footer">“Evimi ayarla”, şu an bulunduğunuz yeri ev olarak yalnızca bu telefonda kaydeder. Çıktığınızı ya da geldiğinizi fark etmesi birkaç dakika sürebilir. Yanlışsa düzeltmek için “Şu an neredesiniz”e dokunun.</string>
-    <string name="home_denied">Konum olmadan ev modu çalışamaz. MolReel\'in geri kalanı her zamanki gibi çalışır.</string>
+    <string name="home_denied">Konum olmadan Dışarıda modu çalışamaz. MolReel\'in geri kalanı her zamanki gibi çalışır.</string>
     <string name="home_fix_failed">Nerede olduğunuz bulunamadı. Hassas konuma izin verildiğinden emin olun, gökyüzünün göründüğü bir yere gidin ve tekrar deneyin.</string>
     <string name="widget_trial_days">Pro %1$d g</string>
     <string name="widget_locked_cd">%1$s, Pro gerekir</string>
@@ -127,10 +127,10 @@
     <string name="widget_layout_hint">Neyin gösterileceğini seçmek için bir kutuya dokunun.</string>
     <string name="widget_layout_small">Küçük widget ilk dört kutuyu kullanır.</string>
     <string name="widget_layout_hold">Yalnızca o widget\'ı ayarlamak için widget\'a basılı tutup Ayarlar\'ı seçin.</string>
-    <string name="slot_auto">Otomatik</string>
-    <string name="slot_all">Tüm uygulamalar anahtarı</string>
+    <string name="slot_auto">Otomatik doldur</string>
+    <string name="slot_all">Tümünü aç/kapat</string>
     <string name="slot_empty">Boş bırak</string>
-    <string name="slot_follow">Uygulamadaki gibi</string>
+    <string name="slot_follow">Uygulamada ayarlandığı gibi</string>
     <string name="widget_layout_reset">Varsayılana sıfırla</string>
     <string name="widget_slot_n">Kutu %1$d</string>
     <string name="slot_apps">Uygulamalar</string>

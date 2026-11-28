@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">MolReel</string>
     <string name="setup_title">한 가지만 켜면 돼요</string>
-    <string name="setup_body">앱을 여는 순간 바로 어두워지려면 MolReel의 접근성 권한을 켜야 해요.</string>
+    <string name="setup_body">앱을 여는 순간 바로 어둡게 하려면 MolReel의 접근성 권한을 켜야 해요.</string>
     <string name="setup_body_settings">목록에서 MolReel을 찾아 켜 주세요. 안 보이면 ‘설치된 앱’이나 ‘다운로드한 앱’을 눌러요.</string>
     <string name="setup_turn_on">켜기</string>
     <string name="setup_open_settings">설정 열기</string>
@@ -23,7 +23,7 @@
     <string name="apps_remove">빼기</string>
     <string name="apps_remove_cd">%1$s 빼기</string>
     <string name="strength_title">앱을 열 때 밝기</string>
-    <string name="strength_footer">움직이는 동안 이 화면에서 미리 보여 줘요. 화면이 이미 더 어두우면 그대로 둬요.</string>
+    <string name="strength_footer">막대를 움직이면 이 화면에서 바로 미리 볼 수 있어요. 화면이 이미 더 어두우면 그대로 둬요.</string>
     <string name="enabled">자동으로 어둡게</string>
     <string name="enabled_footer">고른 앱을 열면 바로 어두워지고, 나가면 원래대로 돌아와요.</string>
     <string name="privacy_policy">개인정보 처리방침</string>
@@ -57,7 +57,7 @@
     <string name="paywall_perk_apps">앱을 최대 20개까지 어둡게 (무료는 1개)</string>
     <string name="paywall_perk_away">밖에서만 화면 어둡게</string>
     <string name="paywall_perk_sound">외출할 때 알아서 조용히 — 소리 끄기, 무음, 진동, 방해금지 중에 골라요. 집에 오면 원래대로예요.</string>
-    <string name="paywall_trial_terms">Pro 전체를 7일 동안 무료로 써 볼 수 있어요. 7일이 지나면 앱 1개만 계속 어두워지고, 집 모드는 멈춰요. 돈이 자동으로 나가지는 않아요. 계속 쓰고 싶으면 Google Play에 표시된 가격으로 한 번만 결제하면 돼요.</string>
+    <string name="paywall_trial_terms">Pro 전체를 7일 동안 무료로 써 볼 수 있어요. 7일이 지나면 앱 1개만 계속 어두워지고, 외출 모드는 멈춰요. 돈이 자동으로 나가지는 않아요. 계속 쓰고 싶으면 Google Play에 표시된 가격으로 한 번만 결제하면 돼요.</string>
     <string name="paywall_trial_button">7일 무료로 써 보기</string>
     <string name="paywall_trial_used">무료 체험은 이미 썼어요.</string>
     <string name="paywall_pending">결제가 승인되기를 기다리고 있어요. 승인되면 Pro가 바로 켜져요.</string>
@@ -70,7 +70,7 @@
     <string name="paywall_free_app">무료로 이 앱 하나만 어둡게 하기</string>
     <string name="paywall_close">닫기</string>
     <string name="paywall_cancelled">결제하지 않았어요. 언제든 다시 할 수 있어요.</string>
-    <string name="paywall_error">결제를 끝내지 못했어요. 잠시 뒤에 다시 해 주세요.</string>
+    <string name="paywall_error">결제를 마치지 못했어요. 잠시 뒤 다시 해 주세요.</string>
     <string name="loc_title">위치 안내</string>
     <string name="loc_step">%1$d / 2단계</string>
     <string name="loc1_what">‘집 설정하기’를 누르는 그 순간, 지금 있는 곳의 정확한 위치를 한 번만 읽어요. 위도와 경도만 기억해요.</string>
@@ -79,7 +79,7 @@
     <string name="loc2_what">MolReel을 닫아 둔 때에도 집 근처(약 150m)에 들어오고 나가는지 확인해요. 이를 위해 위치 권한을 ‘항상 허용’으로 해야 해요.</string>
     <string name="loc2_why">집을 나가거나 도착한 걸 알아서, 집 밖에서만 어둡게 하고 외출할 때 휴대폰을 조용하게(소리 끄기·무음·진동·방해금지) 하려고요.</string>
     <string name="loc2_data">확인은 Google Play 서비스가 이 휴대전화 안에서 해요. MolReel은 집의 좌표와 ‘집/밖’만 저장하고, 밖으로 보내거나 나누지 않아요.</string>
-    <string name="loc_later">동의하지 않아도 MolReel의 나머지 기능은 그대로 쓸 수 있어요. 집 모드는 나중에 다시 설정할 수 있어요.</string>
+    <string name="loc_later">동의하지 않아도 MolReel의 나머지 기능은 그대로 쓸 수 있어요. 외출 모드는 나중에 다시 설정할 수 있어요.</string>
     <string name="home_title">외출 모드</string>
     <string name="home_place">지금 있는 곳</string>
     <string name="home_place_home">집</string>
@@ -90,15 +90,15 @@
     <string name="home_mute">외출할 때 조용히</string>
     <string name="home_restore">집에 오면 원래대로</string>
     <string name="home_set">집 설정하기</string>
-    <string name="home_status_none">아직 안 했어요</string>
-    <string name="home_status_on">지켜보는 중</string>
+    <string name="home_status_none">아직 설정 안 했어요</string>
+    <string name="home_status_on">설정했어요</string>
     <string name="home_status_no_always">‘항상 허용’이 필요해요</string>
     <string name="home_event_left">%1$s 외출했어요.</string>
     <string name="home_event_left_muted">%1$s 외출해서 소리를 껐어요.</string>
-    <string name="home_event_arrived">%1$s 집에 도착했어요</string>
+    <string name="home_event_arrived">%1$s 집에 왔어요.</string>
     <string name="home_event_arrived_restored">%1$s 집에 와서 원래대로 되돌렸어요.</string>
     <string name="home_footer">‘집 설정하기’는 지금 있는 곳을 집으로 이 휴대전화에만 저장해요. 나가고 들어온 걸 알아채는 데 몇 분 걸릴 수 있어요. 틀리면 ‘지금 있는 곳’을 눌러 고쳐요.</string>
-    <string name="home_denied">위치 권한이 없으면 집 모드를 쓸 수 없어요. 나머지는 그대로 쓸 수 있어요.</string>
+    <string name="home_denied">위치 권한이 없으면 외출 모드를 쓸 수 없어요. 나머지는 그대로 쓸 수 있어요.</string>
     <string name="home_fix_failed">지금 있는 곳을 찾지 못했어요. 정확한 위치를 허용했는지 확인하고, 하늘이 트인 곳에서 다시 해 주세요.</string>
     <string name="widget_trial_days">Pro %1$d일</string>
     <string name="widget_locked_cd">%1$s, Pro가 필요해요</string>
@@ -127,10 +127,10 @@
     <string name="widget_layout_hint">칸을 눌러 넣을 것을 골라 주세요.</string>
     <string name="widget_layout_small">작은 위젯은 앞의 네 칸을 써요.</string>
     <string name="widget_layout_hold">위젯을 길게 눌러 ‘설정’을 고르면 그 위젯만 다르게 꾸밀 수 있어요.</string>
-    <string name="slot_auto">자동</string>
-    <string name="slot_all">전체 스위치</string>
+    <string name="slot_auto">알아서 채우기</string>
+    <string name="slot_all">전체 켜고 끄기</string>
     <string name="slot_empty">비워 두기</string>
-    <string name="slot_follow">앱 설정 따르기</string>
+    <string name="slot_follow">앱에서 꾸민 대로</string>
     <string name="widget_layout_reset">기본 배치로 되돌리기</string>
     <string name="widget_slot_n">칸 %1$d</string>
     <string name="slot_apps">앱</string>

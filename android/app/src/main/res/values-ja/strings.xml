@@ -23,7 +23,7 @@
     <string name="apps_remove">外す</string>
     <string name="apps_remove_cd">%1$s を外す</string>
     <string name="strength_title">アプリを開いたときの明るさ</string>
-    <string name="strength_footer">動かしている間、この画面で試せます。画面がすでに暗い場合はそのままにします。</string>
+    <string name="strength_footer">バーを動かすと、この画面ですぐに確かめられます。画面がすでに暗いときはそのままです。</string>
     <string name="enabled">自動で暗くする</string>
     <string name="enabled_footer">選んだアプリを開くとすぐ暗くなり、離れると元に戻ります。</string>
     <string name="privacy_policy">プライバシーポリシー</string>
@@ -57,7 +57,7 @@
     <string name="paywall_perk_apps">最大20個のアプリを暗くする（無料は1個）</string>
     <string name="paywall_perk_away">外にいるときだけ画面を暗くする</string>
     <string name="paywall_perk_sound">おでかけするときに自動で静かに。音を消す・マナーモード・バイブ・サイレントモードから選べます。家に着けば元どおりです。</string>
-    <string name="paywall_trial_terms">Proのすべてを7日間、無料で試せます。7日がすぎると、暗くなるのは1つのアプリだけになり、ホームモードは止まります。自動で料金がかかることはありません。続けたいときは、Google Playに表示される価格で1回だけお支払いください。</string>
+    <string name="paywall_trial_terms">Proのすべてを7日間、無料で試せます。7日がすぎると、暗くなるのは1つのアプリだけになり、おでかけモードは止まります。自動で料金がかかることはありません。続けたいときは、Google Playに表示される価格で1回だけお支払いください。</string>
     <string name="paywall_trial_button">7日間無料で試す</string>
     <string name="paywall_trial_used">無料のお試しはすでに使いました。</string>
     <string name="paywall_pending">購入の承認を待っています。承認されるとすぐにProがオンになります。</string>
@@ -79,7 +79,7 @@
     <string name="loc2_what">MolReelを閉じているときでも、家の近く（約150m）にいるかどうかを確認します。そのため、位置情報を「常に許可」にする必要があります。</string>
     <string name="loc2_why">家を出たことや着いたことに気づいて、家の外でだけ暗くし、出かけるときにスマホを静かに（音を消す・消音・バイブ・おやすみモード）するためです。</string>
     <string name="loc2_data">確認はこのスマートフォンの中で、Google Playサービスが行います。MolReelが保存するのは家の座標と「家」「外」だけで、外へ送ったり共有したりしません。</string>
-    <string name="loc_later">同意しなくても、MolReelのほかの機能はそのまま使えます。ホームモードはあとから設定できます。</string>
+    <string name="loc_later">同意しなくても、MolReelのほかの機能はそのまま使えます。おでかけモードはあとから設定できます。</string>
     <string name="home_title">おでかけモード</string>
     <string name="home_place">いまいる場所</string>
     <string name="home_place_home">家</string>
@@ -91,14 +91,14 @@
     <string name="home_restore">家に着いたら元に戻す</string>
     <string name="home_set">家を設定</string>
     <string name="home_status_none">まだ設定していません</string>
-    <string name="home_status_on">見守り中</string>
+    <string name="home_status_on">設定しました</string>
     <string name="home_status_no_always">「常に許可」が必要です</string>
     <string name="home_event_left">%1$s おでかけしました</string>
     <string name="home_event_left_muted">%1$s おでかけして、音を消しました</string>
     <string name="home_event_arrived">%1$s 家に着きました</string>
     <string name="home_event_arrived_restored">%1$s 家に着いて、元に戻しました</string>
     <string name="home_footer">「家を設定」は、いまいる場所を家としてこのスマートフォンにだけ保存します。出入りに気づくまで数分かかることがあります。違っていたら「いまいる場所」をタップして直せます。</string>
-    <string name="home_denied">位置情報がないとホームモードは使えません。ほかの機能はそのまま使えます。</string>
+    <string name="home_denied">位置情報がないとおでかけモードは使えません。ほかの機能はそのまま使えます。</string>
     <string name="home_fix_failed">いまの場所が見つかりませんでした。正確な位置情報が許可されているか確認して、空が開けた場所でもう一度お試しください。</string>
     <string name="widget_trial_days">Pro %1$d日</string>
     <string name="widget_locked_cd">%1$s、Proが必要です</string>
@@ -127,10 +127,10 @@
     <string name="widget_layout_hint">マスをタップして、入れるものを選んでください。</string>
     <string name="widget_layout_small">小さいウィジェットは最初の4マスを使います。</string>
     <string name="widget_layout_hold">ウィジェットを長押しして「設定」を選ぶと、そのウィジェットだけ変えられます。</string>
-    <string name="slot_auto">自動</string>
-    <string name="slot_all">すべてのアプリのスイッチ</string>
+    <string name="slot_auto">自動で入れる</string>
+    <string name="slot_all">全アプリのオン/オフ</string>
     <string name="slot_empty">空にする</string>
-    <string name="slot_follow">アプリの設定に合わせる</string>
+    <string name="slot_follow">アプリでの設定どおり</string>
     <string name="widget_layout_reset">初期の配置に戻す</string>
     <string name="widget_slot_n">マス%1$d</string>
     <string name="slot_apps">アプリ</string>

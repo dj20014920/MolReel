@@ -23,7 +23,7 @@
     <string name="apps_remove">हटाएँ</string>
     <string name="apps_remove_cd">%1$s हटाएँ</string>
     <string name="strength_title">ऐप खोलने पर चमक</string>
-    <string name="strength_footer">खिसकाते समय इसी स्क्रीन पर दिखता है। स्क्रीन पहले से ज़्यादा मंद हो तो वैसी ही रहती है।</string>
+    <string name="strength_footer">स्लाइडर खींचकर इसी स्क्रीन पर तुरंत पूर्वावलोकन देखें। स्क्रीन पहले से ज़्यादा मंद हो तो वैसी ही रहती है।</string>
     <string name="enabled">अपने-आप मंद करें</string>
     <string name="enabled_footer">चुना ऐप खोलते ही स्क्रीन मंद होती है; निकलते ही पहले जैसी हो जाती है।</string>
     <string name="privacy_policy">निजता नीति</string>
@@ -57,7 +57,7 @@
     <string name="paywall_perk_apps">20 ऐप तक मंद करें (मुफ़्त: 1 ऐप)</string>
     <string name="paywall_perk_away">सिर्फ़ बाहर होने पर मंद करें</string>
     <string name="paywall_perk_sound">बाहर जाते ही फ़ोन अपने-आप शांत: आवाज़ बंद, साइलेंट, वाइब्रेट या डू नॉट डिस्टर्ब। घर आने पर सब पहले जैसा।</string>
-    <string name="paywall_trial_terms">Pro की सारी सुविधाएँ 7 दिन मुफ़्त आज़माएँ। 7 दिन बाद सिर्फ़ एक ऐप मंद होता रहेगा और होम मोड बंद हो जाएगा। कुछ भी अपने-आप नहीं कटता। Pro रखना चाहें तो Google Play में दिखे दाम पर एक ही बार भुगतान करें।</string>
+    <string name="paywall_trial_terms">Pro की सारी सुविधाएँ 7 दिन मुफ़्त आज़माएँ। 7 दिन बाद सिर्फ़ एक ऐप मंद होता रहेगा और बाहर जाने का मोड बंद हो जाएगा। कुछ भी अपने-आप नहीं कटता। Pro रखना चाहें तो Google Play में दिखे दाम पर एक ही बार भुगतान करें।</string>
     <string name="paywall_trial_button">7 दिन मुफ़्त आज़माएँ</string>
     <string name="paywall_trial_used">आप अपना मुफ़्त हफ़्ता पहले ही इस्तेमाल कर चुके हैं।</string>
     <string name="paywall_pending">आपकी खरीदारी मंज़ूरी का इंतज़ार कर रही है। मंज़ूर होते ही Pro चालू हो जाएगा।</string>
@@ -79,7 +79,7 @@
     <string name="loc2_what">क्या आप घर के पास (लगभग 150 मी.) हैं, MolReel बंद होने पर भी। इसके लिए लोकेशन “हर समय अनुमति दें” पर होनी चाहिए।</string>
     <string name="loc2_why">यह जानने के लिए कि आप कब निकले या पहुँचे, ताकि सिर्फ़ घर के बाहर मंद करे और निकलते समय फ़ोन को शांत करे (आवाज़ बंद, साइलेंट, वाइब्रेट या परेशान न करें)।</string>
     <string name="loc2_data">जाँच इसी फ़ोन में Google Play services करती है। MolReel सिर्फ़ घर के निर्देशांक और “घर पर” या “बाहर” सेव करता है, और उन्हें कभी भेजता या साझा नहीं करता।</string>
-    <string name="loc_later">सहमत न हों तो MolReel की बाकी सुविधाएँ पहले जैसी चलती रहेंगी। होम मोड बाद में सेट किया जा सकता है।</string>
+    <string name="loc_later">सहमत न हों तो MolReel की बाकी सुविधाएँ पहले जैसी चलती रहेंगी। बाहर जाने का मोड बाद में सेट किया जा सकता है।</string>
     <string name="home_title">बाहर जाने का मोड</string>
     <string name="home_place">आप अभी कहाँ हैं</string>
     <string name="home_place_home">घर पर</string>
@@ -91,14 +91,14 @@
     <string name="home_restore">घर आने पर पहले जैसा कर दें</string>
     <string name="home_set">मेरा घर सेट करें</string>
     <string name="home_status_none">अभी सेट नहीं है</string>
-    <string name="home_status_on">निगरानी चालू है</string>
+    <string name="home_status_on">सेट है</string>
     <string name="home_status_no_always">“हर समय अनुमति दें” चाहिए</string>
     <string name="home_event_left">बाहर गए, %1$s</string>
     <string name="home_event_left_muted">बाहर गए और आवाज़ बंद की, %1$s</string>
     <string name="home_event_arrived">घर पहुँचे, %1$s</string>
     <string name="home_event_arrived_restored">घर आए और सब पहले जैसा किया, %1$s</string>
     <string name="home_footer">“मेरा घर सेट करें” आपकी अभी की जगह को घर के रूप में सेव करता है, सिर्फ़ इसी फ़ोन में। निकलने या पहुँचने का पता चलने में कुछ मिनट लग सकते हैं। गलत हो तो ठीक करने के लिए “आप अभी कहाँ हैं” पर टैप करें।</string>
-    <string name="home_denied">लोकेशन के बिना होम मोड काम नहीं कर सकता। MolReel की बाकी सुविधाएँ पहले जैसी चलती हैं।</string>
+    <string name="home_denied">लोकेशन के बिना बाहर जाने का मोड काम नहीं कर सकता। MolReel की बाकी सुविधाएँ पहले जैसी चलती हैं।</string>
     <string name="home_fix_failed">आपकी जगह नहीं मिल सकी। जाँचें कि सटीक लोकेशन की अनुमति है, खुले आसमान वाली जगह जाएँ और फिर कोशिश करें।</string>
     <string name="widget_trial_days">Pro %1$d दिन</string>
     <string name="widget_locked_cd">%1$s, Pro चाहिए</string>
@@ -127,10 +127,10 @@
     <string name="widget_layout_hint">किसी खाने पर टैप करके चुनें कि उसमें क्या दिखे।</string>
     <string name="widget_layout_small">छोटा विजेट पहले चार खानों का इस्तेमाल करता है।</string>
     <string name="widget_layout_hold">किसी विजेट को देर तक दबाकर ‘सेटिंग’ चुनें, ताकि सिर्फ़ वही विजेट अलग सजे।</string>
-    <string name="slot_auto">अपने-आप</string>
-    <string name="slot_all">सभी ऐप का स्विच</string>
+    <string name="slot_auto">अपने-आप भरें</string>
+    <string name="slot_all">सभी ऐप चालू/बंद</string>
     <string name="slot_empty">खाली रखें</string>
-    <string name="slot_follow">ऐप जैसा ही</string>
+    <string name="slot_follow">जैसा ऐप में सेट है</string>
     <string name="widget_layout_reset">डिफ़ॉल्ट पर लौटाएँ</string>
     <string name="widget_slot_n">खाना %1$d</string>
     <string name="slot_apps">ऐप</string>

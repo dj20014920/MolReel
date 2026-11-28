@@ -23,7 +23,7 @@
     <string name="apps_remove">Retirer</string>
     <string name="apps_remove_cd">Retirer %1$s</string>
     <string name="strength_title">Luminosité à l\'ouverture d\'une appli</string>
-    <string name="strength_footer">Aperçu sur cet écran pendant que vous glissez. Si l\'écran est déjà plus sombre, rien ne change.</string>
+    <string name="strength_footer">Faites glisser le curseur pour voir l\'aperçu sur cet écran. Si l\'écran est déjà plus sombre, il reste tel quel.</string>
     <string name="enabled">Assombrir automatiquement</string>
     <string name="enabled_footer">Ouvrir une appli choisie assombrit tout de suite ; la quitter rétablit la luminosité.</string>
     <string name="privacy_policy">Politique de confidentialité</string>
@@ -57,7 +57,7 @@
     <string name="paywall_perk_apps">Assombrir jusqu\'à 20 applis (gratuit : 1 appli)</string>
     <string name="paywall_perk_away">Assombrir seulement quand vous êtes dehors</string>
     <string name="paywall_perk_sound">Le téléphone se tait tout seul quand vous sortez : son coupé, silencieux, vibreur ou Ne pas déranger. À la maison, tout redevient comme avant.</string>
-    <string name="paywall_trial_terms">Essayez tout Pro gratuitement pendant 7 jours. Ensuite, une seule appli reste assombrie et le mode maison s\'arrête. Rien n\'est facturé automatiquement. Si vous voulez garder Pro, vous payez une seule fois, au prix affiché par Google Play.</string>
+    <string name="paywall_trial_terms">Essayez tout Pro gratuitement pendant 7 jours. Ensuite, une seule appli reste assombrie et le mode sortie s\'arrête. Rien n\'est facturé automatiquement. Si vous voulez garder Pro, vous payez une seule fois, au prix affiché par Google Play.</string>
     <string name="paywall_trial_button">Essayer 7 jours gratuitement</string>
     <string name="paywall_trial_used">Vous avez déjà utilisé votre semaine gratuite.</string>
     <string name="paywall_pending">Votre achat attend d\'être approuvé. Pro s\'activera dès qu\'il le sera.</string>
@@ -79,7 +79,7 @@
     <string name="loc2_what">Si vous êtes près de chez vous (environ 150 m), même quand MolReel est fermée. Pour cela, la position doit être réglée sur « Toujours autoriser ».</string>
     <string name="loc2_why">Pour remarquer quand vous partez ou arrivez, afin d\'assombrir seulement hors de chez vous et de rendre le téléphone discret (son coupé, silencieux, vibreur ou Ne pas déranger) en sortant.</string>
     <string name="loc2_data">La vérification est faite par les services Google Play sur ce téléphone. MolReel n\'enregistre que les coordonnées de la maison et « à la maison » ou « dehors », et ne les envoie ni ne les partage jamais.</string>
-    <string name="loc_later">Si vous refusez, le reste de MolReel fonctionne comme d\'habitude. Vous pourrez régler le mode maison plus tard.</string>
+    <string name="loc_later">Si vous refusez, le reste de MolReel fonctionne comme d\'habitude. Vous pourrez régler le mode sortie plus tard.</string>
     <string name="home_title">Mode sortie</string>
     <string name="home_place">Où vous êtes maintenant</string>
     <string name="home_place_home">À la maison</string>
@@ -91,14 +91,14 @@
     <string name="home_restore">Tout remettre en rentrant</string>
     <string name="home_set">Définir ma maison</string>
     <string name="home_status_none">Pas encore définie</string>
-    <string name="home_status_on">Surveillance active</string>
+    <string name="home_status_on">Définie</string>
     <string name="home_status_no_always">Nécessite « Toujours autoriser »</string>
     <string name="home_event_left">Sorti, %1$s</string>
     <string name="home_event_left_muted">Sorti, son coupé, %1$s</string>
     <string name="home_event_arrived">Arrivée à la maison, %1$s</string>
     <string name="home_event_arrived_restored">Rentré, tout remis comme avant, %1$s</string>
     <string name="home_footer">« Définir ma maison » enregistre l\'endroit où vous êtes comme votre maison, sur ce téléphone uniquement. Il peut falloir quelques minutes pour remarquer un départ ou une arrivée. En cas d\'erreur, touchez « Où vous êtes maintenant » pour corriger.</string>
-    <string name="home_denied">Sans la position, le mode maison ne peut pas fonctionner. Tout le reste de MolReel fonctionne comme d\'habitude.</string>
+    <string name="home_denied">Sans la position, le mode sortie ne peut pas fonctionner. Tout le reste de MolReel fonctionne comme d\'habitude.</string>
     <string name="home_fix_failed">Impossible de trouver où vous êtes. Vérifiez que la position précise est autorisée, allez à un endroit dégagé et réessayez.</string>
     <string name="widget_trial_days">Pro %1$d j</string>
     <string name="widget_locked_cd">%1$s, nécessite Pro</string>
@@ -127,10 +127,10 @@
     <string name="widget_layout_hint">Touchez une case pour choisir ce qu\'elle affiche.</string>
     <string name="widget_layout_small">Le petit widget utilise les quatre premières cases.</string>
     <string name="widget_layout_hold">Maintenez le widget appuyé et choisissez Paramètres pour régler seulement celui-ci.</string>
-    <string name="slot_auto">Automatique</string>
-    <string name="slot_all">Interrupteur de toutes les applis</string>
+    <string name="slot_auto">Remplir automatiquement</string>
+    <string name="slot_all">Tout activer/désactiver</string>
     <string name="slot_empty">Laisser vide</string>
-    <string name="slot_follow">Comme dans l\'appli</string>
+    <string name="slot_follow">Comme dans l’app</string>
     <string name="widget_layout_reset">Rétablir par défaut</string>
     <string name="widget_slot_n">Case %1$d</string>
     <string name="slot_apps">Applis</string>

@@ -23,7 +23,7 @@
     <string name="apps_remove">Remove</string>
     <string name="apps_remove_cd">Remove %1$s</string>
     <string name="strength_title">Brightness when an app opens</string>
-    <string name="strength_footer">Shown on this screen while you drag. If the screen is already darker, it\'s left as is.</string>
+    <string name="strength_footer">Drag the slider to preview it on this screen. If the screen is already darker, it\'s left as is.</string>
     <string name="enabled">Dim automatically</string>
     <string name="enabled_footer">Opening a chosen app dims the screen right away; leaving brings it back.</string>
     <string name="privacy_policy">Privacy policy</string>
@@ -45,7 +45,7 @@
     <string name="widget_name">Darken automatically</string>
     <string name="widget_desc">Turn each app on or off.</string>
     <string name="widget_add">Add apps</string>
-    <!-- Pro: paywall, free week, home mode -->
+    <!-- Pro: paywall, free week, Away mode -->
     <string name="locked_cd">Needs Pro</string>
     <string name="pro_name">MolReel Pro</string>
     <string name="pro_row_owned">You have MolReel Pro</string>
@@ -57,7 +57,7 @@
     <string name="paywall_perk_apps">Dim up to 20 apps (free: 1 app)</string>
     <string name="paywall_perk_away">Dim only when you\'re out</string>
     <string name="paywall_perk_sound">Quiet by itself when you go out: sound off, silent, vibrate or Do Not Disturb. Back home, it\'s as it was.</string>
-    <string name="paywall_trial_terms">Try everything in Pro free for 7 days. After 7 days only one app keeps dimming and home mode stops. Nothing is charged automatically. If you want to keep Pro, you pay once, at the price Google Play shows.</string>
+    <string name="paywall_trial_terms">Try everything in Pro free for 7 days. After 7 days only one app keeps dimming and Away mode stops. Nothing is charged automatically. If you want to keep Pro, you pay once, at the price Google Play shows.</string>
     <string name="paywall_trial_button">Try 7 days free</string>
     <string name="paywall_trial_used">You\'ve already used your free week.</string>
     <string name="paywall_pending">Your purchase is waiting for approval. Pro switches on as soon as it\'s approved.</string>
@@ -79,7 +79,7 @@
     <string name="loc2_what">Whether you\'re near home (about 150 m), even while MolReel is closed. For this, location must be set to “Allow all the time”.</string>
     <string name="loc2_why">To notice when you leave or arrive, so it can dim only away from home and make your phone quiet (sound off, silent, vibrate or Do Not Disturb) when you go out.</string>
     <string name="loc2_data">Google Play services does the checking on this phone. MolReel saves only home\'s coordinates and “home” or “away”, and never sends or shares them.</string>
-    <string name="loc_later">If you don\'t agree, the rest of MolReel works as usual. You can set up home mode later.</string>
+    <string name="loc_later">If you don\'t agree, the rest of MolReel works as usual. You can set up Away mode later.</string>
     <string name="home_title">Away mode</string>
     <string name="home_place">Where you are now</string>
     <string name="home_place_home">Home</string>
@@ -91,14 +91,14 @@
     <string name="home_restore">Put it back when I get home</string>
     <string name="home_set">Set my home</string>
     <string name="home_status_none">Not set yet</string>
-    <string name="home_status_on">Watching</string>
+    <string name="home_status_on">Set</string>
     <string name="home_status_no_always">Needs “Allow all the time”</string>
     <string name="home_event_left">Went out, %1$s</string>
     <string name="home_event_left_muted">Went out and turned the sound off, %1$s</string>
     <string name="home_event_arrived">Arrived home, %1$s</string>
     <string name="home_event_arrived_restored">Came home and put everything back, %1$s</string>
     <string name="home_footer">“Set my home” saves where you are right now as home, on this phone only. It can take a few minutes to notice that you left or arrived. If it\'s wrong, tap “Where you are now” to fix it.</string>
-    <string name="home_denied">Without location, home mode can\'t work. Everything else in MolReel works as usual.</string>
+    <string name="home_denied">Without location, Away mode can\'t work. Everything else in MolReel works as usual.</string>
     <string name="home_fix_failed">Couldn\'t find where you are. Make sure precise location is allowed, go somewhere with a clear view of the sky, and try again.</string>
     <string name="widget_trial_days">Pro %1$dd</string>
     <string name="widget_locked_cd">%1$s, needs Pro</string>
@@ -127,10 +127,10 @@
     <string name="widget_layout_hint">Tap a tile to choose what goes there.</string>
     <string name="widget_layout_small">The small widget uses the first four tiles.</string>
     <string name="widget_layout_hold">Touch and hold a widget and choose Settings to set up just that one.</string>
-    <string name="slot_auto">Automatic</string>
-    <string name="slot_all">All Apps Switch</string>
+    <string name="slot_auto">Fill automatically</string>
+    <string name="slot_all">All apps on/off</string>
     <string name="slot_empty">Leave empty</string>
-    <string name="slot_follow">Same as in the app</string>
+    <string name="slot_follow">As set in the app</string>
     <string name="widget_layout_reset">Reset to default</string>
     <string name="widget_slot_n">Tile %1$d</string>
     <string name="slot_apps">Apps</string>

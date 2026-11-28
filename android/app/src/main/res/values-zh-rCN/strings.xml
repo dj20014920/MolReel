@@ -23,7 +23,7 @@
     <string name="apps_remove">移除</string>
     <string name="apps_remove_cd">移除 %1$s</string>
     <string name="strength_title">打开应用时的亮度</string>
-    <string name="strength_footer">拖动时会在此屏幕上预览。如果屏幕已经更暗，则保持不变。</string>
+    <string name="strength_footer">拖动滑块即可在此屏幕上预览。如果屏幕已经更暗，则保持原样。</string>
     <string name="enabled">自动调暗</string>
     <string name="enabled_footer">打开所选应用会立即变暗，离开后恢复。</string>
     <string name="privacy_policy">隐私政策</string>
@@ -57,7 +57,7 @@
     <string name="paywall_perk_apps">最多调暗 20 个应用（免费版 1 个）</string>
     <string name="paywall_perk_away">只在外出时调暗屏幕</string>
     <string name="paywall_perk_sound">外出时自动安静：关闭声音、静音、振动或勿扰，任选其一。回到家一切恢复原样。</string>
-    <string name="paywall_trial_terms">免费试用 Pro 的全部功能 7 天。7 天后只有 1 个应用会继续调暗，居家模式会停止。不会自动扣费。想继续使用 Pro 的话，只需按 Google Play 显示的价格付款一次。</string>
+    <string name="paywall_trial_terms">免费试用 Pro 的全部功能 7 天。7 天后只有 1 个应用会继续调暗，外出模式会停止。不会自动扣费。想继续使用 Pro 的话，只需按 Google Play 显示的价格付款一次。</string>
     <string name="paywall_trial_button">免费试用 7 天</string>
     <string name="paywall_trial_used">你已经用过免费试用了。</string>
     <string name="paywall_pending">你的购买正在等待批准，批准后 Pro 会立即开启。</string>
@@ -79,7 +79,7 @@
     <string name="loc2_what">即使 MolReel 已关闭，也会检查你是否在家附近（约 150 米）。为此，位置权限需要设为“始终允许”。</string>
     <string name="loc2_why">用来知道你什么时候出门或到家，这样才能只在家外调暗，并在你出门时让手机安静下来（关闭声音、静音、振动或勿扰）。</string>
     <string name="loc2_data">检查由 Google Play 服务在这部手机上完成。MolReel 只保存家的坐标和“在家”或“在外”，绝不发送或分享。</string>
-    <string name="loc_later">如果不同意，MolReel 的其他功能照常使用。居家模式以后也可以再设置。</string>
+    <string name="loc_later">如果不同意，MolReel 的其他功能照常使用。外出模式以后也可以再设置。</string>
     <string name="home_title">外出模式</string>
     <string name="home_place">你现在在哪里</string>
     <string name="home_place_home">在家</string>
@@ -91,14 +91,14 @@
     <string name="home_restore">回到家时恢复原样</string>
     <string name="home_set">设置我的家</string>
     <string name="home_status_none">还没设置</string>
-    <string name="home_status_on">监测中</string>
+    <string name="home_status_on">已设置</string>
     <string name="home_status_no_always">需要“始终允许”</string>
     <string name="home_event_left">%1$s 外出了</string>
     <string name="home_event_left_muted">%1$s 外出了，已关闭声音</string>
     <string name="home_event_arrived">%1$s 到家了</string>
     <string name="home_event_arrived_restored">%1$s 回到家了，已恢复原样</string>
     <string name="home_footer">“设置我的家”会把你现在所在的位置存为家，只保存在这部手机上。察觉你离开或到家可能要几分钟。如果不对，点按“你现在在哪里”来更正。</string>
-    <string name="home_denied">没有位置权限，居家模式无法使用。MolReel 的其他功能照常使用。</string>
+    <string name="home_denied">没有位置权限，外出模式无法使用。MolReel 的其他功能照常使用。</string>
     <string name="home_fix_failed">没能找到你的位置。请确认已允许精确位置，到天空开阔的地方再试一次。</string>
     <string name="widget_trial_days">Pro %1$d天</string>
     <string name="widget_locked_cd">%1$s，需要 Pro</string>
@@ -127,10 +127,10 @@
     <string name="widget_layout_hint">点按格子，选择放什么。</string>
     <string name="widget_layout_small">小号小组件使用前四个格子。</string>
     <string name="widget_layout_hold">长按小组件并选择“设置”，可以只设置这一个小组件。</string>
-    <string name="slot_auto">自动</string>
-    <string name="slot_all">全部应用开关</string>
+    <string name="slot_auto">自动填充</string>
+    <string name="slot_all">全部开/关</string>
     <string name="slot_empty">留空</string>
-    <string name="slot_follow">与应用相同</string>
+    <string name="slot_follow">按应用中的设置</string>
     <string name="widget_layout_reset">恢复默认布局</string>
     <string name="widget_slot_n">格子 %1$d</string>
     <string name="slot_apps">应用</string>

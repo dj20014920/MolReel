@@ -23,7 +23,7 @@
     <string name="apps_remove">Hapus</string>
     <string name="apps_remove_cd">Hapus %1$s</string>
     <string name="strength_title">Kecerahan saat aplikasi dibuka</string>
-    <string name="strength_footer">Ditampilkan di layar ini selama digeser. Jika layar sudah lebih gelap, dibiarkan.</string>
+    <string name="strength_footer">Geser penggeser untuk melihat pratinjau langsung di layar ini. Jika layar sudah lebih gelap, dibiarkan apa adanya.</string>
     <string name="enabled">Redupkan otomatis</string>
     <string name="enabled_footer">Membuka aplikasi pilihan langsung meredupkan layar; keluar mengembalikannya.</string>
     <string name="privacy_policy">Kebijakan privasi</string>
@@ -57,7 +57,7 @@
     <string name="paywall_perk_apps">Redupkan hingga 20 aplikasi (gratis: 1 aplikasi)</string>
     <string name="paywall_perk_away">Redupkan hanya saat Anda di luar</string>
     <string name="paywall_perk_sound">Ponsel senyap sendiri saat Anda keluar: suara mati, senyap, getar, atau Jangan Ganggu. Di rumah, semua kembali seperti semula.</string>
-    <string name="paywall_trial_terms">Coba semua fitur Pro gratis selama 7 hari. Setelah 7 hari, hanya satu aplikasi yang tetap diredupkan dan mode rumah berhenti. Tidak ada yang ditagih otomatis. Jika ingin tetap memakai Pro, Anda membayar sekali saja, sesuai harga yang ditampilkan Google Play.</string>
+    <string name="paywall_trial_terms">Coba semua fitur Pro gratis selama 7 hari. Setelah 7 hari, hanya satu aplikasi yang tetap diredupkan dan mode keluar rumah berhenti. Tidak ada yang ditagih otomatis. Jika ingin tetap memakai Pro, Anda membayar sekali saja, sesuai harga yang ditampilkan Google Play.</string>
     <string name="paywall_trial_button">Coba gratis 7 hari</string>
     <string name="paywall_trial_used">Anda sudah memakai minggu gratis Anda.</string>
     <string name="paywall_pending">Pembelian Anda menunggu persetujuan. Pro akan menyala begitu disetujui.</string>
@@ -79,7 +79,7 @@
     <string name="loc2_what">Apakah Anda dekat rumah (sekitar 150 m), bahkan saat MolReel tertutup. Untuk ini, lokasi harus diatur ke “Izinkan sepanjang waktu”.</string>
     <string name="loc2_why">Untuk mengetahui kapan Anda pergi atau tiba, sehingga hanya meredupkan saat di luar rumah dan membuat ponsel senyap (suara mati, senyap, getar, atau Jangan Ganggu) saat Anda keluar.</string>
     <string name="loc2_data">Pemeriksaan dilakukan oleh layanan Google Play di ponsel ini. MolReel hanya menyimpan koordinat rumah dan “di rumah” atau “di luar”, dan tidak pernah mengirim atau membagikannya.</string>
-    <string name="loc_later">Jika Anda tidak setuju, fitur MolReel lainnya tetap berjalan seperti biasa. Mode rumah bisa diatur nanti.</string>
+    <string name="loc_later">Jika Anda tidak setuju, fitur MolReel lainnya tetap berjalan seperti biasa. Mode keluar rumah bisa diatur nanti.</string>
     <string name="home_title">Mode keluar rumah</string>
     <string name="home_place">Anda sedang di mana</string>
     <string name="home_place_home">Di rumah</string>
@@ -91,14 +91,14 @@
     <string name="home_restore">Kembalikan saat saya pulang</string>
     <string name="home_set">Atur rumah saya</string>
     <string name="home_status_none">Belum diatur</string>
-    <string name="home_status_on">Dipantau</string>
+    <string name="home_status_on">Sudah diatur</string>
     <string name="home_status_no_always">Perlu “Izinkan sepanjang waktu”</string>
     <string name="home_event_left">Keluar rumah, %1$s</string>
     <string name="home_event_left_muted">Keluar rumah dan suara dimatikan, %1$s</string>
     <string name="home_event_arrived">Tiba di rumah, %1$s</string>
     <string name="home_event_arrived_restored">Pulang dan semua dikembalikan, %1$s</string>
     <string name="home_footer">“Atur rumah saya” menyimpan tempat Anda berada sekarang sebagai rumah, hanya di ponsel ini. Mungkin perlu beberapa menit untuk menyadari Anda pergi atau tiba. Jika keliru, ketuk “Anda sedang di mana” untuk memperbaikinya.</string>
-    <string name="home_denied">Tanpa lokasi, mode rumah tidak bisa berjalan. Fitur MolReel lainnya tetap berjalan seperti biasa.</string>
+    <string name="home_denied">Tanpa lokasi, mode keluar rumah tidak bisa berjalan. Fitur MolReel lainnya tetap berjalan seperti biasa.</string>
     <string name="home_fix_failed">Lokasi Anda tidak ditemukan. Pastikan lokasi tepat diizinkan, pergi ke tempat dengan langit terbuka, lalu coba lagi.</string>
     <string name="widget_trial_days">Pro %1$d hr</string>
     <string name="widget_locked_cd">%1$s, perlu Pro</string>
@@ -127,10 +127,10 @@
     <string name="widget_layout_hint">Ketuk kotak untuk memilih isinya.</string>
     <string name="widget_layout_small">Widget kecil memakai empat kotak pertama.</string>
     <string name="widget_layout_hold">Tekan lama widget lalu pilih Setelan untuk mengatur widget itu saja.</string>
-    <string name="slot_auto">Otomatis</string>
-    <string name="slot_all">Sakelar semua aplikasi</string>
+    <string name="slot_auto">Isi otomatis</string>
+    <string name="slot_all">Semua aplikasi nyala/mati</string>
     <string name="slot_empty">Biarkan kosong</string>
-    <string name="slot_follow">Sama seperti di aplikasi</string>
+    <string name="slot_follow">Seperti di aplikasi</string>
     <string name="widget_layout_reset">Setel ulang ke default</string>
     <string name="widget_slot_n">Kotak %1$d</string>
     <string name="slot_apps">Aplikasi</string>

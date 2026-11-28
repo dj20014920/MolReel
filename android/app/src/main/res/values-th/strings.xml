@@ -23,7 +23,7 @@
     <string name="apps_remove">เอาออก</string>
     <string name="apps_remove_cd">เอา %1$s ออก</string>
     <string name="strength_title">ความสว่างเมื่อเปิดแอป</string>
-    <string name="strength_footer">แสดงตัวอย่างบนหน้านี้ขณะลาก ถ้าจอมืดกว่านี้อยู่แล้วจะปล่อยไว้</string>
+    <string name="strength_footer">ลากแถบเลื่อนเพื่อดูตัวอย่างบนหน้าจอนี้ทันที ถ้าหน้าจอมืดกว่าอยู่แล้ว จะคงไว้อย่างนั้น</string>
     <string name="enabled">หรี่จออัตโนมัติ</string>
     <string name="enabled_footer">เปิดแอปที่เลือกแล้วจอมืดลงทันที ออกแล้วกลับเหมือนเดิม</string>
     <string name="privacy_policy">นโยบายความเป็นส่วนตัว</string>
@@ -57,7 +57,7 @@
     <string name="paywall_perk_apps">หรี่จอได้สูงสุด 20 แอป (ฟรี: 1 แอป)</string>
     <string name="paywall_perk_away">หรี่จอเฉพาะตอนอยู่นอกบ้าน</string>
     <string name="paywall_perk_sound">โทรศัพท์เงียบเองเมื่อคุณออกจากบ้าน: ปิดเสียง เงียบ สั่น หรือห้ามรบกวน ถึงบ้านแล้วทุกอย่างกลับเหมือนเดิม</string>
-    <string name="paywall_trial_terms">ลองใช้ Pro ทุกอย่างฟรี 7 วัน หลังจากนั้นจะหรี่จอได้แค่แอปเดียว และโหมดบ้านจะหยุดทำงาน ระบบจะไม่เรียกเก็บเงินอัตโนมัติ ถ้าอยากใช้ Pro ต่อ ชำระครั้งเดียวตามราคาที่ Google Play แสดง</string>
+    <string name="paywall_trial_terms">ลองใช้ Pro ทุกอย่างฟรี 7 วัน หลังจากนั้นจะหรี่จอได้แค่แอปเดียว และโหมดออกนอกบ้านจะหยุดทำงาน ระบบจะไม่เรียกเก็บเงินอัตโนมัติ ถ้าอยากใช้ Pro ต่อ ชำระครั้งเดียวตามราคาที่ Google Play แสดง</string>
     <string name="paywall_trial_button">ลองใช้ฟรี 7 วัน</string>
     <string name="paywall_trial_used">คุณใช้สัปดาห์ฟรีไปแล้ว</string>
     <string name="paywall_pending">การซื้อของคุณกำลังรออนุมัติ เมื่ออนุมัติแล้ว Pro จะเปิดทันที</string>
@@ -79,7 +79,7 @@
     <string name="loc2_what">ตรวจว่าคุณอยู่ใกล้บ้าน (ประมาณ 150 ม.) หรือไม่ แม้ปิด MolReel อยู่ ต้องตั้งสิทธิ์ตำแหน่งเป็น “อนุญาตตลอดเวลา”</string>
     <string name="loc2_why">เพื่อรู้ว่าคุณออกจากบ้านหรือถึงบ้านเมื่อไร จะได้หรี่จอเฉพาะตอนอยู่นอกบ้านและทำให้โทรศัพท์เงียบ (ปิดเสียง โหมดเงียบ สั่น หรือห้ามรบกวน) ตอนคุณออกไป</string>
     <string name="loc2_data">บริการ Google Play ตรวจในโทรศัพท์เครื่องนี้ MolReel เก็บแค่พิกัดบ้านกับสถานะ “อยู่บ้าน” หรือ “อยู่นอกบ้าน” และไม่ส่งออกหรือแชร์เลย</string>
-    <string name="loc_later">ถ้าไม่ยอมรับ ส่วนอื่นของ MolReel ยังใช้ได้ตามปกติ และตั้งค่าโหมดบ้านทีหลังได้</string>
+    <string name="loc_later">ถ้าไม่ยอมรับ ส่วนอื่นของ MolReel ยังใช้ได้ตามปกติ และตั้งค่าโหมดออกนอกบ้านทีหลังได้</string>
     <string name="home_title">โหมดออกนอกบ้าน</string>
     <string name="home_place">ตอนนี้คุณอยู่ที่ไหน</string>
     <string name="home_place_home">อยู่บ้าน</string>
@@ -91,14 +91,14 @@
     <string name="home_restore">คืนค่าเดิมเมื่อฉันถึงบ้าน</string>
     <string name="home_set">ตั้งค่าบ้านของฉัน</string>
     <string name="home_status_none">ยังไม่ได้ตั้งค่า</string>
-    <string name="home_status_on">กำลังเฝ้าดู</string>
+    <string name="home_status_on">ตั้งค่าแล้ว</string>
     <string name="home_status_no_always">ต้องเป็น “อนุญาตตลอดเวลา”</string>
     <string name="home_event_left">ออกจากบ้าน %1$s</string>
     <string name="home_event_left_muted">ออกจากบ้านและปิดเสียงแล้ว %1$s</string>
     <string name="home_event_arrived">ถึงบ้าน %1$s</string>
     <string name="home_event_arrived_restored">ถึงบ้านและคืนทุกอย่างเป็นเหมือนเดิมแล้ว %1$s</string>
     <string name="home_footer">“ตั้งค่าบ้านของฉัน” จะบันทึกที่ที่คุณอยู่ตอนนี้เป็นบ้าน เก็บไว้ในโทรศัพท์เครื่องนี้เท่านั้น อาจใช้เวลาสองสามนาทีกว่าจะรู้ว่าคุณออกหรือถึงบ้าน ถ้าไม่ถูกต้อง แตะ “ตอนนี้คุณอยู่ที่ไหน” เพื่อแก้</string>
-    <string name="home_denied">ถ้าไม่มีตำแหน่งที่ตั้ง โหมดบ้านจะใช้ไม่ได้ ส่วนอื่นของ MolReel ยังใช้ได้ตามปกติ</string>
+    <string name="home_denied">ถ้าไม่มีตำแหน่งที่ตั้ง โหมดออกนอกบ้านจะใช้ไม่ได้ ส่วนอื่นของ MolReel ยังใช้ได้ตามปกติ</string>
     <string name="home_fix_failed">หาตำแหน่งของคุณไม่เจอ ตรวจดูว่าอนุญาตตำแหน่งที่แม่นยำแล้ว ไปที่ที่เห็นท้องฟ้าโล่ง แล้วลองอีกครั้ง</string>
     <string name="widget_trial_days">Pro %1$d วัน</string>
     <string name="widget_locked_cd">%1$s ต้องใช้ Pro</string>
@@ -127,10 +127,10 @@
     <string name="widget_layout_hint">แตะช่องเพื่อเลือกสิ่งที่จะแสดงในช่องนั้น</string>
     <string name="widget_layout_small">วิดเจ็ตขนาดเล็กใช้สี่ช่องแรก</string>
     <string name="widget_layout_hold">กดวิดเจ็ตค้างไว้แล้วเลือกการตั้งค่า เพื่อตั้งค่าเฉพาะวิดเจ็ตนั้น</string>
-    <string name="slot_auto">อัตโนมัติ</string>
-    <string name="slot_all">สวิตช์ทุกแอป</string>
+    <string name="slot_auto">เติมอัตโนมัติ</string>
+    <string name="slot_all">เปิด/ปิดทั้งหมด</string>
     <string name="slot_empty">เว้นว่างไว้</string>
-    <string name="slot_follow">เหมือนในแอป</string>
+    <string name="slot_follow">ตามที่ตั้งในแอป</string>
     <string name="widget_layout_reset">รีเซ็ตเป็นค่าเริ่มต้น</string>
     <string name="widget_slot_n">ช่อง %1$d</string>
     <string name="slot_apps">แอป</string>

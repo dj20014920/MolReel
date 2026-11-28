@@ -23,7 +23,7 @@
     <string name="apps_remove">Bỏ</string>
     <string name="apps_remove_cd">Bỏ %1$s</string>
     <string name="strength_title">Độ sáng khi mở ứng dụng</string>
-    <string name="strength_footer">Xem trước trên màn hình này khi kéo. Nếu màn hình đã tối hơn thì giữ nguyên.</string>
+    <string name="strength_footer">Kéo thanh trượt để xem trước ngay trên màn hình này. Nếu màn hình đã tối hơn, sẽ giữ nguyên.</string>
     <string name="enabled">Tự động làm tối</string>
     <string name="enabled_footer">Mở ứng dụng đã chọn là tối ngay; rời đi là sáng lại.</string>
     <string name="privacy_policy">Chính sách quyền riêng tư</string>
@@ -57,7 +57,7 @@
     <string name="paywall_perk_apps">Làm tối tối đa 20 ứng dụng (miễn phí: 1 ứng dụng)</string>
     <string name="paywall_perk_away">Chỉ làm tối khi bạn ở ngoài</string>
     <string name="paywall_perk_sound">Điện thoại tự im lặng khi bạn ra ngoài: tắt âm thanh, im lặng, rung hoặc Không làm phiền. Về nhà, mọi thứ trở lại như cũ.</string>
-    <string name="paywall_trial_terms">Dùng thử toàn bộ Pro miễn phí trong 7 ngày. Sau 7 ngày chỉ còn một ứng dụng được làm tối và chế độ ở nhà sẽ dừng. Không có khoản nào bị tính tự động. Nếu muốn giữ Pro, bạn chỉ trả một lần, theo giá Google Play hiển thị.</string>
+    <string name="paywall_trial_terms">Dùng thử toàn bộ Pro miễn phí trong 7 ngày. Sau 7 ngày chỉ còn một ứng dụng được làm tối và chế độ ra ngoài sẽ dừng. Không có khoản nào bị tính tự động. Nếu muốn giữ Pro, bạn chỉ trả một lần, theo giá Google Play hiển thị.</string>
     <string name="paywall_trial_button">Dùng thử miễn phí 7 ngày</string>
     <string name="paywall_trial_used">Bạn đã dùng tuần miễn phí rồi.</string>
     <string name="paywall_pending">Giao dịch của bạn đang chờ phê duyệt. Pro sẽ bật ngay khi được duyệt.</string>
@@ -79,7 +79,7 @@
     <string name="loc2_what">Việc bạn có ở gần nhà không (khoảng 150 m), kể cả khi MolReel đã đóng. Để làm vậy, vị trí phải để ở “Luôn cho phép”.</string>
     <string name="loc2_why">Để biết khi nào bạn đi ra hoặc về tới, nhờ đó chỉ làm tối khi ở ngoài nhà và để điện thoại yên lặng (tắt âm thanh, im lặng, rung hoặc Không làm phiền) khi bạn ra khỏi nhà.</string>
     <string name="loc2_data">Dịch vụ Google Play kiểm tra ngay trên điện thoại này. MolReel chỉ lưu tọa độ nhà và “ở nhà” hoặc “ở ngoài”, và không bao giờ gửi hay chia sẻ chúng.</string>
-    <string name="loc_later">Nếu bạn không đồng ý, phần còn lại của MolReel vẫn hoạt động như bình thường. Bạn có thể thiết lập chế độ ở nhà sau.</string>
+    <string name="loc_later">Nếu bạn không đồng ý, phần còn lại của MolReel vẫn hoạt động như bình thường. Bạn có thể thiết lập chế độ ra ngoài sau.</string>
     <string name="home_title">Chế độ ra ngoài</string>
     <string name="home_place">Bạn đang ở đâu</string>
     <string name="home_place_home">Ở nhà</string>
@@ -91,14 +91,14 @@
     <string name="home_restore">Trả lại như cũ khi tôi về nhà</string>
     <string name="home_set">Đặt nhà của tôi</string>
     <string name="home_status_none">Chưa đặt</string>
-    <string name="home_status_on">Đang theo dõi</string>
+    <string name="home_status_on">Đã đặt</string>
     <string name="home_status_no_always">Cần “Luôn cho phép”</string>
     <string name="home_event_left">Đã ra ngoài, %1$s</string>
     <string name="home_event_left_muted">Đã ra ngoài và tắt âm thanh, %1$s</string>
     <string name="home_event_arrived">Đã về tới nhà, %1$s</string>
     <string name="home_event_arrived_restored">Đã về nhà và trả mọi thứ như cũ, %1$s</string>
     <string name="home_footer">“Đặt nhà của tôi” lưu nơi bạn đang đứng làm nhà, chỉ trên điện thoại này. Có thể mất vài phút để nhận ra bạn đã đi ra hoặc về tới. Nếu sai, chạm “Bạn đang ở đâu” để sửa.</string>
-    <string name="home_denied">Không có vị trí thì chế độ ở nhà không hoạt động. Phần còn lại của MolReel vẫn dùng bình thường.</string>
+    <string name="home_denied">Không có vị trí thì chế độ ra ngoài không hoạt động. Phần còn lại của MolReel vẫn dùng bình thường.</string>
     <string name="home_fix_failed">Không tìm được vị trí của bạn. Hãy kiểm tra đã cho phép vị trí chính xác, ra chỗ thoáng và thử lại.</string>
     <string name="widget_trial_days">Pro %1$d ng</string>
     <string name="widget_locked_cd">%1$s, cần Pro</string>
@@ -127,10 +127,10 @@
     <string name="widget_layout_hint">Chạm vào một ô để chọn nội dung cho ô đó.</string>
     <string name="widget_layout_small">Widget nhỏ dùng bốn ô đầu tiên.</string>
     <string name="widget_layout_hold">Nhấn giữ widget rồi chọn Cài đặt để chỉnh riêng widget đó.</string>
-    <string name="slot_auto">Tự động</string>
-    <string name="slot_all">Công tắc tất cả ứng dụng</string>
+    <string name="slot_auto">Tự động điền</string>
+    <string name="slot_all">Bật/tắt tất cả</string>
     <string name="slot_empty">Để trống</string>
-    <string name="slot_follow">Giống trong ứng dụng</string>
+    <string name="slot_follow">Như đã đặt trong ứng dụng</string>
     <string name="widget_layout_reset">Đặt lại mặc định</string>
     <string name="widget_slot_n">Ô %1$d</string>
     <string name="slot_apps">Ứng dụng</string>

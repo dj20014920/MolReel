@@ -23,7 +23,7 @@
     <string name="apps_remove">Убрать</string>
     <string name="apps_remove_cd">Убрать %1$s</string>
     <string name="strength_title">Яркость при открытии приложения</string>
-    <string name="strength_footer">Пока двигаете ползунок, показывается на этом экране. Если экран уже темнее, ничего не меняется.</string>
+    <string name="strength_footer">Двигайте ползунок, чтобы сразу увидеть результат на этом экране. Если экран уже темнее, он остаётся как есть.</string>
     <string name="enabled">Затемнять автоматически</string>
     <string name="enabled_footer">Открытие выбранного приложения сразу затемняет экран; выход возвращает яркость.</string>
     <string name="privacy_policy">Политика конфиденциальности</string>
@@ -57,7 +57,7 @@
     <string name="paywall_perk_apps">Затемнение до 20 приложений (бесплатно: 1)</string>
     <string name="paywall_perk_away">Затемнять только вне дома</string>
     <string name="paywall_perk_sound">Телефон сам затихает, когда вы уходите: звук выключен, без звука, вибрация или «Не беспокоить». Дома всё как было.</string>
-    <string name="paywall_trial_terms">Попробуйте все возможности Pro бесплатно 7 дней. Потом затемняться будет только одно приложение, а режим «Дом» остановится. Деньги автоматически не списываются. Если захотите оставить Pro, заплатите один раз по цене, которую показывает Google Play.</string>
+    <string name="paywall_trial_terms">Попробуйте все возможности Pro бесплатно 7 дней. Потом затемняться будет только одно приложение, а режим «Вне дома» остановится. Деньги автоматически не списываются. Если захотите оставить Pro, заплатите один раз по цене, которую показывает Google Play.</string>
     <string name="paywall_trial_button">Попробовать 7 дней бесплатно</string>
     <string name="paywall_trial_used">Бесплатную неделю вы уже использовали.</string>
     <string name="paywall_pending">Покупка ждёт подтверждения. Pro включится сразу после него.</string>
@@ -79,7 +79,7 @@
     <string name="loc2_what">Находитесь ли вы рядом с домом (около 150 м) — даже когда MolReel закрыт. Для этого геолокация должна быть «Разрешена всегда».</string>
     <string name="loc2_why">Чтобы заметить, когда вы уходите или приходите: затемнять только вне дома и делать телефон тихим при выходе (звук выключен, без звука, вибрация или «Не беспокоить»).</string>
     <string name="loc2_data">Проверку выполняют сервисы Google Play на этом телефоне. MolReel сохраняет только координаты дома и отметку «дома» или «не дома» и никогда не отправляет и не передаёт их.</string>
-    <string name="loc_later">Если вы не согласны, остальные функции MolReel работают как обычно. Режим «Дом» можно настроить позже.</string>
+    <string name="loc_later">Если вы не согласны, остальные функции MolReel работают как обычно. Режим «Вне дома» можно настроить позже.</string>
     <string name="home_title">Режим «Вне дома»</string>
     <string name="home_place">Где вы сейчас</string>
     <string name="home_place_home">Дома</string>
@@ -91,14 +91,14 @@
     <string name="home_restore">Вернуть всё, когда я дома</string>
     <string name="home_set">Задать дом</string>
     <string name="home_status_none">Ещё не задан</string>
-    <string name="home_status_on">Отслеживается</string>
+    <string name="home_status_on">Задан</string>
     <string name="home_status_no_always">Нужно «Разрешить всегда»</string>
     <string name="home_event_left">Вы ушли, %1$s</string>
     <string name="home_event_left_muted">Вы ушли, звук выключен, %1$s</string>
     <string name="home_event_arrived">Вы пришли домой, %1$s</string>
     <string name="home_event_arrived_restored">Вы пришли домой, всё возвращено, %1$s</string>
     <string name="home_footer">«Задать дом» сохраняет ваше текущее местоположение как дом — только на этом телефоне. Чтобы заметить уход или приход, может понадобиться несколько минут. Если ошибся, нажмите «Где вы сейчас» и поправьте.</string>
-    <string name="home_denied">Без доступа к геолокации режим «Дом» не работает. Всё остальное в MolReel работает как обычно.</string>
+    <string name="home_denied">Без доступа к геолокации режим «Вне дома» не работает. Всё остальное в MolReel работает как обычно.</string>
     <string name="home_fix_failed">Не удалось определить, где вы. Проверьте, что точная геолокация разрешена, выйдите туда, где видно небо, и попробуйте снова.</string>
     <string name="widget_trial_days">Pro %1$d дн.</string>
     <string name="widget_locked_cd">%1$s, нужен Pro</string>
@@ -127,8 +127,8 @@
     <string name="widget_layout_hint">Нажмите на ячейку, чтобы выбрать, что в ней будет.</string>
     <string name="widget_layout_small">Маленький виджет использует первые четыре ячейки.</string>
     <string name="widget_layout_hold">Нажмите на виджет и удерживайте, затем выберите «Настройки», чтобы настроить только его.</string>
-    <string name="slot_auto">Автоматически</string>
-    <string name="slot_all">Переключатель всех приложений</string>
+    <string name="slot_auto">Заполнить автоматически</string>
+    <string name="slot_all">Все вкл/выкл</string>
     <string name="slot_empty">Оставить пустой</string>
     <string name="slot_follow">Как в приложении</string>
     <string name="widget_layout_reset">Сбросить по умолчанию</string>

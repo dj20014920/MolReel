@@ -23,7 +23,7 @@
     <string name="apps_remove">Entfernen</string>
     <string name="apps_remove_cd">%1$s entfernen</string>
     <string name="strength_title">Helligkeit beim Öffnen einer App</string>
-    <string name="strength_footer">Wird beim Ziehen hier angezeigt. Ist der Bildschirm schon dunkler, bleibt er so.</string>
+    <string name="strength_footer">Zieh den Regler, um hier eine Vorschau zu sehen. Ist der Bildschirm schon dunkler, bleibt er so.</string>
     <string name="enabled">Automatisch abdunkeln</string>
     <string name="enabled_footer">Eine gewählte App öffnen dunkelt sofort ab; beim Verlassen kommt die Helligkeit zurück.</string>
     <string name="privacy_policy">Datenschutzerklärung</string>
@@ -57,7 +57,7 @@
     <string name="paywall_perk_apps">Bis zu 20 Apps abdunkeln (kostenlos: 1 App)</string>
     <string name="paywall_perk_away">Nur abdunkeln, wenn du unterwegs bist</string>
     <string name="paywall_perk_sound">Von selbst leise, wenn du das Haus verlässt: Ton aus, lautlos, Vibration oder Bitte nicht stören. Zu Hause ist alles wie vorher.</string>
-    <string name="paywall_trial_terms">Probiere alles in Pro 7 Tage lang kostenlos aus. Danach wird nur noch eine App abgedunkelt und der Heimmodus endet. Es wird nichts automatisch abgebucht. Wenn du Pro behalten möchtest, zahlst du einmal – zum Preis, den Google Play anzeigt.</string>
+    <string name="paywall_trial_terms">Probiere alles in Pro 7 Tage lang kostenlos aus. Danach wird nur noch eine App abgedunkelt und der Außer-Haus-Modus endet. Es wird nichts automatisch abgebucht. Wenn du Pro behalten möchtest, zahlst du einmal – zum Preis, den Google Play anzeigt.</string>
     <string name="paywall_trial_button">7 Tage kostenlos testen</string>
     <string name="paywall_trial_used">Deine Gratiswoche hast du schon genutzt.</string>
     <string name="paywall_pending">Dein Kauf wartet auf Freigabe. Pro wird eingeschaltet, sobald er freigegeben ist.</string>
@@ -79,7 +79,7 @@
     <string name="loc2_what">Ob du in der Nähe deines Zuhauses bist (ca. 150 m) – auch wenn MolReel geschlossen ist. Dafür muss der Standort auf „Immer zulassen“ stehen.</string>
     <string name="loc2_why">Um zu bemerken, wann du gehst oder ankommst – damit nur außer Haus abgedunkelt und das Handy beim Weggehen leise gestellt wird (Ton aus, lautlos, Vibration oder „Bitte nicht stören“).</string>
     <string name="loc2_data">Die Prüfung erledigen die Google Play-Dienste auf diesem Telefon. MolReel speichert nur die Koordinaten deines Zuhauses und „zu Hause“ oder „unterwegs“ und sendet oder teilt sie nie.</string>
-    <string name="loc_later">Wenn du nicht zustimmst, funktioniert der Rest von MolReel wie gewohnt. Den Heimmodus kannst du später einrichten.</string>
+    <string name="loc_later">Wenn du nicht zustimmst, funktioniert der Rest von MolReel wie gewohnt. Den Außer-Haus-Modus kannst du später einrichten.</string>
     <string name="home_title">Außer-Haus-Modus</string>
     <string name="home_place">Wo du gerade bist</string>
     <string name="home_place_home">Zu Hause</string>
@@ -91,14 +91,14 @@
     <string name="home_restore">Wieder zurückstellen, wenn ich heimkomme</string>
     <string name="home_set">Zuhause festlegen</string>
     <string name="home_status_none">Noch nicht festgelegt</string>
-    <string name="home_status_on">Wird überwacht</string>
+    <string name="home_status_on">Festgelegt</string>
     <string name="home_status_no_always">Braucht „Immer zulassen“</string>
     <string name="home_event_left">Aus dem Haus gegangen, %1$s</string>
     <string name="home_event_left_muted">Aus dem Haus gegangen, Ton ausgeschaltet, %1$s</string>
     <string name="home_event_arrived">Zu Hause angekommen, %1$s</string>
     <string name="home_event_arrived_restored">Heimgekommen, alles zurückgestellt, %1$s</string>
     <string name="home_footer">„Zuhause festlegen“ speichert deinen aktuellen Standort als Zuhause – nur auf diesem Telefon. Es kann ein paar Minuten dauern, bis das Gehen oder Ankommen erkannt wird. Stimmt es nicht, tippe auf „Wo du gerade bist“, um es zu korrigieren.</string>
-    <string name="home_denied">Ohne Standort funktioniert der Heimmodus nicht. Alles andere in MolReel funktioniert wie gewohnt.</string>
+    <string name="home_denied">Ohne Standort funktioniert der Außer-Haus-Modus nicht. Alles andere in MolReel funktioniert wie gewohnt.</string>
     <string name="home_fix_failed">Dein Standort wurde nicht gefunden. Prüfe, ob der genaue Standort erlaubt ist, geh an einen Ort mit freiem Himmel und versuche es erneut.</string>
     <string name="widget_trial_days">Pro %1$d T.</string>
     <string name="widget_locked_cd">%1$s, braucht Pro</string>
@@ -127,10 +127,10 @@
     <string name="widget_layout_hint">Tippe auf eine Kachel, um zu wählen, was dort erscheint.</string>
     <string name="widget_layout_small">Das kleine Widget nutzt die ersten vier Kacheln.</string>
     <string name="widget_layout_hold">Widget gedrückt halten und „Einstellungen“ wählen, um nur dieses Widget einzurichten.</string>
-    <string name="slot_auto">Automatisch</string>
-    <string name="slot_all">Schalter für alle Apps</string>
+    <string name="slot_auto">Automatisch füllen</string>
+    <string name="slot_all">Alle Apps ein/aus</string>
     <string name="slot_empty">Leer lassen</string>
-    <string name="slot_follow">Wie in der App</string>
+    <string name="slot_follow">Wie in der App eingestellt</string>
     <string name="widget_layout_reset">Auf Standard zurücksetzen</string>
     <string name="widget_slot_n">Kachel %1$d</string>
     <string name="slot_apps">Apps</string>
