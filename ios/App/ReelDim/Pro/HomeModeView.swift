@@ -9,7 +9,7 @@ struct ProSection: View {
         Section {
             if let days = model.trialDaysLeft {
                 proRow(String(localized: "Pro 체험 \(days)일 남았어요"),
-                       detail: String(localized: "끝나면 앱 1개만 어두워져요."), identifier: "pro.trial")
+                       detail: String(localized: "체험이 끝나면 앱 1개만 어두워져요."), identifier: "pro.trial")
             } else if !model.hasPro {
                 proRow(model.pro.trialUsed ? String(localized: "Pro 체험이 끝났어요") : "MolReel Pro",
                        detail: model.pro.trialUsed ? String(localized: "지금은 앱 1개만 어두워져요.")
@@ -157,7 +157,7 @@ struct HomeModeView: View {
                 .accessibilityIdentifier("home.place")
             } footer: {
                 Text(HomeModeText.event(pro)
-                     ?? String(localized: "아래 단축어가 한 번 실행되면 알아서 바뀌어요. 틀리면 직접 눌러 고칠 수 있어요."))
+                     ?? String(localized: "지금 있는 곳이에요. 아래 단축어가 한 번 실행되면 알아서 바뀌어요. 틀리면 눌러서 고쳐 주세요."))
             }
             Section {
                 Toggle(String(localized: "외출할 때 조용히"), isOn: Binding(
@@ -194,7 +194,7 @@ struct HomeModeView: View {
                     set: { on in model.setProSetting(on) { $0.awayOnly = on } }))
                     .accessibilityIdentifier("home.awayOnly")
             } footer: {
-                Text(String(localized: "집에서는 고른 앱을 열어도 화면이 그대로예요. 집인지 모를 때는 어둡게 해요."))
+                Text(String(localized: "집에서는 고른 앱을 열어도 어두워지지 않아요. 집인지 밖인지 모를 때는 어둡게 해요."))
             }
             Section {
                 if let importError {
@@ -204,7 +204,7 @@ struct HomeModeView: View {
                 installRow(String(localized: "집에 올 때"), template: .homeArrive, identifier: "home.install.arrive")
                 HomeSetupSteps()
             } header: {
-                Text(String(localized: "집 알려 주기"))
+                Text(String(localized: "집이 어디인지 알려 주기"))
             } footer: {
                 Text(String(localized: "위치는 iPhone의 단축어 앱이 확인해요. MolReel은 위치를 받지 않아요."))
             }

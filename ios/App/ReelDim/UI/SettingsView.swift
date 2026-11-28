@@ -44,7 +44,7 @@ struct SettingsView: View {
             Button(String(localized: "모두 지우기"), role: .destructive) { model.resetData() }
             Button(String(localized: "취소"), role: .cancel) {}
         } message: {
-            Text(String(localized: "앱 선택이 지워져요. 단축어는 직접 지워 주세요."))
+            Text(String(localized: "고른 앱이 모두 지워져요. 단축어는 단축어 앱에서 직접 지워 주세요."))
         }
     }
 }

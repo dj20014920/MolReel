@@ -42,7 +42,7 @@ final class WidgetLayoutUITests: XCTestCase {
         openScreen()
 
         // Left alone: ALL, the apps in order, then "+".
-        XCTAssertEqual(value("widget.slot.0"), "전체 스위치")
+        XCTAssertEqual(value("widget.slot.0"), "전체 켜고 끄기")
         XCTAssertEqual(value("widget.slot.1"), "X")
         XCTAssertEqual(value("widget.slot.2"), "TikTok")
         XCTAssertEqual(value("widget.slot.3"), "앱 추가")
@@ -67,7 +67,7 @@ final class WidgetLayoutUITests: XCTestCase {
         XCTAssertTrue(tiktok.waitForExistence(timeout: 5))
         tiktok.tap()
         XCTAssertEqual(value("widget.slot.0"), "TikTok")
-        XCTAssertEqual(value("widget.slot.2"), "전체 스위치")
+        XCTAssertEqual(value("widget.slot.2"), "전체 켜고 끄기")
         XCTAssertEqual(value("widget.slot.3"), "X")
 
         // The layout survives a relaunch.
@@ -80,7 +80,7 @@ final class WidgetLayoutUITests: XCTestCase {
         let reset = element("widget.reset")
         for _ in 0..<4 where !(reset.exists && reset.isHittable) { app.swipeUp() }
         reset.tap()
-        XCTAssertEqual(value("widget.slot.0"), "전체 스위치")
+        XCTAssertEqual(value("widget.slot.0"), "전체 켜고 끄기")
         XCTAssertEqual(value("widget.slot.1"), "X")
     }
 }

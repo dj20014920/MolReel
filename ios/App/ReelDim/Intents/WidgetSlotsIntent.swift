@@ -18,12 +18,12 @@ struct WidgetSlotChoice: AppEntity {
     /// nil = follow the app's layout.
     var slot: WidgetSlot? { WidgetSlot(code: id) }
 
-    static var follow: WidgetSlotChoice { WidgetSlotChoice(id: followId, name: String(localized: "앱 설정 따르기")) }
+    static var follow: WidgetSlotChoice { WidgetSlotChoice(id: followId, name: String(localized: "앱에서 꾸민 대로")) }
 
     static func name(of slot: WidgetSlot) -> String {
         switch slot {
-        case .auto: String(localized: "자동")
-        case .all: String(localized: "전체 스위치")
+        case .auto: String(localized: "알아서 채우기")
+        case .all: String(localized: "전체 켜고 끄기")
         case .quiet: String(localized: "외출 모드")
         case .add: String(localized: "앱 추가")
         case .empty: String(localized: "비워 두기")

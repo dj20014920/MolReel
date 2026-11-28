@@ -311,10 +311,10 @@ final class AppModel {
                 engine.recordAutomationRun(Setup.brightnessTest.rawValue)
                 testMessage = String(localized: "확인했어요.")
             } else {
-                lastError = String(localized: "낮추지 못했어요. 앱을 연 채로 다시 해주세요.")
+                lastError = String(localized: "어둡게 하지 못했어요. 앱을 연 채로 다시 해 주세요.")
             }
         } catch is CancellationError {
-            lastError = String(localized: "확인이 중단됐어요. 앱을 연 채로 다시 해주세요.")
+            lastError = String(localized: "확인이 중단됐어요. 앱을 연 채로 다시 해 주세요.")
             if (try? engine.restoreBrightnessTest(actuator: screenActuator)) != true {
                 lastError = String(localized: "되돌리지 못했어요. 제어 센터에서 밝기를 맞춰 주세요.")
             }

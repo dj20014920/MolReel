@@ -27,10 +27,10 @@ struct PaywallView: View {
                             .foregroundStyle(Color.readableSecondary)
                     }
                     VStack(alignment: .leading, spacing: 14) {
-                        benefit("square.grid.2x2", String(localized: "앱 20개까지"),
+                        benefit("square.grid.2x2", String(localized: "앱 20개까지 어둡게"),
                                 String(localized: "무료는 앱 1개만 어두워져요."))
                         benefit("house", String(localized: "밖에서만 화면 어둡게"),
-                                String(localized: "집에서는 고른 앱을 열어도 그대로예요."))
+                                String(localized: "집에서는 고른 앱을 열어도 어두워지지 않아요."))
                         benefit("bell.slash", String(localized: "외출할 때 알아서 조용히"),
                                 String(localized: "소리 끄기, 무음, 방해금지 중에 골라요. 집에 오면 원래대로예요."))
                     }

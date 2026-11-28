@@ -9397,7 +9397,7 @@
         }
       }
     },
-    "낮추지 못했어요. 앱을 연 채로 다시 해주세요.": {
+    "어둡게 하지 못했어요. 앱을 연 채로 다시 해 주세요.": {
       "localizations": {
         "ar": {
           "stringUnit": {
@@ -9456,7 +9456,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "낮추지 못했어요. 앱을 연 채로 다시 해주세요."
+            "value": "어둡게 하지 못했어요. 앱을 연 채로 다시 해 주세요."
           }
         },
         "pt-BR": {
@@ -18284,108 +18284,108 @@
         }
       }
     },
-    "새 아이콘을 한 번 눌러 보세요": {
+    "홈 화면의 새 아이콘으로 한 번 열어 주세요": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "اضغط على الأيقونة الجديدة مرة واحدة لتجربتها"
+            "value": "افتحه مرة واحدة من أيقونته الجديدة في الشاشة الرئيسية"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tippe einmal auf das neue Symbol, um es zu testen"
+            "value": "Öffne es einmal über das neue Symbol auf dem Home-Bildschirm"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap your new icon once to try it"
+            "value": "Open it once from its new Home Screen icon"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toca el icono nuevo una vez para probarlo"
+            "value": "Ábrelo una vez con su nuevo icono de la pantalla de inicio"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Touchez une fois la nouvelle icône pour l’essayer"
+            "value": "Ouvrez-le une fois avec sa nouvelle icône de l’écran d’accueil"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "नए आइकन को एक बार टैप करके आज़माएँ"
+            "value": "होम स्क्रीन के नए आइकन से एक बार खोलें"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ketuk ikon baru sekali untuk mencobanya"
+            "value": "Buka sekali lewat ikon barunya di Layar Utama"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tocca una volta la nuova icona per provarla"
+            "value": "Aprilo una volta dalla nuova icona nella schermata Home"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "新しいアイコンを一度タップしてみてください"
+            "value": "ホーム画面の新しいアイコンから一度開いてください"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "새 아이콘을 한 번 눌러 보세요"
+            "value": "홈 화면의 새 아이콘으로 한 번 열어 주세요"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toque no novo ícone uma vez para testar"
+            "value": "Abra uma vez pelo novo ícone na Tela de Início"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нажмите на новый значок один раз, чтобы проверить"
+            "value": "Откройте один раз через новый значок на экране «Домой»"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "แตะไอคอนใหม่หนึ่งครั้งเพื่อลองใช้"
+            "value": "เปิดจากไอคอนใหม่บนหน้าจอโฮมหนึ่งครั้ง"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Denemek için yeni simgeye bir kez dokun"
+            "value": "Ana Ekran’daki yeni simgesinden bir kez açın"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chạm vào biểu tượng mới một lần để thử"
+            "value": "Mở một lần từ biểu tượng mới trên Màn hình chính"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "点一下新图标试试"
+            "value": "请用主屏幕上的新图标打开一次"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "點一下新圖示試試"
+            "value": "請用主畫面上的新圖示開啟一次"
           }
         }
       }
@@ -23208,108 +23208,108 @@
         }
       }
     },
-    "앱 선택이 지워져요. 단축어는 직접 지워 주세요.": {
+    "고른 앱이 모두 지워져요. 단축어는 단축어 앱에서 직접 지워 주세요.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "سيُمسح اختيارك للتطبيقات. احذف الاختصارات بشكل منفصل."
+            "value": "ستُحذف كل التطبيقات التي اخترتها. احذف الأوامر بنفسك في تطبيق «الاختصارات»."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deine App-Auswahl wird gelöscht. Entferne die Kurzbefehle bitte separat."
+            "value": "Alle gewählten Apps werden entfernt. Lösche die Kurzbefehle selbst in der App „Kurzbefehle“."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This clears your app choices. Delete the shortcuts separately."
+            "value": "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se borrarán las apps elegidas. Elimina los atajos por separado."
+            "value": "Se quitan todas las apps que elegiste. Elimina tú mismo los atajos en la app Atajos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Votre sélection d’apps sera effacée. Supprimez les raccourcis séparément."
+            "value": "Toutes les apps choisies seront retirées. Supprimez vous-même les raccourcis dans l’app Raccourcis."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "चुने हुए ऐप हटा दिए जाएँगे। शॉर्टकट अलग से हटाएँ।"
+            "value": "आपके चुने सभी ऐप हट जाएँगे। शॉर्टकट को शॉर्टकट ऐप में खुद मिटाएँ।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pilihan aplikasi akan dihapus. Hapus pintasan secara terpisah."
+            "value": "Semua app yang kamu pilih akan dihapus. Hapus sendiri pintasannya di app Pintasan."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La selezione delle app verrà cancellata. Elimina i comandi rapidi separatamente."
+            "value": "Tutte le app scelte verranno rimosse. Elimina tu i comandi nell’app Comandi rapidi."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アプリの選択を消去します。ショートカットは別途削除してください。"
+            "value": "選んだアプリがすべて消えます。ショートカットは、ショートカットアプリでご自身で削除してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "앱 선택이 지워져요. 단축어는 직접 지워 주세요."
+            "value": "고른 앱이 모두 지워져요. 단축어는 단축어 앱에서 직접 지워 주세요."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Isso limpa sua seleção de apps. Apague os atalhos separadamente."
+            "value": "Todos os apps que você escolheu serão removidos. Apague os atalhos você mesmo no app Atalhos."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Выбор приложений будет сброшен. Команды нужно удалить отдельно."
+            "value": "Все выбранные приложения будут удалены. Команды удалите сами в приложении «Команды»."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "แอปที่เลือกไว้จะถูกล้าง โปรดลบคำสั่งลัดแยกต่างหาก"
+            "value": "แอปที่คุณเลือกทั้งหมดจะถูกลบ ให้ลบทางลัดเองในแอปคำสั่งลัด"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uygulama seçimleriniz silinir. Kısayolları ayrıca silmeniz gerekir."
+            "value": "Seçtiğiniz tüm uygulamalar kaldırılır. Kısayolları Kısayollar uygulamasında kendiniz silin."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lựa chọn ứng dụng sẽ bị xóa. Bạn cần xóa các phím tắt riêng."
+            "value": "Tất cả ứng dụng bạn đã chọn sẽ bị xóa. Hãy tự xóa các lối tắt trong ứng dụng Phím tắt."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这会清除已选 App。快捷指令需要手动删除。"
+            "value": "你选的所有 App 都会被清除。快捷指令需要你在“快捷指令”App 中自己删除。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "這會清除已選 App。捷徑需要手動刪除。"
+            "value": "你選的所有 App 都會被清除。捷徑需要你在「捷徑」App 中自己刪除。"
           }
         }
       }
@@ -28359,7 +28359,7 @@
         }
       }
     },
-    "이 앱은 더 이상 어두워지지 않아요. 단축어와 홈 화면 아이콘은 직접 지워 주세요.": {
+    "이제 이 앱은 어두워지지 않아요. 단축어와 홈 화면 아이콘은 직접 지워 주세요.": {
       "localizations": {
         "ar": {
           "stringUnit": {
@@ -28418,7 +28418,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 앱은 더 이상 어두워지지 않아요. 단축어와 홈 화면 아이콘은 직접 지워 주세요."
+            "value": "이제 이 앱은 어두워지지 않아요. 단축어와 홈 화면 아이콘은 직접 지워 주세요."
           }
         },
         "pt-BR": {
@@ -35712,7 +35712,7 @@
         }
       }
     },
-    "확인이 중단됐어요. 앱을 연 채로 다시 해주세요.": {
+    "확인이 중단됐어요. 앱을 연 채로 다시 해 주세요.": {
       "localizations": {
         "ar": {
           "stringUnit": {
@@ -35771,7 +35771,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "확인이 중단됐어요. 앱을 연 채로 다시 해주세요."
+            "value": "확인이 중단됐어요. 앱을 연 채로 다시 해 주세요."
           }
         },
         "pt-BR": {
@@ -36881,108 +36881,108 @@
         }
       }
     },
-    "앱 20개까지": {
+    "앱 20개까지 어둡게": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Up to 20 apps"
+            "value": "Dim up to 20 apps"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "앱 20개까지"
+            "value": "앱 20개까지 어둡게"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アプリは 20 個まで"
+            "value": "アプリ 20 個まで暗くする"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "最多 20 个 App"
+            "value": "最多可调暗 20 个 App"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "最多 20 個 App"
+            "value": "最多可調暗 20 個 App"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hasta 20 apps"
+            "value": "Atenúa hasta 20 apps"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Até 20 apps"
+            "value": "Escureça até 20 apps"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jusqu’à 20 apps"
+            "value": "Assombrissez jusqu’à 20 apps"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bis zu 20 Apps"
+            "value": "Bis zu 20 Apps abdunkeln"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fino a 20 app"
+            "value": "Oscura fino a 20 app"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "До 20 приложений"
+            "value": "Затемняйте до 20 приложений"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hingga 20 aplikasi"
+            "value": "Redupkan hingga 20 aplikasi"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "20 ऐप तक"
+            "value": "20 ऐप तक मंद करें"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "حتى 20 تطبيقًا"
+            "value": "تعتيم حتى 20 تطبيقًا"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tối đa 20 ứng dụng"
+            "value": "Làm tối tối đa 20 ứng dụng"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "สูงสุด 20 แอป"
+            "value": "หรี่ได้สูงสุด 20 แอป"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "20 uygulamaya kadar"
+            "value": "20 uygulamaya kadar karart"
           }
         }
       }
@@ -37093,108 +37093,108 @@
         }
       }
     },
-    "집에서는 고른 앱을 열어도 그대로예요.": {
+    "집에서는 고른 앱을 열어도 어두워지지 않아요.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At home, your apps stay as they are."
+            "value": "At home, your apps don’t dim."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "집에서는 고른 앱을 열어도 그대로예요."
+            "value": "집에서는 고른 앱을 열어도 어두워지지 않아요."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "家にいるときは、選んだアプリを開いてもそのままです。"
+            "value": "家にいるときは、選んだアプリを開いても暗くなりません。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在家时，打开你选的 App 也不会变化。"
+            "value": "在家时，打开你选的 App 也不会调暗。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "在家時，打開你選的 App 也不會變化。"
+            "value": "在家時，打開你選的 App 也不會調暗。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En casa, tus apps se quedan como están."
+            "value": "En casa, tus apps no se oscurecen."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Em casa, seus apps ficam como estão."
+            "value": "Em casa, seus apps não escurecem."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "À la maison, vos apps restent telles quelles."
+            "value": "À la maison, vos apps ne s’assombrissent pas."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zu Hause bleiben deine Apps unverändert."
+            "value": "Zu Hause werden deine Apps nicht abgedunkelt."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "A casa, le tue app restano come sono."
+            "value": "A casa, le tue app non si oscurano."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Дома выбранные приложения остаются как есть."
+            "value": "Дома ваши приложения не затемняются."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Di rumah, aplikasi pilihanmu tetap seperti biasa."
+            "value": "Di rumah, aplikasimu tidak diredupkan."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "घर पर आपके चुने ऐप जैसे हैं वैसे ही रहते हैं।"
+            "value": "घर पर आपके ऐप मंद नहीं होते।"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "في المنزل تبقى تطبيقاتك كما هي."
+            "value": "في المنزل لا تُعتَّم تطبيقاتك."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ở nhà, các ứng dụng bạn chọn giữ nguyên."
+            "value": "Ở nhà, các ứng dụng của bạn không bị làm tối."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "อยู่บ้านแล้วเปิดแอปที่เลือก หน้าจอจะเหมือนเดิม"
+            "value": "อยู่บ้านแล้ว แอปของคุณจะไม่ถูกหรี่"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Evdeyken seçtiğiniz uygulamalar olduğu gibi kalır."
+            "value": "Evdeyken uygulamalarınız kararmaz."
           }
         }
       }
@@ -37729,108 +37729,108 @@
         }
       }
     },
-    "승인을 기다리고 있어요. 승인되면 바로 켜져요.": {
+    "결제 승인을 기다리고 있어요. 승인되면 Pro가 바로 켜져요.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waiting for approval. Pro turns on as soon as it's approved."
+            "value": "Waiting for the payment to be approved. Pro turns on as soon as it is."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "승인을 기다리고 있어요. 승인되면 바로 켜져요."
+            "value": "결제 승인을 기다리고 있어요. 승인되면 Pro가 바로 켜져요."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "承認待ちです。承認されるとすぐ Pro がオンになります。"
+            "value": "支払いの承認を待っています。承認されるとすぐ Pro がオンになります。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在等待批准。批准后 Pro 会立即开启。"
+            "value": "正在等待付款获得批准。批准后 Pro 会立即开启。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在等待核准。核准後 Pro 會立即開啟。"
+            "value": "正在等待付款核准。核准後 Pro 會立即開啟。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esperando aprobación. Pro se activará en cuanto se apruebe."
+            "value": "Esperando la aprobación del pago. Pro se activará en cuanto se apruebe."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aguardando aprovação. O Pro será ativado assim que for aprovado."
+            "value": "Aguardando a aprovação do pagamento. O Pro será ativado assim que for aprovado."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "En attente d’approbation. Pro s’activera dès l’approbation."
+            "value": "En attente de l’approbation du paiement. Pro s’activera dès qu’il sera approuvé."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Warte auf Genehmigung. Pro wird sofort aktiviert, sobald sie vorliegt."
+            "value": "Warte auf die Genehmigung der Zahlung. Pro wird sofort aktiviert, sobald sie vorliegt."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "In attesa di approvazione. Pro si attiva non appena viene approvato."
+            "value": "In attesa dell’approvazione del pagamento. Pro si attiva non appena viene approvato."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ожидание подтверждения. Pro включится сразу после него."
+            "value": "Ожидаем подтверждения платежа. Pro включится сразу после него."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Menunggu persetujuan. Pro akan aktif begitu disetujui."
+            "value": "Menunggu persetujuan pembayaran. Pro akan aktif begitu disetujui."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "मंज़ूरी का इंतज़ार है। मंज़ूरी मिलते ही Pro चालू हो जाएगा।"
+            "value": "भुगतान की मंज़ूरी का इंतज़ार है। मंज़ूरी मिलते ही Pro चालू हो जाएगा।"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "في انتظار الموافقة. سيعمل Pro فور الموافقة."
+            "value": "في انتظار الموافقة على الدفع. سيعمل Pro فور الموافقة."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đang chờ phê duyệt. Pro sẽ bật ngay khi được phê duyệt."
+            "value": "Đang chờ phê duyệt thanh toán. Pro sẽ bật ngay khi được phê duyệt."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "กำลังรออนุมัติ Pro จะเปิดทันทีเมื่ออนุมัติแล้ว"
+            "value": "กำลังรออนุมัติการชำระเงิน Pro จะเปิดทันทีเมื่ออนุมัติแล้ว"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Onay bekleniyor. Onaylanır onaylanmaz Pro açılır."
+            "value": "Ödemenin onaylanması bekleniyor. Onaylanır onaylanmaz Pro açılır."
           }
         }
       }
@@ -38153,108 +38153,108 @@
         }
       }
     },
-    "Pro에서 어두워져요": {
+    "Pro가 있어야 켤 수 있어요": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dims with Pro"
+            "value": "Needs Pro to turn on"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pro에서 어두워져요"
+            "value": "Pro가 있어야 켤 수 있어요"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pro で暗くなります"
+            "value": "オンにするには Pro が必要です"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pro 可调暗"
+            "value": "需要 Pro 才能开启"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pro 可調暗"
+            "value": "需要 Pro 才能開啟"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se oscurece con Pro"
+            "value": "Necesita Pro para activarse"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escurece com o Pro"
+            "value": "Precisa do Pro para ativar"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "S’assombrit avec Pro"
+            "value": "Nécessite Pro pour s’activer"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wird mit Pro abgedunkelt"
+            "value": "Zum Einschalten ist Pro nötig"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Si oscura con Pro"
+            "value": "Serve Pro per attivarlo"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Затемняется с Pro"
+            "value": "Для включения нужен Pro"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diredupkan dengan Pro"
+            "value": "Perlu Pro untuk menyalakan"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pro के साथ मंद होता है"
+            "value": "चालू करने के लिए Pro चाहिए"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يُعتَّم مع Pro"
+            "value": "يتطلب Pro للتشغيل"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Làm tối với Pro"
+            "value": "Cần Pro để bật"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "หรี่ได้ด้วย Pro"
+            "value": "ต้องมี Pro จึงจะเปิดได้"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pro ile kararır"
+            "value": "Açmak için Pro gerekir"
           }
         }
       }
@@ -38365,24 +38365,24 @@
         }
       }
     },
-    "끝나면 앱 1개만 어두워져요.": {
+    "체험이 끝나면 앱 1개만 어두워져요.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "After it ends, only one app dims."
+            "value": "When the trial ends, only one app dims."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "끝나면 앱 1개만 어두워져요."
+            "value": "체험이 끝나면 앱 1개만 어두워져요."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "終了後は 1 つのアプリだけ暗くなります。"
+            "value": "体験が終わると、暗くなるのは 1 つのアプリだけです。"
           }
         },
         "zh-Hans": {
@@ -38400,73 +38400,73 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Al terminar, solo se oscurecerá una app."
+            "value": "Al terminar la prueba, solo se oscurecerá una app."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ao terminar, só um app escurece."
+            "value": "Quando o teste terminar, só um app escurece."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Après la fin de l’essai, une seule app s’assombrit."
+            "value": "Quand l’essai se termine, une seule app s’assombrit."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Danach wird nur noch eine App abgedunkelt."
+            "value": "Wenn die Testphase endet, wird nur noch eine App abgedunkelt."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alla fine si oscura solo un’app."
+            "value": "Quando la prova finisce, si oscura solo un’app."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "После окончания затемняется только одно приложение."
+            "value": "Когда пробный период закончится, затемняться будет только одно приложение."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Setelah berakhir, hanya satu aplikasi yang diredupkan."
+            "value": "Setelah uji coba berakhir, hanya satu aplikasi yang diredupkan."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "ख़त्म होने के बाद सिर्फ़ एक ऐप मंद होगा।"
+            "value": "ट्रायल ख़त्म होने के बाद सिर्फ़ एक ऐप मंद होगा।"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "بعد انتهائها يُعتَّم تطبيق واحد فقط."
+            "value": "عند انتهاء التجربة يُعتَّم تطبيق واحد فقط."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Khi hết hạn, chỉ một ứng dụng được làm tối."
+            "value": "Khi hết dùng thử, chỉ một ứng dụng được làm tối."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เมื่อหมดแล้วจะหรี่ได้แค่ 1 แอป"
+            "value": "เมื่อการทดลองใช้สิ้นสุด จะหรี่ได้แค่ 1 แอป"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bittiğinde yalnızca bir uygulama kararır."
+            "value": "Deneme bittiğinde yalnızca bir uygulama kararır."
           }
         }
       }
@@ -39425,214 +39425,214 @@
         }
       }
     },
-    "아래 단축어가 한 번 실행되면 알아서 바뀌어요. 틀리면 직접 눌러 고칠 수 있어요.": {
+    "지금 있는 곳이에요. 아래 단축어가 한 번 실행되면 알아서 바뀌어요. 틀리면 눌러서 고쳐 주세요.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This changes by itself once the shortcuts below have run. If it's wrong, tap to correct it."
+            "value": "Where you are now. It changes by itself once the shortcuts below have run. If it’s wrong, tap to correct it."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "아래 단축어가 한 번 실행되면 알아서 바뀌어요. 틀리면 직접 눌러 고칠 수 있어요."
+            "value": "지금 있는 곳이에요. 아래 단축어가 한 번 실행되면 알아서 바뀌어요. 틀리면 눌러서 고쳐 주세요."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "下のショートカットが一度実行されると、自動で切り替わります。違っていたら、タップして直せます。"
+            "value": "いまいる場所です。下のショートカットが一度実行されると、自動で切り替わります。違っていたら、タップして直してください。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "下方的快捷指令运行一次后，这里会自动切换。如果不对，点按即可更正。"
+            "value": "这是你当前所在的位置。下方的快捷指令运行一次后，会自动切换。如果不对，点按即可更正。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "下方的捷徑執行一次後，這裡會自動切換。如果不對，點一下即可更正。"
+            "value": "這是你目前所在的位置。下方的捷徑執行一次後，會自動切換。如果不對，點一下即可更正。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cambia solo cuando se ejecuten los atajos de abajo. Si no es correcto, tócalo para corregirlo."
+            "value": "Dónde estás ahora. Cambia solo cuando se ejecuten los atajos de abajo. Si no es correcto, tócalo para corregirlo."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muda sozinho depois que os atalhos abaixo forem executados. Se estiver errado, toque para corrigir."
+            "value": "Onde você está agora. Muda sozinho depois que os atalhos abaixo forem executados. Se estiver errado, toque para corrigir."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se met à jour tout seul dès que les raccourcis ci-dessous ont été exécutés une fois. En cas d’erreur, touchez pour corriger."
+            "value": "Où vous êtes maintenant. Se met à jour tout seul dès que les raccourcis ci-dessous ont été exécutés une fois. En cas d’erreur, touchez pour corriger."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wechselt von selbst, sobald die Kurzbefehle unten einmal gelaufen sind. Stimmt es nicht, tippe zum Korrigieren darauf."
+            "value": "Wo du gerade bist. Wechselt von selbst, sobald die Kurzbefehle unten einmal gelaufen sind. Stimmt es nicht, tippe zum Korrigieren darauf."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cambia da solo dopo che i comandi qui sotto sono stati eseguiti una volta. Se non è giusto, toccalo per correggere."
+            "value": "Dove sei adesso. Cambia da solo dopo che i comandi qui sotto sono stati eseguiti una volta. Se non è giusto, toccalo per correggere."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Переключается само после того, как команды ниже выполнятся один раз. Если неверно, нажмите и исправьте."
+            "value": "Где вы сейчас. Переключается само после того, как команды ниже выполнятся один раз. Если неверно, нажмите и исправьте."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Berubah sendiri setelah pintasan di bawah dijalankan sekali. Kalau salah, ketuk untuk memperbaikinya."
+            "value": "Posisimu sekarang. Berubah sendiri setelah pintasan di bawah dijalankan sekali. Kalau salah, ketuk untuk memperbaikinya."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "नीचे के शॉर्टकट एक बार चलने के बाद यह अपने-आप बदल जाता है। गलत हो तो दबाकर ठीक करें।"
+            "value": "आप अभी जहाँ हैं। नीचे के शॉर्टकट एक बार चलने के बाद यह अपने-आप बदल जाता है। गलत हो तो दबाकर ठीक करें।"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يتغيّر تلقائيًا بعد تشغيل الأوامر أدناه مرة واحدة. إن كان خاطئًا فاضغط عليه لتصحيحه."
+            "value": "المكان الذي تتواجد فيه الآن. يتغيّر تلقائيًا بعد تشغيل الأوامر أدناه مرة واحدة. إن كان خاطئًا فاضغط عليه لتصحيحه."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mục này tự đổi sau khi các lối tắt bên dưới chạy một lần. Nếu sai, hãy chạm để sửa."
+            "value": "Nơi bạn đang ở hiện tại. Mục này tự đổi sau khi các lối tắt bên dưới chạy một lần. Nếu sai, hãy chạm để sửa."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ค่านี้จะเปลี่ยนเองเมื่อทางลัดด้านล่างทำงานครั้งหนึ่ง ถ้าไม่ถูกต้อง แตะเพื่อแก้ไขได้"
+            "value": "ตำแหน่งที่คุณอยู่ตอนนี้ ค่านี้จะเปลี่ยนเองเมื่อทางลัดด้านล่างทำงานครั้งหนึ่ง ถ้าไม่ถูกต้อง แตะเพื่อแก้ไขได้"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aşağıdaki kısayollar bir kez çalıştıktan sonra kendiliğinden değişir. Yanlışsa dokunup düzeltin."
+            "value": "Şu an bulunduğunuz yer. Aşağıdaki kısayollar bir kez çalıştıktan sonra kendiliğinden değişir. Yanlışsa dokunup düzeltin."
           }
         }
       }
     },
-    "집에서는 고른 앱을 열어도 화면이 그대로예요. 집인지 모를 때는 어둡게 해요.": {
+    "집에서는 고른 앱을 열어도 어두워지지 않아요. 집인지 밖인지 모를 때는 어둡게 해요.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At home, your apps open at normal brightness. When MolReel can't tell where you are, it dims."
+            "value": "At home, your apps don’t dim. When MolReel can’t tell whether you’re home, it dims."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "집에서는 고른 앱을 열어도 화면이 그대로예요. 집인지 모를 때는 어둡게 해요."
+            "value": "집에서는 고른 앱을 열어도 어두워지지 않아요. 집인지 밖인지 모를 때는 어둡게 해요."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "家にいるときは、選んだアプリを開いても画面の明るさはそのままです。家かどうかわからないときは暗くします。"
+            "value": "家にいるときは、選んだアプリを開いても暗くなりません。家か外かわからないときは暗くします。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在家时，打开你选的 App，屏幕亮度保持不变。无法确定是否在家时，会调暗。"
+            "value": "在家时，打开你选的 App 也不会调暗。无法确定你在家还是在外时，会调暗。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "在家時，打開你選的 App，螢幕亮度維持不變。無法確定是否在家時，會調暗。"
+            "value": "在家時，打開你選的 App 也不會調暗。無法確定你在家還是在外時，會調暗。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En casa, las apps que elijas se abren con el brillo normal. Si MolReel no sabe dónde estás, oscurece la pantalla."
+            "value": "En casa, tus apps no se oscurecen. Si MolReel no sabe si estás en casa, oscurece la pantalla."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Em casa, os apps escolhidos abrem com o brilho normal. Quando o MolReel não sabe onde você está, ele escurece a tela."
+            "value": "Em casa, seus apps não escurecem. Quando o MolReel não sabe se você está em casa, ele escurece a tela."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "À la maison, vos apps choisies s’ouvrent à la luminosité normale. Quand MolReel ne sait pas où vous êtes, il assombrit l’écran."
+            "value": "À la maison, vos apps ne s’assombrissent pas. Quand MolReel ne sait pas si vous y êtes, il assombrit l’écran."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zu Hause öffnen sich deine ausgewählten Apps mit normaler Helligkeit. Wenn MolReel nicht weiß, wo du bist, wird abgedunkelt."
+            "value": "Zu Hause werden deine Apps nicht abgedunkelt. Wenn MolReel nicht weiß, ob du zu Hause bist, wird abgedunkelt."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "A casa, le app scelte si aprono con la luminosità normale. Quando MolReel non sa dove sei, oscura lo schermo."
+            "value": "A casa, le tue app non si oscurano. Quando MolReel non sa se sei a casa, oscura lo schermo."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Дома выбранные приложения открываются с обычной яркостью. Когда MolReel не знает, где вы, он затемняет экран."
+            "value": "Дома ваши приложения не затемняются. Когда MolReel не знает, дома вы или нет, он затемняет экран."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Di rumah, aplikasi pilihanmu terbuka dengan kecerahan normal. Saat MolReel tidak tahu kamu di mana, layar diredupkan."
+            "value": "Di rumah, aplikasimu tidak diredupkan. Saat MolReel tidak tahu kamu di rumah atau tidak, layar diredupkan."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "घर पर आपके चुने ऐप सामान्य चमक पर खुलते हैं। MolReel को जब पता नहीं होता कि आप कहाँ हैं, तब वह स्क्रीन मंद कर देता है।"
+            "value": "घर पर आपके ऐप मंद नहीं होते। MolReel को जब पता नहीं होता कि आप घर पर हैं या बाहर, तब वह स्क्रीन मंद कर देता है।"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "في المنزل تُفتح التطبيقات التي اخترتها بسطوعها المعتاد. وعندما لا يعرف MolReel مكانك، يُعتّم الشاشة."
+            "value": "في المنزل لا تُعتَّم تطبيقاتك. وعندما لا يعرف MolReel إن كنت في المنزل أم خارجه، يُعتّم الشاشة."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ở nhà, các ứng dụng bạn chọn mở với độ sáng bình thường. Khi MolReel không biết bạn đang ở đâu, màn hình sẽ tối đi."
+            "value": "Ở nhà, các ứng dụng của bạn không bị làm tối. Khi MolReel không biết bạn ở nhà hay ở ngoài, màn hình sẽ tối đi."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เมื่ออยู่บ้าน แอปที่เลือกจะเปิดด้วยความสว่างปกติ ถ้า MolReel ไม่รู้ว่าคุณอยู่ที่ไหน จะหรี่หน้าจอ"
+            "value": "อยู่บ้านแล้วแอปของคุณจะไม่ถูกหรี่ ถ้า MolReel ไม่รู้ว่าคุณอยู่บ้านหรือไม่ จะหรี่หน้าจอ"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Evdeyken seçtiğiniz uygulamalar normal parlaklıkta açılır. MolReel nerede olduğunuzu bilmiyorsa ekranı karartır."
+            "value": "Evdeyken uygulamalarınız kararmaz. MolReel evde olup olmadığınızı bilemezse ekranı karartır."
           }
         }
       }
@@ -39743,7 +39743,7 @@
         }
       }
     },
-    "집 알려 주기": {
+    "집이 어디인지 알려 주기": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -39754,7 +39754,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "집 알려 주기"
+            "value": "집이 어디인지 알려 주기"
           }
         },
         "ja": {
@@ -39796,7 +39796,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "MolReel dein Zuhause mitteilen"
+            "value": "MolReel mitteilen, wo dein Zuhause ist"
           }
         },
         "it": {
@@ -39844,7 +39844,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "MolReel’e evinizi bildirin"
+            "value": "MolReel’e evinizin nerede olduğunu bildirin"
           }
         }
       }
@@ -43983,108 +43983,108 @@
         }
       }
     },
-    "구매를 불러왔어요. Pro를 쓰고 있어요.": {
+    "구매 내역을 찾았어요. 이제 Pro를 쓸 수 있어요.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تمت استعادة الشراء. لديك Pro."
+            "value": "تم العثور على عملية الشراء. لديك Pro الآن."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kauf wiederhergestellt. Du hast Pro."
+            "value": "Dein Kauf wurde gefunden. Du hast jetzt Pro."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Purchase restored. You have Pro."
+            "value": "Found your purchase. You have Pro now."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compra restaurada. Ya tienes Pro."
+            "value": "Hemos encontrado tu compra. Ya tienes Pro."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Achat restauré. Vous avez Pro."
+            "value": "Votre achat a été retrouvé. Vous avez Pro maintenant."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "खरीदारी वापस आ गई। आपके पास Pro है।"
+            "value": "आपकी खरीदारी मिल गई। अब आप Pro इस्तेमाल कर सकते हैं।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pembelian dipulihkan. Kamu sudah punya Pro."
+            "value": "Pembelianmu ditemukan. Sekarang kamu punya Pro."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acquisto ripristinato. Hai già Pro."
+            "value": "Abbiamo trovato il tuo acquisto. Ora hai Pro."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "購入を復元しました。Pro をご利用中です。"
+            "value": "購入履歴が見つかりました。Pro をお使いいただけます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "구매를 불러왔어요. Pro를 쓰고 있어요."
+            "value": "구매 내역을 찾았어요. 이제 Pro를 쓸 수 있어요."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compra restaurada. Você já tem o Pro."
+            "value": "Encontramos sua compra. Agora você tem o Pro."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Покупка восстановлена. У вас есть Pro."
+            "value": "Покупка найдена. Теперь у вас есть Pro."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "กู้คืนการซื้อแล้ว คุณมี Pro แล้ว"
+            "value": "พบรายการซื้อของคุณแล้ว ตอนนี้คุณใช้ Pro ได้"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Satın alma geri yüklendi. Pro’ya sahipsiniz."
+            "value": "Satın alımınız bulundu. Artık Pro sizde."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đã khôi phục giao dịch mua. Bạn đang dùng Pro."
+            "value": "Đã tìm thấy giao dịch mua của bạn. Giờ bạn có Pro."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已恢复购买。你正在使用 Pro。"
+            "value": "已找到你的购买记录。现在可以使用 Pro 了。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "已回復購買。你正在使用 Pro。"
+            "value": "已找到你的購買記錄。現在可以使用 Pro 了。"
           }
         }
       }
@@ -44937,214 +44937,214 @@
         }
       }
     },
-    "자동": {
+    "알아서 채우기": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatic"
+            "value": "Fill Automatically"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "자동"
+            "value": "알아서 채우기"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "自動"
+            "value": "自動で入れる"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "自动"
+            "value": "自动填充"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "自動"
+            "value": "自動填入"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automático"
+            "value": "Rellenar automáticamente"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automático"
+            "value": "Preencher automaticamente"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatique"
+            "value": "Remplir automatiquement"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatisch"
+            "value": "Automatisch füllen"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatico"
+            "value": "Riempi automaticamente"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Автоматически"
+            "value": "Заполнить автоматически"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otomatis"
+            "value": "Isi otomatis"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "ऑटोमैटिक"
+            "value": "अपने-आप भरें"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تلقائي"
+            "value": "تعبئة تلقائية"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tự động"
+            "value": "Tự động điền"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "อัตโนมัติ"
+            "value": "เติมอัตโนมัติ"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otomatik"
+            "value": "Otomatik doldur"
           }
         }
       }
     },
-    "전체 스위치": {
+    "전체 켜고 끄기": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "All Apps Switch"
+            "value": "All Apps On/Off"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "전체 스위치"
+            "value": "전체 켜고 끄기"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "全体スイッチ"
+            "value": "全アプリのオン/オフ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "总开关"
+            "value": "全部开/关"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "總開關"
+            "value": "全部開/關"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Interruptor general"
+            "value": "Activar/desactivar todas"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chave geral"
+            "value": "Ligar/desligar todos"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Interrupteur général"
+            "value": "Tout activer/désactiver"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gesamtschalter"
+            "value": "Alle Apps ein/aus"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Interruttore generale"
+            "value": "Attiva/disattiva tutte"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Общий выключатель"
+            "value": "Все вкл/выкл"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sakelar utama"
+            "value": "Semua app nyala/mati"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "मुख्य स्विच"
+            "value": "सभी ऐप चालू/बंद"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "المفتاح العام"
+            "value": "تشغيل/إيقاف الكل"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Công tắc chung"
+            "value": "Bật/tắt tất cả"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "สวิตช์รวม"
+            "value": "เปิด/ปิดทั้งหมด"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Genel anahtar"
+            "value": "Tümünü aç/kapat"
           }
         }
       }
@@ -45255,48 +45255,48 @@
         }
       }
     },
-    "앱 설정 따르기": {
+    "앱에서 꾸민 대로": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Same as in the App"
+            "value": "As Set in the App"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "앱 설정 따르기"
+            "value": "앱에서 꾸민 대로"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アプリの設定に合わせる"
+            "value": "アプリでの設定どおり"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "与 App 中的设置相同"
+            "value": "按 App 中的设置"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "與 App 中的設定相同"
+            "value": "依 App 中的設定"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Igual que en la app"
+            "value": "Como en la app"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Igual ao do app"
+            "value": "Como no app"
           }
         },
         "fr": {
@@ -45308,7 +45308,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wie in der App"
+            "value": "Wie in der App eingestellt"
           }
         },
         "it": {
@@ -45326,25 +45326,25 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sama seperti di app"
+            "value": "Seperti di app"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "ऐप की सेटिंग जैसा"
+            "value": "जैसा ऐप में सेट है"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "مثل إعدادات التطبيق"
+            "value": "كما في التطبيق"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Giống trong ứng dụng"
+            "value": "Như đã đặt trong ứng dụng"
           }
         },
         "th": {
@@ -45356,7 +45356,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uygulamadaki gibi"
+            "value": "Uygulamada ayarlandığı gibi"
           }
         }
       }

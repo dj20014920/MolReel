@@ -117,7 +117,7 @@ struct TargetsSections: View {
             }
             Button(String(localized: "취소"), role: .cancel) { pendingDelete = nil }
         } message: { _ in
-            Text(String(localized: "이 앱은 더 이상 어두워지지 않아요. 단축어와 홈 화면 아이콘은 직접 지워 주세요."))
+            Text(String(localized: "이제 이 앱은 어두워지지 않아요. 단축어와 홈 화면 아이콘은 직접 지워 주세요."))
         }
     }
 
@@ -143,7 +143,7 @@ struct TargetsSections: View {
                 if locked {
                     HStack(spacing: 4) {
                         Image(systemName: "lock.fill")
-                        Text(String(localized: "Pro에서 어두워져요"))
+                        Text(String(localized: "Pro가 있어야 켤 수 있어요"))
                     }
                     .font(.caption)
                     .foregroundStyle(Color.readableSecondary)
@@ -151,7 +151,7 @@ struct TargetsSections: View {
                     .accessibilityIdentifier("targets.locked.\(target.id)")
                 } else if target.entry && !connected {
                     // Only an app that is switched on and has not been opened through its icon yet needs a nudge.
-                    Text(String(localized: "새 아이콘을 한 번 눌러 보세요"))
+                    Text(String(localized: "홈 화면의 새 아이콘으로 한 번 열어 주세요"))
                         .font(.caption)
                         .foregroundStyle(Color.readableSecondary)
                         .fixedSize(horizontal: false, vertical: true)

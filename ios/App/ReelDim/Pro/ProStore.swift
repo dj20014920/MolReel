@@ -77,7 +77,7 @@ final class ProStore {
             record(transaction)
             await transaction.finish()
         case .success(.pending):
-            message = String(localized: "승인을 기다리고 있어요. 승인되면 바로 켜져요.")
+            message = String(localized: "결제 승인을 기다리고 있어요. 승인되면 Pro가 바로 켜져요.")
         case .success(.userCancelled):
             break
         case .success:
@@ -110,13 +110,15 @@ final class ProStore {
 
     func restore() async {
         await run {
-            do { try await AppStore.sync() } catch {
+            do { try await AppStore.sync() } catch StoreKitError.userCancelled {
+                return  // Closing the sign-in sheet is not a failure, so there is nothing to say.
+            } catch {
                 message = String(localized: "구매 내역을 불러오지 못했어요. 잠시 뒤 다시 해 주세요.")
                 return
             }
             await refresh()
             let pro = ProFile.load()
-            message = pro.owned ? String(localized: "구매를 불러왔어요. Pro를 쓰고 있어요.")
+            message = pro.owned ? String(localized: "구매 내역을 찾았어요. 이제 Pro를 쓸 수 있어요.")
                 : pro.hasPro(at: ProFile.now) ? nil
                 : String(localized: "이 Apple 계정에는 구매 내역이 없어요.")
         }
