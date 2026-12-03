@@ -534,5 +534,7 @@
   "It's off. Turn it on and each app dims again the way you set it.": "Kapalı. Açarsanız her uygulama ayarladığınız gibi yeniden kısılır.",
   "No app is switched on. Switch on the apps you want dimmed.": "Açık uygulama yok. Kısılmasını istediğiniz uygulamaları açın.",
   "Open it once from its new Home Screen icon": "Ana Ekran’daki yeni simgesinden bir kez açın",
-  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "Seçtiğiniz tüm uygulamalar kaldırılır. Kısayolları Kısayollar uygulamasında kendiniz silin."
+  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "Seçtiğiniz tüm uygulamalar kaldırılır. Kısayolları Kısayollar uygulamasında kendiniz silin.",
+  "The last version had a bug that left out the guide for setting how dark the screen gets. We fixed it. Sorry about that. Please set it once more.": "Önceki sürümde, ekranın ne kadar kararacağını ayarlama kılavuzunun kaybolmasına yol açan bir hata vardı. Düzelttik. Özür dileriz. Lütfen bir kez daha ayarlayın.",
+  "Go to the guide": "Kılavuza git"
 }

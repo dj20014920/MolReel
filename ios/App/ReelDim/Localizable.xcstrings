@@ -46208,6 +46208,218 @@
           }
         }
       }
+    },
+    "지난 버전에서 밝기 정도를 정하는 안내가 빠지는 버그가 있어서 수정했어요. 죄송해요. 다시 한번 정해 주세요.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في الإصدار السابق كان هناك خطأ يُخفي دليل ضبط درجة تعتيم الشاشة. لقد أصلحناه. نعتذر عن ذلك. يُرجى ضبطه مرة أخرى."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der letzten Version gab es einen Fehler, durch den die Anleitung zum Einstellen der Abdunklung verschwand. Wir haben ihn behoben. Entschuldigung. Bitte stelle es noch einmal ein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The last version had a bug that left out the guide for setting how dark the screen gets. We fixed it. Sorry about that. Please set it once more."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La versión anterior tenía un error que hacía desaparecer la guía para elegir cuánto se oscurece la pantalla. Ya lo arreglamos. Lo sentimos. Ajústalo una vez más, por favor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La version précédente avait un bug qui faisait disparaître le guide de réglage de l’assombrissement. Nous l’avons corrigé. Toutes nos excuses. Merci de refaire le réglage."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पिछले संस्करण में एक गड़बड़ी थी, जिससे स्क्रीन कितनी अंधेरी हो यह सेट करने की गाइड गायब हो जाती थी। हमने इसे ठीक कर दिया है। माफ़ कीजिए। कृपया एक बार फिर सेट करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di versi sebelumnya ada bug yang membuat panduan pengaturan tingkat kegelapan layar hilang. Sudah kami perbaiki. Mohon maaf. Silakan atur sekali lagi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nella versione precedente un errore faceva sparire la guida per scegliere quanto scurire lo schermo. L’abbiamo corretto. Ci scusiamo. Impostalo ancora una volta, per favore."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前のバージョンに、暗さを決めるガイドが抜けてしまう不具合があり、修正しました。申し訳ありません。もう一度設定してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지난 버전에서 밝기 정도를 정하는 안내가 빠지는 버그가 있어서 수정했어요. 죄송해요. 다시 한번 정해 주세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A versão anterior tinha um erro que fazia sumir o guia para escolher o quanto a tela escurece. Já corrigimos. Desculpe. Ajuste mais uma vez, por favor."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В прошлой версии была ошибка: пропадала инструкция по настройке затемнения. Мы её исправили. Приносим извинения. Пожалуйста, настройте ещё раз."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เวอร์ชันก่อนมีข้อผิดพลาดที่ทำให้คำแนะนำการตั้งความมืดของหน้าจอหายไป เราแก้ไขแล้ว ขออภัยด้วย โปรดตั้งค่าอีกครั้ง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki sürümde, ekranın ne kadar kararacağını ayarlama kılavuzunun kaybolmasına yol açan bir hata vardı. Düzelttik. Özür dileriz. Lütfen bir kez daha ayarlayın."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phiên bản trước có lỗi làm mất phần hướng dẫn chỉnh độ tối màn hình. Chúng tôi đã sửa rồi. Xin lỗi bạn. Bạn vui lòng chỉnh lại một lần nữa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上个版本有个问题，设置变暗程度的指南会漏掉，现在已经修好了。很抱歉。请再设置一次。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上個版本有個問題，設定變暗程度的指南會漏掉，現在已經修好了。很抱歉。請再設定一次。"
+          }
+        }
+      }
+    },
+    "바로가기": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الانتقال إلى الدليل"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zur Anleitung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to the guide"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ir a la guía"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir le guide"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गाइड पर जाएँ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka panduan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vai alla guida"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ガイドを見る"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "바로가기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ir para o guia"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "К инструкции"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไปที่คำแนะนำ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kılavuza git"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đến hướng dẫn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前往指南"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前往指南"
+          }
+        }
+      }
     }
   },
   "version": "1.1"

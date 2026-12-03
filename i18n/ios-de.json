@@ -534,5 +534,7 @@
   "It's off. Turn it on and each app dims again the way you set it.": "Ausgeschaltet. Schalte es ein, und jede App wird wieder so abgedunkelt, wie du es eingestellt hast.",
   "No app is switched on. Switch on the apps you want dimmed.": "Keine App ist eingeschaltet. Schalte die Apps ein, die abgedunkelt werden sollen.",
   "Open it once from its new Home Screen icon": "Öffne es einmal über das neue Symbol auf dem Home-Bildschirm",
-  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "Alle gewählten Apps werden entfernt. Lösche die Kurzbefehle selbst in der App „Kurzbefehle“."
+  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "Alle gewählten Apps werden entfernt. Lösche die Kurzbefehle selbst in der App „Kurzbefehle“.",
+  "The last version had a bug that left out the guide for setting how dark the screen gets. We fixed it. Sorry about that. Please set it once more.": "In der letzten Version gab es einen Fehler, durch den die Anleitung zum Einstellen der Abdunklung verschwand. Wir haben ihn behoben. Entschuldigung. Bitte stelle es noch einmal ein.",
+  "Go to the guide": "Zur Anleitung"
 }

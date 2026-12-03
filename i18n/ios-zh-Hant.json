@@ -534,5 +534,7 @@
   "It's off. Turn it on and each app dims again the way you set it.": "已關閉。開啟後，各個 App 會依你的設定重新調暗。",
   "No app is switched on. Switch on the apps you want dimmed.": "沒有開啟的 App。請開啟想調暗的 App。",
   "Open it once from its new Home Screen icon": "請用主畫面上的新圖示開啟一次",
-  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "你選的所有 App 都會被清除。捷徑需要你在「捷徑」App 中自己刪除。"
+  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "你選的所有 App 都會被清除。捷徑需要你在「捷徑」App 中自己刪除。",
+  "The last version had a bug that left out the guide for setting how dark the screen gets. We fixed it. Sorry about that. Please set it once more.": "上個版本有個問題，設定變暗程度的指南會漏掉，現在已經修好了。很抱歉。請再設定一次。",
+  "Go to the guide": "前往指南"
 }

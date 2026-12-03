@@ -534,5 +534,7 @@
   "It's off. Turn it on and each app dims again the way you set it.": "Выключено. Включите — и каждое приложение снова будет затемняться, как вы настроили.",
   "No app is switched on. Switch on the apps you want dimmed.": "Ни одно приложение не включено. Включите приложения, которые нужно затемнять.",
   "Open it once from its new Home Screen icon": "Откройте один раз через новый значок на экране «Домой»",
-  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "Все выбранные приложения будут удалены. Команды удалите сами в приложении «Команды»."
+  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "Все выбранные приложения будут удалены. Команды удалите сами в приложении «Команды».",
+  "The last version had a bug that left out the guide for setting how dark the screen gets. We fixed it. Sorry about that. Please set it once more.": "В прошлой версии была ошибка: пропадала инструкция по настройке затемнения. Мы её исправили. Приносим извинения. Пожалуйста, настройте ещё раз.",
+  "Go to the guide": "К инструкции"
 }

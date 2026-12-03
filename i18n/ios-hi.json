@@ -534,5 +534,7 @@
   "It's off. Turn it on and each app dims again the way you set it.": "बंद है। चालू करें, तो हर ऐप फिर से आपकी तय की हुई सेटिंग के अनुसार मंद होगा।",
   "No app is switched on. Switch on the apps you want dimmed.": "कोई ऐप चालू नहीं है। जिन ऐप को मंद करना है, उन्हें चालू करें।",
   "Open it once from its new Home Screen icon": "होम स्क्रीन के नए आइकन से एक बार खोलें",
-  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "आपके चुने सभी ऐप हट जाएँगे। शॉर्टकट को शॉर्टकट ऐप में खुद मिटाएँ।"
+  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "आपके चुने सभी ऐप हट जाएँगे। शॉर्टकट को शॉर्टकट ऐप में खुद मिटाएँ।",
+  "The last version had a bug that left out the guide for setting how dark the screen gets. We fixed it. Sorry about that. Please set it once more.": "पिछले संस्करण में एक गड़बड़ी थी, जिससे स्क्रीन कितनी अंधेरी हो यह सेट करने की गाइड गायब हो जाती थी। हमने इसे ठीक कर दिया है। माफ़ कीजिए। कृपया एक बार फिर सेट करें।",
+  "Go to the guide": "गाइड पर जाएँ"
 }

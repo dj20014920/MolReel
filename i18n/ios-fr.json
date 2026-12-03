@@ -534,5 +534,7 @@
   "It's off. Turn it on and each app dims again the way you set it.": "C’est désactivé. Activez-le et chaque app s’assombrira de nouveau comme vous l’avez réglé.",
   "No app is switched on. Switch on the apps you want dimmed.": "Aucune app n’est activée. Activez les apps à assombrir.",
   "Open it once from its new Home Screen icon": "Ouvrez-le une fois avec sa nouvelle icône de l’écran d’accueil",
-  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "Toutes les apps choisies seront retirées. Supprimez vous-même les raccourcis dans l’app Raccourcis."
+  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "Toutes les apps choisies seront retirées. Supprimez vous-même les raccourcis dans l’app Raccourcis.",
+  "The last version had a bug that left out the guide for setting how dark the screen gets. We fixed it. Sorry about that. Please set it once more.": "La version précédente avait un bug qui faisait disparaître le guide de réglage de l’assombrissement. Nous l’avons corrigé. Toutes nos excuses. Merci de refaire le réglage.",
+  "Go to the guide": "Voir le guide"
 }

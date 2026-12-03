@@ -2,17 +2,29 @@ import ReelDimCore
 import ReelDimEngine
 import SwiftUI
 import UIKit
+import UserNotifications
 
 struct HomeView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
     @State private var adding = false
-    /// The first-run strength card turns into a one-line row once the user has opened iPhone's settings from it.
-    @AppStorage("dimStrengthOpened") private var strengthOpened = false
+    @AppStorage(GuideNotice.lostKey) private var guideWasLost = false
+    @AppStorage(GuideNotice.closedKey) private var noticeClosed = false
+    @AppStorage(GuideNotice.sentKey) private var noticeSent = false
+    /// The strength guide folds only when the user taps its header, never on its own.
+    @AppStorage("dimStrengthFolded") private var strengthFolded = false
 
     var body: some View {
         let s = model.state
+        ScrollViewReader { proxy in
         List {
+            if guideWasLost, !noticeClosed {
+                guideNotice {
+                    strengthFolded = false
+                    // A guide folded by hand has to be laid out again before there is anywhere to scroll to.
+                    DispatchQueue.main.async { withAnimation { proxy.scrollTo(Self.strengthRow, anchor: .top) } }
+                }
+            }
             if !model.canUseEngine {
                 Section {
                     Label(String(localized: "기록을 열 수 없어요"), systemImage: "exclamationmark.triangle")
@@ -51,6 +63,7 @@ struct HomeView: View {
             // The strength card is a one-time extra, so it always comes after the app picker or the app list.
             strengthSection
         }
+        }
         .navigationTitle("MolReel")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -70,32 +83,69 @@ struct HomeView: View {
 }
 
 extension HomeView {
+    fileprivate static let strengthRow = "home.strength"
+
+    /// Shown after an update to whoever lost the guide to the old one-time card. It stays until the user closes it.
+    fileprivate func guideNotice(jump: @escaping () -> Void) -> some View {
+        Section {
+            VStack(alignment: .leading, spacing: 10) {
+                Text(GuideNotice.text)
+                    .font(.subheadline)
+                    .fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: 10) {
+                    Button(String(localized: "바로가기"), action: jump)
+                        .buttonStyle(.borderedProminent)
+                        .accessibilityIdentifier("home.notice.go")
+                    Button(String(localized: "닫기")) {
+                        withAnimation { noticeClosed = true }
+                        GuideNotice.clearNotification()
+                    }
+                        .buttonStyle(.bordered)
+                        .accessibilityIdentifier("home.notice.close")
+                }
+                .frame(minHeight: 44)
+            }
+            .padding(.vertical, 4)
+            // Seen here, so the same words need not also arrive as a notification.
+            .onAppear { noticeSent = true }
+        }
+    }
+
     /// How dark the screen gets is iPhone's own "Reduce White Point" slider; neither this app nor a shortcut can set it.
     /// So the user sets it once, here, with a button that jumps straight to that screen.
     @ViewBuilder fileprivate var strengthSection: some View {
         Section {
-            if strengthOpened {
-                Button { openStrengthSettings() } label: {
-                    Label(String(localized: "얼마나 어둡게 할지 바꾸기"), systemImage: "circle.lefthalf.filled")
-                }
-                .frame(minHeight: 44)
-                .accessibilityIdentifier("home.strength")
-            } else {
-                VStack(alignment: .leading, spacing: 10) {
-                    Text(String(localized: "화면을 얼마나 어둡게 할까요?")).font(.headline)
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text(String(localized: "1. 아래 ‘설정 열기’를 눌러 주세요. 설정이 열리면 큰 ‘설정’ 글씨가 보일 때까지 왼쪽 위 ‘<’를 눌러 주세요."))
-                        // Right under step 1, so the button is on the first screen instead of below three pictures.
-                        MetalActionButton(title: String(localized: "설정 열기"), identifier: "home.strength.open") {
-                            openStrengthSettings()
-                        }
-                        strengthStep(String(localized: "2. 설정 맨 위 검색창에 ‘화이트 포인트’를 입력하고, 나온 ‘화이트 포인트 줄이기’를 눌러 주세요."), image: "strengthSearch")
-                        strengthStep(String(localized: "검색이 어렵다면 이 순서로 찾아가도 돼요: 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기"), image: "settingsPath")
-                        strengthStep(String(localized: "3. 스위치를 켜고 동그라미를 밀어 밝기를 골라 주세요. 숫자가 클수록 더 어두워요."), image: "strengthSlider")
-                        Text(String(localized: "4. 마음에 드는 정도를 찾았다면 스위치는 꺼 주세요. 앱을 열 때마다 MolReel이 알아서 켜 드려요."))
+            // The header folds and unfolds the guide; nothing else does, so the steps are still there after Settings.
+            Button { withAnimation { strengthFolded.toggle() } } label: {
+                HStack {
+                    if strengthFolded {
+                        Label(String(localized: "얼마나 어둡게 할지 바꾸기"), systemImage: "circle.lefthalf.filled")
+                    } else {
+                        Text(String(localized: "화면을 얼마나 어둡게 할까요?")).font(.headline).foregroundStyle(Color.primary)
                     }
-                    .font(.subheadline)
+                    Spacer(minLength: 6)
+                    Image(systemName: strengthFolded ? "chevron.right" : "chevron.down")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.secondary)
                 }
+                .contentShape(Rectangle())
+            }
+            .frame(minHeight: 44)
+            .accessibilityIdentifier("home.strength")
+            .id(Self.strengthRow)
+            if !strengthFolded {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(String(localized: "1. 아래 ‘설정 열기’를 눌러 주세요. 설정이 열리면 큰 ‘설정’ 글씨가 보일 때까지 왼쪽 위 ‘<’를 눌러 주세요."))
+                    // Right under step 1, so the button is on the first screen instead of below three pictures.
+                    MetalActionButton(title: String(localized: "설정 열기"), identifier: "home.strength.open") {
+                        openStrengthSettings()
+                    }
+                    strengthStep(String(localized: "2. 설정 맨 위 검색창에 ‘화이트 포인트’를 입력하고, 나온 ‘화이트 포인트 줄이기’를 눌러 주세요."), image: "strengthSearch")
+                    strengthStep(String(localized: "검색이 어렵다면 이 순서로 찾아가도 돼요: 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기"), image: "settingsPath")
+                    strengthStep(String(localized: "3. 스위치를 켜고 동그라미를 밀어 밝기를 골라 주세요. 숫자가 클수록 더 어두워요."), image: "strengthSlider")
+                    Text(String(localized: "4. 마음에 드는 정도를 찾았다면 스위치는 꺼 주세요. 앱을 열 때마다 MolReel이 알아서 켜 드려요."))
+                }
+                .font(.subheadline)
                 .padding(.vertical, 4)
             }
         }
@@ -126,7 +176,6 @@ extension HomeView {
     /// Opens iPhone Settings. Third-party apps cannot link into the Accessibility screen on iOS 27 (tested: Settings
     /// links from an app, Safari and Shortcuts all land on Settings > Apps), so the card tells the user how to search there.
     fileprivate func openStrengthSettings() {
-        strengthOpened = true
         if let settings = URL(string: UIApplication.openSettingsURLString) { openURL(settings) }
     }
 }
@@ -267,5 +316,42 @@ struct MetalActionButton: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(identifier)
+    }
+}
+
+/// 1.1.0 to 1.3.1 set `lostKey` the moment ‘설정 열기’ was tapped and swapped the strength guide for one row, so the
+/// steps were gone on the way back from Settings. Nothing writes it now: true marks a user who lost the guide.
+/// They get a card on Home that stays until they close it, and one notification if MolReel runs before they open it.
+enum GuideNotice {
+    static let lostKey = "dimStrengthOpened"
+    static let closedKey = "dimStrengthNoticeClosed"
+    static let sentKey = "dimStrengthNoticeSent"
+    static let identifier = "app.reeldim.guide-notice"
+
+    static var text: String {
+        String(localized: "지난 버전에서 밝기 정도를 정하는 안내가 빠지는 버그가 있어서 수정했어요. 죄송해요. 다시 한번 정해 주세요.")
+    }
+
+    /// An app's shortcut asks this every time it runs and the answer is almost always no, so it stays off the main actor.
+    static var owed: Bool {
+        let defaults = UserDefaults.standard
+        return defaults.bool(forKey: lostKey) && !defaults.bool(forKey: closedKey) && !defaults.bool(forKey: sentKey)
+    }
+
+    /// After an update an app's shortcut can run MolReel in the background long before the user opens it.
+    /// Only then is a notification worth it; with the app in front the card says the same.
+    @MainActor static func notifyIfInBackground() async {
+        guard owed, UIApplication.shared.applicationState == .background else { return }
+        // One try, whatever comes of it: someone who refused notifications must not pay for this on every app they open.
+        UserDefaults.standard.set(true, forKey: sentKey)
+        guard await BannerEndTimer.canNotify() else { return }
+        let content = UNMutableNotificationContent()
+        content.title = "MolReel"
+        content.body = text
+        try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: identifier, content: content, trigger: nil))
+    }
+
+    static func clearNotification() {
+        UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [identifier])
     }
 }

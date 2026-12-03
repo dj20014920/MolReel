@@ -534,5 +534,7 @@
   "It's off. Turn it on and each app dims again the way you set it.": "Está desligado. Ligue e cada app volta a escurecer como você configurou.",
   "No app is switched on. Switch on the apps you want dimmed.": "Nenhum app está ligado. Ligue os apps que você quer escurecer.",
   "Open it once from its new Home Screen icon": "Abra uma vez pelo novo ícone na Tela de Início",
-  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "Todos os apps que você escolheu serão removidos. Apague os atalhos você mesmo no app Atalhos."
+  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "Todos os apps que você escolheu serão removidos. Apague os atalhos você mesmo no app Atalhos.",
+  "The last version had a bug that left out the guide for setting how dark the screen gets. We fixed it. Sorry about that. Please set it once more.": "A versão anterior tinha um erro que fazia sumir o guia para escolher o quanto a tela escurece. Já corrigimos. Desculpe. Ajuste mais uma vez, por favor.",
+  "Go to the guide": "Ir para o guia"
 }

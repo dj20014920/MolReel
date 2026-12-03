@@ -534,5 +534,7 @@
   "It's off. Turn it on and each app dims again the way you set it.": "Mati. Nyalakan, dan tiap app diredupkan lagi sesuai pengaturanmu.",
   "No app is switched on. Switch on the apps you want dimmed.": "Belum ada app yang dinyalakan. Nyalakan app yang ingin diredupkan.",
   "Open it once from its new Home Screen icon": "Buka sekali lewat ikon barunya di Layar Utama",
-  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "Semua app yang kamu pilih akan dihapus. Hapus sendiri pintasannya di app Pintasan."
+  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "Semua app yang kamu pilih akan dihapus. Hapus sendiri pintasannya di app Pintasan.",
+  "The last version had a bug that left out the guide for setting how dark the screen gets. We fixed it. Sorry about that. Please set it once more.": "Di versi sebelumnya ada bug yang membuat panduan pengaturan tingkat kegelapan layar hilang. Sudah kami perbaiki. Mohon maaf. Silakan atur sekali lagi.",
+  "Go to the guide": "Buka panduan"
 }

@@ -38,6 +38,8 @@ struct DimSwitchIntent: AppIntent {
             }
         }
         automationTrace.notice("MolReelTrace dimSwitch app=\(appId, privacy: .public) answer=\(answer, privacy: .public)")
+        // Here and not in a later task: once the shortcut has its answer the app is suspended within moments.
+        if GuideNotice.owed { await GuideNotice.notifyIfInBackground() }
         return .result(value: answer)
     }
 }

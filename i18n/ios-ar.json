@@ -534,5 +534,7 @@
   "It's off. Turn it on and each app dims again the way you set it.": "متوقف. شغّله ليُعتَّم كل تطبيق مجددًا كما ضبطته.",
   "No app is switched on. Switch on the apps you want dimmed.": "لا يوجد تطبيق مُشغَّل. شغّل التطبيقات التي تريد تعتيمها.",
   "Open it once from its new Home Screen icon": "افتحه مرة واحدة من أيقونته الجديدة في الشاشة الرئيسية",
-  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "ستُحذف كل التطبيقات التي اخترتها. احذف الأوامر بنفسك في تطبيق «الاختصارات»."
+  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "ستُحذف كل التطبيقات التي اخترتها. احذف الأوامر بنفسك في تطبيق «الاختصارات».",
+  "The last version had a bug that left out the guide for setting how dark the screen gets. We fixed it. Sorry about that. Please set it once more.": "في الإصدار السابق كان هناك خطأ يُخفي دليل ضبط درجة تعتيم الشاشة. لقد أصلحناه. نعتذر عن ذلك. يُرجى ضبطه مرة أخرى.",
+  "Go to the guide": "الانتقال إلى الدليل"
 }

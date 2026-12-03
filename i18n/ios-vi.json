@@ -534,5 +534,7 @@
   "It's off. Turn it on and each app dims again the way you set it.": "Đang tắt. Bật lên thì từng ứng dụng sẽ lại được làm tối như bạn đã đặt.",
   "No app is switched on. Switch on the apps you want dimmed.": "Chưa bật ứng dụng nào. Hãy bật các ứng dụng bạn muốn làm tối.",
   "Open it once from its new Home Screen icon": "Mở một lần từ biểu tượng mới trên Màn hình chính",
-  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "Tất cả ứng dụng bạn đã chọn sẽ bị xóa. Hãy tự xóa các lối tắt trong ứng dụng Phím tắt."
+  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "Tất cả ứng dụng bạn đã chọn sẽ bị xóa. Hãy tự xóa các lối tắt trong ứng dụng Phím tắt.",
+  "The last version had a bug that left out the guide for setting how dark the screen gets. We fixed it. Sorry about that. Please set it once more.": "Phiên bản trước có lỗi làm mất phần hướng dẫn chỉnh độ tối màn hình. Chúng tôi đã sửa rồi. Xin lỗi bạn. Bạn vui lòng chỉnh lại một lần nữa.",
+  "Go to the guide": "Đến hướng dẫn"
 }

@@ -534,5 +534,7 @@
   "It's off. Turn it on and each app dims again the way you set it.": "ปิดอยู่ เปิดแล้วแต่ละแอปจะหรี่ลงอีกครั้งตามที่ตั้งไว้",
   "No app is switched on. Switch on the apps you want dimmed.": "ยังไม่ได้เปิดแอปใดเลย เปิดแอปที่ต้องการให้หรี่",
   "Open it once from its new Home Screen icon": "เปิดจากไอคอนใหม่บนหน้าจอโฮมหนึ่งครั้ง",
-  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "แอปที่คุณเลือกทั้งหมดจะถูกลบ ให้ลบทางลัดเองในแอปคำสั่งลัด"
+  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "แอปที่คุณเลือกทั้งหมดจะถูกลบ ให้ลบทางลัดเองในแอปคำสั่งลัด",
+  "The last version had a bug that left out the guide for setting how dark the screen gets. We fixed it. Sorry about that. Please set it once more.": "เวอร์ชันก่อนมีข้อผิดพลาดที่ทำให้คำแนะนำการตั้งความมืดของหน้าจอหายไป เราแก้ไขแล้ว ขออภัยด้วย โปรดตั้งค่าอีกครั้ง",
+  "Go to the guide": "ไปที่คำแนะนำ"
 }

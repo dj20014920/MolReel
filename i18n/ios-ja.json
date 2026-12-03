@@ -534,5 +534,7 @@
   "It's off. Turn it on and each app dims again the way you set it.": "オフです。オンにすると、アプリごとの設定どおりにまた暗くなります。",
   "No app is switched on. Switch on the apps you want dimmed.": "オンのアプリがありません。暗くしたいアプリをオンにしてください。",
   "Open it once from its new Home Screen icon": "ホーム画面の新しいアイコンから一度開いてください",
-  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "選んだアプリがすべて消えます。ショートカットは、ショートカットアプリでご自身で削除してください。"
+  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "選んだアプリがすべて消えます。ショートカットは、ショートカットアプリでご自身で削除してください。",
+  "The last version had a bug that left out the guide for setting how dark the screen gets. We fixed it. Sorry about that. Please set it once more.": "前のバージョンに、暗さを決めるガイドが抜けてしまう不具合があり、修正しました。申し訳ありません。もう一度設定してください。",
+  "Go to the guide": "ガイドを見る"
 }

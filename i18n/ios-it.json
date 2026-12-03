@@ -534,5 +534,7 @@
   "It's off. Turn it on and each app dims again the way you set it.": "È disattivato. Attivalo e ogni app si oscurerà di nuovo come hai impostato.",
   "No app is switched on. Switch on the apps you want dimmed.": "Nessuna app è attiva. Attiva le app che vuoi oscurare.",
   "Open it once from its new Home Screen icon": "Aprilo una volta dalla nuova icona nella schermata Home",
-  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "Tutte le app scelte verranno rimosse. Elimina tu i comandi nell’app Comandi rapidi."
+  "This removes all the apps you chose. Delete the shortcuts yourself in the Shortcuts app.": "Tutte le app scelte verranno rimosse. Elimina tu i comandi nell’app Comandi rapidi.",
+  "The last version had a bug that left out the guide for setting how dark the screen gets. We fixed it. Sorry about that. Please set it once more.": "Nella versione precedente un errore faceva sparire la guida per scegliere quanto scurire lo schermo. L’abbiamo corretto. Ci scusiamo. Impostalo ancora una volta, per favore.",
+  "Go to the guide": "Vai alla guida"
 }

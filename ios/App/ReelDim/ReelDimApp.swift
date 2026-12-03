@@ -47,6 +47,7 @@ struct ReelDimApp: App {
             }
             #if DEBUG
             .preferredColorScheme(DebugScreen.colorScheme)
+            .defaultAppStorage(DebugScreen.preferences)
             #endif
             .task(id: model.state.settings.targets.map(\.id)) {
                 await WidgetIcons.sync(model.state.settings.targets.map(\.id))
@@ -74,6 +75,16 @@ enum DebugScreen {
         let env = ProcessInfo.processInfo.environment
         guard let namespace = env["REELDIM_UI_TEST_STORE"], UUID(uuidString: namespace) != nil else { return nil }
         return env["REELDIM_UI_TEST_DARK"] == "1" ? .dark : nil
+    }()
+
+    /// Each isolated test store gets its own preferences, so a guide folded or a notice closed in one test never
+    /// reaches the next. `REELDIM_UI_TEST_GUIDE_LOST=1` is someone updating from a version that hid the strength guide.
+    @MainActor static let preferences: UserDefaults = {
+        let env = ProcessInfo.processInfo.environment
+        guard let namespace = env["REELDIM_UI_TEST_STORE"], UUID(uuidString: namespace) != nil,
+              let suite = UserDefaults(suiteName: "ui-test-\(namespace)") else { return .standard }
+        if env["REELDIM_UI_TEST_GUIDE_LOST"] == "1" { suite.set(true, forKey: "dimStrengthOpened") }
+        return suite
     }()
 
     static let requested: String? = {
