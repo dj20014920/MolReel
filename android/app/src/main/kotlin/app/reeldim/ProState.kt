@@ -70,23 +70,33 @@ data class ProState(
         return trialStartedAt!! + TRIAL_MS - (days - 1) * DAY_MS
     }
 
-    /** The app that works without Pro: the chosen one while it is still switched on, else the first one that is. */
-    fun freeTarget(on: List<String>): String? = freeTargetId?.takeIf { it in on } ?: on.firstOrNull()
+    /** The app that works without Pro: the chosen non-away one while it is still switched on, else the first non-away one that is. */
+    fun freeTarget(on: List<String>, awayIds: Set<String> = emptySet()): String? {
+        val eligible = on.filterNot { it in awayIds }
+        return freeTargetId?.takeIf { it in eligible } ?: eligible.firstOrNull()
+    }
+
+    /** Whether Pro (or the one free slot) allows [id] at all before per-app mode checks. */
+    fun allowsTarget(on: List<String>, id: String, now: Long, awayIds: Set<String> = emptySet()): Boolean {
+        if (id !in on) return false
+        if (!hasPro(now)) return id !in awayIds && id == freeTarget(on, awayIds)
+        return true
+    }
 
     /** The single answer for "does this app dim?" (the master switch is checked by [DimRule.onWindow]). */
-    fun dims(on: List<String>, id: String, now: Long): Boolean {
-        if (id !in on) return false
-        if (!hasPro(now)) return id == freeTarget(on)
+    fun dims(on: List<String>, id: String, now: Long, awayIds: Set<String> = emptySet()): Boolean {
+        if (!allowsTarget(on, id, now, awayIds)) return false
         // An unknown place dims: when in doubt, cover the screen.
-        return !(awayOnly && place == Place.HOME)
+        return !(hasPro(now) && (awayOnly || id in awayIds) && place == Place.HOME)
     }
 
     /** Switched on by the user but not working because Pro is missing. */
-    fun locked(on: List<String>, id: String, now: Long): Boolean = id in on && gated(on, id, now)
+    fun locked(on: List<String>, id: String, now: Long, awayIds: Set<String> = emptySet()): Boolean =
+        id in on && gated(on, id, now, awayIds)
 
-    /** Without Pro and another app is the working one: this app cannot be switched on (or is waiting, if it is on). */
-    fun gated(on: List<String>, id: String, now: Long): Boolean =
-        !hasPro(now) && freeTarget(on).let { it != null && it != id }
+    /** Without Pro and either this is an away-only app or another app is the working one: this app cannot be switched on (or is waiting, if it is on). */
+    fun gated(on: List<String>, id: String, now: Long, awayIds: Set<String> = emptySet()): Boolean =
+        !hasPro(now) && (id in awayIds || freeTarget(on, awayIds).let { it != null && it != id })
 
     /** Moves the high-water mark; returns the same object when it did not move far enough to be worth saving. */
     fun seen(now: Long): ProState = if (now > latestSeenAt + HOUR_MS) copy(latestSeenAt = now) else this

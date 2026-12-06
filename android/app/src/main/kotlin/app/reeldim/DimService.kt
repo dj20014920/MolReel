@@ -1,8 +1,12 @@
 package app.reeldim
 
 import android.accessibilityservice.AccessibilityService
+import android.app.KeyguardManager
+import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.database.ContentObserver
@@ -16,6 +20,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
+import androidx.core.content.ContextCompat
 
 /**
  * Sees which app comes to the front (window changes only, never screen content) and, inside a chosen app,
@@ -51,27 +56,73 @@ class DimService : AccessibilityService() {
     }
     /** Chosen apps that are switched on, cached so a window event does not parse settings. */
     private var targets: Set<String> = emptySet()
+    private var activeOrder: List<String> = emptyList()
+    private var awayTargets: Set<String> = emptySet()
+    private var keywordTargets: Set<String> = emptySet()
     /** When the free Pro week next changes what may dim (a day passes, or it ends): [targets] is rebuilt then, with no setting touched. */
     private var recheckAt = Long.MAX_VALUE
     /** Brightness setting when the screen was dimmed, and when; a later different value is the user's own change. */
     private var dimmedFrom: Pair<Int?, Int?>? = null
     private var dimmedAt = 0L
 
-    private val onPrefs = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-        refreshTargets()
-        apply()
+    private val onScreenState = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            when (intent.action) {
+                Intent.ACTION_SCREEN_OFF -> {
+                    provisional = null
+                    main.removeCallbacks(dropProvisional)
+                    provisionalArmed = false
+                    undim()
+                }
+                Intent.ACTION_USER_PRESENT -> {
+                    val current = front
+                    val now = SystemClock.elapsedRealtime()
+                    if (current != null &&
+                        current in keywordTargets &&
+                        KeywordBridge.hasArmedClick(current, now) &&
+                        !DimDecider.suppressKeywordAtHome(prefs.pro, System.currentTimeMillis())
+                    ) {
+                        KeywordBridge.onForegroundClick(current, now)
+                    }
+                    apply()
+                }
+            }
+        }
+    }
+
+    private val onPrefs = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == null || key in RELEVANT_KEYS) {
+            refreshTargets()
+            apply()
+        }
     }
 
     private fun refreshTargets() {
+        val off = prefs.offIds
+        activeOrder = prefs.apps.map { it.id }.filter { it !in off }
+        awayTargets = prefs.awayIds()
         targets = prefs.activeIds()
+        keywordTargets = prefs.activeKeywordIds()
+        KeywordBridge.pruneToWatched(keywordTargets)
         recheckAt = prefs.pro.nextTrialChange(System.currentTimeMillis()) ?: Long.MAX_VALUE
+    }
+
+    private fun onKeywordClick(pkg: String) {
+        if (isLocked()) return
+        if ((front == pkg || provisional == pkg) && pkg in keywordTargets) {
+            if (DimDecider.suppressKeywordAtHome(prefs.pro, System.currentTimeMillis())) return
+            if (KeywordBridge.onForegroundClick(pkg, SystemClock.elapsedRealtime())) {
+                if (tookOver == pkg) tookOver = null
+                apply()
+            }
+        }
     }
 
     private val onBrightness = object : ContentObserver(main) {
         override fun onChange(selfChange: Boolean) {
             // Our window never writes the setting. A value that differs from the one we dimmed from, once the
             // override has settled, is the user's own slider: leave the screen to them for this visit.
-            if (!holding || SystemClock.uptimeMillis() - dimmedAt < SETTLE_MS) return
+            if (!holding || SystemClock.elapsedRealtime() - dimmedAt < SETTLE_MS) return
             checkTakeOver()
         }
     }
@@ -89,7 +140,17 @@ class DimService : AccessibilityService() {
         prefs = Prefs(this)
         refreshTargets()
         prefs.listen(onPrefs)
+        KeywordBridge.setClickListener { pkg -> main.post { onKeywordClick(pkg) } }
         HomeMode.sync(this) // geofences are dropped on reboot; the service starts with the phone
+        ContextCompat.registerReceiver(
+            this,
+            onScreenState,
+            IntentFilter().apply {
+                addAction(Intent.ACTION_SCREEN_OFF)
+                addAction(Intent.ACTION_USER_PRESENT)
+            },
+            ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
         contentResolver.registerContentObserver(Settings.System.getUriFor(Settings.System.SCREEN_BRIGHTNESS), false, onBrightness)
         contentResolver.registerContentObserver(Settings.System.getUriFor(Settings.System.SCREEN_BRIGHTNESS_MODE), false, onBrightness)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) attach()
@@ -102,14 +163,20 @@ class DimService : AccessibilityService() {
             DimWidget.refresh(this)
         }
         val pkg = event.packageName?.toString() ?: return
-        val activity = isActivity(pkg, event.className?.toString())
+        val cls = event.className?.toString()
+        val activity = isActivity(pkg, cls)
+        if (activity && isTransientSystemActivity(pkg, cls)) {
+            return
+        }
         val move = DimRule.onWindow(pkg, activity, targets, prefs.enabled)
         if (move == Move.KEEP) {
             // A cold start shows the app's starting window (not an activity) ~0.05 s after launch and its real
             // screen up to ~1 s later. Dim on the starting window, and take it back if no screen of that app follows.
-            val justLeft = left?.let { (p, at) -> p == pkg && SystemClock.uptimeMillis() - at < LEFT_GRACE_MS } == true
-            if (provisionalArmed && pkg in targets && pkg != front && !justLeft &&
-                event.className?.toString() == STARTING_WINDOW_CLASS
+            val now = SystemClock.elapsedRealtime()
+            val justLeft = left?.let { (p, at) -> p == pkg && now - at < LEFT_GRACE_MS } == true
+            val modeAllowsProvisional = pkg !in keywordTargets || KeywordBridge.hasArmedClick(pkg, now)
+            if (provisionalArmed && pkg in targets && modeAllowsProvisional && pkg != front && !justLeft && !isLocked() &&
+                cls == STARTING_WINDOW_CLASS
             ) {
                 provisionalArmed = false
                 provisional = pkg
@@ -121,9 +188,17 @@ class DimService : AccessibilityService() {
         }
         provisional = null
         main.removeCallbacks(dropProvisional)
+        val now = SystemClock.elapsedRealtime()
         if (pkg != front) {
-            front?.let { left = it to SystemClock.uptimeMillis() }
+            front?.let { left = it to now }
             provisionalArmed = true
+            if (pkg in keywordTargets) KeywordBridge.onAppEntered(pkg, now) else KeywordBridge.onAppLeft(pkg)
+        } else if (pkg in keywordTargets &&
+            KeywordBridge.hasArmedClick(pkg, now) &&
+            !isLocked() &&
+            !DimDecider.suppressKeywordAtHome(prefs.pro, System.currentTimeMillis())
+        ) {
+            KeywordBridge.onAppEntered(pkg, now)
         }
         if (pkg != tookOver) tookOver = null
         front = pkg
@@ -133,10 +208,25 @@ class DimService : AccessibilityService() {
     /** Brings the screen in line with the app in front (or just starting) and the current settings. */
     private fun apply() {
         val pkg = provisional ?: front
+        val nowElapsed = SystemClock.elapsedRealtime()
+        val nowWall = System.currentTimeMillis()
         // Nothing happens before the user agreed to the in-app disclosure, even if the service was switched on
         // straight from Settings (Play policy: consent before access).
-        val wanted = pkg != null && pkg != tookOver && prefs.consented &&
-            DimRule.onWindow(pkg, true, targets, prefs.enabled) == Move.DIM
+        val wanted = if (pkg != null && pkg != tookOver && prefs.consented && !isLocked()) {
+            DimDecider.shouldDim(
+                enabled = prefs.enabled,
+                activeIds = activeOrder,
+                appId = pkg,
+                mode = prefs.modeOf(pkg),
+                pro = prefs.pro,
+                nowMs = nowWall,
+                awayIds = awayTargets,
+                keywordSessionActive = KeywordBridge.isSessionActive(pkg) || KeywordBridge.hasArmedClick(pkg, nowElapsed),
+                hasKeywords = prefs.keywordsOf(pkg).isNotEmpty(),
+            )
+        } else {
+            false
+        }
         val level = if (wanted) DimRule.level(readSetting().first, maxSetting, prefs.strength) else null
         if (level == null) undim() else dim(level)
     }
@@ -189,7 +279,7 @@ class DimService : AccessibilityService() {
         holding = setWindowBrightness(level)
         if (holding && !wasHolding) {
             dimmedFrom = readSetting()
-            dimmedAt = SystemClock.uptimeMillis()
+            dimmedAt = SystemClock.elapsedRealtime()
             main.removeCallbacks(checkAfterSettle)
             main.postDelayed(checkAfterSettle, SETTLE_MS)
         }
@@ -226,11 +316,23 @@ class DimService : AccessibilityService() {
         }
     }
 
+    private fun isLocked(): Boolean =
+        getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true
+
+    private fun isTransientSystemActivity(pkg: String, cls: String?): Boolean {
+        if (pkg == "com.android.permissioncontroller" || pkg == "com.google.android.permissioncontroller") return true
+        if (pkg == "android" && cls != null && ("ResolverActivity" in cls || "ChooserActivity" in cls)) return true
+        if (pkg == "com.android.systemui" && cls != null && "PipMenuActivity" in cls) return true
+        return false
+    }
+
     override fun onInterrupt() = Unit
 
     override fun onDestroy() {
+        KeywordBridge.setClickListener(null)
         main.removeCallbacks(dropProvisional)
         main.removeCallbacks(checkAfterSettle)
+        runCatching { unregisterReceiver(onScreenState) }
         undim()
         detach()
         if (::prefs.isInitialized) prefs.stopListening(onPrefs)
@@ -240,10 +342,20 @@ class DimService : AccessibilityService() {
 
     companion object {
         private const val SETTLE_MS = 1_000L
-        private const val PROVISIONAL_MS = 2_000L
+        private const val PROVISIONAL_MS = 3_000L
         private const val LEFT_GRACE_MS = 1_500L
         /** Measured on One UI 5.1 for Instagram and Chrome cold starts. */
         private const val STARTING_WINDOW_CLASS = "android.widget.FrameLayout"
+        private val RELEVANT_KEYS = setOf(
+            Prefs.APPS,
+            Prefs.OFF,
+            Prefs.ENABLED,
+            Prefs.CONSENT,
+            Prefs.NOTIFY_CONSENT,
+            Prefs.APP_MODES,
+            Prefs.APP_KEYWORDS,
+            Prefs.PRO,
+        )
 
         fun component(context: Context) = ComponentName(context, DimService::class.java)
 

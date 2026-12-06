@@ -16,11 +16,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
+import app.reeldim.AppMode
 import app.reeldim.ChosenApp
 import app.reeldim.DimService
 import app.reeldim.BillingUi
 import app.reeldim.DimWidget
 import app.reeldim.HomeMode
+import app.reeldim.KeywordNotificationListener
 import app.reeldim.LeaveMode
 import app.reeldim.Place
 import app.reeldim.Prefs
@@ -74,6 +76,12 @@ data class Ui(
     val offHint: Boolean,
     /** The "customize widget" screen is open. */
     val widgetLayout: Boolean,
+    val appModes: Map<String, AppMode>,
+    val keywordsByApp: Map<String, List<String>>,
+    val notifyServiceOn: Boolean,
+    val notifyConsented: Boolean,
+    val showNotifyDisclosure: Boolean,
+    val editingApp: EditingApp?,
 )
 
 class MainActivity : ComponentActivity() {
@@ -91,6 +99,8 @@ class MainActivity : ComponentActivity() {
     private var placePicker = false
     private var offHint = false
     private var widgetLayout = false
+    private var showNotifyDisclosure = false
+    private var editingApp: EditingApp? = null
 
     private val askLocation = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         if (HomeMode.fineGranted(this)) fixHome() else { notice = R.string.home_denied; refresh() }
@@ -110,6 +120,12 @@ class MainActivity : ComponentActivity() {
         paywall = savedInstanceState?.getBoolean(PAYWALL) ?: false
         paywallApp = savedInstanceState?.getString(PAYWALL_APP)
         locStep = savedInstanceState?.getInt(LOC_STEP) ?: 0
+        showNotifyDisclosure = savedInstanceState?.getBoolean(NOTIFY_DISCLOSURE) ?: false
+        val editId = savedInstanceState?.getString(EDITING_APP_ID)
+        val editLabel = savedInstanceState?.getString(EDITING_APP_LABEL)
+        if (editId != null && editLabel != null) {
+            editingApp = EditingApp(editId, editLabel, savedInstanceState.getBoolean(EDITING_APP_NEW, false))
+        }
         if (savedInstanceState == null) {
             openPicker = intent.getBooleanExtra(DimWidget.EXTRA_ADD_APPS, false)
             intent.getStringExtra(DimWidget.EXTRA_PAYWALL_APP)?.let { paywall = true; paywallApp = it }
@@ -127,15 +143,21 @@ class MainActivity : ComponentActivity() {
                     // Leaving the disclosure any other way than "Agree" is not consent (Play User Data policy).
                     BackHandler { actions.decline() }
                     DisclosureScreen(actions)
+                } else if (current.showNotifyDisclosure) {
+                    BackHandler { actions.declineNotify() }
+                    NotificationDisclosureScreen(actions)
                 } else if (current.locStep != 0) {
                     BackHandler { actions.locDecline() }
                     LocationDisclosureScreen(current.locStep, actions)
-                } else if (current.widgetLayout) {
-                    BackHandler { actions.closeWidgetLayout() }
-                    WidgetLayoutScreen(null, 4, onDone = actions::closeWidgetLayout)
                 } else if (current.paywall) {
                     BackHandler { actions.closePaywall() }
                     PaywallScreen(current, actions)
+                } else if (current.editingApp != null) {
+                    BackHandler { actions.closeAppMode() }
+                    AppModeScreen(current, current.editingApp, actions)
+                } else if (current.widgetLayout) {
+                    BackHandler { actions.closeWidgetLayout() }
+                    WidgetLayoutScreen(null, 4, onDone = actions::closeWidgetLayout)
                 } else {
                     HomeScreen(current, actions)
                 }
@@ -160,6 +182,12 @@ class MainActivity : ComponentActivity() {
         outState.putBoolean(PAYWALL, paywall)
         outState.putString(PAYWALL_APP, paywallApp)
         outState.putInt(LOC_STEP, locStep)
+        outState.putBoolean(NOTIFY_DISCLOSURE, showNotifyDisclosure)
+        editingApp?.let {
+            outState.putString(EDITING_APP_ID, it.id)
+            outState.putString(EDITING_APP_LABEL, it.label)
+            outState.putBoolean(EDITING_APP_NEW, it.isNew)
+        }
     }
 
     override fun onResume() {
@@ -226,6 +254,12 @@ class MainActivity : ComponentActivity() {
             access = HomeMode.accessGranted(this),
             offHint = offHint,
             widgetLayout = widgetLayout,
+            appModes = prefs.appModes,
+            keywordsByApp = prefs.keywordsByApp,
+            notifyServiceOn = KeywordNotificationListener.isOn(this),
+            notifyConsented = prefs.notifyConsented,
+            showNotifyDisclosure = showNotifyDisclosure,
+            editingApp = editingApp,
         )
     }
 
@@ -274,6 +308,14 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private fun openNotifySettings() {
+        val name = KeywordNotificationListener.component(this).flattenToString()
+        val intent = Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
+            .putExtra(":settings:fragment_args_key", name)
+            .putExtra(":settings:show_fragment_args", Bundle().apply { putString(":settings:fragment_args_key", name) })
+        runCatching { startActivity(intent) }
+    }
+
     /** Opens MolReel's own page in Settings › Accessibility where possible, else the accessibility list. */
     private fun openAccessibilitySettings() {
         val name = DimService.component(this).flattenToString()
@@ -314,13 +356,45 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        override fun addApps(apps: List<InstalledApp>) {
-            val before = prefs.apps.size
-            prefs.apps = prefs.apps + apps.map { ChosenApp(it.packageName, it.label) }.take(Prefs.MAX_APPS - before)
-            // Without Pro only one app works: the others join the list switched off, and the paywall says why.
-            val waiting = prefs.apps.drop(before).map { it.id }.filter { it in prefs.gatedIds() }
-            waiting.forEach { prefs.setAppOn(it, false) }
-            if (waiting.isNotEmpty()) showPaywall(waiting.first()) else refresh()
+        override fun startAddApp(app: InstalledApp) {
+            if (prefs.apps.size >= Prefs.MAX_APPS || prefs.apps.any { it.id == app.packageName }) return
+            editingApp = EditingApp(id = app.packageName, label = app.label, isNew = true)
+            refresh()
+        }
+
+        override fun editApp(id: String) {
+            val chosen = prefs.apps.firstOrNull { it.id == id } ?: return
+            val label = installed.firstOrNull { it.packageName == id }?.label ?: chosen.label
+            editingApp = EditingApp(id = id, label = label, isNew = false)
+            refresh()
+        }
+
+        override fun closeAppMode() {
+            editingApp = null
+            refresh()
+        }
+
+        override fun saveAppMode(id: String, label: String, mode: AppMode, keywords: List<String>, isNew: Boolean) {
+            if (isNew) {
+                if (prefs.apps.size >= Prefs.MAX_APPS) {
+                    editingApp = null
+                    refresh()
+                    return
+                }
+                prefs.apps = prefs.apps + ChosenApp(id, label)
+            }
+            prefs.setAppRule(id, mode, keywords)
+            if (id in prefs.gatedIds()) {
+                if (isNew) prefs.setAppOn(id, false)
+                editingApp = null
+                showPaywall(id)
+                return
+            }
+            editingApp = null
+            if (mode == AppMode.KEYWORD && (!prefs.notifyConsented || !KeywordNotificationListener.isOn(this@MainActivity))) {
+                if (!prefs.notifyConsented) showNotifyDisclosure = true else openNotifySettings()
+            }
+            refresh()
         }
 
         override fun setAppOn(id: String, on: Boolean) {
@@ -367,8 +441,6 @@ class MainActivity : ComponentActivity() {
             paywallApp?.let { prefs.makeFree(it) }
             closePaywall()
         }
-
-        override fun setAwayOnly(on: Boolean) { prefs.pro = prefs.pro.copy(awayOnly = on); refresh() }
 
         override fun setMuteOnLeave(on: Boolean) {
             prefs.pro = prefs.pro.copy(muteOnLeave = on)
@@ -427,6 +499,22 @@ class MainActivity : ComponentActivity() {
         override fun openWebsite(section: String) {
             runCatching { startActivity(Intent(Intent.ACTION_VIEW, "https://molreel.pages.dev/#$section".toUri())) }
         }
+
+        override fun turnOnNotify() {
+            if (prefs.notifyConsented) openNotifySettings() else { showNotifyDisclosure = true; refresh() }
+        }
+
+        override fun agreeNotify() {
+            prefs.notifyConsented = true
+            showNotifyDisclosure = false
+            refresh()
+            if (!KeywordNotificationListener.isOn(this@MainActivity)) openNotifySettings()
+        }
+
+        override fun declineNotify() {
+            showNotifyDisclosure = false
+            refresh()
+        }
     }
 }
 
@@ -438,7 +526,10 @@ interface Actions {
     fun previewStrength(percent: Int)
     fun setStrength(percent: Int)
     fun loadInstalledApps()
-    fun addApps(apps: List<InstalledApp>)
+    fun startAddApp(app: InstalledApp)
+    fun editApp(id: String)
+    fun closeAppMode()
+    fun saveAppMode(id: String, label: String, mode: AppMode, keywords: List<String>, isNew: Boolean)
     fun setAppOn(id: String, on: Boolean)
     fun pickerShown()
     fun removeApp(id: String)
@@ -452,7 +543,6 @@ interface Actions {
     fun restore()
     /** Make the app that opened the paywall the one free app. */
     fun freeThisApp()
-    fun setAwayOnly(on: Boolean)
     fun setMuteOnLeave(on: Boolean)
     fun setLeaveMode(mode: LeaveMode)
     fun openAccess()
@@ -467,9 +557,16 @@ interface Actions {
     fun setHome()
     fun locAgree()
     fun locDecline()
+    fun turnOnNotify()
+    fun agreeNotify()
+    fun declineNotify()
 }
 
 private const val DISCLOSURE = "disclosure"
 private const val PAYWALL = "paywall"
 private const val PAYWALL_APP = "paywallApp"
 private const val LOC_STEP = "locStep"
+private const val NOTIFY_DISCLOSURE = "notifyDisclosure"
+private const val EDITING_APP_ID = "editingAppId"
+private const val EDITING_APP_LABEL = "editingAppLabel"
+private const val EDITING_APP_NEW = "editingAppNew"

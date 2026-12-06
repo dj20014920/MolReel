@@ -86,7 +86,6 @@
     <string name="home_place_away">在外</string>
     <string name="home_place_unknown">還不知道</string>
     <string name="home_place_title">你現在在哪裡？</string>
-    <string name="home_away_only">只在我外出時調暗螢幕</string>
     <string name="home_mute">外出時自動安靜</string>
     <string name="home_restore">回到家時恢復原樣</string>
     <string name="home_set">設定我的家</string>
@@ -137,4 +136,39 @@
     <!-- Master switch notes -->
     <string name="enabled_footer_off">已關閉。開啟後，各個 App 會依你的設定再次調暗。</string>
     <string name="enabled_footer_none">沒有開啟任何 App。請開啟想要調暗的 App。</string>
+    <string name="keyword_list_title">偵測的關鍵字</string>
+    <string name="keyword_input_hint">名稱或暱稱</string>
+    <string name="keyword_empty">尚未新增關鍵字。</string>
+    <string name="notify_setup_title">需要通知存取權限</string>
+    <string name="notify_setup_body">若要比對關鍵字並偵測是否點擊通知進入，請開啟 MolReel 的通知存取權限。</string>
+    <string name="notify_setup_body_settings">在通知存取權限清單中找到 MolReel 並開啟。</string>
+    <string name="notify_turn_on">開啟</string>
+    <string name="notify_disclosure_title">關於通知存取權限</string>
+    <string name="notify_disclosure_intro">MolReel 僅針對您設為「關鍵字通知」的應用程式使用 Android 通知存取權限。</string>
+    <string name="notify_disclosure_what_title">讀取內容</string>
+    <string name="notify_disclosure_what">僅在記憶體中檢查您啟用關鍵字模式的應用程式通知標題與內容，用於比對關鍵字與點擊。</string>
+    <string name="notify_disclosure_why_title">為何需要</string>
+    <string name="notify_disclosure_why">僅在您點擊指定對象或關鍵字的通知進入應用程式時調暗螢幕。</string>
+    <string name="notify_disclosure_data_title">資料處理</string>
+    <string name="notify_disclosure_data">僅於本機記憶體即時比對後立即捨棄，絕不儲存、分享或傳送至任何外部伺服器。</string>
+    <string name="notify_disclosure_later">不同意仍可正常使用一般變暗功能，也可隨時在設定中關閉。</string>
+    <string name="app_mode_question">何時調暗這個應用程式？</string>
+    <string name="app_mode_open_title">開啟此應用程式時</string>
+    <string name="app_mode_open_body">每次進入這個應用程式時都會調暗螢幕。</string>
+    <string name="app_mode_keyword_title">僅在點開符合通知時</string>
+    <string name="app_mode_keyword_body">只有點開包含下方關鍵字的通知進入時才會變暗。</string>
+    <string name="app_mode_away_title">僅在外出時（不在家）</string>
+    <string name="app_mode_away_body">在家保持原本亮度，只在出門後開啟時調暗。</string>
+    <string name="app_mode_keyword_footer">範例：通知上顯示的好友名稱或暱稱。通知內容不會儲存或傳送。外出模式顯示為「在家」時不會調暗。</string>
+    <string name="app_mode_away_need_home">請先完成「設定家的位置」，再使用外出時調暗。</string>
+    <string name="app_mode_away_pro_note">僅在外出時調暗為 MolReel Pro 功能。</string>
+    <string name="app_mode_save">儲存</string>
+    <string name="mode_badge_open">開啟時調暗</string>
+    <string name="mode_badge_keyword_empty">需要設定關鍵字</string>
+    <string name="mode_badge_keyword_setup">關鍵字通知 · 需要權限</string>
+    <string name="mode_badge_keyword_count">%1$d 個關鍵字</string>
+    <string name="mode_badge_away">僅在外出時調暗</string>
+    <string name="mode_badge_away_setup">外出時 · 需設定住家</string>
+    <string name="mode_badge_away_pro">外出時 · 需要 Pro</string>
+    <string name="home_per_app_note">可在上方「要調暗的應用程式」中為每個應用程式單獨選擇「僅在外出時」。</string>
 </resources>

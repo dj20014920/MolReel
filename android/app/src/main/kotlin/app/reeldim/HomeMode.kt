@@ -48,6 +48,9 @@ object HomeMode {
         val home = prefs.home
         if (home == null || !fineGranted(app) || !alwaysGranted(app) || !prefs.pro.hasPro(System.currentTimeMillis())) {
             client.removeGeofences(pending(app))
+            if (home != null && (!fineGranted(app) || !alwaysGranted(app)) && prefs.pro.place != Place.UNKNOWN) {
+                prefs.pro = prefs.pro.copy(place = Place.UNKNOWN)
+            }
             return
         }
         val fence = Geofence.Builder()

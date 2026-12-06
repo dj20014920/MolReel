@@ -86,7 +86,6 @@
     <string name="home_place_away">Unterwegs</string>
     <string name="home_place_unknown">Noch unbekannt</string>
     <string name="home_place_title">Wo bist du gerade?</string>
-    <string name="home_away_only">Nur abdunkeln, wenn ich unterwegs bin</string>
     <string name="home_mute">Leise, wenn ich das Haus verlasse</string>
     <string name="home_restore">Wieder zurückstellen, wenn ich heimkomme</string>
     <string name="home_set">Zuhause festlegen</string>
@@ -137,4 +136,39 @@
     <!-- Master switch notes -->
     <string name="enabled_footer_off">Aus. Schalte es ein, und jede App wird wieder so abgedunkelt, wie du es eingestellt hast.</string>
     <string name="enabled_footer_none">Keine App ist eingeschaltet. Schalte die Apps ein, die abgedunkelt werden sollen.</string>
+    <string name="keyword_list_title">Überwachte Wörter</string>
+    <string name="keyword_input_hint">Name oder Spitzname</string>
+    <string name="keyword_empty">Noch keine Wörter.</string>
+    <string name="notify_setup_title">Benachrichtigungszugriff erlauben</string>
+    <string name="notify_setup_body">Aktiviere den Benachrichtigungszugriff für MolReel, um Wörter und Tippen zu erkennen.</string>
+    <string name="notify_setup_body_settings">Suche MolReel unter Benachrichtigungszugriff und aktiviere es.</string>
+    <string name="notify_turn_on">Aktivieren</string>
+    <string name="notify_disclosure_title">Über den Benachrichtigungszugriff</string>
+    <string name="notify_disclosure_intro">MolReel nutzt diesen Zugriff nur für Apps im Schlüsselwort-Modus.</string>
+    <string name="notify_disclosure_what_title">Was gelesen wird</string>
+    <string name="notify_disclosure_what">Nur Titel und Text im Arbeitsspeicher für ausgewählte Apps, um Wörter und Tippen zu prüfen.</string>
+    <string name="notify_disclosure_why_title">Warum es nötig ist</string>
+    <string name="notify_disclosure_why">Damit der Bildschirm nur beim Antippen passender Benachrichtigungen abdunkelt.</string>
+    <string name="notify_disclosure_data_title">Was mit Daten passiert</string>
+    <string name="notify_disclosure_data">Nur im Gerätespeicher geprüft und sofort verworfen. Nie gespeichert oder gesendet.</string>
+    <string name="notify_disclosure_later">Ohne Erlaubnis funktioniert das normale Abdunkeln weiter und ist jederzeit deaktivierbar.</string>
+    <string name="app_mode_question">Wann soll diese App abdunkeln?</string>
+    <string name="app_mode_open_title">Beim Öffnen dieser App</string>
+    <string name="app_mode_open_body">Dunkelt den Bildschirm bei jedem Öffnen ab.</string>
+    <string name="app_mode_keyword_title">Nur beim Antippen einer passenden Meldung</string>
+    <string name="app_mode_keyword_body">Dunkelt nur ab, wenn du eine Benachrichtigung mit deinen Stichwörtern öffnest.</string>
+    <string name="app_mode_away_title">Nur unterwegs (außer Haus)</string>
+    <string name="app_mode_away_body">Zuhause normal, unterwegs beim Öffnen abgedunkelt.</string>
+    <string name="app_mode_keyword_footer">Beispiel: angezeigter Name oder Spitzname in der Meldung. Texte werden nie gespeichert oder gesendet. Zuhause wird nicht abgedunkelt.</string>
+    <string name="app_mode_away_need_home">Lege zuerst dein Zuhause fest, um diesen Modus zu nutzen.</string>
+    <string name="app_mode_away_pro_note">Abdunkeln nur unterwegs erfordert MolReel Pro.</string>
+    <string name="app_mode_save">Speichern</string>
+    <string name="mode_badge_open">Beim Öffnen</string>
+    <string name="mode_badge_keyword_empty">Stichwörter fehlen</string>
+    <string name="mode_badge_keyword_setup">Meldungen · Freigabe nötig</string>
+    <string name="mode_badge_keyword_count">%1$d Stichwörter</string>
+    <string name="mode_badge_away">Nur unterwegs</string>
+    <string name="mode_badge_away_setup">Unterwegs · Zuhause fehlt</string>
+    <string name="mode_badge_away_pro">Unterwegs · Pro nötig</string>
+    <string name="home_per_app_note">„Nur unterwegs“ wählst du oben für jede App einzeln aus.</string>
 </resources>

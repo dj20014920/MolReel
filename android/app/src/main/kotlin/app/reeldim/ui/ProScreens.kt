@@ -25,6 +25,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import app.reeldim.AppMode
 import app.reeldim.HomeEvent
 import app.reeldim.HomeMode
 import app.reeldim.LeaveMode
@@ -96,7 +97,7 @@ fun PaywallScreen(ui: Ui, actions: Actions) {
                 Text(stringResource(R.string.paywall_restore))
             }
         }
-        if (ui.paywallApp != null) {
+        if (ui.paywallApp != null && ui.appModes[ui.paywallApp] != AppMode.AWAY) {
             TextButton(onClick = actions::freeThisApp, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.paywall_free_app)) }
         }
         TextButton(onClick = actions::closePaywall, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.paywall_close)) }
@@ -171,10 +172,12 @@ internal fun HomeModeGroup(ui: Ui, actions: Actions) {
             onClick = if (unlocked) null else actions::openPaywall)
         Divider()
         Line(stringResource(R.string.home_place), place, onClick = { if (unlocked) actions.pickPlace(true) else actions.openPaywall() })
-        Divider()
-        Line(stringResource(R.string.home_away_only), trailing = {
-            Switch(checked = unlocked && pro.awayOnly, onCheckedChange = gate(actions::setAwayOnly))
-        })
+        Text(
+            stringResource(R.string.home_per_app_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(bottom = 12.dp),
+        )
         Divider()
         Line(stringResource(R.string.home_mute), trailing = { Switch(checked = quiet, onCheckedChange = gate(actions::setMuteOnLeave)) })
         if (!quiet) {

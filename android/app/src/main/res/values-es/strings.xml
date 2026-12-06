@@ -86,7 +86,6 @@
     <string name="home_place_away">Fuera</string>
     <string name="home_place_unknown">Aún no se sabe</string>
     <string name="home_place_title">¿Dónde estás ahora?</string>
-    <string name="home_away_only">Oscurecer solo cuando estoy fuera</string>
     <string name="home_mute">En silencio cuando salgo</string>
     <string name="home_restore">Dejarlo como estaba al llegar a casa</string>
     <string name="home_set">Fijar mi casa</string>
@@ -137,4 +136,39 @@
     <!-- Master switch notes -->
     <string name="enabled_footer_off">Está apagado. Enciéndelo y cada app volverá a oscurecerse como la configuraste.</string>
     <string name="enabled_footer_none">No hay ninguna app activada. Activa las apps que quieras oscurecer.</string>
+    <string name="keyword_list_title">Palabras clave</string>
+    <string name="keyword_input_hint">Nombre o apodo</string>
+    <string name="keyword_empty">Sin palabras clave.</string>
+    <string name="notify_setup_title">Permitir acceso a notificaciones</string>
+    <string name="notify_setup_body">Para detectar palabras clave y toques en notificaciones, activa el acceso para MolReel.</string>
+    <string name="notify_setup_body_settings">Busca MolReel en Acceso a notificaciones y actívalo.</string>
+    <string name="notify_turn_on">Activar</string>
+    <string name="notify_disclosure_title">Sobre el acceso a notificaciones</string>
+    <string name="notify_disclosure_intro">MolReel solo usa el acceso a notificaciones en las apps configuradas en modo palabra clave.</string>
+    <string name="notify_disclosure_what_title">Qué lee</string>
+    <string name="notify_disclosure_what">Solo el título y texto de notificaciones de esas apps en memoria para buscar coincidencias y toques.</string>
+    <string name="notify_disclosure_why_title">Por qué hace falta</string>
+    <string name="notify_disclosure_why">Para oscurecer solo cuando tocas una notificación elegida.</string>
+    <string name="notify_disclosure_data_title">Qué pasa con los datos</string>
+    <string name="notify_disclosure_data">Se comprueban en memoria y se descartan al instante. Nunca se guardan ni se envían.</string>
+    <string name="notify_disclosure_later">Puedes seguir usando el modo normal sin este permiso y desactivarlo cuando quieras.</string>
+    <string name="app_mode_question">¿Cuándo oscurecer esta app?</string>
+    <string name="app_mode_open_title">Al abrir esta app</string>
+    <string name="app_mode_open_body">Oscurece la pantalla cada vez que entras en esta app.</string>
+    <string name="app_mode_keyword_title">Solo al abrir una alerta elegida</string>
+    <string name="app_mode_keyword_body">Se oscurece solo cuando tocas una notificación con tus palabras clave.</string>
+    <string name="app_mode_away_title">Solo fuera de casa</string>
+    <string name="app_mode_away_body">En casa queda normal y se oscurece al abrirla fuera.</string>
+    <string name="app_mode_keyword_footer">Ejemplo: el nombre o apodo visible en la notificación. No se guarda ni envía nada. No se oscurece cuando estás en Casa.</string>
+    <string name="app_mode_away_need_home">Configura primero tu Casa para usar el modo fuera de casa.</string>
+    <string name="app_mode_away_pro_note">Oscurecer solo fuera de casa requiere MolReel Pro.</string>
+    <string name="app_mode_save">Guardar</string>
+    <string name="mode_badge_open">Al abrir la app</string>
+    <string name="mode_badge_keyword_empty">Faltan palabras clave</string>
+    <string name="mode_badge_keyword_setup">Alertas · falta permiso</string>
+    <string name="mode_badge_keyword_count">%1$d palabras clave</string>
+    <string name="mode_badge_away">Solo fuera de casa</string>
+    <string name="mode_badge_away_setup">Fuera de casa · falta Casa</string>
+    <string name="mode_badge_away_pro">Fuera de casa · requiere Pro</string>
+    <string name="home_per_app_note">Puedes elegir “Solo fuera de casa” para cada app en la lista de arriba.</string>
 </resources>

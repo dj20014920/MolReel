@@ -86,7 +86,6 @@
     <string name="home_place_away">Не дома</string>
     <string name="home_place_unknown">Пока неизвестно</string>
     <string name="home_place_title">Где вы сейчас?</string>
-    <string name="home_away_only">Затемнять только когда я не дома</string>
     <string name="home_mute">Тишина, когда я ухожу</string>
     <string name="home_restore">Вернуть всё, когда я дома</string>
     <string name="home_set">Задать дом</string>
@@ -137,4 +136,39 @@
     <!-- Master switch notes -->
     <string name="enabled_footer_off">Выключено. Включите, и каждое приложение снова будет затемняться, как вы настроили.</string>
     <string name="enabled_footer_none">Ни одно приложение не включено. Включите те, которые нужно затемнять.</string>
+    <string name="keyword_list_title">Ключевые слова</string>
+    <string name="keyword_input_hint">Имя или ник</string>
+    <string name="keyword_empty">Слов пока нет.</string>
+    <string name="notify_setup_title">Разрешить доступ к уведомлениям</string>
+    <string name="notify_setup_body">Для поиска слов и определения нажатия включите доступ к уведомлениям для MolReel.</string>
+    <string name="notify_setup_body_settings">Найдите MolReel в списке доступа к уведомлениям и включите.</string>
+    <string name="notify_turn_on">Включить</string>
+    <string name="notify_disclosure_title">О доступе к уведомлениям</string>
+    <string name="notify_disclosure_intro">MolReel использует доступ только для приложений в режиме ключевых слов.</string>
+    <string name="notify_disclosure_what_title">Что читается</string>
+    <string name="notify_disclosure_what">Только заголовок и текст в памяти для выбранных приложений.</string>
+    <string name="notify_disclosure_why_title">Зачем это нужно</string>
+    <string name="notify_disclosure_why">Чтобы экран темнел только при нажатии на нужное уведомление.</string>
+    <string name="notify_disclosure_data_title">Как обрабатываются данные</string>
+    <string name="notify_disclosure_data">Проверяется только в памяти телефона и сразу удаляется. Никуда не отправляется.</string>
+    <string name="notify_disclosure_later">Обычное затемнение работает без этого доступа; его можно отключить в настройках.</string>
+    <string name="app_mode_question">Когда затемнять это приложение?</string>
+    <string name="app_mode_open_title">При открытии приложения</string>
+    <string name="app_mode_open_body">Экран затемняется каждый раз при входе в приложение.</string>
+    <string name="app_mode_keyword_title">Только по нажатию на выбранное уведомление</string>
+    <string name="app_mode_keyword_body">Затемняется только при открытии уведомления с указанным ключевым словом.</string>
+    <string name="app_mode_away_title">Только вне дома</string>
+    <string name="app_mode_away_body">Дома остаётся обычным и затемняется вне дома.</string>
+    <string name="app_mode_keyword_footer">Например: имя или ник в уведомлении. Текст уведомлений не сохраняется и не отправляется. Дома не срабатывает.</string>
+    <string name="app_mode_away_need_home">Сначала укажите «Дом», чтобы затемнять только вне дома.</string>
+    <string name="app_mode_away_pro_note">Затемнение только вне дома доступно в MolReel Pro.</string>
+    <string name="app_mode_save">Сохранить</string>
+    <string name="mode_badge_open">При открытии</string>
+    <string name="mode_badge_keyword_empty">Нужны ключевые слова</string>
+    <string name="mode_badge_keyword_setup">Уведомления · нужен доступ</string>
+    <string name="mode_badge_keyword_count">Ключевых слов: %1$d</string>
+    <string name="mode_badge_away">Только вне дома</string>
+    <string name="mode_badge_away_setup">Вне дома · задайте Дом</string>
+    <string name="mode_badge_away_pro">Вне дома · нужен Pro</string>
+    <string name="home_per_app_note">Режим «Только вне дома» настраивается отдельно для каждого приложения выше.</string>
 </resources>

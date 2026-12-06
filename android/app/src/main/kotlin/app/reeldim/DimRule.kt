@@ -11,9 +11,15 @@ object DimRule {
      * Chosen apps that dim: the ones the user has not switched off, and that Pro (or the one free app) allows right now.
      * [order] is the user's app list; every route that switches an app on (the app, the widget) ends up here.
      */
-    fun activeTargets(order: List<String>, off: Set<String>, pro: ProState, now: Long): Set<String> {
+    fun activeTargets(
+        order: List<String>,
+        off: Set<String>,
+        pro: ProState,
+        now: Long,
+        awayIds: Set<String> = emptySet(),
+    ): Set<String> {
         val on = order.filter { it !in off }
-        return on.filterTo(LinkedHashSet()) { pro.dims(on, it, now) }
+        return on.filterTo(LinkedHashSet()) { pro.dims(on, it, now, awayIds) }
     }
 
     /**

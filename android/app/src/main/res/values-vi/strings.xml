@@ -86,7 +86,6 @@
     <string name="home_place_away">Ở ngoài</string>
     <string name="home_place_unknown">Chưa biết</string>
     <string name="home_place_title">Bạn đang ở đâu?</string>
-    <string name="home_away_only">Chỉ làm tối khi tôi ở ngoài</string>
     <string name="home_mute">Im lặng khi tôi ra ngoài</string>
     <string name="home_restore">Trả lại như cũ khi tôi về nhà</string>
     <string name="home_set">Đặt nhà của tôi</string>
@@ -137,4 +136,39 @@
     <!-- Master switch notes -->
     <string name="enabled_footer_off">Đang tắt. Bật lên và mỗi ứng dụng sẽ lại được làm tối như bạn đã đặt.</string>
     <string name="enabled_footer_none">Chưa bật ứng dụng nào. Hãy bật các ứng dụng bạn muốn làm tối.</string>
+    <string name="keyword_list_title">Từ khóa theo dõi</string>
+    <string name="keyword_input_hint">Tên hoặc biệt danh</string>
+    <string name="keyword_empty">Chưa có từ khóa nào.</string>
+    <string name="notify_setup_title">Cho phép truy cập thông báo</string>
+    <string name="notify_setup_body">Để khớp từ khóa và nhận biết khi chạm thông báo, hãy bật quyền cho MolReel.</string>
+    <string name="notify_setup_body_settings">Tìm MolReel trong Quyền truy cập thông báo và bật lên.</string>
+    <string name="notify_turn_on">Bật</string>
+    <string name="notify_disclosure_title">Về quyền truy cập thông báo</string>
+    <string name="notify_disclosure_intro">MolReel chỉ dùng quyền này cho các ứng dụng đặt ở chế độ từ khóa.</string>
+    <string name="notify_disclosure_what_title">Nội dung đọc</string>
+    <string name="notify_disclosure_what">Chỉ kiểm tra tiêu đề và nội dung trong bộ nhớ của các ứng dụng đã chọn.</string>
+    <string name="notify_disclosure_why_title">Tại sao cần</string>
+    <string name="notify_disclosure_why">Để chỉ làm tối màn hình khi bạn chạm vào thông báo đã chọn.</string>
+    <string name="notify_disclosure_data_title">Xử lý dữ liệu</string>
+    <string name="notify_disclosure_data">Kiểm tra trực tiếp trong bộ nhớ và xóa ngay. Không lưu hay gửi đi đâu.</string>
+    <string name="notify_disclosure_later">Chế độ làm tối thường vẫn hoạt động nếu không cấp quyền và có thể tắt bất cứ lúc nào.</string>
+    <string name="app_mode_question">Khi nào làm tối ứng dụng này?</string>
+    <string name="app_mode_open_title">Mỗi khi mở ứng dụng này</string>
+    <string name="app_mode_open_body">Làm tối màn hình mỗi lần bạn vào ứng dụng này.</string>
+    <string name="app_mode_keyword_title">Chỉ khi nhấn thông báo đã chọn</string>
+    <string name="app_mode_keyword_body">Chỉ làm tối khi bạn chạm vào thông báo có từ khóa bên dưới.</string>
+    <string name="app_mode_away_title">Chỉ khi ra khỏi nhà</string>
+    <string name="app_mode_away_body">Ở nhà vẫn bình thường, chỉ làm tối khi mở ở bên ngoài.</string>
+    <string name="app_mode_keyword_footer">Ví dụ: tên hoặc biệt danh hiện trên thông báo. Nội dung không bao giờ được lưu hay gửi đi. Sẽ bỏ qua khi đang ở Nhà.</string>
+    <string name="app_mode_away_need_home">Hãy đặt vị trí Nhà trước để dùng chế độ chỉ khi ra ngoài.</string>
+    <string name="app_mode_away_pro_note">Chế độ chỉ làm tối ngoài nhà cần MolReel Pro.</string>
+    <string name="app_mode_save">Lưu</string>
+    <string name="mode_badge_open">Khi mở ứng dụng</string>
+    <string name="mode_badge_keyword_empty">Cần thêm từ khóa</string>
+    <string name="mode_badge_keyword_setup">Thông báo · cần quyền</string>
+    <string name="mode_badge_keyword_count">%1$d từ khóa</string>
+    <string name="mode_badge_away">Chỉ khi ra ngoài</string>
+    <string name="mode_badge_away_setup">Ngoài nhà · chưa đặt Nhà</string>
+    <string name="mode_badge_away_pro">Ngoài nhà · cần Pro</string>
+    <string name="home_per_app_note">Bạn có thể chọn “Chỉ khi ra khỏi nhà” riêng cho từng ứng dụng ở trên.</string>
 </resources>

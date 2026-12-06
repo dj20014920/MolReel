@@ -86,7 +86,6 @@
     <string name="home_place_away">外</string>
     <string name="home_place_unknown">まだわかりません</string>
     <string name="home_place_title">いまどこにいますか？</string>
-    <string name="home_away_only">外にいるときだけ画面を暗くする</string>
     <string name="home_mute">おでかけのときは静かにする</string>
     <string name="home_restore">家に着いたら元に戻す</string>
     <string name="home_set">家を設定</string>
@@ -137,4 +136,39 @@
     <!-- Master switch notes -->
     <string name="enabled_footer_off">オフです。オンにすると、アプリごとに決めたとおりにまた暗くなります。</string>
     <string name="enabled_footer_none">オンにしているアプリがありません。暗くしたいアプリをオンにしてください。</string>
+    <string name="keyword_list_title">検出するキーワード</string>
+    <string name="keyword_input_hint">名前またはニックネーム</string>
+    <string name="keyword_empty">キーワードがまだありません。</string>
+    <string name="notify_setup_title">通知へのアクセスを許可</string>
+    <string name="notify_setup_body">キーワードを含む通知をタップしたか判定するには、MolReelの通知アクセスをオンにしてください。</string>
+    <string name="notify_setup_body_settings">通知アクセスの一覧からMolReelを見つけてオンにしてください。</string>
+    <string name="notify_turn_on">オンにする</string>
+    <string name="notify_disclosure_title">通知アクセスについて</string>
+    <string name="notify_disclosure_intro">MolReelはキーワード通知に設定したアプリにのみAndroidの通知アクセスを使用します。</string>
+    <string name="notify_disclosure_what_title">読み取る内容</string>
+    <string name="notify_disclosure_what">キーワードモードに設定したアプリの通知タイトル・本文のみをメモリ内で照合します。</string>
+    <string name="notify_disclosure_why_title">必要な理由</string>
+    <string name="notify_disclosure_why">指定した相手やキーワードの通知をタップして開いた時だけ画面を暗くするためです。</string>
+    <string name="notify_disclosure_data_title">データの扱い</string>
+    <string name="notify_disclosure_data">端末内のメモリでのみ照合し即座に破棄します。保存・外部送信は一切行いません。</string>
+    <string name="notify_disclosure_later">同意しない場合でも通常の自動減光はそのまま利用できます。設定からいつでもオフにできます。</string>
+    <string name="app_mode_question">このアプリをいつ暗くしますか？</string>
+    <string name="app_mode_open_title">アプリを開いたとき</string>
+    <string name="app_mode_open_body">このアプリを開くたびに画面を暗くします。</string>
+    <string name="app_mode_keyword_title">指定した通知を開いたときだけ</string>
+    <string name="app_mode_keyword_body">下のキーワードを含む通知をタップして開いたときだけ暗くなります。</string>
+    <string name="app_mode_away_title">外出・帰宅で切り替え（外出時のみ）</string>
+    <string name="app_mode_away_body">自宅ではそのまま、外出中に開いたときだけ画面を暗くします。</string>
+    <string name="app_mode_keyword_footer">例：通知に表示される名前やニックネーム。通知内容は保存・送信されません。現在地が「自宅」のときは暗くなりません。</string>
+    <string name="app_mode_away_need_home">外出時のみ暗くするには、先に「自宅を設定」を完了してください。</string>
+    <string name="app_mode_away_pro_note">外出時のみの動作は MolReel Pro の機能です。</string>
+    <string name="app_mode_save">保存</string>
+    <string name="mode_badge_open">開くたびに暗くする</string>
+    <string name="mode_badge_keyword_empty">キーワード設定が必要</string>
+    <string name="mode_badge_keyword_setup">キーワード通知 · 権限が必要</string>
+    <string name="mode_badge_keyword_count">キーワード %1$d件</string>
+    <string name="mode_badge_away">外出時のみ暗くする</string>
+    <string name="mode_badge_away_setup">外出時のみ · 自宅未設定</string>
+    <string name="mode_badge_away_pro">外出時のみ · Pro が必要</string>
+    <string name="home_per_app_note">「外出時のみ暗くする」は上のアプリ一覧でアプリごとに選べます。</string>
 </resources>

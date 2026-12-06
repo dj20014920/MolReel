@@ -86,7 +86,6 @@
     <string name="home_place_away">Dehors</string>
     <string name="home_place_unknown">Pas encore connu</string>
     <string name="home_place_title">Où êtes-vous maintenant ?</string>
-    <string name="home_away_only">Assombrir seulement quand je suis dehors</string>
     <string name="home_mute">Silence quand je sors</string>
     <string name="home_restore">Tout remettre en rentrant</string>
     <string name="home_set">Définir ma maison</string>
@@ -137,4 +136,39 @@
     <!-- Master switch notes -->
     <string name="enabled_footer_off">C\'est éteint. Allumez-le et chaque appli s\'assombrira de nouveau comme vous l\'avez réglé.</string>
     <string name="enabled_footer_none">Aucune appli n\'est activée. Activez celles que vous voulez assombrir.</string>
+    <string name="keyword_list_title">Mots-clés à détecter</string>
+    <string name="keyword_input_hint">Nom ou pseudo</string>
+    <string name="keyword_empty">Aucun mot-clé.</string>
+    <string name="notify_setup_title">Autoriser l\'accès aux notifications</string>
+    <string name="notify_setup_body">Pour vérifier les mots-clés et détecter l\'appui sur la notification, activez l\'accès pour MolReel.</string>
+    <string name="notify_setup_body_settings">Trouvez MolReel dans Accès aux notifications et activez-le.</string>
+    <string name="notify_turn_on">Activer</string>
+    <string name="notify_disclosure_title">À propos de l\'accès aux notifications</string>
+    <string name="notify_disclosure_intro">MolReel utilise cet accès uniquement pour les apps configurées en mode mots-clés.</string>
+    <string name="notify_disclosure_what_title">Ce qu\'il lit</string>
+    <string name="notify_disclosure_what">Uniquement le titre et le texte en mémoire des notifications de ces apps.</string>
+    <string name="notify_disclosure_why_title">Pourquoi c\'est nécessaire</string>
+    <string name="notify_disclosure_why">Pour assombrir uniquement lorsque vous touchez une notification choisie.</string>
+    <string name="notify_disclosure_data_title">Traitement des données</string>
+    <string name="notify_disclosure_data">Vérifié en mémoire sur ce téléphone et supprimé aussitôt. Jamais stocké ni envoyé.</string>
+    <string name="notify_disclosure_later">Vous pouvez utiliser le mode normal sans cette autorisation et la retirer à tout moment.</string>
+    <string name="app_mode_question">Quand assombrir cette app ?</string>
+    <string name="app_mode_open_title">À l\'ouverture de cette app</string>
+    <string name="app_mode_open_body">Assombrit l\'écran à chaque ouverture de cette app.</string>
+    <string name="app_mode_keyword_title">Uniquement depuis une alerte choisie</string>
+    <string name="app_mode_keyword_body">Assombrit uniquement lorsque vous touchez une notification contenant vos mots-clés.</string>
+    <string name="app_mode_away_title">Uniquement hors de la maison</string>
+    <string name="app_mode_away_body">Reste normal à la maison et assombrit à l\'extérieur.</string>
+    <string name="app_mode_keyword_footer">Exemple : le nom ou pseudo affiché sur la notification. Rien n\'est enregistré ni envoyé. Ignoré lorsque vous êtes à la Maison.</string>
+    <string name="app_mode_away_need_home">Définissez d\'abord votre Maison pour activer ce mode.</string>
+    <string name="app_mode_away_pro_note">Ce mode hors de la maison nécessite MolReel Pro.</string>
+    <string name="app_mode_save">Enregistrer</string>
+    <string name="mode_badge_open">À l\'ouverture</string>
+    <string name="mode_badge_keyword_empty">Mots-clés requis</string>
+    <string name="mode_badge_keyword_setup">Alertes · autorisation requise</string>
+    <string name="mode_badge_keyword_count">%1$d mots-clés</string>
+    <string name="mode_badge_away">Hors de la maison</string>
+    <string name="mode_badge_away_setup">Hors maison · définir Maison</string>
+    <string name="mode_badge_away_pro">Hors maison · Pro requis</string>
+    <string name="home_per_app_note">Vous pouvez choisir « Uniquement hors de la maison » par app dans la liste ci-dessus.</string>
 </resources>

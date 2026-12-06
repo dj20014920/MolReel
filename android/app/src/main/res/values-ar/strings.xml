@@ -86,7 +86,6 @@
     <string name="home_place_away">خارج المنزل</string>
     <string name="home_place_unknown">غير معروف بعد</string>
     <string name="home_place_title">أين أنت الآن؟</string>
-    <string name="home_away_only">التعتيم فقط عندما أكون في الخارج</string>
     <string name="home_mute">الهدوء عند خروجي</string>
     <string name="home_restore">إعادة كل شيء عند عودتي إلى المنزل</string>
     <string name="home_set">تعيين منزلي</string>
@@ -137,4 +136,39 @@
     <!-- Master switch notes -->
     <string name="enabled_footer_off">متوقف. شغّله ليُعتَّم كل تطبيق مجددًا كما ضبطته.</string>
     <string name="enabled_footer_none">لا يوجد تطبيق مفعّل. فعّل التطبيقات التي تريد تعتيمها.</string>
+    <string name="keyword_list_title">الكلمات المراقبة</string>
+    <string name="keyword_input_hint">الاسم أو اللقب</string>
+    <string name="keyword_empty">لا توجد كلمات بعد.</string>
+    <string name="notify_setup_title">السماح بالوصول للإشعارات</string>
+    <string name="notify_setup_body">لمطابقة الكلمات واكتشاف النقر على الإشعار، فعّل وصول الإشعارات لـ MolReel.</string>
+    <string name="notify_setup_body_settings">ابحث عن MolReel في وصول الإشعارات وفعّله.</string>
+    <string name="notify_turn_on">تشغيل</string>
+    <string name="notify_disclosure_title">حول الوصول للإشعارات</string>
+    <string name="notify_disclosure_intro">يستخدم MolReel هذا الإذن فقط للتطبيقات المضبوطة على وضع الكلمات المفتاحية.</string>
+    <string name="notify_disclosure_what_title">ما يقرأه</string>
+    <string name="notify_disclosure_what">فقط عنوان ونص الإشعارات في الذاكرة للتطبيقات المختارة.</string>
+    <string name="notify_disclosure_why_title">لماذا نحتاجه</string>
+    <string name="notify_disclosure_why">لتعتيم الشاشة فقط عند النقر على إشعار من شخص محدد.</string>
+    <string name="notify_disclosure_data_title">ماذا يحدث للبيانات</string>
+    <string name="notify_disclosure_data">يُفحص في الذاكرة فورًا ويُتلف. لا يُحفظ ولا يُرسل أبدًا.</string>
+    <string name="notify_disclosure_later">يعمل التعتيم العادي بدون هذا الإذن ويمكن إيقافه في أي وقت.</string>
+    <string name="app_mode_question">متى يتم تعتيم هذا التطبيق؟</string>
+    <string name="app_mode_open_title">عند فتح هذا التطبيق</string>
+    <string name="app_mode_open_body">يعتم الشاشة في كل مرة تفتح فيها هذا التطبيق.</string>
+    <string name="app_mode_keyword_title">فقط عند فتح تنبيه محدد</string>
+    <string name="app_mode_keyword_body">يعتم فقط عند النقر على إشعار يحتوي على كلماتك المفتاحية.</string>
+    <string name="app_mode_away_title">خارج المنزل فقط</string>
+    <string name="app_mode_away_body">يبقى عادياً في المنزل ويعتم عند فتحه خارجه.</string>
+    <string name="app_mode_keyword_footer">مثال: الاسم أو اللقب الظاهر في الإشعار. لا يتم حفظ أي نص أو إرساله. يُتجاهل عندما تكون في المنزل.</string>
+    <string name="app_mode_away_need_home">حدّد موقع المنزل أولاً لاستخدام التعتيم خارج المنزل.</string>
+    <string name="app_mode_away_pro_note">التعتيم خارج المنزل يتطلب MolReel Pro.</string>
+    <string name="app_mode_save">حفظ</string>
+    <string name="mode_badge_open">عند الفتح</string>
+    <string name="mode_badge_keyword_empty">تحتاج كلمات مفتاحية</string>
+    <string name="mode_badge_keyword_setup">تنبيهات · يتطلب إذناً</string>
+    <string name="mode_badge_keyword_count">%1$d كلمات مفتاحية</string>
+    <string name="mode_badge_away">خارج المنزل فقط</string>
+    <string name="mode_badge_away_setup">خارج المنزل · حدّد المنزل</string>
+    <string name="mode_badge_away_pro">خارج المنزل · يتطلب Pro</string>
+    <string name="home_per_app_note">يمكنك اختيار «خارج المنزل فقط» لكل تطبيق من القائمة أعلاه.</string>
 </resources>

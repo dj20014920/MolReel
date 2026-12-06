@@ -86,7 +86,6 @@
     <string name="home_place_away">Away</string>
     <string name="home_place_unknown">Not known yet</string>
     <string name="home_place_title">Where are you now?</string>
-    <string name="home_away_only">Dim only when I\'m out</string>
     <string name="home_mute">Quiet when I go out</string>
     <string name="home_restore">Put it back when I get home</string>
     <string name="home_set">Set my home</string>
@@ -137,4 +136,39 @@
     <!-- Master switch notes -->
     <string name="enabled_footer_off">It\'s off. Turn it on and each app dims again the way you set it.</string>
     <string name="enabled_footer_none">No app is switched on. Switch on the apps you want dimmed.</string>
+    <string name="keyword_list_title">Keywords to watch</string>
+    <string name="keyword_input_hint">Name or nickname</string>
+    <string name="keyword_empty">No keywords added yet.</string>
+    <string name="notify_setup_title">Allow notification access</string>
+    <string name="notify_setup_body">To match keywords and detect when you tap an alert, turn on notification access for MolReel.</string>
+    <string name="notify_setup_body_settings">Find MolReel in Notification access and turn it on.</string>
+    <string name="notify_turn_on">Turn on</string>
+    <string name="notify_disclosure_title">About notification access</string>
+    <string name="notify_disclosure_intro">MolReel uses Android notification access only for apps you set to Keyword alerts.</string>
+    <string name="notify_disclosure_what_title">What it reads</string>
+    <string name="notify_disclosure_what">Only the title and text of notifications from apps you set to keyword mode, to check for your keywords and detect when you tap them.</string>
+    <string name="notify_disclosure_why_title">Why it\'s needed</string>
+    <string name="notify_disclosure_why">So the screen dims only when you tap a notification from someone you chose.</string>
+    <string name="notify_disclosure_data_title">What happens to it</string>
+    <string name="notify_disclosure_data">Checked in memory on this phone and discarded right away. Never saved, shared, or sent anywhere.</string>
+    <string name="notify_disclosure_later">You can still use always-on dimming without this permission, and turn it off anytime in Settings.</string>
+    <string name="app_mode_question">When should this app dim?</string>
+    <string name="app_mode_open_title">Whenever you open this app</string>
+    <string name="app_mode_open_body">Dims the screen every time you enter this app.</string>
+    <string name="app_mode_keyword_title">Only when opening a matching alert</string>
+    <string name="app_mode_keyword_body">Dims only when you tap a notification banner matching your keywords.</string>
+    <string name="app_mode_away_title">Only when away from home</string>
+    <string name="app_mode_away_body">Stays normal at home, and dims when opened outside.</string>
+    <string name="app_mode_keyword_footer">Example: a friend\'s display name or nickname. Notification text is never saved or sent. Ignored when Away mode says you\'re at Home.</string>
+    <string name="app_mode_away_need_home">Set your Home location first to use away-only dimming.</string>
+    <string name="app_mode_away_pro_note">Away-only dimming requires MolReel Pro.</string>
+    <string name="app_mode_save">Save</string>
+    <string name="mode_badge_open">Dims on open</string>
+    <string name="mode_badge_keyword_empty">Needs keywords</string>
+    <string name="mode_badge_keyword_setup">Keyword alerts · needs permission</string>
+    <string name="mode_badge_keyword_count">%1$d keywords</string>
+    <string name="mode_badge_away">Dims away from home</string>
+    <string name="mode_badge_away_setup">Away only · set Home</string>
+    <string name="mode_badge_away_pro">Away only · needs Pro</string>
+    <string name="home_per_app_note">You can choose “Only when away from home” per app under Apps above.</string>
 </resources>

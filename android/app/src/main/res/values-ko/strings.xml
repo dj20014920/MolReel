@@ -86,7 +86,6 @@
     <string name="home_place_away">밖</string>
     <string name="home_place_unknown">아직 몰라요</string>
     <string name="home_place_title">지금 어디에 있나요?</string>
-    <string name="home_away_only">밖에서만 화면 어둡게</string>
     <string name="home_mute">외출할 때 조용히</string>
     <string name="home_restore">집에 오면 원래대로</string>
     <string name="home_set">집 설정하기</string>
@@ -137,4 +136,39 @@
     <!-- Master switch notes -->
     <string name="enabled_footer_off">꺼져 있어요. 켜면 앱마다 정해 둔 대로 다시 어두워져요.</string>
     <string name="enabled_footer_none">켜 둔 앱이 없어요. 어둡게 할 앱을 켜 주세요.</string>
+    <string name="keyword_list_title">감지할 키워드</string>
+    <string name="keyword_input_hint">이름 또는 별명</string>
+    <string name="keyword_empty">아직 넣은 키워드가 없어요.</string>
+    <string name="notify_setup_title">알림 접근 권한이 필요해요</string>
+    <string name="notify_setup_body">설정한 키워드가 들어 있는 알림을 눌러 들어갔는지 알아보려면 MolReel의 알림 접근을 켜야 해요.</string>
+    <string name="notify_setup_body_settings">알림 접근 목록에서 MolReel을 찾아 켜 주세요.</string>
+    <string name="notify_turn_on">켜기</string>
+    <string name="notify_disclosure_title">알림 접근 권한 안내</string>
+    <string name="notify_disclosure_intro">MolReel은 키워드 알림으로 설정한 앱에 한해서만 Android 알림 접근을 사용해요.</string>
+    <string name="notify_disclosure_what_title">무엇을 보나요</string>
+    <string name="notify_disclosure_what">키워드 모드로 켠 앱의 알림 제목·내용만 메모리에서 확인해 키워드 포함 여부와 알림 탭만 판별해요.</string>
+    <string name="notify_disclosure_why_title">왜 필요한가요</string>
+    <string name="notify_disclosure_why">고른 친구나 키워드의 알림을 눌러 앱에 들어갈 때만 화면을 어둡게 하려고요.</string>
+    <string name="notify_disclosure_data_title">정보는 어떻게 되나요</string>
+    <string name="notify_disclosure_data">이 휴대전화 메모리에서만 바로 비교하고 버려요. 저장하거나 밖으로 보내거나 다른 곳과 나누지 않아요.</string>
+    <string name="notify_disclosure_later">동의하지 않아도 일반 앱 어둡게 기능은 그대로 쓸 수 있고, 설정에서 언제든 끌 수 있어요.</string>
+    <string name="app_mode_question">이 앱, 언제 어둡게 할까요?</string>
+    <string name="app_mode_open_title">이 앱을 열 때</string>
+    <string name="app_mode_open_body">이 앱에 들어갈 때마다 화면을 어둡게 해요.</string>
+    <string name="app_mode_keyword_title">설정한 알림을 눌렀을 때만</string>
+    <string name="app_mode_keyword_body">아래 키워드가 들어 있는 알림을 눌러 들어갔을 때만 어두워져요.</string>
+    <string name="app_mode_away_title">외출·복귀 기준 (집 밖에서만)</string>
+    <string name="app_mode_away_body">집에 있을 때는 그대로 두고, 집 밖에 있을 때 열면 어둡게 해요.</string>
+    <string name="app_mode_keyword_footer">예: 친구 표시 이름이나 별명. 알림 내용은 저장하거나 밖으로 보내지 않아요. 외출 모드가 ‘집’일 때는 어두워지지 않아요.</string>
+    <string name="app_mode_away_need_home">집 밖에서만 어둡게 하려면 먼저 ‘집 설정하기’를 해 주세요.</string>
+    <string name="app_mode_away_pro_note">집 밖에서만 어둡게는 MolReel Pro 기능이에요.</string>
+    <string name="app_mode_save">저장</string>
+    <string name="mode_badge_open">열 때마다 어둡게</string>
+    <string name="mode_badge_keyword_empty">키워드 설정 필요</string>
+    <string name="mode_badge_keyword_setup">키워드 알림 · 권한 필요</string>
+    <string name="mode_badge_keyword_count">키워드 %1$d개</string>
+    <string name="mode_badge_away">집 밖에서만 어둡게</string>
+    <string name="mode_badge_away_setup">집 밖에서만 · 집 설정 필요</string>
+    <string name="mode_badge_away_pro">집 밖에서만 · Pro 필요</string>
+    <string name="home_per_app_note">집 밖에서만 어둡게는 위 ‘어둡게 할 앱’에서 앱마다 고를 수 있어요.</string>
 </resources>

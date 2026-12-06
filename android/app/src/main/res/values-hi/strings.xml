@@ -86,7 +86,6 @@
     <string name="home_place_away">बाहर</string>
     <string name="home_place_unknown">अभी पता नहीं</string>
     <string name="home_place_title">आप अभी कहाँ हैं?</string>
-    <string name="home_away_only">सिर्फ़ बाहर होने पर मंद करें</string>
     <string name="home_mute">बाहर जाते समय शांत रहे</string>
     <string name="home_restore">घर आने पर पहले जैसा कर दें</string>
     <string name="home_set">मेरा घर सेट करें</string>
@@ -137,4 +136,39 @@
     <!-- Master switch notes -->
     <string name="enabled_footer_off">यह बंद है। चालू करने पर हर ऐप फिर से वैसे ही मंद होगा जैसा आपने तय किया है।</string>
     <string name="enabled_footer_none">कोई ऐप चालू नहीं है। जिन ऐप को मंद करना है उन्हें चालू करें।</string>
+    <string name="keyword_list_title">निगरानी के लिए कीवर्ड</string>
+    <string name="keyword_input_hint">नाम या उपनाम</string>
+    <string name="keyword_empty">अभी कोई कीवर्ड नहीं है।</string>
+    <string name="notify_setup_title">नोटिफ़िकेशन एक्सेस दें</string>
+    <string name="notify_setup_body">कीवर्ड और टैप पहचानने के लिए MolReel को नोटिफ़िकेशन एक्सेस दें।</string>
+    <string name="notify_setup_body_settings">नोटिफ़िकेशन एक्सेस में MolReel ढूंढकर चालू करें।</string>
+    <string name="notify_turn_on">चालू करें</string>
+    <string name="notify_disclosure_title">नोटिफ़िकेशन एक्सेस के बारे में</string>
+    <string name="notify_disclosure_intro">MolReel केवल कीवर्ड मोड वाले ऐप्स के लिए इसका उपयोग करता है।</string>
+    <string name="notify_disclosure_what_title">यह क्या पढ़ता है</string>
+    <string name="notify_disclosure_what">केवल चुने गए ऐप्स के नोटिफ़िकेशन का शीर्षक और पाठ मेमोरी में जाँचता है।</string>
+    <string name="notify_disclosure_why_title">यह क्यों आवश्यक है</string>
+    <string name="notify_disclosure_why">ताकि स्क्रीन केवल आपके चुने हुए नोटिफ़िकेशन टैप करने पर ही मंद हो।</string>
+    <string name="notify_disclosure_data_title">डेटा का क्या होता है</string>
+    <string name="notify_disclosure_data">केवल फ़ोन की मेमोरी में जाँच कर तुरंत हटा दिया जाता है। कभी सहेजा या भेजा नहीं जाता।</string>
+    <string name="notify_disclosure_later">इसके बिना सामान्य मोड चलता रहेगा और आप इसे कभी भी बंद कर सकते हैं।</string>
+    <string name="app_mode_question">यह ऐप कब धुंधला हो?</string>
+    <string name="app_mode_open_title">जब भी यह ऐप खुले</string>
+    <string name="app_mode_open_body">हर बार इस ऐप को खोलने पर स्क्रीन मंद हो जाएगी।</string>
+    <string name="app_mode_keyword_title">सिर्फ़ चुनी हुई सूचना खोलने पर</string>
+    <string name="app_mode_keyword_body">नीचे दिए कीवर्ड वाली सूचना पर टैप करके खोलने पर ही मंद होगा।</string>
+    <string name="app_mode_away_title">सिर्फ़ घर से बाहर होने पर</string>
+    <string name="app_mode_away_body">घर पर सामान्य रहेगा और बाहर खोलने पर मंद होगा।</string>
+    <string name="app_mode_keyword_footer">उदाहरण: सूचना में दिखने वाला नाम या उपनाम। कोई भी पाठ सहेजा या भेजा नहीं जाता। घर पर होने पर लागू नहीं होगा।</string>
+    <string name="app_mode_away_need_home">बाहर होने पर मंद करने के लिए पहले ‘घर सेट करें’।</string>
+    <string name="app_mode_away_pro_note">सिर्फ़ घर से बाहर मंद करना MolReel Pro की सुविधा है।</string>
+    <string name="app_mode_save">सहेजें</string>
+    <string name="mode_badge_open">खुलने पर</string>
+    <string name="mode_badge_keyword_empty">कीवर्ड जोड़ें</string>
+    <string name="mode_badge_keyword_setup">अलर्ट · अनुमति ज़रूरी</string>
+    <string name="mode_badge_keyword_count">%1$d कीवर्ड</string>
+    <string name="mode_badge_away">सिर्फ़ बाहर</string>
+    <string name="mode_badge_away_setup">बाहर · घर सेट करें</string>
+    <string name="mode_badge_away_pro">बाहर · Pro ज़रूरी</string>
+    <string name="home_per_app_note">ऊपर दिए ऐप्स में हर ऐप के लिए ‘सिर्फ़ घर से बाहर’ अलग से चुन सकते हैं।</string>
 </resources>

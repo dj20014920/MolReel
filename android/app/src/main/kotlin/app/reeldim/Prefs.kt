@@ -14,7 +14,10 @@ class Prefs(context: Context) {
     private val app = context.applicationContext
     private val p: SharedPreferences = app.getSharedPreferences("molreel", Context.MODE_PRIVATE)
 
-    init { migrateFrom101() }
+    init {
+        migrateFrom101()
+        migrateLegacyRules()
+    }
 
     var enabled: Boolean
         get() = p.getBoolean(ENABLED, true)
@@ -33,17 +36,114 @@ class Prefs(context: Context) {
     var apps: List<ChosenApp>
         get() = decode(p.getString(APPS, null))
         set(v) {
+            val previous = apps.map { it.id }
             val list = v.distinctBy { it.id }
-            // A removed app forgets its switch, so adding it again later starts on.
-            val off = offIds.intersect(list.mapTo(HashSet()) { it.id })
-            p.edit().putString(APPS, encode(list)).putStringSet(OFF, off).apply()
+            val valid = list.mapTo(HashSet()) { it.id }
+            val removed = previous.filter { it !in valid }
+            // A removed app forgets its switch, mode, and keywords, so adding it again later starts fresh.
+            val off = offIds.intersect(valid)
+            val modes = appModes.filterKeys { it in valid }
+            val kw = keywordsByApp.filterKeys { it in valid }
+            val e = p.edit()
+                .putString(APPS, encode(list))
+                .putStringSet(OFF, off)
+                .putString(APP_MODES, encodeModes(modes))
+                .putString(APP_KEYWORDS, encodeKeywordMap(kw))
+            val savedPro = ProState.decode(p.getString(PRO, null))
+            if (savedPro.freeTargetId != null && savedPro.freeTargetId !in valid) {
+                e.putString(PRO, savedPro.copy(freeTargetId = null).encode())
+            }
+            e.apply()
+            removed.forEach { KeywordBridge.clearPackage(it, clearSession = true) }
             DimWidget.refresh(app)
         }
 
     /** Chosen apps the user switched off. Nothing stored = every chosen app is on, so older installs need no migration. */
     var offIds: Set<String>
         get() = p.getStringSet(OFF, null)?.toSet() ?: emptySet()
-        set(v) { p.edit().putStringSet(OFF, v.toSet()).apply(); DimWidget.refresh(app) }
+        set(v) {
+            val prev = offIds
+            val next = v.toSet()
+            p.edit().putStringSet(OFF, next).apply()
+            (next - prev).forEach { KeywordBridge.clearPackage(it, clearSession = true) }
+            DimWidget.refresh(app)
+        }
+
+    var appModes: Map<String, AppMode>
+        get() = decodeModes(p.getString(APP_MODES, null))
+        set(v) {
+            p.edit().putString(APP_MODES, encodeModes(v)).apply()
+            DimWidget.refresh(app)
+        }
+
+    var keywordsByApp: Map<String, List<String>>
+        get() = decodeKeywordMap(p.getString(APP_KEYWORDS, null))
+        set(v) {
+            p.edit().putString(APP_KEYWORDS, encodeKeywordMap(v)).apply()
+        }
+
+    /** The user agreed to the in-app notification-access disclosure (before opening Settings). */
+    var notifyConsented: Boolean
+        get() = p.getBoolean(NOTIFY_CONSENT, false)
+        set(v) = p.edit().putBoolean(NOTIFY_CONSENT, v).apply()
+
+    fun modeOf(id: String): AppMode = appModes[id] ?: AppMode.OPEN
+
+    fun keywordsOf(id: String): List<String> = keywordsByApp[id] ?: emptyList()
+
+    fun awayIds(): Set<String> = apps.mapNotNullTo(HashSet()) { it.id.takeIf { id -> modeOf(id) == AppMode.AWAY } }
+
+    fun keywordIds(): Set<String> = apps.mapNotNullTo(HashSet()) { it.id.takeIf { id -> modeOf(id) == AppMode.KEYWORD } }
+
+    fun activeKeywordRules(): Map<String, List<String>> {
+        if (!enabled || !consented || !notifyConsented) return emptyMap()
+        val on = onIds()
+        val away = awayIds()
+        val proState = pro
+        val now = System.currentTimeMillis()
+        val rules = LinkedHashMap<String, List<String>>()
+        for (id in on) {
+            if (modeOf(id) != AppMode.KEYWORD) continue
+            val kws = keywordsOf(id)
+            if (kws.isEmpty()) continue
+            if (!proState.allowsTarget(on, id, now, away)) continue
+            rules[id] = kws
+        }
+        return rules
+    }
+
+    fun setAppRule(id: String, mode: AppMode, keywords: List<String> = emptyList()) {
+        val oldMode = modeOf(id)
+        val oldKeywords = keywordsOf(id)
+        val cleaned = if (mode == AppMode.KEYWORD) KeywordMatcher.clean(keywords) else emptyList()
+        val nextModes = appModes.toMutableMap().apply {
+            if (mode == AppMode.OPEN) remove(id) else put(id, mode)
+        }
+        val nextKeywords = keywordsByApp.toMutableMap().apply {
+            if (mode == AppMode.KEYWORD && cleaned.isNotEmpty()) put(id, cleaned) else remove(id)
+        }
+        val e = p.edit()
+            .putString(APP_MODES, encodeModes(nextModes))
+            .putString(APP_KEYWORDS, encodeKeywordMap(nextKeywords))
+        var proChanged = false
+        if (mode == AppMode.AWAY) {
+            val savedPro = ProState.decode(p.getString(PRO, null))
+            if (savedPro.freeTargetId == id) {
+                e.putString(PRO, savedPro.copy(freeTargetId = null).encode())
+                proChanged = true
+            }
+        }
+        e.apply()
+
+        if (mode != AppMode.KEYWORD || cleaned.isEmpty()) {
+            KeywordBridge.clearPackage(id, clearSession = true)
+        } else {
+            val nextLower = cleaned.mapTo(HashSet()) { it.lowercase() }
+            val removedAny = oldKeywords.any { it.lowercase() !in nextLower }
+            if (removedAny) KeywordBridge.clearPackage(id, clearSession = false)
+        }
+        if (proChanged || oldMode == AppMode.AWAY || mode == AppMode.AWAY) DimWidget.refresh(app)
+    }
 
     fun isOn(id: String): Boolean = id !in offIds
 
@@ -70,19 +170,25 @@ class Prefs(context: Context) {
     /** Apps that wait for Pro: they cannot be switched on (or, if they are on, they do not dim). Empty with Pro. */
     fun gatedIds(): Set<String> {
         val on = onIds()
+        val away = awayIds()
         val pro = pro
         val now = System.currentTimeMillis()
-        return apps.mapNotNullTo(HashSet()) { app -> app.id.takeIf { pro.gated(on, it, now) } }
+        return apps.mapNotNullTo(HashSet()) { app -> app.id.takeIf { pro.gated(on, it, now, away) } }
     }
 
     /** Makes this the one app that dims without Pro, and switches it on. */
     fun makeFree(id: String) {
+        if (modeOf(id) == AppMode.AWAY) return
         offIds = offIds - id
         pro = pro.copy(freeTargetId = id)
     }
 
     /** Chosen apps that dim right now: chosen, switched on, and allowed by Pro (or the one free app). */
-    fun activeIds(): Set<String> = DimRule.activeTargets(apps.map { it.id }, offIds, pro, System.currentTimeMillis())
+    fun activeIds(): Set<String> = DimRule.activeTargets(apps.map { it.id }, offIds, pro, System.currentTimeMillis(), awayIds())
+
+    fun activeAlwaysIds(): Set<String> = activeIds() - keywordIds()
+
+    fun activeKeywordIds(): Set<String> = activeIds().intersect(keywordIds())
 
     /** The saved place of home, or null while none is set. Only ever stored here; it is never sent anywhere. */
     /** The "how to remove away mode completely" note was shown once, when the switch was first turned off. */
@@ -176,23 +282,114 @@ class Prefs(context: Context) {
         p.edit().putBoolean(MIGRATED, true).apply()
     }
 
+    private fun migrateLegacyRules() {
+        if (p.getBoolean(MIGRATED_APP_MODES, false)) return
+        val chosen = apps
+        val valid = chosen.mapTo(HashSet()) { it.id }
+        val oldKeywordApps = p.getStringSet(KEYWORD_APPS, null)?.toSet() ?: emptySet()
+        val oldKeywords = KeywordMatcher.clean(decodeStrings(p.getString(KEYWORDS, null)))
+        val modes = decodeModes(p.getString(APP_MODES, null)).filterKeys { it in valid }.toMutableMap()
+        val kwMap = decodeKeywordMap(p.getString(APP_KEYWORDS, null)).filterKeys { it in valid }.toMutableMap()
+
+        for (id in oldKeywordApps) {
+            if (id !in valid) continue
+            modes[id] = AppMode.KEYWORD
+            if (kwMap[id].isNullOrEmpty() && oldKeywords.isNotEmpty()) {
+                kwMap[id] = oldKeywords
+            }
+        }
+
+        val e = p.edit()
+        val savedPro = ProState.decode(p.getString(PRO, null))
+        if (savedPro.awayOnly) {
+            if (savedPro.hasPro(System.currentTimeMillis())) {
+                for (c in chosen) {
+                    if ((modes[c.id] ?: AppMode.OPEN) == AppMode.OPEN) {
+                        modes[c.id] = AppMode.AWAY
+                    }
+                }
+            }
+            e.putString(PRO, savedPro.copy(awayOnly = false).encode())
+        }
+
+        e.putString(APP_MODES, encodeModes(modes))
+            .putString(APP_KEYWORDS, encodeKeywordMap(kwMap))
+            .remove(KEYWORDS)
+            .remove(KEYWORD_APPS)
+            .putBoolean(MIGRATED_APP_MODES, true)
+            .apply()
+    }
+
     companion object {
         const val DEFAULT_STRENGTH = 15
         /** Most apps in the list (Pro; without it only one of them dims). */
         const val MAX_APPS = 20
-        private const val ENABLED = "enabled"
+        internal const val ENABLED = "enabled"
         private const val STRENGTH = "strength"
-        private const val CONSENT = "a11yConsent"
-        private const val APPS = "apps"
-        private const val OFF = "offApps"
-        private const val PRO = "pro"
+        internal const val CONSENT = "a11yConsent"
+        internal const val APPS = "apps"
+        internal const val OFF = "offApps"
+        private const val KEYWORDS = "keywords"
+        private const val KEYWORD_APPS = "keywordApps"
+        internal const val APP_MODES = "appModes"
+        internal const val APP_KEYWORDS = "appKeywords"
+        internal const val NOTIFY_CONSENT = "notifyConsent"
+        internal const val PRO = "pro"
         private const val HOME = "homeLatLon"
         private const val OFF_HINT = "offHintShown"
         private const val WIDGET_LAYOUT = "widgetLayout"
         private const val WIDGET_OVERRIDE = "widgetOverride."
         private const val MIGRATED = "migrated101"
+        private const val MIGRATED_APP_MODES = "migratedAppModes"
         private const val LEFT_LEVEL = "leftDimLevel"
         private const val LEFT_AUTO = "leftDimAuto"
+
+        internal fun encodeModes(map: Map<String, AppMode>): String =
+            JSONObject().apply {
+                for ((id, mode) in map) {
+                    if (mode != AppMode.OPEN) put(id, mode.raw)
+                }
+            }.toString()
+
+        internal fun decodeModes(text: String?): Map<String, AppMode> = runCatching {
+            val obj = JSONObject(text ?: return emptyMap())
+            val out = LinkedHashMap<String, AppMode>()
+            val keys = obj.keys()
+            while (keys.hasNext()) {
+                val k = keys.next()
+                val mode = AppMode.fromRaw(obj.optString(k))
+                if (mode != AppMode.OPEN) out[k] = mode
+            }
+            out
+        }.getOrDefault(emptyMap())
+
+        internal fun encodeKeywordMap(map: Map<String, List<String>>): String =
+            JSONObject().apply {
+                for ((id, kws) in map) {
+                    val cleaned = KeywordMatcher.clean(kws)
+                    if (cleaned.isNotEmpty()) put(id, JSONArray(cleaned))
+                }
+            }.toString()
+
+        internal fun decodeKeywordMap(text: String?): Map<String, List<String>> = runCatching {
+            val obj = JSONObject(text ?: return emptyMap())
+            val out = LinkedHashMap<String, List<String>>()
+            val keys = obj.keys()
+            while (keys.hasNext()) {
+                val k = keys.next()
+                val arr = obj.optJSONArray(k) ?: continue
+                val list = KeywordMatcher.clean((0 until arr.length()).mapNotNull { arr.optString(it).takeIf { s -> s.isNotEmpty() } })
+                if (list.isNotEmpty()) out[k] = list
+            }
+            out
+        }.getOrDefault(emptyMap())
+
+        internal fun encodeStrings(list: List<String>): String = JSONArray(list).toString()
+
+        internal fun decodeStrings(text: String?): List<String> = runCatching {
+            val a = JSONArray(text ?: return emptyList())
+            (0 until a.length()).mapNotNull { a.optString(it).takeIf { s -> s.isNotEmpty() } }
+        }.getOrDefault(emptyList())
 
         internal fun encode(list: List<ChosenApp>): String =
             JSONArray(list.map { JSONObject().put("id", it.id).put("label", it.label) }).toString()

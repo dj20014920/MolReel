@@ -86,7 +86,6 @@
     <string name="home_place_away">อยู่นอกบ้าน</string>
     <string name="home_place_unknown">ยังไม่ทราบ</string>
     <string name="home_place_title">ตอนนี้คุณอยู่ที่ไหน</string>
-    <string name="home_away_only">หรี่จอเฉพาะตอนฉันอยู่นอกบ้าน</string>
     <string name="home_mute">เงียบเมื่อฉันออกจากบ้าน</string>
     <string name="home_restore">คืนค่าเดิมเมื่อฉันถึงบ้าน</string>
     <string name="home_set">ตั้งค่าบ้านของฉัน</string>
@@ -137,4 +136,39 @@
     <!-- Master switch notes -->
     <string name="enabled_footer_off">ปิดอยู่ เปิดแล้วแต่ละแอปจะหรี่จออีกครั้งตามที่ตั้งไว้</string>
     <string name="enabled_footer_none">ยังไม่ได้เปิดแอปใดเลย เปิดแอปที่ต้องการให้หรี่จอ</string>
+    <string name="keyword_list_title">คีย์เวิร์ดที่ตรวจจับ</string>
+    <string name="keyword_input_hint">ชื่อหรือชื่อเล่น</string>
+    <string name="keyword_empty">ยังไม่มีคีย์เวิร์ด</string>
+    <string name="notify_setup_title">อนุญาตการเข้าถึงการแจ้งเตือน</string>
+    <string name="notify_setup_body">โปรดเปิดสิทธิ์การเข้าถึงการแจ้งเตือนให้ MolReel เพื่อตรวจจับคีย์เวิร์ดและการแตะ</string>
+    <string name="notify_setup_body_settings">ค้นหา MolReel ในการเข้าถึงการแจ้งเตือนแล้วเปิด</string>
+    <string name="notify_turn_on">เปิดใช้งาน</string>
+    <string name="notify_disclosure_title">เกี่ยวกับสิทธิ์การเข้าถึงการแจ้งเตือน</string>
+    <string name="notify_disclosure_intro">MolReel ใช้สิทธิ์นี้เฉพาะแอปที่คุณตั้งค่าเป็นโหมดคีย์เวิร์ดเท่านั้น</string>
+    <string name="notify_disclosure_what_title">สิ่งที่อ่าน</string>
+    <string name="notify_disclosure_what">อ่านเฉพาะหัวข้อและข้อความในหน่วยความจำสำหรับแอปที่เลือกเท่านั้น</string>
+    <string name="notify_disclosure_why_title">เหตุผลที่ต้องใช้</string>
+    <string name="notify_disclosure_why">เพื่อหรี่แสงหน้าจอเฉพาะเมื่อแตะการแจ้งเตือนที่คุณต้องการ</string>
+    <string name="notify_disclosure_data_title">การจัดการข้อมูล</string>
+    <string name="notify_disclosure_data">ตรวจสอบในหน่วยความจำแล้วลบทันที ไม่มีการบันทึกหรือส่งต่อ</string>
+    <string name="notify_disclosure_later">ยังคงใช้โหมดหรี่แสงปกติได้แม้ไม่อนุญาต และปิดได้ทุกเมื่อ</string>
+    <string name="app_mode_question">หรี่แสงแอปนี้เมื่อไร?</string>
+    <string name="app_mode_open_title">ทุกครั้งที่เปิดแอปนี้</string>
+    <string name="app_mode_open_body">หรี่หน้าจอทุกครั้งที่คุณเข้าแอปนี้</string>
+    <string name="app_mode_keyword_title">เฉพาะเมื่อแตะการแจ้งเตือนที่ตั้งไว้</string>
+    <string name="app_mode_keyword_body">หรี่เฉพาะเมื่อเปิดจากการแจ้งเตือนที่มีคีย์เวิร์ดด้านล่าง</string>
+    <string name="app_mode_away_title">เฉพาะเมื่ออยู่นอกบ้าน</string>
+    <string name="app_mode_away_body">อยู่ที่บ้านใช้สว่างปกติ และหรี่เมื่อเปิดนอกบ้าน</string>
+    <string name="app_mode_keyword_footer">เช่น ชื่อหรือชื่อเล่นที่แสดงบนแถบแจ้งเตือน ไม่มีการบันทึกหรือส่งข้อความออกนอกเครื่อง จะไม่หรี่เมื่อระบบระบุว่าอยู่ที่บ้าน</string>
+    <string name="app_mode_away_need_home">ตั้งค่าตำแหน่งบ้านก่อนใช้งานโหมดนอกบ้าน</string>
+    <string name="app_mode_away_pro_note">การหรี่แสงเฉพาะนอกบ้านเป็นฟีเจอร์ MolReel Pro</string>
+    <string name="app_mode_save">บันทึก</string>
+    <string name="mode_badge_open">เมื่อเปิดแอป</string>
+    <string name="mode_badge_keyword_empty">ต้องเพิ่มคีย์เวิร์ด</string>
+    <string name="mode_badge_keyword_setup">แจ้งเตือน · ต้องอนุญาต</string>
+    <string name="mode_badge_keyword_count">%1$d คีย์เวิร์ด</string>
+    <string name="mode_badge_away">เฉพาะนอกบ้าน</string>
+    <string name="mode_badge_away_setup">นอกบ้าน · ตั้งค่าบ้าน</string>
+    <string name="mode_badge_away_pro">นอกบ้าน · ต้องมี Pro</string>
+    <string name="home_per_app_note">เลือก “เฉพาะเมื่ออยู่นอกบ้าน” แยกตามแอปได้จากรายการด้านบน</string>
 </resources>

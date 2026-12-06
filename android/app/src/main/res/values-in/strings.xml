@@ -86,7 +86,6 @@
     <string name="home_place_away">Di luar</string>
     <string name="home_place_unknown">Belum diketahui</string>
     <string name="home_place_title">Anda sedang di mana?</string>
-    <string name="home_away_only">Redupkan hanya saat saya di luar</string>
     <string name="home_mute">Senyap saat saya keluar</string>
     <string name="home_restore">Kembalikan saat saya pulang</string>
     <string name="home_set">Atur rumah saya</string>
@@ -137,4 +136,39 @@
     <!-- Master switch notes -->
     <string name="enabled_footer_off">Mati. Nyalakan, dan tiap aplikasi akan diredupkan lagi sesuai pengaturan Anda.</string>
     <string name="enabled_footer_none">Tidak ada aplikasi yang dinyalakan. Nyalakan aplikasi yang ingin diredupkan.</string>
+    <string name="keyword_list_title">Kata kunci</string>
+    <string name="keyword_input_hint">Nama atau panggilan</string>
+    <string name="keyword_empty">Belum ada kata kunci.</string>
+    <string name="notify_setup_title">Izinkan akses notifikasi</string>
+    <string name="notify_setup_body">Untuk mencocokkan kata kunci dan ketukan notifikasi, aktifkan akses untuk MolReel.</string>
+    <string name="notify_setup_body_settings">Cari MolReel di Akses notifikasi lalu aktifkan.</string>
+    <string name="notify_turn_on">Aktifkan</string>
+    <string name="notify_disclosure_title">Tentang akses notifikasi</string>
+    <string name="notify_disclosure_intro">MolReel hanya memakai akses notifikasi untuk aplikasi dalam mode kata kunci.</string>
+    <string name="notify_disclosure_what_title">Yang dibaca</string>
+    <string name="notify_disclosure_what">Hanya judul dan teks di memori untuk memeriksa kata kunci dan ketukan.</string>
+    <string name="notify_disclosure_why_title">Mengapa diperlukan</string>
+    <string name="notify_disclosure_why">Agar layar hanya meredup saat Anda mengetuk notifikasi pilihan.</string>
+    <string name="notify_disclosure_data_title">Pengelolaan data</string>
+    <string name="notify_disclosure_data">Diperiksa di memori ponsel lalu langsung dibuang. Tidak pernah disimpan atau dikirim.</string>
+    <string name="notify_disclosure_later">Mode redup biasa tetap berjalan tanpa izin ini dan dapat dimatikan kapan saja.</string>
+    <string name="app_mode_question">Kapan aplikasi ini diredupkan?</string>
+    <string name="app_mode_open_title">Setiap kali aplikasi dibuka</string>
+    <string name="app_mode_open_body">Meredupkan layar setiap kali Anda masuk ke aplikasi ini.</string>
+    <string name="app_mode_keyword_title">Hanya saat mengetuk notifikasi pilihan</string>
+    <string name="app_mode_keyword_body">Redup hanya jika Anda membuka notifikasi berisi kata kunci di bawah.</string>
+    <string name="app_mode_away_title">Hanya saat di luar rumah</string>
+    <string name="app_mode_away_body">Tetap normal di rumah, dan redup saat dibuka di luar.</string>
+    <string name="app_mode_keyword_footer">Contoh: nama atau panggilan yang tampil di notifikasi. Teks tidak pernah disimpan atau dikirim. Diabaikan saat berada di Rumah.</string>
+    <string name="app_mode_away_need_home">Atur lokasi Rumah dulu untuk memakai mode luar rumah.</string>
+    <string name="app_mode_away_pro_note">Mode hanya di luar rumah butuh MolReel Pro.</string>
+    <string name="app_mode_save">Simpan</string>
+    <string name="mode_badge_open">Saat dibuka</string>
+    <string name="mode_badge_keyword_empty">Perlu kata kunci</string>
+    <string name="mode_badge_keyword_setup">Notifikasi · perlu izin</string>
+    <string name="mode_badge_keyword_count">%1$d kata kunci</string>
+    <string name="mode_badge_away">Hanya di luar rumah</string>
+    <string name="mode_badge_away_setup">Luar rumah · atur Rumah</string>
+    <string name="mode_badge_away_pro">Luar rumah · perlu Pro</string>
+    <string name="home_per_app_note">Pilih “Hanya saat di luar rumah” per aplikasi di daftar atas.</string>
 </resources>

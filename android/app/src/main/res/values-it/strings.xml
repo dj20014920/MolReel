@@ -86,7 +86,6 @@
     <string name="home_place_away">Fuori</string>
     <string name="home_place_unknown">Non ancora noto</string>
     <string name="home_place_title">Dove sei adesso?</string>
-    <string name="home_away_only">Scurisci solo quando sono fuori</string>
     <string name="home_mute">Silenzio quando esco</string>
     <string name="home_restore">Rimetti tutto a posto quando torno</string>
     <string name="home_set">Imposta casa</string>
@@ -137,4 +136,39 @@
     <!-- Master switch notes -->
     <string name="enabled_footer_off">È spento. Accendilo e ogni app tornerà a scurirsi come l\'hai impostata.</string>
     <string name="enabled_footer_none">Nessuna app è attiva. Attiva le app che vuoi scurire.</string>
+    <string name="keyword_list_title">Parole chiave</string>
+    <string name="keyword_input_hint">Nome o soprannome</string>
+    <string name="keyword_empty">Nessuna parola chiave.</string>
+    <string name="notify_setup_title">Consenti accesso notifiche</string>
+    <string name="notify_setup_body">Per rilevare parole chiave e tocco sulle notifiche, attiva l\'accesso per MolReel.</string>
+    <string name="notify_setup_body_settings">Trova MolReel in Accesso alle notifiche e attivalo.</string>
+    <string name="notify_turn_on">Attiva</string>
+    <string name="notify_disclosure_title">Informazioni sull\'accesso alle notifiche</string>
+    <string name="notify_disclosure_intro">MolReel usa questo accesso solo per le app impostate su parole chiave.</string>
+    <string name="notify_disclosure_what_title">Cosa legge</string>
+    <string name="notify_disclosure_what">Solo titolo e testo in memoria per le app scelte, per verificare parole e tocco.</string>
+    <string name="notify_disclosure_why_title">Perché serve</string>
+    <string name="notify_disclosure_why">Per scurire solo quando tocchi la notifica scelta.</string>
+    <string name="notify_disclosure_data_title">Uso dei dati</string>
+    <string name="notify_disclosure_data">Controllato in memoria e scartato subito. Mai salvato o inviato altrove.</string>
+    <string name="notify_disclosure_later">Puoi usare la modalità normale senza permesso e disattivarlo in qualsiasi momento.</string>
+    <string name="app_mode_question">Quando oscurare questa app?</string>
+    <string name="app_mode_open_title">All\'apertura di questa app</string>
+    <string name="app_mode_open_body">Oscura lo schermo ogni volta che apri questa app.</string>
+    <string name="app_mode_keyword_title">Solo aprendo un avviso scelto</string>
+    <string name="app_mode_keyword_body">Si oscura solo quando tocchi una notifica con le tue parole chiave.</string>
+    <string name="app_mode_away_title">Solo fuori casa</string>
+    <string name="app_mode_away_body">A casa resta normale e si oscura quando sei fuori.</string>
+    <string name="app_mode_keyword_footer">Esempio: nome o soprannome mostrato nella notifica. Nessun testo viene salvato o inviato. Ignorato quando sei a Casa.</string>
+    <string name="app_mode_away_need_home">Imposta prima Casa per usare l\'oscuramento fuori casa.</string>
+    <string name="app_mode_away_pro_note">L\'oscuramento solo fuori casa richiede MolReel Pro.</string>
+    <string name="app_mode_save">Salva</string>
+    <string name="mode_badge_open">All\'apertura</string>
+    <string name="mode_badge_keyword_empty">Servono parole chiave</string>
+    <string name="mode_badge_keyword_setup">Avvisi · serve permesso</string>
+    <string name="mode_badge_keyword_count">%1$d parole chiave</string>
+    <string name="mode_badge_away">Solo fuori casa</string>
+    <string name="mode_badge_away_setup">Fuori casa · imposta Casa</string>
+    <string name="mode_badge_away_pro">Fuori casa · serve Pro</string>
+    <string name="home_per_app_note">Puoi scegliere «Solo fuori casa» per ogni app nell\'elenco qui sopra.</string>
 </resources>

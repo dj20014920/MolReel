@@ -14,11 +14,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -42,12 +40,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import app.reeldim.AppMode
 import app.reeldim.DimRule
 import app.reeldim.MasterNote
 import app.reeldim.Prefs
@@ -108,6 +106,10 @@ fun HomeScreen(ui: Ui, actions: Actions) {
         ui.leftDim?.let { auto -> LeftDimCard(auto, actions) }
         // Shown until both are true: the disclosure was agreed to and the service is on (in either order).
         if (!ui.serviceOn || !ui.consented) SetupCard(ui.consented, actions)
+        val hasKeywordApps = ui.apps.any { ui.appModes[it.id] == AppMode.KEYWORD }
+        if (hasKeywordApps && (!ui.notifyServiceOn || !ui.notifyConsented)) {
+            NotifySetupCard(ui.notifyConsented, actions)
+        }
         ProRow(ui, actions)
 
         val note = DimRule.masterNote(ui.enabled, ui.apps.map { it.id }, ui.offIds)
@@ -131,12 +133,44 @@ fun HomeScreen(ui: Ui, actions: Actions) {
                 // An app waiting for Pro reads as off: it is not dimming, and switching it on opens the paywall.
                 val waiting = app.id in ui.gated
                 val on = app.id !in ui.offIds && !waiting
+                val mode = ui.appModes[app.id] ?: AppMode.OPEN
+                val kws = ui.keywordsByApp[app.id].orEmpty()
+                val subtitle = when (mode) {
+                    AppMode.OPEN -> stringResource(R.string.mode_badge_open)
+                    AppMode.KEYWORD -> when {
+                        kws.isEmpty() -> stringResource(R.string.mode_badge_keyword_empty)
+                        !ui.notifyServiceOn || !ui.notifyConsented -> stringResource(R.string.mode_badge_keyword_setup)
+                        else -> stringResource(R.string.mode_badge_keyword_count, kws.size)
+                    }
+                    AppMode.AWAY -> when {
+                        !ui.pro.hasPro(ui.now) -> stringResource(R.string.mode_badge_away_pro)
+                        !ui.homeSet -> stringResource(R.string.mode_badge_away_setup)
+                        else -> stringResource(R.string.mode_badge_away)
+                    }
+                }
                 Row(Modifier.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    AppIcon(app.id, label)
-                    Spacer(Modifier.width(10.dp))
-                    Text(label, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, maxLines = 1,
-                        color = if (on) Color.Unspecified else MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.weight(1f))
+                    Row(
+                        Modifier.weight(1f).clickable { actions.editApp(app.id) }.padding(vertical = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        AppIcon(app.id, label)
+                        Spacer(Modifier.width(10.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                label,
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = FontWeight.Medium,
+                                maxLines = 1,
+                                color = if (on) Color.Unspecified else MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Text(
+                                subtitle,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                            )
+                        }
+                    }
                     if (waiting) LockMark()
                     // The same switch as the widget tile: off keeps the app in the list but never dims it.
                     // With the master switch off the switches fade (as on the widget) but still work: each app's choice is kept.
@@ -148,7 +182,11 @@ fun HomeScreen(ui: Ui, actions: Actions) {
                     }
                 }
             }
-            OutlinedButton(onClick = { picking = true }, modifier = Modifier.padding(top = 4.dp, bottom = 14.dp)) {
+            OutlinedButton(
+                onClick = { picking = true },
+                enabled = ui.apps.size < Prefs.MAX_APPS,
+                modifier = Modifier.padding(top = 4.dp, bottom = 14.dp),
+            ) {
                 Text(stringResource(R.string.apps_add))
             }
         }
@@ -182,7 +220,10 @@ fun HomeScreen(ui: Ui, actions: Actions) {
     }
     if (picking) {
         LaunchedEffect(Unit) { actions.loadInstalledApps() }
-        AppPicker(ui, onDismiss = { picking = false }, onAdd = { actions.addApps(it); picking = false })
+        AppPicker(ui, onDismiss = { picking = false }, onPick = { app ->
+            picking = false
+            actions.startAddApp(app)
+        })
     }
 }
 
@@ -250,13 +291,10 @@ fun DisclosureScreen(actions: Actions) {
 }
 
 @Composable
-private fun AppPicker(ui: Ui, onDismiss: () -> Unit, onAdd: (List<InstalledApp>) -> Unit) {
+private fun AppPicker(ui: Ui, onDismiss: () -> Unit, onPick: (InstalledApp) -> Unit) {
     val chosenIds = ui.apps.map { it.id }.toSet()
     val available = remember(ui.installed, chosenIds) { ui.installed.filter { it.packageName !in chosenIds } }
     var query by remember { mutableStateOf("") }
-    var chosen by remember { mutableStateOf(setOf<String>()) }
-    // Pro holds up to MAX_APPS; boxes beyond the room left stay empty.
-    val room = Prefs.MAX_APPS - ui.apps.size
     val shown = remember(available, query) {
         val q = query.trim().lowercase()
         if (q.isEmpty()) available else available.filter { it.label.lowercase().contains(q) || it.packageName.lowercase().contains(q) }
@@ -275,15 +313,10 @@ private fun AppPicker(ui: Ui, onDismiss: () -> Unit, onAdd: (List<InstalledApp>)
                 } else {
                     LazyColumn(Modifier.heightIn(max = 360.dp)) {
                         items(shown, key = { it.packageName }) { app ->
-                            val checked = app.packageName in chosen
                             Row(
-                                Modifier.fillMaxWidth().toggleable(value = checked, role = Role.Checkbox, onValueChange = { on ->
-                                    chosen = if (!on) chosen - app.packageName else if (chosen.size < room) chosen + app.packageName else chosen
-                                }).padding(vertical = 2.dp),
+                                Modifier.fillMaxWidth().clickable { onPick(app) }.padding(vertical = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Checkbox(checked = checked, onCheckedChange = null)
-                                Spacer(Modifier.width(8.dp))
                                 AppIcon(app.packageName, app.label, size = 36.dp)
                                 Spacer(Modifier.width(10.dp))
                                 Text(app.label, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
@@ -293,11 +326,7 @@ private fun AppPicker(ui: Ui, onDismiss: () -> Unit, onAdd: (List<InstalledApp>)
                 }
             }
         },
-        confirmButton = {
-            TextButton(onClick = { onAdd(available.filter { it.packageName in chosen }) }, enabled = chosen.isNotEmpty()) {
-                Text(stringResource(R.string.picker_add))
-            }
-        },
+        confirmButton = {},
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }

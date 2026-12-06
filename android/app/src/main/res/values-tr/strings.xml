@@ -86,7 +86,6 @@
     <string name="home_place_away">Dışarıda</string>
     <string name="home_place_unknown">Henüz bilinmiyor</string>
     <string name="home_place_title">Şu an neredesiniz?</string>
-    <string name="home_away_only">Yalnızca dışarıdayken karart</string>
     <string name="home_mute">Dışarı çıkınca sessiz ol</string>
     <string name="home_restore">Eve gelince eski haline döndür</string>
     <string name="home_set">Evimi ayarla</string>
@@ -137,4 +136,39 @@
     <!-- Master switch notes -->
     <string name="enabled_footer_off">Kapalı. Açarsanız her uygulama ayarladığınız gibi yine kararır.</string>
     <string name="enabled_footer_none">Hiçbir uygulama açık değil. Karartmak istediğiniz uygulamaları açın.</string>
+    <string name="keyword_list_title">İzlenecek kelimeler</string>
+    <string name="keyword_input_hint">Ad veya takma ad</string>
+    <string name="keyword_empty">Henüz kelime yok.</string>
+    <string name="notify_setup_title">Bildirim erişimine izin ver</string>
+    <string name="notify_setup_body">Kelimeleri eşleştirmek ve dokunmayı algılamak için MolReel bildirim erişimini açın.</string>
+    <string name="notify_setup_body_settings">Bildirim erişiminde MolReel\'i bulup açın.</string>
+    <string name="notify_turn_on">Aç</string>
+    <string name="notify_disclosure_title">Bildirim erişimi hakkında</string>
+    <string name="notify_disclosure_intro">MolReel bu erişimi yalnızca anahtar kelime modundaki uygulamalar için kullanır.</string>
+    <string name="notify_disclosure_what_title">Ne okunur</string>
+    <string name="notify_disclosure_what">Yalnızca seçili uygulamaların bildirim başlığı ve metni bellekte kontrol edilir.</string>
+    <string name="notify_disclosure_why_title">Neden gerekli</string>
+    <string name="notify_disclosure_why">Ekranın yalnızca seçtiğiniz bir bildirime dokunduğunuzda kararması için.</string>
+    <string name="notify_disclosure_data_title">Verilere ne olur</string>
+    <string name="notify_disclosure_data">Yalnızca bellekte kontrol edilip hemen silinir. Asla saklanmaz veya gönderilmez.</string>
+    <string name="notify_disclosure_later">Normal karartma bu izin olmadan da çalışır ve istediğiniz zaman kapatabilirsiniz.</string>
+    <string name="app_mode_question">Bu uygulama ne zaman karartılsın?</string>
+    <string name="app_mode_open_title">Bu uygulama açıldığında</string>
+    <string name="app_mode_open_body">Bu uygulamaya her girdiğinizde ekranı karartır.</string>
+    <string name="app_mode_keyword_title">Yalnızca seçili bildirime dokunulunca</string>
+    <string name="app_mode_keyword_body">Yalnızca aşağıdaki anahtar sözcükleri içeren bir bildirimi açtığınızda karartır.</string>
+    <string name="app_mode_away_title">Yalnızca ev dışındayken</string>
+    <string name="app_mode_away_body">Evde normal kalır, dışarıda açıldığında karartır.</string>
+    <string name="app_mode_keyword_footer">Örnek: bildirimde görünen ad veya takma ad. Bildirim metni kaydedilmez veya gönderilmez. Evde olduğunuzda uygulanmaz.</string>
+    <string name="app_mode_away_need_home">Ev dışında karartma için önce Ev konumunu ayarlayın.</string>
+    <string name="app_mode_away_pro_note">Yalnızca ev dışında karartma MolReel Pro özelliğidir.</string>
+    <string name="app_mode_save">Kaydet</string>
+    <string name="mode_badge_open">Açıldığında</string>
+    <string name="mode_badge_keyword_empty">Anahtar sözcük gerekli</string>
+    <string name="mode_badge_keyword_setup">Bildirim · izin gerekli</string>
+    <string name="mode_badge_keyword_count">%1$d sözcük</string>
+    <string name="mode_badge_away">Yalnızca ev dışında</string>
+    <string name="mode_badge_away_setup">Ev dışı · Evi ayarla</string>
+    <string name="mode_badge_away_pro">Ev dışı · Pro gerekli</string>
+    <string name="home_per_app_note">“Yalnızca ev dışındayken” seçeneğini yukarıdaki listeden her uygulama için ayrı seçebilirsiniz.</string>
 </resources>
