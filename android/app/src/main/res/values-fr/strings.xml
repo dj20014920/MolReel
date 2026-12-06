@@ -55,9 +55,10 @@
     <string name="pro_row_ended_sub">Une seule appli est assombrie pour l\'instant</string>
     <string name="pro_row_try_sub">Essayez gratuitement pendant 7 jours</string>
     <string name="paywall_perk_apps">Assombrir jusqu\'à 20 applis (gratuit : 1 appli)</string>
+    <string name="paywall_perk_keyword">Assombrir uniquement lorsque vous touchez une alerte contenant un mot-clé</string>
     <string name="paywall_perk_away">Assombrir seulement quand vous êtes dehors</string>
     <string name="paywall_perk_sound">Le téléphone se tait tout seul quand vous sortez : son coupé, silencieux, vibreur ou Ne pas déranger. À la maison, tout redevient comme avant.</string>
-    <string name="paywall_trial_terms">Essayez tout Pro gratuitement pendant 7 jours. Ensuite, une seule appli reste assombrie et le mode sortie s\'arrête. Rien n\'est facturé automatiquement. Si vous voulez garder Pro, vous payez une seule fois, au prix affiché par Google Play.</string>
+    <string name="paywall_trial_terms">Essayez tout Pro gratuitement pendant 7 jours. Ensuite, une seule appli reste assombrie et les alertes par mot-clé ainsi que le mode sortie s\'arrêtent. Rien n\'est facturé automatiquement. Si vous voulez garder Pro, vous payez une seule fois, au prix affiché par Google Play.</string>
     <string name="paywall_trial_button">Essayer 7 jours gratuitement</string>
     <string name="paywall_trial_used">Vous avez déjà utilisé votre semaine gratuite.</string>
     <string name="paywall_pending">Votre achat attend d\'être approuvé. Pro s\'activera dès qu\'il le sera.</string>
@@ -162,10 +163,12 @@
     <string name="app_mode_keyword_footer">Exemple : le nom ou pseudo affiché sur la notification. Rien n\'est enregistré ni envoyé. Ignoré lorsque vous êtes à la Maison.</string>
     <string name="app_mode_away_need_home">Définissez d\'abord votre Maison pour activer ce mode.</string>
     <string name="app_mode_away_pro_note">Ce mode hors de la maison nécessite MolReel Pro.</string>
+    <string name="app_mode_keyword_pro_note">L\'assombrissement par alerte mot-clé nécessite MolReel Pro.</string>
     <string name="app_mode_save">Enregistrer</string>
     <string name="mode_badge_open">À l\'ouverture</string>
     <string name="mode_badge_keyword_empty">Mots-clés requis</string>
     <string name="mode_badge_keyword_setup">Alertes · autorisation requise</string>
+    <string name="mode_badge_keyword_pro">Alertes mot-clé · Pro requis</string>
     <string name="mode_badge_keyword_count">%1$d mots-clés</string>
     <string name="mode_badge_away">Hors de la maison</string>
     <string name="mode_badge_away_setup">Hors maison · définir Maison</string>

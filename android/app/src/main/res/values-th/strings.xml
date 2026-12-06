@@ -55,9 +55,10 @@
     <string name="pro_row_ended_sub">ตอนนี้หรี่จอได้แค่ 1 แอป</string>
     <string name="pro_row_try_sub">ลองใช้ฟรี 7 วัน</string>
     <string name="paywall_perk_apps">หรี่จอได้สูงสุด 20 แอป (ฟรี: 1 แอป)</string>
+    <string name="paywall_perk_keyword">หรี่แสงเฉพาะเมื่อแตะการแจ้งเตือนที่มีคำสำคัญที่ตั้งไว้</string>
     <string name="paywall_perk_away">หรี่จอเฉพาะตอนอยู่นอกบ้าน</string>
     <string name="paywall_perk_sound">โทรศัพท์เงียบเองเมื่อคุณออกจากบ้าน: ปิดเสียง เงียบ สั่น หรือห้ามรบกวน ถึงบ้านแล้วทุกอย่างกลับเหมือนเดิม</string>
-    <string name="paywall_trial_terms">ลองใช้ Pro ทุกอย่างฟรี 7 วัน หลังจากนั้นจะหรี่จอได้แค่แอปเดียว และโหมดออกนอกบ้านจะหยุดทำงาน ระบบจะไม่เรียกเก็บเงินอัตโนมัติ ถ้าอยากใช้ Pro ต่อ ชำระครั้งเดียวตามราคาที่ Google Play แสดง</string>
+    <string name="paywall_trial_terms">ลองใช้ Pro ทุกอย่างฟรี 7 วัน หลังจากนั้นจะหรี่จอได้แค่แอปเดียว ส่วนการแจ้งเตือนตามคำสำคัญและโหมดออกนอกบ้านจะหยุดทำงาน ระบบจะไม่เรียกเก็บเงินอัตโนมัติ ถ้าอยากใช้ Pro ต่อ ชำระครั้งเดียวตามราคาที่ Google Play แสดง</string>
     <string name="paywall_trial_button">ลองใช้ฟรี 7 วัน</string>
     <string name="paywall_trial_used">คุณใช้สัปดาห์ฟรีไปแล้ว</string>
     <string name="paywall_pending">การซื้อของคุณกำลังรออนุมัติ เมื่ออนุมัติแล้ว Pro จะเปิดทันที</string>
@@ -162,10 +163,12 @@
     <string name="app_mode_keyword_footer">เช่น ชื่อหรือชื่อเล่นที่แสดงบนแถบแจ้งเตือน ไม่มีการบันทึกหรือส่งข้อความออกนอกเครื่อง จะไม่หรี่เมื่อระบบระบุว่าอยู่ที่บ้าน</string>
     <string name="app_mode_away_need_home">ตั้งค่าตำแหน่งบ้านก่อนใช้งานโหมดนอกบ้าน</string>
     <string name="app_mode_away_pro_note">การหรี่แสงเฉพาะนอกบ้านเป็นฟีเจอร์ MolReel Pro</string>
+    <string name="app_mode_keyword_pro_note">การหรี่แสงตามคำสำคัญในการแจ้งเตือนเป็นฟีเจอร์ MolReel Pro</string>
     <string name="app_mode_save">บันทึก</string>
     <string name="mode_badge_open">เมื่อเปิดแอป</string>
     <string name="mode_badge_keyword_empty">ต้องเพิ่มคีย์เวิร์ด</string>
     <string name="mode_badge_keyword_setup">แจ้งเตือน · ต้องอนุญาต</string>
+    <string name="mode_badge_keyword_pro">แจ้งเตือนคำสำคัญ · ต้องมี Pro</string>
     <string name="mode_badge_keyword_count">%1$d คีย์เวิร์ด</string>
     <string name="mode_badge_away">เฉพาะนอกบ้าน</string>
     <string name="mode_badge_away_setup">นอกบ้าน · ตั้งค่าบ้าน</string>

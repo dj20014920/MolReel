@@ -55,9 +55,10 @@
     <string name="pro_row_ended_sub">Сейчас затемняется только 1 приложение</string>
     <string name="pro_row_try_sub">Попробуйте бесплатно 7 дней</string>
     <string name="paywall_perk_apps">Затемнение до 20 приложений (бесплатно: 1)</string>
+    <string name="paywall_perk_keyword">Затемнять только при нажатии на уведомление с нужным ключевым словом</string>
     <string name="paywall_perk_away">Затемнять только вне дома</string>
     <string name="paywall_perk_sound">Телефон сам затихает, когда вы уходите: звук выключен, без звука, вибрация или «Не беспокоить». Дома всё как было.</string>
-    <string name="paywall_trial_terms">Попробуйте все возможности Pro бесплатно 7 дней. Потом затемняться будет только одно приложение, а режим «Вне дома» остановится. Деньги автоматически не списываются. Если захотите оставить Pro, заплатите один раз по цене, которую показывает Google Play.</string>
+    <string name="paywall_trial_terms">Попробуйте все возможности Pro бесплатно 7 дней. Потом затемняться будет только одно приложение, а уведомления по ключевым словам и режим «Вне дома» остановятся. Деньги автоматически не списываются. Если захотите оставить Pro, заплатите один раз по цене, которую показывает Google Play.</string>
     <string name="paywall_trial_button">Попробовать 7 дней бесплатно</string>
     <string name="paywall_trial_used">Бесплатную неделю вы уже использовали.</string>
     <string name="paywall_pending">Покупка ждёт подтверждения. Pro включится сразу после него.</string>
@@ -162,10 +163,12 @@
     <string name="app_mode_keyword_footer">Например: имя или ник в уведомлении. Текст уведомлений не сохраняется и не отправляется. Дома не срабатывает.</string>
     <string name="app_mode_away_need_home">Сначала укажите «Дом», чтобы затемнять только вне дома.</string>
     <string name="app_mode_away_pro_note">Затемнение только вне дома доступно в MolReel Pro.</string>
+    <string name="app_mode_keyword_pro_note">Затемнение по уведомлениям с ключевыми словами доступно в MolReel Pro.</string>
     <string name="app_mode_save">Сохранить</string>
     <string name="mode_badge_open">При открытии</string>
     <string name="mode_badge_keyword_empty">Нужны ключевые слова</string>
     <string name="mode_badge_keyword_setup">Уведомления · нужен доступ</string>
+    <string name="mode_badge_keyword_pro">По словам · нужен Pro</string>
     <string name="mode_badge_keyword_count">Ключевых слов: %1$d</string>
     <string name="mode_badge_away">Только вне дома</string>
     <string name="mode_badge_away_setup">Вне дома · задайте Дом</string>

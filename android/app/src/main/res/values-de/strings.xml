@@ -55,9 +55,10 @@
     <string name="pro_row_ended_sub">Aktuell wird nur 1 App abgedunkelt</string>
     <string name="pro_row_try_sub">7 Tage kostenlos ausprobieren</string>
     <string name="paywall_perk_apps">Bis zu 20 Apps abdunkeln (kostenlos: 1 App)</string>
+    <string name="paywall_perk_keyword">Nur abdunkeln, wenn du eine passende Stichwort-Mitteilung antippst</string>
     <string name="paywall_perk_away">Nur abdunkeln, wenn du unterwegs bist</string>
     <string name="paywall_perk_sound">Von selbst leise, wenn du das Haus verlässt: Ton aus, lautlos, Vibration oder Bitte nicht stören. Zu Hause ist alles wie vorher.</string>
-    <string name="paywall_trial_terms">Probiere alles in Pro 7 Tage lang kostenlos aus. Danach wird nur noch eine App abgedunkelt und der Außer-Haus-Modus endet. Es wird nichts automatisch abgebucht. Wenn du Pro behalten möchtest, zahlst du einmal – zum Preis, den Google Play anzeigt.</string>
+    <string name="paywall_trial_terms">Probiere alles in Pro 7 Tage lang kostenlos aus. Danach wird nur noch eine App abgedunkelt, und Stichwort-Mitteilungen sowie der Außer-Haus-Modus enden. Es wird nichts automatisch abgebucht. Wenn du Pro behalten möchtest, zahlst du einmal – zum Preis, den Google Play anzeigt.</string>
     <string name="paywall_trial_button">7 Tage kostenlos testen</string>
     <string name="paywall_trial_used">Deine Gratiswoche hast du schon genutzt.</string>
     <string name="paywall_pending">Dein Kauf wartet auf Freigabe. Pro wird eingeschaltet, sobald er freigegeben ist.</string>
@@ -162,10 +163,12 @@
     <string name="app_mode_keyword_footer">Beispiel: angezeigter Name oder Spitzname in der Meldung. Texte werden nie gespeichert oder gesendet. Zuhause wird nicht abgedunkelt.</string>
     <string name="app_mode_away_need_home">Lege zuerst dein Zuhause fest, um diesen Modus zu nutzen.</string>
     <string name="app_mode_away_pro_note">Abdunkeln nur unterwegs erfordert MolReel Pro.</string>
+    <string name="app_mode_keyword_pro_note">Abdunkeln per Stichwort-Mitteilung erfordert MolReel Pro.</string>
     <string name="app_mode_save">Speichern</string>
     <string name="mode_badge_open">Beim Öffnen</string>
     <string name="mode_badge_keyword_empty">Stichwörter fehlen</string>
     <string name="mode_badge_keyword_setup">Meldungen · Freigabe nötig</string>
+    <string name="mode_badge_keyword_pro">Stichwort-Mitteilung · Pro nötig</string>
     <string name="mode_badge_keyword_count">%1$d Stichwörter</string>
     <string name="mode_badge_away">Nur unterwegs</string>
     <string name="mode_badge_away_setup">Unterwegs · Zuhause fehlt</string>

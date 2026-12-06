@@ -68,7 +68,7 @@ internal fun ProRow(ui: Ui, actions: Actions) {
 fun PaywallScreen(ui: Ui, actions: Actions) {
     Page(stringResource(R.string.pro_name)) {
         Group {
-            listOf(R.string.paywall_perk_apps, R.string.paywall_perk_away, R.string.paywall_perk_sound).forEachIndexed { i, perk ->
+            listOf(R.string.paywall_perk_apps, R.string.paywall_perk_keyword, R.string.paywall_perk_away, R.string.paywall_perk_sound).forEachIndexed { i, perk ->
                 if (i > 0) Divider()
                 Text(stringResource(perk), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(vertical = 14.dp))
             }
@@ -97,7 +97,7 @@ fun PaywallScreen(ui: Ui, actions: Actions) {
                 Text(stringResource(R.string.paywall_restore))
             }
         }
-        if (ui.paywallApp != null && ui.appModes[ui.paywallApp] != AppMode.AWAY) {
+        if (ui.paywallApp != null && !(ui.appModes[ui.paywallApp]?.requiresPro ?: false)) {
             TextButton(onClick = actions::freeThisApp, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.paywall_free_app)) }
         }
         TextButton(onClick = actions::closePaywall, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.paywall_close)) }

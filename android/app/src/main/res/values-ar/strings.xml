@@ -55,9 +55,10 @@
     <string name="pro_row_ended_sub">يُعتَّم الآن تطبيق واحد فقط</string>
     <string name="pro_row_try_sub">جرّبه مجانًا لمدة 7 أيام</string>
     <string name="paywall_perk_apps">تعتيم حتى 20 تطبيقًا (المجاني: تطبيق واحد)</string>
+    <string name="paywall_perk_keyword">التعتيم فقط عند النقر على إشعار يطابق الكلمات المفتاحية</string>
     <string name="paywall_perk_away">التعتيم فقط عندما تكون في الخارج</string>
     <string name="paywall_perk_sound">يهدأ هاتفك تلقائيًا عند خروجك: إيقاف الصوت أو الصامت أو الاهتزاز أو عدم الإزعاج. وعند العودة يعود كل شيء كما كان.</string>
-    <string name="paywall_trial_terms">جرّب كل ما في Pro مجانًا لمدة 7 أيام. بعد 7 أيام يبقى تطبيق واحد فقط يُعتَّم ويتوقف وضع الخروج. لا يُخصم أي مبلغ تلقائيًا. إذا أردت الاحتفاظ بـ Pro فتدفع مرة واحدة بالسعر الذي يعرضه Google Play.</string>
+    <string name="paywall_trial_terms">جرّب كل ما في Pro مجانًا لمدة 7 أيام. بعد 7 أيام يبقى تطبيق واحد فقط يُعتَّم، وتتوقف تنبيهات الكلمات المفتاحية ووضع الخروج. لا يُخصم أي مبلغ تلقائيًا. إذا أردت الاحتفاظ بـ Pro فتدفع مرة واحدة بالسعر الذي يعرضه Google Play.</string>
     <string name="paywall_trial_button">جرّب 7 أيام مجانًا</string>
     <string name="paywall_trial_used">لقد استخدمت أسبوعك المجاني بالفعل.</string>
     <string name="paywall_pending">عملية الشراء بانتظار الموافقة. سيعمل Pro فور الموافقة عليها.</string>
@@ -162,10 +163,12 @@
     <string name="app_mode_keyword_footer">مثال: الاسم أو اللقب الظاهر في الإشعار. لا يتم حفظ أي نص أو إرساله. يُتجاهل عندما تكون في المنزل.</string>
     <string name="app_mode_away_need_home">حدّد موقع المنزل أولاً لاستخدام التعتيم خارج المنزل.</string>
     <string name="app_mode_away_pro_note">التعتيم خارج المنزل يتطلب MolReel Pro.</string>
+    <string name="app_mode_keyword_pro_note">التعتيم عبر إشعارات الكلمات المفتاحية يتطلب MolReel Pro.</string>
     <string name="app_mode_save">حفظ</string>
     <string name="mode_badge_open">عند الفتح</string>
     <string name="mode_badge_keyword_empty">تحتاج كلمات مفتاحية</string>
     <string name="mode_badge_keyword_setup">تنبيهات · يتطلب إذناً</string>
+    <string name="mode_badge_keyword_pro">تنبيهات الكلمات · يتطلب Pro</string>
     <string name="mode_badge_keyword_count">%1$d كلمات مفتاحية</string>
     <string name="mode_badge_away">خارج المنزل فقط</string>
     <string name="mode_badge_away_setup">خارج المنزل · حدّد المنزل</string>

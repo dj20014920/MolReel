@@ -55,9 +55,10 @@
     <string name="pro_row_ended_sub">Hiện chỉ 1 ứng dụng được làm tối</string>
     <string name="pro_row_try_sub">Dùng thử miễn phí 7 ngày</string>
     <string name="paywall_perk_apps">Làm tối tối đa 20 ứng dụng (miễn phí: 1 ứng dụng)</string>
+    <string name="paywall_perk_keyword">Chỉ làm tối khi bạn chạm vào thông báo khớp từ khóa</string>
     <string name="paywall_perk_away">Chỉ làm tối khi bạn ở ngoài</string>
     <string name="paywall_perk_sound">Điện thoại tự im lặng khi bạn ra ngoài: tắt âm thanh, im lặng, rung hoặc Không làm phiền. Về nhà, mọi thứ trở lại như cũ.</string>
-    <string name="paywall_trial_terms">Dùng thử toàn bộ Pro miễn phí trong 7 ngày. Sau 7 ngày chỉ còn một ứng dụng được làm tối và chế độ ra ngoài sẽ dừng. Không có khoản nào bị tính tự động. Nếu muốn giữ Pro, bạn chỉ trả một lần, theo giá Google Play hiển thị.</string>
+    <string name="paywall_trial_terms">Dùng thử toàn bộ Pro miễn phí trong 7 ngày. Sau 7 ngày chỉ còn một ứng dụng được làm tối, còn thông báo theo từ khóa và chế độ ra ngoài sẽ dừng. Không có khoản nào bị tính tự động. Nếu muốn giữ Pro, bạn chỉ trả một lần, theo giá Google Play hiển thị.</string>
     <string name="paywall_trial_button">Dùng thử miễn phí 7 ngày</string>
     <string name="paywall_trial_used">Bạn đã dùng tuần miễn phí rồi.</string>
     <string name="paywall_pending">Giao dịch của bạn đang chờ phê duyệt. Pro sẽ bật ngay khi được duyệt.</string>
@@ -162,10 +163,12 @@
     <string name="app_mode_keyword_footer">Ví dụ: tên hoặc biệt danh hiện trên thông báo. Nội dung không bao giờ được lưu hay gửi đi. Sẽ bỏ qua khi đang ở Nhà.</string>
     <string name="app_mode_away_need_home">Hãy đặt vị trí Nhà trước để dùng chế độ chỉ khi ra ngoài.</string>
     <string name="app_mode_away_pro_note">Chế độ chỉ làm tối ngoài nhà cần MolReel Pro.</string>
+    <string name="app_mode_keyword_pro_note">Làm tối theo thông báo từ khóa cần MolReel Pro.</string>
     <string name="app_mode_save">Lưu</string>
     <string name="mode_badge_open">Khi mở ứng dụng</string>
     <string name="mode_badge_keyword_empty">Cần thêm từ khóa</string>
     <string name="mode_badge_keyword_setup">Thông báo · cần quyền</string>
+    <string name="mode_badge_keyword_pro">Từ khóa · cần Pro</string>
     <string name="mode_badge_keyword_count">%1$d từ khóa</string>
     <string name="mode_badge_away">Chỉ khi ra ngoài</string>
     <string name="mode_badge_away_setup">Ngoài nhà · chưa đặt Nhà</string>

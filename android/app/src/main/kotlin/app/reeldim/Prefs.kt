@@ -95,18 +95,21 @@ class Prefs(context: Context) {
 
     fun keywordIds(): Set<String> = apps.mapNotNullTo(HashSet()) { it.id.takeIf { id -> modeOf(id) == AppMode.KEYWORD } }
 
+    fun proOnlyIds(): Set<String> = apps.mapNotNullTo(HashSet()) { it.id.takeIf { id -> modeOf(id).requiresPro } }
+
     fun activeKeywordRules(): Map<String, List<String>> {
         if (!enabled || !consented || !notifyConsented) return emptyMap()
-        val on = onIds()
-        val away = awayIds()
         val proState = pro
         val now = System.currentTimeMillis()
+        if (!proState.hasPro(now)) return emptyMap()
+        val on = onIds()
+        val proOnly = proOnlyIds()
         val rules = LinkedHashMap<String, List<String>>()
         for (id in on) {
             if (modeOf(id) != AppMode.KEYWORD) continue
             val kws = keywordsOf(id)
             if (kws.isEmpty()) continue
-            if (!proState.allowsTarget(on, id, now, away)) continue
+            if (!proState.allowsTarget(on, id, now, proOnly)) continue
             rules[id] = kws
         }
         return rules
@@ -126,7 +129,7 @@ class Prefs(context: Context) {
             .putString(APP_MODES, encodeModes(nextModes))
             .putString(APP_KEYWORDS, encodeKeywordMap(nextKeywords))
         var proChanged = false
-        if (mode == AppMode.AWAY) {
+        if (mode.requiresPro) {
             val savedPro = ProState.decode(p.getString(PRO, null))
             if (savedPro.freeTargetId == id) {
                 e.putString(PRO, savedPro.copy(freeTargetId = null).encode())
@@ -142,7 +145,7 @@ class Prefs(context: Context) {
             val removedAny = oldKeywords.any { it.lowercase() !in nextLower }
             if (removedAny) KeywordBridge.clearPackage(id, clearSession = false)
         }
-        if (proChanged || oldMode == AppMode.AWAY || mode == AppMode.AWAY) DimWidget.refresh(app)
+        if (proChanged || oldMode.requiresPro || mode.requiresPro) DimWidget.refresh(app)
     }
 
     fun isOn(id: String): Boolean = id !in offIds
@@ -170,21 +173,22 @@ class Prefs(context: Context) {
     /** Apps that wait for Pro: they cannot be switched on (or, if they are on, they do not dim). Empty with Pro. */
     fun gatedIds(): Set<String> {
         val on = onIds()
-        val away = awayIds()
+        val proOnly = proOnlyIds()
         val pro = pro
         val now = System.currentTimeMillis()
-        return apps.mapNotNullTo(HashSet()) { app -> app.id.takeIf { pro.gated(on, it, now, away) } }
+        return apps.mapNotNullTo(HashSet()) { app -> app.id.takeIf { pro.gated(on, it, now, proOnly) } }
     }
 
     /** Makes this the one app that dims without Pro, and switches it on. */
     fun makeFree(id: String) {
-        if (modeOf(id) == AppMode.AWAY) return
+        if (modeOf(id).requiresPro) return
         offIds = offIds - id
         pro = pro.copy(freeTargetId = id)
     }
 
     /** Chosen apps that dim right now: chosen, switched on, and allowed by Pro (or the one free app). */
-    fun activeIds(): Set<String> = DimRule.activeTargets(apps.map { it.id }, offIds, pro, System.currentTimeMillis(), awayIds())
+    fun activeIds(): Set<String> =
+        DimRule.activeTargets(apps.map { it.id }, offIds, pro, System.currentTimeMillis(), awayIds(), proOnlyIds())
 
     fun activeAlwaysIds(): Set<String> = activeIds() - keywordIds()
 

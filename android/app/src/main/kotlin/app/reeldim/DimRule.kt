@@ -17,9 +17,10 @@ object DimRule {
         pro: ProState,
         now: Long,
         awayIds: Set<String> = emptySet(),
+        proOnlyIds: Set<String> = awayIds,
     ): Set<String> {
         val on = order.filter { it !in off }
-        return on.filterTo(LinkedHashSet()) { pro.dims(on, it, now, awayIds) }
+        return on.filterTo(LinkedHashSet()) { pro.dims(on, it, now, awayIds, proOnlyIds) }
     }
 
     /**

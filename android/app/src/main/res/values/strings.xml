@@ -55,9 +55,10 @@
     <string name="pro_row_ended_sub">Only 1 app dims right now</string>
     <string name="pro_row_try_sub">Try it free for 7 days</string>
     <string name="paywall_perk_apps">Dim up to 20 apps (free: 1 app)</string>
+    <string name="paywall_perk_keyword">Dim only when you tap a matching keyword alert</string>
     <string name="paywall_perk_away">Dim only when you\'re out</string>
     <string name="paywall_perk_sound">Quiet by itself when you go out: sound off, silent, vibrate or Do Not Disturb. Back home, it\'s as it was.</string>
-    <string name="paywall_trial_terms">Try everything in Pro free for 7 days. After 7 days only one app keeps dimming and Away mode stops. Nothing is charged automatically. If you want to keep Pro, you pay once, at the price Google Play shows.</string>
+    <string name="paywall_trial_terms">Try everything in Pro free for 7 days. After 7 days only one app keeps dimming, and Keyword alerts and Away mode stop. Nothing is charged automatically. If you want to keep Pro, you pay once, at the price Google Play shows.</string>
     <string name="paywall_trial_button">Try 7 days free</string>
     <string name="paywall_trial_used">You\'ve already used your free week.</string>
     <string name="paywall_pending">Your purchase is waiting for approval. Pro switches on as soon as it\'s approved.</string>
@@ -162,10 +163,12 @@
     <string name="app_mode_keyword_footer">Example: a friend\'s display name or nickname. Notification text is never saved or sent. Ignored when Away mode says you\'re at Home.</string>
     <string name="app_mode_away_need_home">Set your Home location first to use away-only dimming.</string>
     <string name="app_mode_away_pro_note">Away-only dimming requires MolReel Pro.</string>
+    <string name="app_mode_keyword_pro_note">Keyword-alert dimming requires MolReel Pro.</string>
     <string name="app_mode_save">Save</string>
     <string name="mode_badge_open">Dims on open</string>
     <string name="mode_badge_keyword_empty">Needs keywords</string>
     <string name="mode_badge_keyword_setup">Keyword alerts · needs permission</string>
+    <string name="mode_badge_keyword_pro">Keyword alerts · needs Pro</string>
     <string name="mode_badge_keyword_count">%1$d keywords</string>
     <string name="mode_badge_away">Dims away from home</string>
     <string name="mode_badge_away_setup">Away only · set Home</string>

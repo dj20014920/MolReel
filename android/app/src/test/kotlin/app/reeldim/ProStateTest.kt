@@ -136,6 +136,19 @@ class ProStateTest {
     fun awayOnlyNeedsPro() = assertTrue(ProState(awayOnly = true, place = Place.HOME).dims(listOf("a"), "a", t0))
 
     @Test
+    fun proKeywordAppStaysActiveAtHomeWhileExpiredKeywordAppIsBlocked() {
+        val on = listOf("kw")
+        val awayIds = emptySet<String>()
+        val proOnlyIds = setOf("kw")
+        val proHome = ProState(owned = true, place = Place.HOME)
+        val freeHome = ProState(owned = false, place = Place.HOME)
+
+        assertTrue(proHome.dims(on, "kw", t0, awayIds, proOnlyIds))
+        assertFalse(freeHome.dims(on, "kw", t0, awayIds, proOnlyIds))
+        assertTrue(freeHome.gated(on, "kw", t0, proOnlyIds))
+    }
+
+    @Test
     fun leavingMutesAndArrivingRestores() {
         val left = pro(mute = true).leaveHome(volume = 9, now = t0)
         assertEquals(0, left.volume)

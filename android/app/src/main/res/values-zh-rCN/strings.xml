@@ -55,9 +55,10 @@
     <string name="pro_row_ended_sub">现在只有 1 个应用会调暗</string>
     <string name="pro_row_try_sub">免费试用 7 天</string>
     <string name="paywall_perk_apps">最多调暗 20 个应用（免费版 1 个）</string>
+    <string name="paywall_perk_keyword">仅在点击包含关键词的通知时调暗</string>
     <string name="paywall_perk_away">只在外出时调暗屏幕</string>
     <string name="paywall_perk_sound">外出时自动安静：关闭声音、静音、振动或勿扰，任选其一。回到家一切恢复原样。</string>
-    <string name="paywall_trial_terms">免费试用 Pro 的全部功能 7 天。7 天后只有 1 个应用会继续调暗，外出模式会停止。不会自动扣费。想继续使用 Pro 的话，只需按 Google Play 显示的价格付款一次。</string>
+    <string name="paywall_trial_terms">免费试用 Pro 的全部功能 7 天。7 天后只有 1 个应用会继续调暗，关键词通知与外出模式会停止。不会自动扣费。想继续使用 Pro 的话，只需按 Google Play 显示的价格付款一次。</string>
     <string name="paywall_trial_button">免费试用 7 天</string>
     <string name="paywall_trial_used">你已经用过免费试用了。</string>
     <string name="paywall_pending">你的购买正在等待批准，批准后 Pro 会立即开启。</string>
@@ -162,10 +163,12 @@
     <string name="app_mode_keyword_footer">示例：通知上显示的好友名称或昵称。通知内容不会保存或上传。外出模式判定为“在家”时不会调暗。</string>
     <string name="app_mode_away_need_home">请先完成“设置家的位置”再使用外出时调暗。</string>
     <string name="app_mode_away_pro_note">仅在外出时调暗属于 MolReel Pro 功能。</string>
+    <string name="app_mode_keyword_pro_note">关键词通知调暗属于 MolReel Pro 功能。</string>
     <string name="app_mode_save">保存</string>
     <string name="mode_badge_open">打开时调暗</string>
     <string name="mode_badge_keyword_empty">需要设置关键词</string>
     <string name="mode_badge_keyword_setup">关键词通知 · 需要权限</string>
+    <string name="mode_badge_keyword_pro">关键词通知 · 需要 Pro</string>
     <string name="mode_badge_keyword_count">%1$d 个关键词</string>
     <string name="mode_badge_away">仅在外出时调暗</string>
     <string name="mode_badge_away_setup">外出时 · 需设置家的位置</string>

@@ -21,6 +21,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,6 +43,7 @@ data class EditingApp(
     val id: String,
     val label: String,
     val isNew: Boolean,
+    val preferredMode: AppMode? = null,
 )
 
 @Composable
@@ -64,7 +66,15 @@ internal fun NotifySetupCard(consented: Boolean, actions: Actions) {
 fun AppModeScreen(ui: Ui, editing: EditingApp, actions: Actions) {
     val unlocked = ui.pro.hasPro(ui.now)
     var selectedMode by remember(editing.id) {
-        mutableStateOf(if (editing.isNew) AppMode.OPEN else ui.appModes[editing.id] ?: AppMode.OPEN)
+        mutableStateOf(
+            editing.preferredMode
+                ?: if (editing.isNew) AppMode.OPEN else ui.appModes[editing.id] ?: AppMode.OPEN,
+        )
+    }
+    LaunchedEffect(editing.preferredMode, unlocked) {
+        if (unlocked && editing.preferredMode != null) {
+            selectedMode = editing.preferredMode
+        }
     }
     var draftKeywords by remember(editing.id) {
         mutableStateOf(if (editing.isNew) emptyList() else ui.keywordsByApp[editing.id].orEmpty())
@@ -97,8 +107,10 @@ fun AppModeScreen(ui: Ui, editing: EditingApp, actions: Actions) {
                 selected = selectedMode == AppMode.KEYWORD,
                 title = stringResource(R.string.app_mode_keyword_title),
                 body = stringResource(R.string.app_mode_keyword_body),
-                locked = false,
-                onClick = { selectedMode = AppMode.KEYWORD },
+                locked = !unlocked,
+                onClick = {
+                    if (unlocked) selectedMode = AppMode.KEYWORD else actions.openPaywallForMode(AppMode.KEYWORD)
+                },
             )
             Divider()
             ModeOptionRow(
@@ -107,12 +119,12 @@ fun AppModeScreen(ui: Ui, editing: EditingApp, actions: Actions) {
                 body = stringResource(R.string.app_mode_away_body),
                 locked = !unlocked,
                 onClick = {
-                    if (unlocked) selectedMode = AppMode.AWAY else actions.openPaywall()
+                    if (unlocked) selectedMode = AppMode.AWAY else actions.openPaywallForMode(AppMode.AWAY)
                 },
             )
         }
 
-        if (selectedMode == AppMode.KEYWORD) {
+        if (selectedMode == AppMode.KEYWORD && unlocked) {
             if (!ui.notifyServiceOn || !ui.notifyConsented) {
                 NotifySetupCard(ui.notifyConsented, actions)
             }
@@ -185,22 +197,34 @@ fun AppModeScreen(ui: Ui, editing: EditingApp, actions: Actions) {
             }
         }
 
-        if (selectedMode == AppMode.AWAY && !unlocked) {
+        if (selectedMode.requiresPro && !unlocked) {
             Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(stringResource(R.string.app_mode_away_pro_note), style = MaterialTheme.typography.bodyMedium)
-                    Button(onClick = actions::openPaywall, modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        stringResource(
+                            if (selectedMode == AppMode.KEYWORD) R.string.app_mode_keyword_pro_note else R.string.app_mode_away_pro_note,
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    if (selectedMode == AppMode.KEYWORD && draftKeywords.isNotEmpty()) {
+                        Text(
+                            draftKeywords.joinToString(", "),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Button(onClick = { actions.openPaywallForMode(selectedMode) }, modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(R.string.pro_name))
                     }
                 }
             }
         }
 
-        val canSave = selectedMode != AppMode.KEYWORD || finalKeywords.isNotEmpty()
+        val canSave = selectedMode != AppMode.KEYWORD || !unlocked || finalKeywords.isNotEmpty()
         Button(
             onClick = {
-                if (selectedMode == AppMode.AWAY && !unlocked) {
-                    actions.openPaywall()
+                if (selectedMode.requiresPro && !unlocked) {
+                    actions.openPaywallForMode(selectedMode)
                 } else {
                     actions.saveAppMode(editing.id, editing.label, selectedMode, finalKeywords, editing.isNew)
                 }

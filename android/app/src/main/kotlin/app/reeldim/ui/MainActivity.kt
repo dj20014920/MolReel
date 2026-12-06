@@ -101,6 +101,7 @@ class MainActivity : ComponentActivity() {
     private var widgetLayout = false
     private var showNotifyDisclosure = false
     private var editingApp: EditingApp? = null
+    private var pendingProMode: AppMode? = null
 
     private val askLocation = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         if (HomeMode.fineGranted(this)) fixHome() else { notice = R.string.home_denied; refresh() }
@@ -124,8 +125,14 @@ class MainActivity : ComponentActivity() {
         val editId = savedInstanceState?.getString(EDITING_APP_ID)
         val editLabel = savedInstanceState?.getString(EDITING_APP_LABEL)
         if (editId != null && editLabel != null) {
-            editingApp = EditingApp(editId, editLabel, savedInstanceState.getBoolean(EDITING_APP_NEW, false))
+            editingApp = EditingApp(
+                id = editId,
+                label = editLabel,
+                isNew = savedInstanceState.getBoolean(EDITING_APP_NEW, false),
+                preferredMode = savedInstanceState.getString(EDITING_APP_MODE)?.let(AppMode::fromRaw),
+            )
         }
+        pendingProMode = savedInstanceState?.getString(PENDING_PRO_MODE)?.let(AppMode::fromRaw)
         if (savedInstanceState == null) {
             openPicker = intent.getBooleanExtra(DimWidget.EXTRA_ADD_APPS, false)
             intent.getStringExtra(DimWidget.EXTRA_PAYWALL_APP)?.let { paywall = true; paywallApp = it }
@@ -187,7 +194,9 @@ class MainActivity : ComponentActivity() {
             outState.putString(EDITING_APP_ID, it.id)
             outState.putString(EDITING_APP_LABEL, it.label)
             outState.putBoolean(EDITING_APP_NEW, it.isNew)
+            it.preferredMode?.let { mode -> outState.putString(EDITING_APP_MODE, mode.raw) }
         }
+        pendingProMode?.let { outState.putString(PENDING_PRO_MODE, it.raw) }
     }
 
     override fun onResume() {
@@ -274,6 +283,7 @@ class MainActivity : ComponentActivity() {
     private fun closePaywall() {
         paywall = false
         paywallApp = null
+        pendingProMode = null
         notice = null
         refresh()
     }
@@ -281,6 +291,10 @@ class MainActivity : ComponentActivity() {
     /** The app that asked for Pro is switched on once Pro (or the free place) is there. */
     private fun unlock() {
         paywallApp?.let { prefs.setAppOn(it, true) }
+        if (editingApp != null && pendingProMode != null && prefs.pro.hasPro(System.currentTimeMillis())) {
+            editingApp = editingApp?.copy(preferredMode = pendingProMode)
+        }
+        pendingProMode = null
         closePaywall()
     }
 
@@ -375,6 +389,11 @@ class MainActivity : ComponentActivity() {
         }
 
         override fun saveAppMode(id: String, label: String, mode: AppMode, keywords: List<String>, isNew: Boolean) {
+            if (mode.requiresPro && !prefs.pro.hasPro(System.currentTimeMillis())) {
+                pendingProMode = mode
+                showPaywall(null)
+                return
+            }
             if (isNew) {
                 if (prefs.apps.size >= Prefs.MAX_APPS) {
                     editingApp = null
@@ -411,7 +430,15 @@ class MainActivity : ComponentActivity() {
 
         override fun dismissLeftDim() { prefs.leftDim = null; refresh() }
 
-        override fun openPaywall() = showPaywall(null)
+        override fun openPaywall() {
+            pendingProMode = null
+            showPaywall(null)
+        }
+
+        override fun openPaywallForMode(mode: AppMode) {
+            pendingProMode = mode
+            showPaywall(null)
+        }
 
         override fun closePaywall() = this@MainActivity.closePaywall()
 
@@ -537,6 +564,7 @@ interface Actions {
     fun dismissLeftDim()
     fun openWebsite(section: String)
     fun openPaywall()
+    fun openPaywallForMode(mode: AppMode)
     fun closePaywall()
     fun startTrial()
     fun buy()
@@ -570,3 +598,5 @@ private const val NOTIFY_DISCLOSURE = "notifyDisclosure"
 private const val EDITING_APP_ID = "editingAppId"
 private const val EDITING_APP_LABEL = "editingAppLabel"
 private const val EDITING_APP_NEW = "editingAppNew"
+private const val EDITING_APP_MODE = "editingAppMode"
+private const val PENDING_PRO_MODE = "pendingProMode"

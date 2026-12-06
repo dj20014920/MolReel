@@ -55,9 +55,10 @@
     <string name="pro_row_ended_sub">Agora só 1 app é escurecido</string>
     <string name="pro_row_try_sub">Experimente grátis por 7 dias</string>
     <string name="paywall_perk_apps">Escureça até 20 apps (grátis: 1 app)</string>
+    <string name="paywall_perk_keyword">Escureça só quando tocar em um aviso que combine com a palavra-chave</string>
     <string name="paywall_perk_away">Escureça só quando você está fora</string>
     <string name="paywall_perk_sound">Fica quieto sozinho quando você sai: som desligado, silencioso, vibrar ou Não perturbe. Em casa, tudo volta como estava.</string>
-    <string name="paywall_trial_terms">Experimente tudo do Pro grátis por 7 dias. Depois dos 7 dias, só um app continua escurecendo e o modo saída para. Nada é cobrado automaticamente. Se quiser manter o Pro, você paga uma vez, pelo preço que o Google Play mostra.</string>
+    <string name="paywall_trial_terms">Experimente tudo do Pro grátis por 7 dias. Depois dos 7 dias, só um app continua escurecendo, e os alertas por palavra-chave e o modo saída param. Nada é cobrado automaticamente. Se quiser manter o Pro, você paga uma vez, pelo preço que o Google Play mostra.</string>
     <string name="paywall_trial_button">Testar 7 dias grátis</string>
     <string name="paywall_trial_used">Você já usou a sua semana grátis.</string>
     <string name="paywall_pending">Sua compra está aguardando aprovação. O Pro liga assim que ela for aprovada.</string>
@@ -162,10 +163,12 @@
     <string name="app_mode_keyword_footer">Exemplo: nome ou apelido mostrado na notificação. Nada é salvo nem enviado. Ignorado quando você está em Casa.</string>
     <string name="app_mode_away_need_home">Defina sua Casa primeiro para usar o escurecimento fora de casa.</string>
     <string name="app_mode_away_pro_note">Escurecer só fora de casa exige o MolReel Pro.</string>
+    <string name="app_mode_keyword_pro_note">Escurecer por alertas com palavra-chave exige o MolReel Pro.</string>
     <string name="app_mode_save">Salvar</string>
     <string name="mode_badge_open">Ao abrir</string>
     <string name="mode_badge_keyword_empty">Faltam palavras-chave</string>
     <string name="mode_badge_keyword_setup">Avisos · falta permissão</string>
+    <string name="mode_badge_keyword_pro">Palavra-chave · exige Pro</string>
     <string name="mode_badge_keyword_count">%1$d palavras-chave</string>
     <string name="mode_badge_away">Só fora de casa</string>
     <string name="mode_badge_away_setup">Fora de casa · definir Casa</string>

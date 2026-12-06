@@ -20,7 +20,7 @@ class DimDeciderTest {
                 mode = AppMode.OPEN,
                 pro = pro,
                 nowMs = now,
-                awayIds = emptySet(),
+                proOnlyIds = emptySet(),
                 keywordSessionActive = false,
             ),
         )
@@ -39,34 +39,42 @@ class DimDeciderTest {
     }
 
     @Test
-    fun keywordModeIgnoresAtHomeOnlyForProAndAllowsFreeExpiredUnknown() {
+    fun keywordModeRequiresProAndIgnoresAtHome() {
         val homePro = ProState(owned = true, place = Place.HOME)
         val awayPro = ProState(owned = true, place = Place.AWAY)
-        val expiredHome = ProState(owned = false, place = Place.HOME)
+        val unknownPro = ProState(owned = true, place = Place.UNKNOWN)
+        val expiredAway = ProState(owned = false, place = Place.AWAY)
+        val kwIds = setOf("app.kw")
 
         assertTrue(DimDecider.suppressKeywordAtHome(homePro, now))
         assertFalse(DimDecider.suppressKeywordAtHome(awayPro, now))
-        assertFalse(DimDecider.suppressKeywordAtHome(expiredHome, now))
+        assertFalse(DimDecider.suppressKeywordAtHome(expiredAway, now))
 
-        assertFalse(DimDecider.shouldDim(true, listOf("app.kw"), "app.kw", AppMode.KEYWORD, homePro, now, emptySet(), true))
-        assertTrue(DimDecider.shouldDim(true, listOf("app.kw"), "app.kw", AppMode.KEYWORD, awayPro, now, emptySet(), true))
-        assertTrue(DimDecider.shouldDim(true, listOf("app.kw"), "app.kw", AppMode.KEYWORD, expiredHome, now, emptySet(), true))
-        assertFalse(DimDecider.shouldDim(true, listOf("app.kw"), "app.kw", AppMode.KEYWORD, awayPro, now, emptySet(), false))
-        assertFalse(DimDecider.shouldDim(true, listOf("app.kw"), "app.kw", AppMode.KEYWORD, awayPro, now, emptySet(), true, hasKeywords = false))
+        assertFalse(DimDecider.shouldDim(true, listOf("app.kw"), "app.kw", AppMode.KEYWORD, homePro, now, kwIds, true))
+        assertTrue(DimDecider.shouldDim(true, listOf("app.kw"), "app.kw", AppMode.KEYWORD, awayPro, now, kwIds, true))
+        assertTrue(DimDecider.shouldDim(true, listOf("app.kw"), "app.kw", AppMode.KEYWORD, unknownPro, now, kwIds, true))
+        // Without Pro, keyword mode NEVER dims even as the only active app.
+        assertFalse(DimDecider.shouldDim(true, listOf("app.kw"), "app.kw", AppMode.KEYWORD, expiredAway, now, kwIds, true))
+        assertFalse(DimDecider.shouldDim(true, listOf("app.kw"), "app.kw", AppMode.KEYWORD, awayPro, now, kwIds, false))
+        assertFalse(DimDecider.shouldDim(true, listOf("app.kw"), "app.kw", AppMode.KEYWORD, awayPro, now, kwIds, true, hasKeywords = false))
     }
 
     @Test
-    fun expiredProExcludesAwayAppsFromFreeTargetAndLocksThem() {
+    fun expiredProExcludesAwayAndKeywordAppsFromFreeTargetAndLocksThem() {
         val expiredWithStaleFree = ProState(owned = false, freeTargetId = "app.away")
-        val on = listOf("app.away", "app.open", "app.kw")
-        val awayIds = setOf("app.away")
+        val on = listOf("app.away", "app.kw", "app.open", "app.open2")
+        val proOnlyIds = setOf("app.away", "app.kw")
 
-        assertEquals("app.open", expiredWithStaleFree.freeTarget(on, awayIds))
-        assertTrue(expiredWithStaleFree.locked(on, "app.away", now, awayIds))
-        assertFalse(expiredWithStaleFree.locked(on, "app.open", now, awayIds))
-        assertTrue(expiredWithStaleFree.locked(on, "app.kw", now, awayIds))
-        assertFalse(DimDecider.shouldDim(true, on, "app.away", AppMode.AWAY, expiredWithStaleFree, now, awayIds, false))
-        assertNull(expiredWithStaleFree.freeTarget(listOf("app.away"), awayIds))
-        assertTrue(expiredWithStaleFree.gated(listOf("app.away"), "app.away", now, awayIds))
+        assertEquals("app.open", expiredWithStaleFree.freeTarget(on, proOnlyIds))
+        assertTrue(expiredWithStaleFree.locked(on, "app.away", now, proOnlyIds))
+        assertTrue(expiredWithStaleFree.locked(on, "app.kw", now, proOnlyIds))
+        assertFalse(expiredWithStaleFree.locked(on, "app.open", now, proOnlyIds))
+        assertTrue(expiredWithStaleFree.locked(on, "app.open2", now, proOnlyIds))
+        assertFalse(DimDecider.shouldDim(true, on, "app.away", AppMode.AWAY, expiredWithStaleFree, now, proOnlyIds, false))
+        assertFalse(DimDecider.shouldDim(true, on, "app.kw", AppMode.KEYWORD, expiredWithStaleFree, now, proOnlyIds, true))
+        assertTrue(DimDecider.shouldDim(true, on, "app.open", AppMode.OPEN, expiredWithStaleFree, now, proOnlyIds, false))
+        assertNull(expiredWithStaleFree.freeTarget(listOf("app.away", "app.kw"), proOnlyIds))
+        assertTrue(expiredWithStaleFree.gated(listOf("app.away", "app.kw"), "app.away", now, proOnlyIds))
+        assertTrue(expiredWithStaleFree.gated(listOf("app.away", "app.kw"), "app.kw", now, proOnlyIds))
     }
 }

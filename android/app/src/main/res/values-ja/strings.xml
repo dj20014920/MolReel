@@ -55,9 +55,10 @@
     <string name="pro_row_ended_sub">今は1つのアプリだけ暗くなります</string>
     <string name="pro_row_try_sub">7日間、無料で試せます</string>
     <string name="paywall_perk_apps">最大20個のアプリを暗くする（無料は1個）</string>
+    <string name="paywall_perk_keyword">設定したキーワードの通知をタップしたときだけ暗くする</string>
     <string name="paywall_perk_away">外にいるときだけ画面を暗くする</string>
     <string name="paywall_perk_sound">おでかけするときに自動で静かに。音を消す・マナーモード・バイブ・サイレントモードから選べます。家に着けば元どおりです。</string>
-    <string name="paywall_trial_terms">Proのすべてを7日間、無料で試せます。7日がすぎると、暗くなるのは1つのアプリだけになり、おでかけモードは止まります。自動で料金がかかることはありません。続けたいときは、Google Playに表示される価格で1回だけお支払いください。</string>
+    <string name="paywall_trial_terms">Proのすべてを7日間、無料で試せます。7日がすぎると、暗くなるのは1つのアプリだけになり、キーワード通知とおでかけモードは止まります。自動で料金がかかることはありません。続けたいときは、Google Playに表示される価格で1回だけお支払いください。</string>
     <string name="paywall_trial_button">7日間無料で試す</string>
     <string name="paywall_trial_used">無料のお試しはすでに使いました。</string>
     <string name="paywall_pending">購入の承認を待っています。承認されるとすぐにProがオンになります。</string>
@@ -162,10 +163,12 @@
     <string name="app_mode_keyword_footer">例：通知に表示される名前やニックネーム。通知内容は保存・送信されません。現在地が「自宅」のときは暗くなりません。</string>
     <string name="app_mode_away_need_home">外出時のみ暗くするには、先に「自宅を設定」を完了してください。</string>
     <string name="app_mode_away_pro_note">外出時のみの動作は MolReel Pro の機能です。</string>
+    <string name="app_mode_keyword_pro_note">キーワード通知での動作は MolReel Pro の機能です。</string>
     <string name="app_mode_save">保存</string>
     <string name="mode_badge_open">開くたびに暗くする</string>
     <string name="mode_badge_keyword_empty">キーワード設定が必要</string>
     <string name="mode_badge_keyword_setup">キーワード通知 · 権限が必要</string>
+    <string name="mode_badge_keyword_pro">キーワード通知 · Pro が必要</string>
     <string name="mode_badge_keyword_count">キーワード %1$d件</string>
     <string name="mode_badge_away">外出時のみ暗くする</string>
     <string name="mode_badge_away_setup">外出時のみ · 自宅未設定</string>

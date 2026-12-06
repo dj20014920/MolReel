@@ -55,9 +55,10 @@
     <string name="pro_row_ended_sub">Ahora solo se oscurece 1 app</string>
     <string name="pro_row_try_sub">Pruébalo gratis durante 7 días</string>
     <string name="paywall_perk_apps">Oscurece hasta 20 apps (gratis: 1 app)</string>
+    <string name="paywall_perk_keyword">Oscurece solo al tocar un aviso que coincida con tus palabras clave</string>
     <string name="paywall_perk_away">Oscurece solo cuando estás fuera</string>
     <string name="paywall_perk_sound">Se calla solo al salir: sin sonido, silencio, vibración o No molestar. Al volver, todo como estaba.</string>
-    <string name="paywall_trial_terms">Prueba todo Pro gratis durante 7 días. Pasados los 7 días, solo una app seguirá oscureciéndose y el modo fuera de casa se detendrá. No se cobra nada automáticamente. Si quieres conservar Pro, pagas una sola vez, al precio que muestra Google Play.</string>
+    <string name="paywall_trial_terms">Prueba todo Pro gratis durante 7 días. Pasados los 7 días, solo una app seguirá oscureciéndose y las alertas por palabra clave y el modo fuera de casa se detendrán. No se cobra nada automáticamente. Si quieres conservar Pro, pagas una sola vez, al precio que muestra Google Play.</string>
     <string name="paywall_trial_button">Probar 7 días gratis</string>
     <string name="paywall_trial_used">Ya usaste tu semana gratis.</string>
     <string name="paywall_pending">Tu compra está esperando aprobación. Pro se activará en cuanto la aprueben.</string>
@@ -162,10 +163,12 @@
     <string name="app_mode_keyword_footer">Ejemplo: el nombre o apodo visible en la notificación. No se guarda ni envía nada. No se oscurece cuando estás en Casa.</string>
     <string name="app_mode_away_need_home">Configura primero tu Casa para usar el modo fuera de casa.</string>
     <string name="app_mode_away_pro_note">Oscurecer solo fuera de casa requiere MolReel Pro.</string>
+    <string name="app_mode_keyword_pro_note">Oscurecer por alertas con palabras clave requiere MolReel Pro.</string>
     <string name="app_mode_save">Guardar</string>
     <string name="mode_badge_open">Al abrir la app</string>
     <string name="mode_badge_keyword_empty">Faltan palabras clave</string>
     <string name="mode_badge_keyword_setup">Alertas · falta permiso</string>
+    <string name="mode_badge_keyword_pro">Palabras clave · requiere Pro</string>
     <string name="mode_badge_keyword_count">%1$d palabras clave</string>
     <string name="mode_badge_away">Solo fuera de casa</string>
     <string name="mode_badge_away_setup">Fuera de casa · falta Casa</string>

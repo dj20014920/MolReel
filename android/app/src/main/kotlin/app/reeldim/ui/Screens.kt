@@ -106,7 +106,8 @@ fun HomeScreen(ui: Ui, actions: Actions) {
         ui.leftDim?.let { auto -> LeftDimCard(auto, actions) }
         // Shown until both are true: the disclosure was agreed to and the service is on (in either order).
         if (!ui.serviceOn || !ui.consented) SetupCard(ui.consented, actions)
-        val hasKeywordApps = ui.apps.any { ui.appModes[it.id] == AppMode.KEYWORD }
+        val hasPro = ui.pro.hasPro(ui.now)
+        val hasKeywordApps = hasPro && ui.apps.any { ui.appModes[it.id] == AppMode.KEYWORD }
         if (hasKeywordApps && (!ui.notifyServiceOn || !ui.notifyConsented)) {
             NotifySetupCard(ui.notifyConsented, actions)
         }
@@ -138,6 +139,7 @@ fun HomeScreen(ui: Ui, actions: Actions) {
                 val subtitle = when (mode) {
                     AppMode.OPEN -> stringResource(R.string.mode_badge_open)
                     AppMode.KEYWORD -> when {
+                        !ui.pro.hasPro(ui.now) -> stringResource(R.string.mode_badge_keyword_pro)
                         kws.isEmpty() -> stringResource(R.string.mode_badge_keyword_empty)
                         !ui.notifyServiceOn || !ui.notifyConsented -> stringResource(R.string.mode_badge_keyword_setup)
                         else -> stringResource(R.string.mode_badge_keyword_count, kws.size)

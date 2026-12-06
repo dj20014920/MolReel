@@ -57,7 +57,7 @@ class DimService : AccessibilityService() {
     /** Chosen apps that are switched on, cached so a window event does not parse settings. */
     private var targets: Set<String> = emptySet()
     private var activeOrder: List<String> = emptyList()
-    private var awayTargets: Set<String> = emptySet()
+    private var proOnlyTargets: Set<String> = emptySet()
     private var keywordTargets: Set<String> = emptySet()
     /** When the free Pro week next changes what may dim (a day passes, or it ends): [targets] is rebuilt then, with no setting touched. */
     private var recheckAt = Long.MAX_VALUE
@@ -100,7 +100,7 @@ class DimService : AccessibilityService() {
     private fun refreshTargets() {
         val off = prefs.offIds
         activeOrder = prefs.apps.map { it.id }.filter { it !in off }
-        awayTargets = prefs.awayIds()
+        proOnlyTargets = prefs.proOnlyIds()
         targets = prefs.activeIds()
         keywordTargets = prefs.activeKeywordIds()
         KeywordBridge.pruneToWatched(keywordTargets)
@@ -220,7 +220,7 @@ class DimService : AccessibilityService() {
                 mode = prefs.modeOf(pkg),
                 pro = prefs.pro,
                 nowMs = nowWall,
-                awayIds = awayTargets,
+                proOnlyIds = proOnlyTargets,
                 keywordSessionActive = KeywordBridge.isSessionActive(pkg) || KeywordBridge.hasArmedClick(pkg, nowElapsed),
                 hasKeywords = prefs.keywordsOf(pkg).isNotEmpty(),
             )

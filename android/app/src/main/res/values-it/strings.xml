@@ -55,9 +55,10 @@
     <string name="pro_row_ended_sub">Per ora viene scurita solo 1 app</string>
     <string name="pro_row_try_sub">Provalo gratis per 7 giorni</string>
     <string name="paywall_perk_apps">Scurisci fino a 20 app (gratis: 1 app)</string>
+    <string name="paywall_perk_keyword">Scurisci solo quando tocchi una notifica con le parole chiave scelte</string>
     <string name="paywall_perk_away">Scurisci solo quando sei fuori</string>
     <string name="paywall_perk_sound">Si silenzia da solo quando esci: audio spento, silenzioso, vibrazione o Non disturbare. A casa torna tutto come prima.</string>
-    <string name="paywall_trial_terms">Prova tutto Pro gratis per 7 giorni. Dopo 7 giorni resta scurita una sola app e la modalità fuori casa si ferma. Non viene addebitato nulla in automatico. Se vuoi tenere Pro, paghi una volta sola, al prezzo mostrato da Google Play.</string>
+    <string name="paywall_trial_terms">Prova tutto Pro gratis per 7 giorni. Dopo 7 giorni resta scurita una sola app e gli avvisi con parole chiave e la modalità fuori casa si fermano. Non viene addebitato nulla in automatico. Se vuoi tenere Pro, paghi una volta sola, al prezzo mostrato da Google Play.</string>
     <string name="paywall_trial_button">Prova 7 giorni gratis</string>
     <string name="paywall_trial_used">Hai già usato la tua settimana gratuita.</string>
     <string name="paywall_pending">Il tuo acquisto è in attesa di approvazione. Pro si attiva appena viene approvato.</string>
@@ -162,10 +163,12 @@
     <string name="app_mode_keyword_footer">Esempio: nome o soprannome mostrato nella notifica. Nessun testo viene salvato o inviato. Ignorato quando sei a Casa.</string>
     <string name="app_mode_away_need_home">Imposta prima Casa per usare l\'oscuramento fuori casa.</string>
     <string name="app_mode_away_pro_note">L\'oscuramento solo fuori casa richiede MolReel Pro.</string>
+    <string name="app_mode_keyword_pro_note">L\'oscuramento tramite avvisi con parole chiave richiede MolReel Pro.</string>
     <string name="app_mode_save">Salva</string>
     <string name="mode_badge_open">All\'apertura</string>
     <string name="mode_badge_keyword_empty">Servono parole chiave</string>
     <string name="mode_badge_keyword_setup">Avvisi · serve permesso</string>
+    <string name="mode_badge_keyword_pro">Parole chiave · serve Pro</string>
     <string name="mode_badge_keyword_count">%1$d parole chiave</string>
     <string name="mode_badge_away">Solo fuori casa</string>
     <string name="mode_badge_away_setup">Fuori casa · imposta Casa</string>

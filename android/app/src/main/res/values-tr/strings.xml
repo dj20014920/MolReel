@@ -55,9 +55,10 @@
     <string name="pro_row_ended_sub">Şu an yalnızca 1 uygulama karartılıyor</string>
     <string name="pro_row_try_sub">7 gün ücretsiz deneyin</string>
     <string name="paywall_perk_apps">20 uygulamaya kadar karart (ücretsiz: 1 uygulama)</string>
+    <string name="paywall_perk_keyword">Yalnızca anahtar kelime içeren bir bildirime dokunduğunuzda karartın</string>
     <string name="paywall_perk_away">Yalnızca dışarıdayken karart</string>
     <string name="paywall_perk_sound">Dışarı çıkınca kendiliğinden sessizleşir: sesi kapat, sessiz, titreşim veya Rahatsız Etmeyin. Eve gelince her şey eski haline döner.</string>
-    <string name="paywall_trial_terms">Pro\'nun her şeyini 7 gün ücretsiz deneyin. 7 günün sonunda yalnızca bir uygulama karartılmaya devam eder ve Dışarıda modu durur. Otomatik olarak hiçbir ücret alınmaz. Pro\'yu korumak isterseniz Google Play\'in gösterdiği fiyattan bir kez ödersiniz.</string>
+    <string name="paywall_trial_terms">Pro\'nun her şeyini 7 gün ücretsiz deneyin. 7 günün sonunda yalnızca bir uygulama karartılmaya devam eder; anahtar kelime bildirimleri ve Dışarıda modu durur. Otomatik olarak hiçbir ücret alınmaz. Pro\'yu korumak isterseniz Google Play\'in gösterdiği fiyattan bir kez ödersiniz.</string>
     <string name="paywall_trial_button">7 gün ücretsiz dene</string>
     <string name="paywall_trial_used">Ücretsiz haftanızı zaten kullandınız.</string>
     <string name="paywall_pending">Satın alma işleminiz onay bekliyor. Onaylanır onaylanmaz Pro açılır.</string>
@@ -162,10 +163,12 @@
     <string name="app_mode_keyword_footer">Örnek: bildirimde görünen ad veya takma ad. Bildirim metni kaydedilmez veya gönderilmez. Evde olduğunuzda uygulanmaz.</string>
     <string name="app_mode_away_need_home">Ev dışında karartma için önce Ev konumunu ayarlayın.</string>
     <string name="app_mode_away_pro_note">Yalnızca ev dışında karartma MolReel Pro özelliğidir.</string>
+    <string name="app_mode_keyword_pro_note">Anahtar kelime bildirimiyle karartma MolReel Pro özelliğidir.</string>
     <string name="app_mode_save">Kaydet</string>
     <string name="mode_badge_open">Açıldığında</string>
     <string name="mode_badge_keyword_empty">Anahtar sözcük gerekli</string>
     <string name="mode_badge_keyword_setup">Bildirim · izin gerekli</string>
+    <string name="mode_badge_keyword_pro">Anahtar kelime · Pro gerekli</string>
     <string name="mode_badge_keyword_count">%1$d sözcük</string>
     <string name="mode_badge_away">Yalnızca ev dışında</string>
     <string name="mode_badge_away_setup">Ev dışı · Evi ayarla</string>

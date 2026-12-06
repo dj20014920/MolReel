@@ -55,9 +55,10 @@
     <string name="pro_row_ended_sub">अभी सिर्फ़ 1 ऐप मंद होता है</string>
     <string name="pro_row_try_sub">7 दिन मुफ़्त में आज़माएँ</string>
     <string name="paywall_perk_apps">20 ऐप तक मंद करें (मुफ़्त: 1 ऐप)</string>
+    <string name="paywall_perk_keyword">सिर्फ़ मेल खाते कीवर्ड वाली सूचना पर टैप करने पर ही मंद करें</string>
     <string name="paywall_perk_away">सिर्फ़ बाहर होने पर मंद करें</string>
     <string name="paywall_perk_sound">बाहर जाते ही फ़ोन अपने-आप शांत: आवाज़ बंद, साइलेंट, वाइब्रेट या डू नॉट डिस्टर्ब। घर आने पर सब पहले जैसा।</string>
-    <string name="paywall_trial_terms">Pro की सारी सुविधाएँ 7 दिन मुफ़्त आज़माएँ। 7 दिन बाद सिर्फ़ एक ऐप मंद होता रहेगा और बाहर जाने का मोड बंद हो जाएगा। कुछ भी अपने-आप नहीं कटता। Pro रखना चाहें तो Google Play में दिखे दाम पर एक ही बार भुगतान करें।</string>
+    <string name="paywall_trial_terms">Pro की सारी सुविधाएँ 7 दिन मुफ़्त आज़माएँ। 7 दिन बाद सिर्फ़ एक ऐप मंद होता रहेगा, और कीवर्ड सूचना तथा बाहर जाने का मोड बंद हो जाएगा। कुछ भी अपने-आप नहीं कटता। Pro रखना चाहें तो Google Play में दिखे दाम पर एक ही बार भुगतान करें।</string>
     <string name="paywall_trial_button">7 दिन मुफ़्त आज़माएँ</string>
     <string name="paywall_trial_used">आप अपना मुफ़्त हफ़्ता पहले ही इस्तेमाल कर चुके हैं।</string>
     <string name="paywall_pending">आपकी खरीदारी मंज़ूरी का इंतज़ार कर रही है। मंज़ूर होते ही Pro चालू हो जाएगा।</string>
@@ -162,10 +163,12 @@
     <string name="app_mode_keyword_footer">उदाहरण: सूचना में दिखने वाला नाम या उपनाम। कोई भी पाठ सहेजा या भेजा नहीं जाता। घर पर होने पर लागू नहीं होगा।</string>
     <string name="app_mode_away_need_home">बाहर होने पर मंद करने के लिए पहले ‘घर सेट करें’।</string>
     <string name="app_mode_away_pro_note">सिर्फ़ घर से बाहर मंद करना MolReel Pro की सुविधा है।</string>
+    <string name="app_mode_keyword_pro_note">कीवर्ड सूचना पर मंद करना MolReel Pro की सुविधा है।</string>
     <string name="app_mode_save">सहेजें</string>
     <string name="mode_badge_open">खुलने पर</string>
     <string name="mode_badge_keyword_empty">कीवर्ड जोड़ें</string>
     <string name="mode_badge_keyword_setup">अलर्ट · अनुमति ज़रूरी</string>
+    <string name="mode_badge_keyword_pro">कीवर्ड सूचना · Pro ज़रूरी</string>
     <string name="mode_badge_keyword_count">%1$d कीवर्ड</string>
     <string name="mode_badge_away">सिर्फ़ बाहर</string>
     <string name="mode_badge_away_setup">बाहर · घर सेट करें</string>
