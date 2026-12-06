@@ -183,7 +183,7 @@ struct TargetsSections: View {
             Toggle(name, isOn: Binding(get: { target.entry && !locked },
                                        set: { on in
                                            if on, locked {
-                                               model.paywall = PaywallContext(targetId: mode == .away ? nil : target.id)
+                                               model.paywall = PaywallContext(targetId: mode.requiresPro ? nil : target.id)
                                            } else {
                                                model.setTargetOn(id: target.id, on: on)
                                            }

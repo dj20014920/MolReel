@@ -53533,6 +53533,536 @@
           }
         }
       }
+    },
+    "특정 친구 알림만 어둡게": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعتيم إشعارات أصدقاء محددين فقط"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur bei Mitteilungen bestimmter Kontakte abdunkeln"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dim only for chosen friends’ alerts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atenúa solo con avisos de contactos elegidos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assombrir uniquement pour les alertes d’amis choisis"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिर्फ़ चुने हुए दोस्तों की सूचना पर मंद करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redupkan hanya untuk notifikasi teman pilihan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oscura solo per le notifiche di amici scelti"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選んだ相手の通知のときだけ暗くする"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "특정 친구 알림만 어둡게"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escureça só com avisos de amigos escolhidos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Затемнять только по уведомлениям от выбранных друзей"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หรี่เฉพาะการแจ้งเตือนจากเพื่อนที่เลือก"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca seçilen kişilerin bildirimlerinde karart"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ làm tối khi có thông báo từ người bạn đã chọn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅在特定好友发来通知时调暗"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僅在特定好友傳來通知時調暗"
+          }
+        }
+      }
+    },
+    "무료 체험은 7일이에요. 끝나면 앱 1개만 계속 어두워지고 키워드 알림과 외출 모드는 멈춰요. 자동으로 결제되지 않아요. 계속 쓰려면 %@을 한 번 결제하면 돼요.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التجربة المجانية مدتها 7 أيام. بعدها يبقى تطبيق واحد فقط يُعتَّم وتتوقف تنبيهات الكلمات المفتاحية ووضع الخروج. لا يُخصم منك أي مبلغ تلقائيًا. للاحتفاظ بـ Pro، ادفع %@ مرة واحدة."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die kostenlose Testphase dauert 7 Tage. Danach wird nur noch eine App abgedunkelt und Stichwort-Mitteilungen sowie der Unterwegs-Modus stoppen. Es wird nie automatisch abgebucht. Um Pro zu behalten, zahle einmalig %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The free trial lasts 7 days. After that, only one app keeps dimming and keyword alerts and away mode stop. You are never charged automatically. To keep Pro, pay %@ once."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La prueba gratuita dura 7 días. Después, solo una app seguirá oscureciéndose y se detendrán las alertas por palabra clave y el modo fuera de casa. Nunca se cobra automáticamente. Para quedarte con Pro, paga %@ una sola vez."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’essai gratuit dure 7 jours. Ensuite, une seule app reste assombrie et les alertes par mot-clé ainsi que le mode sortie s’arrêtent. Aucun paiement n’est jamais prélevé automatiquement. Pour garder Pro, payez %@ une seule fois."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मुफ़्त ट्रायल 7 दिन का है। इसके बाद सिर्फ़ एक ऐप मंद होता रहेगा और कीवर्ड सूचना तथा बाहर जाने का मोड बंद हो जाएगा। अपने-आप पैसे कभी नहीं कटते। Pro रखने के लिए %@ एक बार चुकाएँ।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uji coba gratis berlangsung 7 hari. Setelah itu, hanya satu aplikasi yang tetap diredupkan dan notifikasi kata kunci serta mode keluar berhenti. Kamu tidak pernah ditagih otomatis. Untuk terus memakai Pro, bayar %@ sekali saja."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La prova gratuita dura 7 giorni. Poi si oscura solo un’app e gli avvisi per parola chiave e la modalità fuori casa si fermano. Non viene mai addebitato nulla in automatico. Per tenere Pro, paga %@ una volta sola."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料体験は 7 日間です。終了後は 1 つのアプリだけ暗くなり、キーワード通知と外出モードは止まります。自動で課金されることはありません。Pro を続けるには、%@を一度お支払いください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 체험은 7일이에요. 끝나면 앱 1개만 계속 어두워지고 키워드 알림과 외출 모드는 멈춰요. 자동으로 결제되지 않아요. 계속 쓰려면 %@을 한 번 결제하면 돼요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O teste grátis dura 7 dias. Depois, só um app continua escurecendo e os alertas por palavra-chave e o modo fora de casa param. Não há cobrança automática. Para ficar com o Pro, pague %@ uma única vez."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бесплатный пробный период — 7 дней. После него затемняется только одно приложение, а уведомления по ключевым словам и режим вне дома останавливаются. Деньги автоматически не списываются. Чтобы оставить Pro, оплатите %@ один раз."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ทดลองใช้ฟรี 7 วัน หลังจากนั้นจะหรี่ได้แค่ 1 แอป ส่วนการแจ้งเตือนตามคำสำคัญและโหมดออกนอกบ้านจะหยุดทำงาน ไม่มีการเรียกเก็บเงินอัตโนมัติ หากต้องการใช้ Pro ต่อ ชำระ %@ ครั้งเดียว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz deneme 7 gün sürer. Sonrasında yalnızca bir uygulama kararmaya devam eder; anahtar kelime bildirimleri ve dışarı modu durur. Otomatik olarak ücret alınmaz. Pro’yu saklamak için %@ tutarını bir kez ödeyin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng thử miễn phí kéo dài 7 ngày. Sau đó chỉ một ứng dụng tiếp tục được làm tối, còn thông báo theo từ khóa và chế độ ra ngoài sẽ dừng. Không bao giờ tự động trừ tiền. Để giữ Pro, hãy trả %@ một lần."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免费试用为 7 天。试用结束后，只有 1 个 App 会继续调暗，关键词通知与外出模式也会停止。不会自动扣费。想继续使用 Pro，一次性支付 %@ 即可。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免費試用為 7 天。試用結束後，只有 1 個 App 會繼續調暗，關鍵字通知與外出模式也會停止。不會自動扣款。想繼續使用 Pro，一次性支付 %@ 即可。"
+          }
+        }
+      }
+    },
+    "앱 20개, 키워드 알림, 외출 모드. 7일 무료로 써 볼 수 있어요.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 تطبيقًا وتنبيهات الكلمات المفتاحية ووضع الخروج. مجانًا لمدة 7 أيام."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 Apps, Stichwort-Mitteilungen und Unterwegs-Modus. 7 Tage kostenlos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 apps, keyword alerts, and away mode. Free for 7 days."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 apps, alertas por palabra clave y modo fuera de casa. Gratis durante 7 días."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 apps, alertes par mot-clé et mode sortie. Gratuit pendant 7 jours."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 ऐप, कीवर्ड सूचना और बाहर जाने का मोड। 7 दिन मुफ़्त।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 aplikasi, notifikasi kata kunci, dan mode keluar. Gratis 7 hari."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 app, avvisi per parola chiave e modalità fuori casa. Gratis per 7 giorni."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリ 20 個、キーワード通知、外出モード。7 日間無料でお試しいただけます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱 20개, 키워드 알림, 외출 모드. 7일 무료로 써 볼 수 있어요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 apps, alertas por palavra-chave e modo fora de casa. Grátis por 7 dias."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 приложений, уведомления по словам и режим вне дома. 7 дней бесплатно."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 แอป แจ้งเตือนตามคำสำคัญ และโหมดออกนอกบ้าน ลองใช้ฟรี 7 วัน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 uygulama, anahtar kelime bildirimleri ve dışarı modu. 7 gün ücretsiz."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 ứng dụng, thông báo từ khóa và chế độ ra ngoài. Miễn phí 7 ngày."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 个 App、关键词通知和外出模式。可免费试用 7 天。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 個 App、關鍵字通知和外出模式。可免費試用 7 天。"
+          }
+        }
+      }
+    },
+    "키워드 알림 어둡게는 MolReel Pro 기능이에요.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التعتيم حسب تنبيهات الكلمات المفتاحية من ميزات MolReel Pro."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abdunkeln bei Stichwort-Mitteilungen ist eine Funktion von MolReel Pro."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keyword-alert dimming is a MolReel Pro feature."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La atenuación por alertas con palabras clave es una función de MolReel Pro."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’assombrissement par alerte mot-clé est une fonctionnalité de MolReel Pro."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कीवर्ड सूचना पर मंद करना MolReel Pro की सुविधा है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peredupan lewat notifikasi kata kunci adalah fitur MolReel Pro."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’oscuramento tramite avvisi con parole chiave è una funzione di MolReel Pro."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーワード通知での画面暗くは MolReel Pro の機能です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "키워드 알림 어둡게는 MolReel Pro 기능이에요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O escurecimento por alertas com palavra-chave é um recurso do MolReel Pro."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Затемнение по уведомлениям с ключевыми словами доступно в MolReel Pro."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การหรี่จอเมื่อมีแจ้งเตือนตามคำสำคัญเป็นฟีเจอร์ของ MolReel Pro"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anahtar kelime bildirimiyle karartma bir MolReel Pro özelliğidir."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Làm tối theo thông báo từ khóa là tính năng của MolReel Pro."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关键词通知调暗是 MolReel Pro 功能。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關鍵字通知調暗是 MolReel Pro 功能。"
+          }
+        }
+      }
+    },
+    "외출·복귀 기준 어둡게는 MolReel Pro 기능이에요.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التعتيم خارج المنزل فقط من ميزات MolReel Pro."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abdunkeln nur unterwegs ist eine Funktion von MolReel Pro."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Away-only dimming is a MolReel Pro feature."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La atenuación solo fuera de casa es una función de MolReel Pro."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’assombrissement hors de la maison est une fonctionnalité de MolReel Pro."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सिर्फ़ घर से बाहर मंद करना MolReel Pro की सुविधा है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peredupan hanya saat di luar rumah adalah fitur MolReel Pro."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’oscuramento solo fuori casa è una funzione di MolReel Pro."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外出時だけの画面暗くは MolReel Pro の機能です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "외출·복귀 기준 어둡게는 MolReel Pro 기능이에요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O escurecimento só fora de casa é um recurso do MolReel Pro."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Затемнение только вне дома доступно в MolReel Pro."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การหรี่จอเฉพาะตอนอยู่นอกบ้านเป็นฟีเจอร์ของ MolReel Pro"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca ev dışındayken karartma bir MolReel Pro özelliğidir."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Làm tối khi ở ngoài nhà là tính năng của MolReel Pro."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外出时才调暗是 MolReel Pro 功能。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外出時才調暗是 MolReel Pro 功能。"
+          }
+        }
+      }
     }
   },
   "version": "1.1"

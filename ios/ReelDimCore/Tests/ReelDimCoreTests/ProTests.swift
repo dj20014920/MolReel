@@ -97,20 +97,29 @@ private func settings(_ ids: [String], enabled: Bool = true) -> Settings {
         #expect(pro.owned && pro.place == .unknown && pro.restoreOnArrive && !pro.muteOnLeave)
     }
 
-    @Test func awayAppsAreLockedWithoutProAndSkippedForFreeSlot() {
+    @Test func proOnlyAppsAreLockedWithoutProAndSkippedForFreeSlot() {
         var pro = ProState()
         pro.freeTargetId = "awayApp"
-        let s = settings(["awayApp", "openApp", "keywordApp"])
-        let away: Set<String> = ["awayApp"]
-        #expect(pro.freeTarget(in: s, excluding: away) == "openApp")
-        #expect(!pro.allowsTarget(s, targetId: "awayApp", awayIds: away, at: t0))
-        #expect(pro.allowsTarget(s, targetId: "openApp", awayIds: away, at: t0))
-        #expect(!pro.allowsTarget(s, targetId: "keywordApp", awayIds: away, at: t0))
-        #expect(pro.locked(s, targetId: "awayApp", awayIds: away, at: t0))
-        #expect(!pro.locked(s, targetId: "openApp", awayIds: away, at: t0))
-        #expect(pro.gated(s, targetId: "awayApp", awayIds: away, at: t0))
-        #expect(!pro.gated(s, targetId: "openApp", awayIds: away, at: t0))
-        #expect(pro.gated(s, targetId: "keywordApp", awayIds: away, at: t0))
+        let s = settings(["awayApp", "keywordApp", "openApp", "secondOpenApp"])
+        let proOnly: Set<String> = ["awayApp", "keywordApp"]
+        #expect(pro.freeTarget(in: s, excluding: proOnly) == "openApp")
+        #expect(!pro.allowsTarget(s, targetId: "awayApp", proOnlyIds: proOnly, at: t0))
+        #expect(!pro.allowsTarget(s, targetId: "keywordApp", proOnlyIds: proOnly, at: t0))
+        #expect(pro.allowsTarget(s, targetId: "openApp", proOnlyIds: proOnly, at: t0))
+        #expect(!pro.allowsTarget(s, targetId: "secondOpenApp", proOnlyIds: proOnly, at: t0))
+        #expect(pro.locked(s, targetId: "awayApp", proOnlyIds: proOnly, at: t0))
+        #expect(pro.locked(s, targetId: "keywordApp", proOnlyIds: proOnly, at: t0))
+        #expect(!pro.locked(s, targetId: "openApp", proOnlyIds: proOnly, at: t0))
+        #expect(pro.locked(s, targetId: "secondOpenApp", proOnlyIds: proOnly, at: t0))
+        #expect(pro.gated(s, targetId: "awayApp", proOnlyIds: proOnly, at: t0))
+        #expect(pro.gated(s, targetId: "keywordApp", proOnlyIds: proOnly, at: t0))
+        #expect(!pro.gated(s, targetId: "openApp", proOnlyIds: proOnly, at: t0))
+        #expect(pro.gated(s, targetId: "secondOpenApp", proOnlyIds: proOnly, at: t0))
+
+        // If every enabled app is Pro-only, there is no free target slot.
+        let onlyProApps = settings(["awayApp", "keywordApp"])
+        #expect(pro.freeTarget(in: onlyProApps, excluding: proOnly) == nil)
+        #expect(pro.gated(onlyProApps, targetId: "keywordApp", proOnlyIds: proOnly, at: t0))
     }
 }
 

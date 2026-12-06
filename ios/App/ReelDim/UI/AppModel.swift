@@ -88,17 +88,18 @@ final class AppModel {
 
     /// Needs Pro: another app has the free place, or this app uses a Pro-only mode.
     func isLocked(_ target: Target) -> Bool {
-        pro.gated(state.settings, targetId: target.id, awayIds: rules.awayTargetIds, at: ProFile.now)
+        pro.gated(state.settings, targetId: target.id, proOnlyIds: rules.proOnlyTargetIds, at: ProFile.now)
     }
 
     /// A free user may add or switch on an app only while no other app is using the free place.
     func freePlaceTaken(by id: String? = nil) -> Bool {
-        guard !hasPro, let free = pro.freeTarget(in: state.settings, excluding: rules.awayTargetIds) else { return false }
+        guard !hasPro, let free = pro.freeTarget(in: state.settings, excluding: rules.proOnlyTargetIds) else { return false }
         return free != id
     }
 
     /// Free users keep one app: make it this one.
     func chooseFreeTarget(id: String) {
+        guard !mode(for: id).requiresPro else { return }
         updatePro { $0.freeTargetId = id }
         setTargetOn(id: id, on: true)
     }
@@ -407,12 +408,12 @@ final class AppModel {
     func addLauncherTarget(_ app: CatalogApp, name: String, mode: AppMode = .open, keywords: [String] = []) -> Bool {
         guard !isBusy, canUseEngine else { return false }
         let id = TargetCatalog.targetId(for: app)
-        if mode == .away && !hasPro {
+        if mode.requiresPro && !hasPro {
             paywall = PaywallContext()
             return false
         }
         // Every way into the picker ends here (Home, the app list, the widget's plus button).
-        if mode != .away {
+        if !mode.requiresPro {
             guard !freePlaceTaken(by: id) else { paywall = PaywallContext(); return false }
         }
         let label = AutomationTemplate.launcherName(name, fallback: app.displayName())
@@ -497,9 +498,12 @@ final class AppModel {
     }
 
     func setAppRule(targetId: String, mode: AppMode, keywords: [String]) {
-        if mode == .away && !hasPro {
+        if mode.requiresPro && !hasPro {
             paywall = PaywallContext()
             return
+        }
+        if mode.requiresPro && pro.freeTargetId == targetId {
+            updatePro { if $0.freeTargetId == targetId { $0.freeTargetId = nil } }
         }
         AppRulesFile.update { rules in
             rules.setMode(targetId: targetId, mode: mode)

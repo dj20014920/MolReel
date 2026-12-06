@@ -13,7 +13,7 @@ struct ProSection: View {
             } else if !model.hasPro {
                 proRow(model.pro.trialUsed ? String(localized: "Pro 체험이 끝났어요") : "MolReel Pro",
                        detail: model.pro.trialUsed ? String(localized: "지금은 앱 1개만 어두워져요.")
-                                                   : String(localized: "앱 20개, 외출 모드. 7일 무료로 써 볼 수 있어요."),
+                                                   : String(localized: "앱 20개, 키워드 알림, 외출 모드. 7일 무료로 써 볼 수 있어요."),
                        identifier: "pro.open")
             }
             NavigationLink { HomeModeView() } label: {

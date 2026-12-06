@@ -29,6 +29,8 @@ struct PaywallView: View {
                     VStack(alignment: .leading, spacing: 14) {
                         benefit("square.grid.2x2", String(localized: "앱 20개까지 어둡게"),
                                 String(localized: "무료는 앱 1개만 어두워져요."))
+                        benefit("bell.badge", String(localized: "특정 친구 알림만 어둡게"),
+                                String(localized: "적어 둔 이름이나 아이디가 든 알림을 받았을 때만 어두워져요."))
                         benefit("house", String(localized: "밖에서만 화면 어둡게"),
                                 String(localized: "집에서는 고른 앱을 열어도 어두워지지 않아요."))
                         benefit("bell.slash", String(localized: "외출할 때 알아서 조용히"),
@@ -64,11 +66,11 @@ struct PaywallView: View {
                     .disabled(store.busy)
                     // App Review 3.1.1: say the length, what stops afterwards and what it then costs, before the trial starts.
                     if !model.pro.trialUsed, store.trial != nil {
-                        Text(String(localized: "무료 체험은 7일이에요. 끝나면 앱 1개만 계속 어두워지고 외출 모드는 멈춰요. 자동으로 결제되지 않아요. 계속 쓰려면 \(price ?? "₩2,900")을 한 번 결제하면 돼요."))
+                        Text(String(localized: "무료 체험은 7일이에요. 끝나면 앱 1개만 계속 어두워지고 키워드 알림과 외출 모드는 멈춰요. 자동으로 결제되지 않아요. 계속 쓰려면 \(price ?? "₩2,900")을 한 번 결제하면 돼요."))
                             .font(.footnote).foregroundStyle(Color.readableSecondary)
                             .accessibilityIdentifier("paywall.terms")
                     }
-                    if let targetId = context.targetId, model.mode(for: targetId) != .away {
+                    if let targetId = context.targetId, !model.mode(for: targetId).requiresPro {
                         Button(String(localized: "무료로 이 앱 하나만 어둡게 하기")) {
                             model.chooseFreeTarget(id: targetId)
                             dismiss()

@@ -5,6 +5,9 @@ public enum AppMode: String, Codable, Sendable, CaseIterable {
     case open
     case keyword
     case away
+
+    /// Modes beyond simple "dim every open" require an active Pro entitlement.
+    public var requiresPro: Bool { self != .open }
 }
 
 /// Trigger/action events sent from iOS shortcuts (and legacy launchers) to `DimDecider`.
@@ -98,6 +101,10 @@ public struct AppRulesState: Equatable, Sendable, Codable {
 
     public var keywordTargetIds: Set<String> {
         Set(modes.compactMap { $0.value == .keyword ? $0.key : nil })
+    }
+
+    public var proOnlyTargetIds: Set<String> {
+        Set(modes.compactMap { $0.value.requiresPro ? $0.key : nil })
     }
 
     public var hasAnyAwayApp: Bool {
@@ -230,9 +237,11 @@ public enum DimDecider {
             return .none
 
         case .notify:
-            guard settings.dims(targetId: targetId) else { return .none }
-            guard rules.mode(for: targetId) == .keyword else { return .none }
-            guard pro.allowsTarget(settings, targetId: targetId, awayIds: rules.awayTargetIds, at: nowMs) else {
+            guard settings.dims(targetId: targetId),
+                  rules.mode(for: targetId) == .keyword,
+                  pro.hasPro(at: nowMs),
+                  pro.allowsTarget(settings, targetId: targetId, proOnlyIds: rules.proOnlyTargetIds, at: nowMs) else {
+                rules.clearPending(targetId: targetId)
                 return .none
             }
             guard rules.matches(targetId: targetId, texts: texts) else { return .none }
@@ -242,7 +251,7 @@ public enum DimDecider {
         case .open, .icon, .legacyOpen:
             let mode = rules.mode(for: targetId)
             let hasPro = pro.hasPro(at: nowMs)
-            let allowed = pro.allowsTarget(settings, targetId: targetId, awayIds: rules.awayTargetIds, at: nowMs)
+            let allowed = pro.allowsTarget(settings, targetId: targetId, proOnlyIds: rules.proOnlyTargetIds, at: nowMs)
             guard allowed else {
                 rules.clearPending(targetId: targetId)
                 return .none
@@ -259,13 +268,17 @@ public enum DimDecider {
                 return .dim
 
             case .keyword:
+                guard hasPro else {
+                    rules.clearPending(targetId: targetId)
+                    return .none
+                }
                 if event == .open,
                    let grace = rules.iconGrace,
                    grace.targetId == targetId,
                    nowMs <= grace.untilMs,
                    nowMs >= grace.untilMs - AppRulesState.iconGraceMs - 5_000 {
                     rules.iconGrace = nil
-                    if hasPro && pro.place == .home { return .none }
+                    if pro.place == .home { return .none }
                     rules.activeDimmedTargetId = targetId
                     return .dim
                 }
@@ -279,7 +292,7 @@ public enum DimDecider {
                 guard rules.candidates.remove(targetId) != nil else {
                     return .none
                 }
-                if hasPro && pro.place == .home {
+                if pro.place == .home {
                     return .none
                 }
                 if event == .icon {

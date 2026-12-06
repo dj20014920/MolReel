@@ -65,9 +65,9 @@ struct AutoDimProvider: AppIntentTimelineProvider {
         AppRulesFile.migrateLegacyAwayOnly(settings: state.settings, nowMs: now)
         let pro = ProFile.load()
         let rules = AppRulesFile.load()
-        let awayIds = rules.awayTargetIds
+        let proOnlyIds = rules.proOnlyTargetIds
         let targets = state.settings.targets.map {
-            let locked = pro.gated(state.settings, targetId: $0.id, awayIds: awayIds, at: now)
+            let locked = pro.gated(state.settings, targetId: $0.id, proOnlyIds: proOnlyIds, at: now)
             return WidgetTarget(id: $0.id, label: $0.label, isOn: $0.entry && !locked, locked: locked,
                                 icon: SharedStore.widgetIconURL($0.id).flatMap { UIImage(contentsOfFile: $0.path) })
         }

@@ -18,6 +18,7 @@ struct AppModeSetupView: View {
     @State private var draftKeywords: [String]
     @State private var keywordInput = ""
     @State private var paywallContext: PaywallContext?
+    @State private var pendingProMode: AppMode?
 
     init(
         app: CatalogApp,
@@ -46,7 +47,8 @@ struct AppModeSetupView: View {
     }
 
     private var canConfirm: Bool {
-        selectedMode != .keyword || !effectiveKeywords.isEmpty
+        if selectedMode.requiresPro && !model.hasPro { return true }
+        return selectedMode != .keyword || !effectiveKeywords.isEmpty
     }
 
     private var keywordOptionTitle: String {
@@ -96,7 +98,7 @@ struct AppModeSetupView: View {
                         mode: .keyword,
                         title: keywordOptionTitle,
                         subtitle: String(localized: "적어 둔 이름이나 아이디가 든 알림을 받았을 때만 어두워져요."),
-                        locked: false
+                        locked: !model.hasPro
                     )
                     modeRow(
                         mode: .away,
@@ -108,7 +110,7 @@ struct AppModeSetupView: View {
                     Text(String(localized: "이 앱, 언제 어둡게 할까요?"))
                 }
 
-                if selectedMode == .keyword {
+                if selectedMode == .keyword, model.hasPro {
                     Section {
                         VStack(alignment: .leading, spacing: 6) {
                             Text(String(localized: "알림에 뜨는 그 사람의 이름이나 아이디를 그대로 적어 주세요."))
@@ -182,6 +184,31 @@ struct AppModeSetupView: View {
                     }
                 }
 
+                if selectedMode.requiresPro && !model.hasPro {
+                    Section {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(
+                                selectedMode == .keyword
+                                    ? String(localized: "키워드 알림 어둡게는 MolReel Pro 기능이에요.")
+                                    : String(localized: "외출·복귀 기준 어둡게는 MolReel Pro 기능이에요.")
+                            )
+                            .font(.subheadline)
+                            if selectedMode == .keyword, !draftKeywords.isEmpty {
+                                Text(draftKeywords.joined(separator: ", "))
+                                    .font(.caption)
+                                    .foregroundStyle(Color.readableSecondary)
+                            }
+                            Button("MolReel Pro") {
+                                pendingProMode = selectedMode
+                                paywallContext = PaywallContext()
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .controlSize(.small)
+                        }
+                        .padding(.vertical, 4)
+                    }
+                }
+
                 if selectedMode == .away, model.hasPro {
                     Section {
                         if model.pro.place == .unknown {
@@ -230,9 +257,17 @@ struct AppModeSetupView: View {
                     }
                 }
             }
-            .sheet(item: $paywallContext) { context in
+            .sheet(item: $paywallContext, onDismiss: {
+                if !model.hasPro { pendingProMode = nil }
+            }) { context in
                 PaywallView(context: context)
                     .tint(.lamp)
+            }
+            .onChange(of: model.hasPro) { _, hasPro in
+                if hasPro, let pending = pendingProMode {
+                    selectedMode = pending
+                    pendingProMode = nil
+                }
             }
         }
     }
@@ -241,6 +276,7 @@ struct AppModeSetupView: View {
         let selected = selectedMode == mode
         return Button {
             if locked {
+                pendingProMode = mode
                 paywallContext = PaywallContext()
             } else {
                 selectedMode = mode
@@ -285,6 +321,11 @@ struct AppModeSetupView: View {
     }
 
     private func confirm() {
+        if selectedMode.requiresPro && !model.hasPro {
+            pendingProMode = selectedMode
+            paywallContext = PaywallContext()
+            return
+        }
         let finalKeywords = effectiveKeywords
         guard selectedMode != .keyword || !finalKeywords.isEmpty else { return }
         if isEditing {

@@ -103,7 +103,7 @@ private func proOwned(place: Place = .unknown) -> ProState {
         #expect(openAfterDelete == .none)
     }
 
-    @Test func keywordAtHomeIgnoredAndConsumedForProOnly() {
+    @Test func keywordAtHomeIgnoredAndConsumedForProOnlyAndBlockedWithoutPro() {
         let s = makeSettings(["x"])
         let proAway = proOwned(place: .away)
         let proHome = proOwned(place: .home)
@@ -127,13 +127,20 @@ private func proOwned(place: Place = .unknown) -> ProState {
         let openAfterLeaving = DimDecider.decide(event: .open, targetId: "x", settings: s, pro: proAway, rules: &rules, nowMs: t0 + 4_000)
         #expect(openAfterLeaving == .dim)
 
-        // Without Pro, stale place == .home does NOT block the 1 free keyword app.
-        var freeExpiredWithHomePlace = ProState()
-        freeExpiredWithHomePlace.place = .home
-        _ = DimDecider.decide(event: .close, targetId: "x", settings: s, pro: freeExpiredWithHomePlace, rules: &rules, nowMs: t0 + 5_000)
-        _ = DimDecider.decide(event: .notify, targetId: "x", texts: ["제이"], settings: s, pro: freeExpiredWithHomePlace, rules: &rules, nowMs: t0 + 6_000)
-        let openFree = DimDecider.decide(event: .open, targetId: "x", settings: s, pro: freeExpiredWithHomePlace, rules: &rules, nowMs: t0 + 7_000)
-        #expect(openFree == .dim)
+        // Without Pro, keyword mode does NOT arm or dim even as the only app, and any stale candidate is cleared.
+        _ = DimDecider.decide(event: .close, targetId: "x", settings: s, pro: proAway, rules: &rules, nowMs: t0 + 5_000)
+        _ = DimDecider.decide(event: .notify, targetId: "x", texts: ["제이"], settings: s, pro: proAway, rules: &rules, nowMs: t0 + 5_500)
+        #expect(rules.candidates.contains("x"))
+        var expired = ProState()
+        expired.place = .away
+        let openAfterExpiry = DimDecider.decide(event: .open, targetId: "x", settings: s, pro: expired, rules: &rules, nowMs: t0 + 6_000)
+        #expect(openAfterExpiry == .none)
+        #expect(!rules.candidates.contains("x"))
+
+        _ = DimDecider.decide(event: .notify, targetId: "x", texts: ["제이"], settings: s, pro: expired, rules: &rules, nowMs: t0 + 7_000)
+        #expect(!rules.candidates.contains("x"))
+        let openFree = DimDecider.decide(event: .open, targetId: "x", settings: s, pro: expired, rules: &rules, nowMs: t0 + 8_000)
+        #expect(openFree == .none)
     }
 
     @Test func notificationWhileForegroundStillRecordsNextOpen() {
@@ -154,27 +161,30 @@ private func proOwned(place: Place = .unknown) -> ProState {
     }
 
     @Test func notifyIgnoredWhenMasterOrAppOffOrLocked() {
-        var s = makeSettings(["free", "paid"])
-        let p = ProState()
+        var s = makeSettings(["onlyKw", "secondKw"])
+        let free = ProState()
         var rules = AppRulesState(
-            modes: ["free": .keyword, "paid": .keyword],
-            keywordsByTarget: ["free": ["제이"], "paid": ["제이"]]
+            modes: ["onlyKw": .keyword, "secondKw": .keyword],
+            keywordsByTarget: ["onlyKw": ["제이"], "secondKw": ["제이"]]
         )
 
-        // Locked paid app ignores notifications.
-        _ = DimDecider.decide(event: .notify, targetId: "paid", texts: ["제이"], settings: s, pro: p, rules: &rules, nowMs: t0)
-        #expect(!rules.candidates.contains("paid"))
+        // Free user has every keyword app locked (even when first/only).
+        _ = DimDecider.decide(event: .notify, targetId: "onlyKw", texts: ["제이"], settings: s, pro: free, rules: &rules, nowMs: t0)
+        #expect(!rules.candidates.contains("onlyKw"))
+        _ = DimDecider.decide(event: .notify, targetId: "secondKw", texts: ["제이"], settings: s, pro: free, rules: &rules, nowMs: t0 + 1)
+        #expect(!rules.candidates.contains("secondKw"))
 
-        // Master OFF ignores notifications.
+        let pro = proOwned(place: .away)
+        // Master OFF ignores notifications even with Pro.
         s.enabled = false
-        _ = DimDecider.decide(event: .notify, targetId: "free", texts: ["제이"], settings: s, pro: p, rules: &rules, nowMs: t0 + 1)
-        #expect(!rules.candidates.contains("free"))
+        _ = DimDecider.decide(event: .notify, targetId: "onlyKw", texts: ["제이"], settings: s, pro: pro, rules: &rules, nowMs: t0 + 2)
+        #expect(!rules.candidates.contains("onlyKw"))
 
-        // App OFF ignores notifications.
+        // App OFF ignores notifications even with Pro.
         s.enabled = true
         s.targets[0].entry = false
-        _ = DimDecider.decide(event: .notify, targetId: "free", texts: ["제이"], settings: s, pro: p, rules: &rules, nowMs: t0 + 2)
-        #expect(!rules.candidates.contains("free"))
+        _ = DimDecider.decide(event: .notify, targetId: "onlyKw", texts: ["제이"], settings: s, pro: pro, rules: &rules, nowMs: t0 + 3)
+        #expect(!rules.candidates.contains("onlyKw"))
     }
 
     @Test func iconTapGraceConsumedByOpenAndClearedByClose() {
@@ -205,6 +215,28 @@ private func proOwned(place: Place = .unknown) -> ProState {
         _ = DimDecider.decide(event: .close, targetId: "x", settings: s, pro: p, rules: &rules, nowMs: t0 + 13_000)
         let reopenWithoutNotification = DimDecider.decide(event: .open, targetId: "x", settings: s, pro: p, rules: &rules, nowMs: t0 + 15_000)
         #expect(reopenWithoutNotification == .none)
+    }
+
+    @Test func awayAndKeywordNeedProWhileOpenKeepsFreeSlotAndCloseStillUndims() {
+        let s = makeSettings(["kwApp", "awayApp", "openApp"])
+        var rules = AppRulesState(
+            modes: ["kwApp": .keyword, "awayApp": .away],
+            keywordsByTarget: ["kwApp": ["제이"]]
+        )
+
+        // Pro dim inside keyword app, then Pro expires before closing -> close MUST still undim.
+        _ = DimDecider.decide(event: .notify, targetId: "kwApp", texts: ["제이"], settings: s, pro: proOwned(place: .away), rules: &rules, nowMs: t0)
+        #expect(DimDecider.decide(event: .open, targetId: "kwApp", settings: s, pro: proOwned(place: .away), rules: &rules, nowMs: t0 + 1) == .dim)
+
+        let free = ProState()
+        #expect(DimDecider.decide(event: .close, targetId: "kwApp", settings: s, pro: free, rules: &rules, nowMs: t0 + 2) == .undim)
+        #expect(rules.activeDimmedTargetId == nil)
+
+        // Expired Pro locks both keyword and away apps and gives the 1 free slot to openApp.
+        _ = DimDecider.decide(event: .notify, targetId: "kwApp", texts: ["제이"], settings: s, pro: free, rules: &rules, nowMs: t0 + 3)
+        #expect(DimDecider.decide(event: .open, targetId: "kwApp", settings: s, pro: free, rules: &rules, nowMs: t0 + 4) == .none)
+        #expect(DimDecider.decide(event: .open, targetId: "awayApp", settings: s, pro: free, rules: &rules, nowMs: t0 + 5) == .none)
+        #expect(DimDecider.decide(event: .open, targetId: "openApp", settings: s, pro: free, rules: &rules, nowMs: t0 + 6) == .dim)
     }
 
     @Test func awayModeNeedsProAndSkipsHome() {
