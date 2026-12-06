@@ -96,6 +96,22 @@ private func settings(_ ids: [String], enabled: Bool = true) -> Settings {
         let pro = try JSONDecoder().decode(ProState.self, from: Data(#"{"owned":true,"place":"mars"}"#.utf8))
         #expect(pro.owned && pro.place == .unknown && pro.restoreOnArrive && !pro.muteOnLeave)
     }
+
+    @Test func awayAppsAreLockedWithoutProAndSkippedForFreeSlot() {
+        var pro = ProState()
+        pro.freeTargetId = "awayApp"
+        let s = settings(["awayApp", "openApp", "keywordApp"])
+        let away: Set<String> = ["awayApp"]
+        #expect(pro.freeTarget(in: s, excluding: away) == "openApp")
+        #expect(!pro.allowsTarget(s, targetId: "awayApp", awayIds: away, at: t0))
+        #expect(pro.allowsTarget(s, targetId: "openApp", awayIds: away, at: t0))
+        #expect(!pro.allowsTarget(s, targetId: "keywordApp", awayIds: away, at: t0))
+        #expect(pro.locked(s, targetId: "awayApp", awayIds: away, at: t0))
+        #expect(!pro.locked(s, targetId: "openApp", awayIds: away, at: t0))
+        #expect(pro.gated(s, targetId: "awayApp", awayIds: away, at: t0))
+        #expect(!pro.gated(s, targetId: "openApp", awayIds: away, at: t0))
+        #expect(pro.gated(s, targetId: "keywordApp", awayIds: away, at: t0))
+    }
 }
 
 @Suite struct HomeMode {

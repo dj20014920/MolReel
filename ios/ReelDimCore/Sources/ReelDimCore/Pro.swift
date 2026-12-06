@@ -94,11 +94,19 @@ public struct ProState: Equatable, Sendable, Codable {
         return left > 0 ? (left + Self.dayMs - 1) / Self.dayMs : nil
     }
 
-    /// The app that works without Pro: the chosen one while it is still switched on, else the first one that is.
-    public func freeTarget(in settings: Settings) -> String? {
-        let on = settings.targets.filter(\.entry).map(\.id)
+    /// The app that works without Pro: the chosen one while it is still switched on (and not AWAY), else the first one that is.
+    public func freeTarget(in settings: Settings, excluding awayIds: Set<String> = []) -> String? {
+        let on = settings.targets.filter { $0.entry && !awayIds.contains($0.id) }.map(\.id)
         if let chosen = freeTargetId, on.contains(chosen) { return chosen }
         return on.first
+    }
+
+    /// True when Pro or the single free-tier allowance permits this target.
+    public func allowsTarget(_ settings: Settings, targetId: String, awayIds: Set<String> = [], at now: Int) -> Bool {
+        guard settings.dims(targetId: targetId) else { return false }
+        if hasPro(at: now) { return true }
+        guard !awayIds.contains(targetId) else { return false }
+        return targetId == freeTarget(in: settings, excluding: awayIds)
     }
 
     /// The single answer every shortcut, widget and screen uses.
@@ -110,15 +118,16 @@ public struct ProState: Equatable, Sendable, Codable {
     }
 
     /// Switched on by the user but not working because Pro is missing.
-    public func locked(_ settings: Settings, targetId: String, at now: Int) -> Bool {
+    public func locked(_ settings: Settings, targetId: String, awayIds: Set<String> = [], at now: Int) -> Bool {
         !hasPro(at: now) && settings.targets.contains { $0.id == targetId && $0.entry }
-            && targetId != freeTarget(in: settings)
+            && (awayIds.contains(targetId) || targetId != freeTarget(in: settings, excluding: awayIds))
     }
 
-    /// Without Pro and another app is the working one: this app cannot be switched on (or is waiting, if it is on).
-    /// This is what a lock on the screen means, so an app that is switched off is locked like one that is waiting.
-    public func gated(_ settings: Settings, targetId: String, at now: Int) -> Bool {
-        guard !hasPro(at: now), let free = freeTarget(in: settings) else { return false }
+    /// Without Pro and another app is the working one (or this one requires Pro): cannot be switched on freely.
+    public func gated(_ settings: Settings, targetId: String, awayIds: Set<String> = [], at now: Int) -> Bool {
+        guard !hasPro(at: now) else { return false }
+        if awayIds.contains(targetId) { return true }
+        guard let free = freeTarget(in: settings, excluding: awayIds) else { return false }
         return free != targetId
     }
 
