@@ -84,6 +84,7 @@ targets:
       - path: ReelDim/Intents/ToggleAutoDimIntent.swift
       - path: ReelDim/Intents/ToggleWidgetTargetIntent.swift
       - path: ReelDim/Engine/ProFile.swift
+      - path: ReelDim/Engine/AppRulesFile.swift
       - path: ReelDim/Intents/ToggleLeaveQuietIntent.swift
       - path: ReelDim/Engine/WidgetLayoutFile.swift
       - path: ReelDim/Intents/WidgetSlotsIntent.swift

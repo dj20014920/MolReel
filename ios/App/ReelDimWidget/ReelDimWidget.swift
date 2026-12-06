@@ -61,14 +61,17 @@ struct AutoDimProvider: AppIntentTimelineProvider {
         guard let engine = try? Engine.requireShared() else { return .unavailable }
         guard let state = (try? engine.store.loadState()) ?? nil,
               state.installationId == engine.installationId else { return .unavailable }
-        let pro = ProFile.load()
         let now = Int(date.timeIntervalSince1970 * 1000)
+        AppRulesFile.migrateLegacyAwayOnly(settings: state.settings, nowMs: now)
+        let pro = ProFile.load()
+        let rules = AppRulesFile.load()
+        let awayIds = rules.awayTargetIds
         let targets = state.settings.targets.map {
-            let locked = pro.gated(state.settings, targetId: $0.id, at: now)
+            let locked = pro.gated(state.settings, targetId: $0.id, awayIds: awayIds, at: now)
             return WidgetTarget(id: $0.id, label: $0.label, isOn: $0.entry && !locked, locked: locked,
                                 icon: SharedStore.widgetIconURL($0.id).flatMap { UIImage(contentsOfFile: $0.path) })
         }
-        let homeMode = pro.hasPro(at: now) && (pro.awayOnly || pro.muteOnLeave)
+        let homeMode = pro.hasPro(at: now) && (pro.muteOnLeave || rules.hasAnyAwayApp || pro.place != .unknown)
         return AutoDimEntry(date: date, enabled: state.settings.enabled, available: true, targets: Array(targets),
                             trialDaysLeft: pro.trialDaysLeft(at: now), place: homeMode ? pro.place : nil,
                             quiet: pro.hasPro(at: now) ? pro.muteOnLeave : nil, quietMode: pro.leaveMode,

@@ -21,6 +21,7 @@ final class AppModel {
     private(set) var persistenceError: String?
     /// Paid state and Pro settings. The shortcuts read the same file, so this is only the screen's copy.
     private(set) var pro = ProFile.load()
+    private(set) var rules = AppRulesFile.load()
     /// Non-nil shows the paywall. Set wherever a free user reaches for something Pro.
     var paywall: PaywallContext?
     var hasPro: Bool { pro.hasPro(at: ProFile.now) }
@@ -67,6 +68,16 @@ final class AppModel {
     func reloadPro() {
         let saved = ProFile.load()
         if pro != saved { pro = saved }
+        reloadRules()
+    }
+
+    /// Picks up per-app rules, keywords, and candidates written outside the app process.
+    func reloadRules() {
+        AppRulesFile.migrateLegacyAwayOnly(settings: state.settings, nowMs: ProFile.now)
+        let savedPro = ProFile.load()
+        if pro != savedPro { pro = savedPro }
+        let saved = AppRulesFile.load()
+        if rules != saved { rules = saved }
     }
 
     func updatePro(_ change: (inout ProState) -> Void) {
@@ -75,14 +86,14 @@ final class AppModel {
         reloadWidgets()
     }
 
-    /// Needs Pro: another app has the free place, whether this one is switched on or off.
+    /// Needs Pro: another app has the free place, or this app uses a Pro-only mode.
     func isLocked(_ target: Target) -> Bool {
-        pro.gated(state.settings, targetId: target.id, at: ProFile.now)
+        pro.gated(state.settings, targetId: target.id, awayIds: rules.awayTargetIds, at: ProFile.now)
     }
 
     /// A free user may add or switch on an app only while no other app is using the free place.
     func freePlaceTaken(by id: String? = nil) -> Bool {
-        guard !hasPro, let free = pro.freeTarget(in: state.settings) else { return false }
+        guard !hasPro, let free = pro.freeTarget(in: state.settings, excluding: rules.awayTargetIds) else { return false }
         return free != id
     }
 
@@ -255,6 +266,10 @@ final class AppModel {
     func setEnabled(_ on: Bool) {
         guard !isBusy, canUseEngine, let engine else { return }
         _ = accept(engine.dispatch(.settingsChanged(SettingsPatch(enabled: on)), actuator: screenActuator))
+        if !on {
+            AppRulesFile.update { $0.clearAllPending() }
+            reloadRules()
+        }
     }
 
     func setTarget(percent: Int) {
@@ -272,6 +287,9 @@ final class AppModel {
             guard accept(engine.dispatch(.dataResetRequested, actuator: screenActuator)) else { return }
             if state.session == nil {
                 guard accept(engine.dispatch(.settingsChanged(SettingsPatch(targets: [])), actuator: screenActuator)) else { return }
+                updatePro { $0.freeTargetId = nil }
+                AppRulesFile.clear()
+                reloadRules()
             }
             testMessage = nil
             lastError = state.session == nil ? nil : String(localized: "되돌리는 중이에요.")
@@ -381,17 +399,26 @@ final class AppModel {
 
     /// Set by an app row's menu to reopen that app's setup steps.
     var launcherGuide: LauncherDraft?
+    /// Set by an app row's menu to edit its dimming mode or keywords.
+    var editingMode: ModeEditDraft?
 
     /// The one-app flow stores the optional file name in `label`; it is display-only.
     @discardableResult
-    func addLauncherTarget(_ app: CatalogApp, name: String) -> Bool {
+    func addLauncherTarget(_ app: CatalogApp, name: String, mode: AppMode = .open, keywords: [String] = []) -> Bool {
         guard !isBusy, canUseEngine else { return false }
         let id = TargetCatalog.targetId(for: app)
+        if mode == .away && !hasPro {
+            paywall = PaywallContext()
+            return false
+        }
         // Every way into the picker ends here (Home, the app list, the widget's plus button).
-        guard !freePlaceTaken(by: id) else { paywall = PaywallContext(); return false }
+        if mode != .away {
+            guard !freePlaceTaken(by: id) else { paywall = PaywallContext(); return false }
+        }
         let label = AutomationTemplate.launcherName(name, fallback: app.displayName())
         // A shortcut made again starts unconfirmed: "Replace" in Shortcuts switches its automation off.
         forgetLauncherConnection(targetId: id)
+        forgetNotifyConnection(targetId: id)
         var targets = state.settings.targets
         if let index = targets.firstIndex(where: { $0.id == id }) {
             targets[index].label = label
@@ -403,7 +430,9 @@ final class AppModel {
             }
             targets.append(Target(id: id, label: label, entry: true))
         }
-        return setTargets(targets)
+        guard setTargets(targets) else { return false }
+        setAppRule(targetId: id, mode: mode, keywords: keywords)
+        return true
     }
 
     /// The per-app switch: only `entry` changes, the row and its shortcut stay.
@@ -416,6 +445,8 @@ final class AppModel {
             // Same as the widget's switch, so an old notification-only flag cannot remove the row later.
             targets[index].notification = false
             targets[index].verifiedWording = false
+            AppRulesFile.update { $0.clearPending(targetId: id) }
+            reloadRules()
         }
         setTargets(targets)
     }
@@ -432,6 +463,12 @@ final class AppModel {
 
     func removeTarget(id: String) {
         forgetLauncherConnection(targetId: id)
+        forgetNotifyConnection(targetId: id)
+        if pro.freeTargetId == id {
+            updatePro { $0.freeTargetId = nil }
+        }
+        AppRulesFile.update { $0.removeTarget(id) }
+        reloadRules()
         setTargets(state.settings.targets.filter { $0.id != id })
     }
 
@@ -448,6 +485,39 @@ final class AppModel {
     func forgetLauncherConnection(targetId: String) {
         guard let engine else { return }
         try? engine.store.forgetAutomationRuns([LauncherConnection.key(targetId)])
+        refresh()
+    }
+
+    func mode(for targetId: String) -> AppMode {
+        rules.mode(for: targetId)
+    }
+
+    func keywords(for targetId: String) -> [String] {
+        rules.keywords(for: targetId)
+    }
+
+    func setAppRule(targetId: String, mode: AppMode, keywords: [String]) {
+        if mode == .away && !hasPro {
+            paywall = PaywallContext()
+            return
+        }
+        AppRulesFile.update { rules in
+            rules.setMode(targetId: targetId, mode: mode)
+            if mode == .keyword {
+                rules.setKeywords(targetId: targetId, keywords: keywords)
+            }
+        }
+        reloadRules()
+        reloadWidgets()
+    }
+
+    func notifyConnected(_ target: Target) -> Bool {
+        runs[NotifyConnection.key(target.id)] != nil
+    }
+
+    func forgetNotifyConnection(targetId: String) {
+        guard let engine else { return }
+        try? engine.store.forgetAutomationRuns([NotifyConnection.key(targetId)])
         refresh()
     }
 

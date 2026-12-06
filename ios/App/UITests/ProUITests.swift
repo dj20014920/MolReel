@@ -94,11 +94,8 @@ final class ProUITests: XCTestCase {
         XCTAssertFalse(element("pro.open").exists)
         XCTAssertFalse(element("pro.trial").exists)
         reach("pro.home").tap()
-        let awayOnly = element("home.awayOnly").switches.firstMatch
-        XCTAssertTrue(awayOnly.waitForExistence(timeout: 5))
-        awayOnly.tap()
-        XCTAssertEqual(awayOnly.value as? String, "1")
         let mute = reach("home.mute").switches.firstMatch
+        XCTAssertTrue(mute.waitForExistence(timeout: 5))
         mute.tap()
         XCTAssertEqual(mute.value as? String, "1")
         XCTAssertTrue(reach("home.install.leave").exists)
@@ -109,12 +106,12 @@ final class ProUITests: XCTestCase {
     func testHomeModeIsLockedWithoutPro() {
         launch("free")
         reach("pro.home").tap()
-        let awayOnly = element("home.awayOnly").switches.firstMatch
-        XCTAssertTrue(awayOnly.waitForExistence(timeout: 5))
-        awayOnly.tap()
+        let mute = reach("home.mute").switches.firstMatch
+        XCTAssertTrue(mute.waitForExistence(timeout: 5))
+        mute.tap()
         XCTAssertTrue(element("paywall.restore").waitForExistence(timeout: 5))
         element("paywall.close").tap()
-        XCTAssertEqual(element("home.awayOnly").switches.firstMatch.value as? String, "0")
+        XCTAssertEqual(reach("home.mute").switches.firstMatch.value as? String, "0")
     }
 
     /// ALL and each app's own switch are two separate things: ALL off keeps what each app was set to, and the

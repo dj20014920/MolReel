@@ -22,7 +22,7 @@ struct ProSection: View {
                     Spacer()
                     if !model.hasPro {
                         Image(systemName: "lock.fill").font(.footnote).foregroundStyle(Color.readableSecondary)
-                    } else if model.pro.awayOnly || model.pro.muteOnLeave {
+                    } else if model.pro.muteOnLeave || model.rules.hasAnyAwayApp || model.pro.place != .unknown {
                         Text(HomeModeText.place(model.pro.place)).foregroundStyle(Color.readableSecondary)
                     }
                 }
@@ -180,21 +180,14 @@ struct HomeModeView: View {
                         .accessibilityIdentifier("home.restore")
                 }
             } footer: {
-                Text(quiet
-                     ? HomeModeText.detail(HomeShortcuts.modes.contains(pro.leaveMode) ? pro.leaveMode : .media)
-                        + " " + HomeModeText.arriving(pro)
-                        // Silent mode is an Apple action, so the shortcut asks once more; refused, only the sound goes off.
-                        + (pro.leaveMode == .silent && HomeShortcuts.modes.contains(.silent)
-                           ? " " + String(localized: "처음 한 번은 허용을 묻는 창이 떠요. ‘항상 허용’을 눌러야 무음 모드로 바뀌어요.") : "")
-                     : String(localized: "출근하거나 외출할 때 휴대폰을 알아서 조용하게 해요. 소리 끄기, 무음, 방해금지 중에 고를 수 있어요."))
-            }
-            Section {
-                Toggle(String(localized: "밖에서만 화면 어둡게"), isOn: Binding(
-                    get: { model.hasPro && pro.awayOnly },
-                    set: { on in model.setProSetting(on) { $0.awayOnly = on } }))
-                    .accessibilityIdentifier("home.awayOnly")
-            } footer: {
-                Text(String(localized: "집에서는 고른 앱을 열어도 어두워지지 않아요. 집인지 밖인지 모를 때는 어둡게 해요."))
+                Text((quiet
+                      ? HomeModeText.detail(HomeShortcuts.modes.contains(pro.leaveMode) ? pro.leaveMode : .media)
+                         + " " + HomeModeText.arriving(pro)
+                         // Silent mode is an Apple action, so the shortcut asks once more; refused, only the sound goes off.
+                         + (pro.leaveMode == .silent && HomeShortcuts.modes.contains(.silent)
+                            ? " " + String(localized: "처음 한 번은 허용을 묻는 창이 떠요. ‘항상 허용’을 눌러야 무음 모드로 바뀌어요.") : "")
+                      : String(localized: "출근하거나 외출할 때 휴대폰을 알아서 조용하게 해요. 소리 끄기, 무음, 방해금지 중에 고를 수 있어요."))
+                     + " " + String(localized: "앱별로 밖에서만 어둡게 하려면 홈에서 각 앱의 ‘어둡게 하는 방법 바꾸기’를 골라 주세요."))
             }
             Section {
                 if let importError {

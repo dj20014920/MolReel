@@ -14,8 +14,12 @@ struct ToggleAutoDimIntent: AppIntent {
         do {
             guard let state = (try? engine.store.loadState()) ?? nil,
                   state.installationId == engine.installationId else { return .result() }
-            _ = engine.dispatch(.settingsChanged(SettingsPatch(enabled: !state.settings.enabled)),
+            let nextEnabled = !state.settings.enabled
+            _ = engine.dispatch(.settingsChanged(SettingsPatch(enabled: nextEnabled)),
                                 actuator: .shortcut(observed: nil))
+            if !nextEnabled {
+                AppRulesFile.update { $0.clearAllPending() }
+            }
         } catch {
             // Leave the ledger untouched; the next timeline read shows the real state.
         }

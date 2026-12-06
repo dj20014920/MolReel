@@ -68,7 +68,7 @@ struct PaywallView: View {
                             .font(.footnote).foregroundStyle(Color.readableSecondary)
                             .accessibilityIdentifier("paywall.terms")
                     }
-                    if let targetId = context.targetId {
+                    if let targetId = context.targetId, model.mode(for: targetId) != .away {
                         Button(String(localized: "무료로 이 앱 하나만 어둡게 하기")) {
                             model.chooseFreeTarget(id: targetId)
                             dismiss()

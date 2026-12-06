@@ -47,7 +47,7 @@ struct TargetTriggers: Equatable {
     }
 }
 
-/// The one shortcut an app needs.
+/// The one unified shortcut an app needs.
 struct ShortcutSlot: Identifiable {
     let id: String
     let template: AutomationTemplate
@@ -55,18 +55,23 @@ struct ShortcutSlot: Identifiable {
 }
 
 extension AppModel {
-    /// One signed shortcut per selected app. The trigger and the comparison app are inside it.
+    /// One signed unified shortcut per selected app. The open/close/notify triggers live inside it.
     func slots(for target: Target) -> [ShortcutSlot] {
         guard let app = TargetCatalog.app(forTargetId: target.id)
                 ?? TargetCatalog.shared.first(where: { $0.bundleId == target.id })
         else { return [] }
-        // The label is the name the shortcut was created under; the guide's deep link needs it exact.
         let name = AutomationTemplate.launcherName(target.label, fallback: app.displayName())
         return [ShortcutSlot(id: "launcher.\(target.id)", template: .launcher(bundleId: app.bundleId), name: name)]
     }
 }
 
-/// Home's app list: one compact section. Each app shows its menu.
+struct ModeEditDraft: Identifiable {
+    let id: String
+    let app: CatalogApp
+    let shortcutName: String?
+}
+
+/// Home's app list: one compact section. Each app shows its menu and chosen mode.
 struct TargetsSections: View {
     @Environment(AppModel.self) private var model
     @Binding var adding: Bool
@@ -123,10 +128,15 @@ struct TargetsSections: View {
 
     private func appRow(_ target: Target) -> some View {
         let name = TargetCatalog.shortName(TargetCatalog.displayName(id: target.id, fallback: target.label))
+        let mode = model.mode(for: target.id)
+        let appKeywords = model.keywords(for: target.id)
+        let launcherOK = model.launcherConnected(target)
+        let notifyOK = model.notifyConnected(target)
+        let connected = mode == .keyword ? (launcherOK && notifyOK) : launcherOK
+        let locked = model.isLocked(target)
+
         return HStack(spacing: 10) {
             AppIconView(url: TargetCatalog.iconURL(forTargetId: target.id), name: name, size: 30)
-            let connected = model.launcherConnected(target)
-            let locked = model.isLocked(target)
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
                     Text(name)
@@ -136,9 +146,20 @@ struct TargetsSections: View {
                         Image(systemName: "checkmark.circle.fill")
                             .font(.footnote)
                             .foregroundStyle(.green)
-                            .accessibilityLabel(String(localized: "연결됐어요"))
+                            .accessibilityLabel(String(localized: "실행 확인됨"))
                             .accessibilityIdentifier("targets.connected.\(target.id)")
                     }
+                }
+                if mode == .keyword {
+                    Text(keywordBadgeText(appKeywords))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("targets.keywordBadge.\(target.id)")
+                } else if mode == .away {
+                    Text(String(localized: "외출할 때만"))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("targets.awayBadge.\(target.id)")
                 }
                 if locked {
                     HStack(spacing: 4) {
@@ -150,8 +171,7 @@ struct TargetsSections: View {
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("targets.locked.\(target.id)")
                 } else if target.entry && !connected {
-                    // Only an app that is switched on and has not been opened through its icon yet needs a nudge.
-                    Text(String(localized: "홈 화면의 새 아이콘으로 한 번 열어 주세요"))
+                    Text(setupHintText(mode: mode, launcherOK: launcherOK, notifyOK: notifyOK))
                         .font(.caption)
                         .foregroundStyle(Color.readableSecondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -162,8 +182,8 @@ struct TargetsSections: View {
             // The switch shows what really happens: an app waiting for Pro reads as off, and switching it on asks.
             Toggle(name, isOn: Binding(get: { target.entry && !locked },
                                        set: { on in
-                                           if on, model.freePlaceTaken(by: target.id) {
-                                               model.paywall = PaywallContext(targetId: target.id)
+                                           if on, locked {
+                                               model.paywall = PaywallContext(targetId: mode == .away ? nil : target.id)
                                            } else {
                                                model.setTargetOn(id: target.id, on: on)
                                            }
@@ -173,19 +193,60 @@ struct TargetsSections: View {
                 .disabled(model.isBusy || !model.canUseEngine)
                 .accessibilityLabel(name)
                 .accessibilityIdentifier("targets.switch.\(target.id)")
-            TriggerMenu(target: target, onReinstall: reinstall(target), onGuide: launcherGuide(target),
-                        onRemove: { pendingDelete = target })
+            TriggerMenu(
+                target: target,
+                mode: mode,
+                onChangeMode: changeMode(target),
+                onReinstall: reinstall(target),
+                onGuide: launcherGuide(target, mode: mode),
+                onRemove: { pendingDelete = target }
+            )
+        }
+    }
+
+    private func keywordBadgeText(_ words: [String]) -> String {
+        if words.count == 1, let first = words.first {
+            return String(localized: "“\(first)” 알림")
+        }
+        if let first = words.first {
+            return String(localized: "“\(first)” 외 \(words.count - 1)명 알림")
+        }
+        return String(localized: "키워드 알림만")
+    }
+
+    private func setupHintText(mode: AppMode, launcherOK: Bool, notifyOK: Bool) -> String {
+        switch mode {
+        case .open:
+            return String(localized: "홈 화면의 새 아이콘으로 한 번 열어 주세요")
+        case .away:
+            return String(localized: "단축어를 추가하고 자동화를 켜 주세요")
+        case .keyword:
+            if !launcherOK {
+                return String(localized: "단축어를 추가하고 자동화 두 개를 켜 주세요")
+            }
+            return String(localized: "단축어에서 아래쪽 ‘알림’ 자동화 실행을 기다리고 있어요")
+        }
+    }
+
+    private func catalogApp(for target: Target) -> CatalogApp? {
+        TargetCatalog.app(forTargetId: target.id)
+            ?? TargetCatalog.shared.first(where: { $0.bundleId == target.id })
+    }
+
+    private func changeMode(_ target: Target) -> (() -> Void)? {
+        guard let app = catalogApp(for: target) else { return nil }
+        let slotName = model.slots(for: target).first?.name
+        return {
+            model.editingMode = ModeEditDraft(id: target.id, app: app, shortcutName: slotName)
         }
     }
 
     /// Reopens the setup steps for an app's own shortcut, with the name it was created under.
-    private func launcherGuide(_ target: Target) -> (() -> Void)? {
+    private func launcherGuide(_ target: Target, mode: AppMode) -> (() -> Void)? {
         guard let slot = model.slots(for: target).first, let name = slot.name,
-              let app = TargetCatalog.app(forTargetId: target.id)
-                ?? TargetCatalog.shared.first(where: { $0.bundleId == target.id })
+              let app = catalogApp(for: target)
         else { return nil }
-        // Opening the steps only shows them; importing again happens on the guide's own button.
-        return { model.launcherGuide = LauncherDraft(app: app, name: name) }
+        return { model.launcherGuide = LauncherDraft(app: app, name: name, mode: mode) }
     }
 
     /// Imports this app's own shortcut again, under the name it was created with.
@@ -193,6 +254,7 @@ struct TargetsSections: View {
         guard let slot = model.slots(for: target).first else { return nil }
         return {
             model.forgetLauncherConnection(targetId: target.id)
+            model.forgetNotifyConnection(targetId: target.id)
             install(slot.template, name: slot.name)
         }
     }
@@ -208,18 +270,26 @@ struct TargetsSections: View {
     }
 }
 
-/// The per-app menu: every app has the same single behavior, so only actions live here.
 private struct TriggerMenu: View {
     @Environment(AppModel.self) private var model
     let target: Target
+    let mode: AppMode
+    let onChangeMode: (() -> Void)?
     let onReinstall: (() -> Void)?
     let onGuide: (() -> Void)?
     let onRemove: () -> Void
 
     var body: some View {
         Menu {
+            if let onChangeMode {
+                Button(String(localized: "어둡게 하는 방법 바꾸기"), systemImage: "slider.horizontal.3", action: onChangeMode)
+            }
             if let onGuide {
-                Button(String(localized: "홈 화면 아이콘 만들기"), systemImage: "plus.app", action: onGuide)
+                Button(
+                    mode == .open ? String(localized: "홈 화면 아이콘 만들기") : String(localized: "단축어 설정 방법"),
+                    systemImage: mode == .open ? "plus.app" : "list.bullet.rectangle",
+                    action: onGuide
+                )
             }
             if let onReinstall {
                 Button(String(localized: "다시 추가"), systemImage: "arrow.down.app", action: onReinstall)
@@ -241,7 +311,7 @@ private struct TriggerMenu: View {
 }
 
 extension View {
-    /// Catalog → triggers, full screen so the list behind never shows through.
+    /// Catalog → mode picker → launcher/shortcut install, full screen so the list behind never shows through.
     func targetPicker(isPresented: Binding<Bool>) -> some View {
         modifier(TargetPickerModifier(isPresented: isPresented))
     }
@@ -255,12 +325,22 @@ private struct TargetPickerModifier: ViewModifier {
         @Bindable var model = model
         // Both covers hang off the whole list; a list row cannot present reliably.
         content.fullScreenCover(isPresented: $isPresented) {
-            TargetSelectionFlow(existing: Set(model.state.settings.targets.map(\.id))) { app, name in
-                model.addLauncherTarget(app, name: name)
+            TargetSelectionFlow(existing: Set(model.state.settings.targets.map(\.id))) { app, name, mode, keywords in
+                model.addLauncherTarget(app, name: name, mode: mode, keywords: keywords)
             }
         }
         .fullScreenCover(item: $model.launcherGuide) { draft in
-            LauncherSetupView(app: draft.app, name: draft.name) { model.launcherGuide = nil }
+            LauncherSetupView(app: draft.app, name: draft.name, mode: draft.mode) { model.launcherGuide = nil }
+        }
+        .sheet(item: $model.editingMode) { draft in
+            AppModeSetupView(
+                app: draft.app,
+                targetId: draft.id,
+                shortcutName: draft.shortcutName,
+                initialMode: model.mode(for: draft.id),
+                initialKeywords: model.keywords(for: draft.id),
+                isEditing: true
+            )
         }
     }
 }
@@ -268,15 +348,30 @@ private struct TargetPickerModifier: ViewModifier {
 struct TargetSelectionFlow: View {
     @Environment(\.dismiss) private var dismiss
     let existing: Set<String>
-    let onApply: (CatalogApp, String) -> Bool
+    let onApply: (CatalogApp, String, AppMode, [String]) -> Bool
     @State private var selectedApp: CatalogApp?
+    @State private var chosenMode: AppMode?
+    @State private var chosenKeywords: [String] = []
 
     var body: some View {
-        if let app = selectedApp {
-            // Guide + installer are now inline in LauncherNameView; onDone dismisses the whole flow.
-            LauncherNameView(app: app, onBack: { selectedApp = nil },
-                             onCreate: { onApply(app, $0) },
-                             onDone: { dismiss() })
+        if let app = selectedApp, let mode = chosenMode {
+            LauncherNameView(
+                app: app,
+                mode: mode,
+                onBack: { chosenMode = nil },
+                onCreate: { onApply(app, $0, mode, chosenKeywords) },
+                onDone: { dismiss() }
+            )
+        } else if let app = selectedApp {
+            AppModeSetupView(
+                app: app,
+                isEditing: false,
+                onBack: { selectedApp = nil },
+                onNext: { mode, words in
+                    chosenKeywords = words
+                    chosenMode = mode
+                }
+            )
         } else {
             TargetCatalogSheet(existing: existing) { selectedApp = $0 }
         }
@@ -287,10 +382,12 @@ struct LauncherDraft: Identifiable {
     let id = UUID()
     let app: CatalogApp
     let name: String
+    var mode: AppMode = .open
 }
 
 private struct LauncherNameView: View {
     let app: CatalogApp
+    let mode: AppMode
     let onBack: () -> Void
     /// Called once the user confirms: adds the target to the model. False keeps this screen open.
     let onCreate: (String) -> Bool
@@ -301,6 +398,14 @@ private struct LauncherNameView: View {
 
     private var defaultName: String {
         TargetCatalog.shortName(app.displayName()) + Self.nameMarker
+    }
+
+    private var summaryText: String {
+        switch mode {
+        case .open: return String(localized: "이 앱을 열 때만 어두워져요.")
+        case .keyword: return String(localized: "고른 친구 알림 뒤 다음에 열 때 어두워져요.")
+        case .away: return String(localized: "집 밖에서 이 앱을 열 때만 어두워져요.")
+        }
     }
 
     @State private var showingInstaller = false
@@ -314,14 +419,14 @@ private struct LauncherNameView: View {
                         AppIconView(url: app.iconURL, name: app.displayName(), size: 44)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(app.displayName()).font(.body.weight(.medium))
-                            Text(String(localized: "이 앱을 열 때만 어두워져요."))
+                            Text(summaryText)
                                 .font(.footnote).foregroundStyle(.secondary)
                         }
                     }
                 }
                 // ── Guide steps (inline, no extra screen) ─────────────────
                 Section {
-                    LauncherSteps(step1Done: false)
+                    LauncherSteps(step1Done: false, mode: mode)
                 }
             }
             // ── Create button: pinned so it is reachable without scrolling past the pictures ──
@@ -334,7 +439,7 @@ private struct LauncherNameView: View {
                 .padding(.vertical, 8)
                 .background(.bar)
             }
-            .navigationTitle(String(localized: "아이콘 만들기"))
+            .navigationTitle(mode == .open ? String(localized: "아이콘 만들기") : String(localized: "단축어 만들기"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -374,15 +479,14 @@ private struct LauncherSteps: View {
     /// true  → shown after 만들기 was already tapped (menu re-setup path): step ① is done.
     /// false → shown before 만들기 is tapped (new inline flow): step ① is a pending instruction.
     var step1Done: Bool = true
+    var mode: AppMode = .open
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             if step1Done {
-                // Already tapped 만들기; show ① as completed.
                 Label(String(localized: "① 단축어를 만들었어요. ②부터 이어서 해 주세요."), systemImage: "checkmark.circle.fill")
                     .foregroundStyle(.secondary)
             } else {
-                // ① is the very next action — shown as a plain pending step.
                 Text(String(localized: "① ‘만들기’를 눌러 주세요. 곧 단축어 가져오기 창이 열려요."))
             }
         }
@@ -403,13 +507,23 @@ private struct LauncherSteps: View {
                 .font(.footnote).foregroundStyle(.secondary)
         }
         .padding(.leading, 18)
-        step(String(localized: "④ 화살표(›)를 눌러 ‘자동화’를 켜 주세요."), image: "guideSwitch")
-        step(String(localized: "⑤ 맨 위 이름을 눌러, ‘홈 화면에 추가’를 선택해 주세요."), image: "guideIcon")
-        Text(String(localized: "사진을 고른 뒤 오른쪽 위 파란색 체크(✓)를 누르면 홈 화면에 추가돼요."))
+        if mode == .keyword {
+            step(String(localized: "④ 두 가지 ‘자동화’를 모두 켜 주세요: 위쪽 ‘앱이 열리거나 닫힐 때’와 아래쪽 ‘앱에서 알림을 수신할 때’의 화살표(›)를 각각 눌러 켜 주세요."), image: "guideSwitch")
+        } else {
+            step(String(localized: "④ 위쪽 화살표(›)를 눌러 ‘자동화’를 켜 주세요."), image: "guideSwitch")
+        }
+        if mode == .open {
+            step(String(localized: "⑤ 맨 위 이름을 눌러, ‘홈 화면에 추가’를 선택해 주세요."), image: "guideIcon")
+            Text(String(localized: "사진을 고른 뒤 오른쪽 위 파란색 체크(✓)를 누르면 홈 화면에 추가돼요."))
+                .font(.footnote).foregroundStyle(.secondary)
+                .padding(.leading, 18)
+            step(String(localized: "⑥ 새 아이콘을 눌러 보세요. 처음에만 뜨는 창 두 개는 ‘허용’, ‘항상 허용’을 눌러 주세요."), image: "guideAllow")
+        } else {
+            step(String(localized: "⑤ 이제 평소처럼 앱을 열거나 알림을 받아 보세요. 처음 한 번 뜨는 창은 ‘허용’, ‘항상 허용’을 눌러 주세요."), image: "guideAllow")
+        }
+        Text(String(localized: "동작하지 않으면 단축어 앱 › 자동화에서 스위치가 켜져 있는지 확인해 주세요."))
             .font(.footnote).foregroundStyle(.secondary)
             .padding(.leading, 18)
-        // iOS asks twice on a shortcut's first run: once to let it ask MolReel, once to change the setting.
-        step(String(localized: "⑥ 새 아이콘을 눌러 보세요. 처음에만 뜨는 창 두 개는 ‘허용’, ‘항상 허용’을 눌러 주세요."), image: "guideAllow")
     }
 
     /// The pictures are decorative (the text says the same), so VoiceOver skips them.
@@ -429,6 +543,7 @@ private struct LauncherSteps: View {
 private struct LauncherSetupView: View {
     let app: CatalogApp
     let name: String
+    let mode: AppMode
     let onDone: () -> Void
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
@@ -455,12 +570,14 @@ private struct LauncherSetupView: View {
                     }
                 }
                 Section {
-                    LauncherSteps()
+                    LauncherSteps(step1Done: true, mode: mode)
                 }
                 Section {
                     Button {
                         // Importing again may replace the shortcut and switch its automation off, so the app must be checked again.
-                        model.forgetLauncherConnection(targetId: TargetCatalog.targetId(for: app))
+                        let targetId = TargetCatalog.targetId(for: app)
+                        model.forgetLauncherConnection(targetId: targetId)
+                        model.forgetNotifyConnection(targetId: targetId)
                         showingInstaller = true
                     } label: {
                         Label(String(localized: "단축어 추가"), systemImage: "plus.app")

@@ -211,18 +211,21 @@ final class ReelDimUITests: XCTestCase {
         search.tap()
         search.typeText("쓰레드")
         XCTAssertFalse(app.buttons["catalog.com.iwilab.KakaoTalk"].exists)
-        // Choosing the app goes straight to the icon screen; going back saves nothing.
+        // Choosing the app goes to mode setup, then the icon screen; going back saves nothing.
         tap("catalog.com.burbn.barcelona")
+        tap("mode.next")
         XCTAssertTrue(app.descendants(matching: .any)["launcher.guideHint"].waitForExistence(timeout: 5))
         scrollUntilExists(app.buttons["launcher.create"])
         // Guide steps are now shown inline on this screen, above the create button.
         capture("launcher-name")
+        app.buttons["뒤로"].tap()
         app.buttons["뒤로"].tap()
         tap("catalog.cancel")
         XCTAssertFalse(app.descendants(matching: .any)["targets.menu.com.burbn.barcelona"].exists)
 
         openAppPicker()
         tap("catalog.com.burbn.barcelona")
+        tap("mode.next")
         XCTAssertTrue(app.descendants(matching: .any)["launcher.guideHint"].waitForExistence(timeout: 5))
         tap("launcher.create")
         closeShareSheetIfPresent()
@@ -250,6 +253,7 @@ final class ReelDimUITests: XCTestCase {
         XCTAssertFalse(app.switches.firstMatch.exists)
         tap("app.picker")
         tap("catalog.com.burbn.instagram")
+        tap("mode.next")
         XCTAssertTrue(app.descendants(matching: .any)["launcher.guideHint"].waitForExistence(timeout: 5))
         tap("launcher.create")
         closeShareSheetIfPresent()

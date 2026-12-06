@@ -27,7 +27,8 @@ struct ToggleWidgetTargetIntent: AppIntent {
                   state.installationId == engine.installationId else { return .result() }
             var targets = state.settings.targets
             guard let index = targets.firstIndex(where: { $0.id == targetId }) else { return .result() }
-            if targets[index].entry {
+            let turningOff = targets[index].entry
+            if turningOff {
                 targets[index].entry = false
                 targets[index].notification = false
                 targets[index].verifiedWording = false
@@ -38,6 +39,9 @@ struct ToggleWidgetTargetIntent: AppIntent {
             }
             _ = engine.dispatch(.settingsChanged(SettingsPatch(targets: targets)),
                                 actuator: .shortcut(observed: nil))
+            if turningOff {
+                AppRulesFile.update { $0.clearPending(targetId: targetId) }
+            }
             engine.reevaluateReadiness()
         } catch {
             // Leave the ledger untouched; the next timeline read shows the real state.

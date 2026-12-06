@@ -118,7 +118,6 @@ final class LayoutSafetyTests: XCTestCase {
             XCTAssertTrue(app.descendants(matching: .any)["home.place"].firstMatch.waitForExistence(timeout: 5), language)
             capture("layout-\(language)-large-home-mode")
             reveal(app.switches["home.mute"])
-            reveal(app.switches["home.awayOnly"])
             reveal(app.buttons["home.install.arrive"])
             reveal(app.descendants(matching: .any)["home.removal"].firstMatch)
             app.terminate()
