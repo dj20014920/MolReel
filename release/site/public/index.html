@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="MolReel setup, support, and privacy. Dim only the apps you pick, or only when a saved keyword notification arrives.">
+<title>MolReel — Support &amp; Privacy</title>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><img src="icon.png" width="64" height="64" alt=""><a href="#support">MolReel</a><nav aria-label="Page"><a href="#support">Support</a><a href="#privacy">Privacy</a><a href="#ko" lang="ko">한국어</a></nav></header>
+<main>
+<section id="support">
+<h1>Your screen.<br>Your eyes only.</h1>
+<p>These setup and privacy notes apply to MolReel iOS 1.4.0 and Android 1.3.0. Pick the apps you want dimmed: when one opens, the screen dims right away, and when you leave, it returns to normal.</p>
+<p><strong>Free and Pro:</strong> One chosen app dims for free (every time you open it). <strong>MolReel Pro</strong> is a one-time purchase with a 7-day free trial (nothing is charged automatically) that unlocks up to 20 apps, per-app modes including <strong>Keyword Alerts</strong> (dim only after a notification containing a saved name or keyword arrives), <strong>Away mode</strong> (dim only away from home, and quiet your phone when you leave), and full widget customization.</p>
+<h2>Set up on iPhone (iOS 1.4.0)</h2>
+<ol><li>Use iOS 27 or later and Apple Shortcuts. Choose an app from MolReel’s catalog and pick its mode: every time you open it (free for 1 app), only after a saved keyword alert (Pro), or only away from home (Pro).</li><li>Tap Create to add the app’s ready-made shortcut, add its icon to your Home Screen, and approve the prompts shown the first time it runs.</li><li>For Keyword Alerts or Away mode, keep the automations inside the shortcut switched on in Apple Shortcuts.</li></ol>
+<p>You can pause all apps or a single app from the home screen widget or inside MolReel, and adjust how dark it gets in iPhone Settings → Accessibility → Display &amp; Text Size → Reduce White Point.</p>
+<h2>Set up on Android (1.3.0)</h2>
+<ol><li>Use Android 10 or later. Choose the apps to dim, choose a target brightness (1–100%, default 15%), and pick each app’s mode: every open, Keyword Alerts (Pro), or Away from home (Pro).</li><li>Tap “Turn on”, read the accessibility disclosure, and tap “Agree”. Then enable MolReel in Settings › Accessibility.</li><li>If you enable Pro Keyword Alerts, read the notification disclosure and allow Notification Access for MolReel so it can match your saved keywords locally when a notification arrives.</li></ol>
+<p>MolReel never changes your system brightness setting or adaptive brightness. If you move the brightness slider inside a dimmed app, MolReel leaves the screen to you until you leave that app. Turning the service off or uninstalling restores everything immediately.</p>
+<h2>If something does not work</h2>
+<ul><li>Check each app’s mode, its switch, and system permissions (Accessibility, optional Notification Access for Pro Keyword Alerts, and optional Location/Do Not Disturb for Pro Away mode).</li><li>On iPhone, you can disable or delete Shortcuts automations anytime in Apple Shortcuts.</li><li>MolReel does not lock apps, detect video playback, disable HDR, or promise health benefits. It is independent of Instagram, Meta, and the apps you pick.</li></ul>
+<p>Need help? <a href="mailto:studio@cdjstudio.xyz?subject=MolReel%20support">Email studio@cdjstudio.xyz</a>. Include your OS version and what happened. Do not send passwords, private messages, or authentication codes.</p>
+</section>
+<section id="privacy">
+<h2>MolReel privacy policy</h2>
+<p>Effective December 7, 2026 (updates iOS 1.4.0 and Android 1.3.0 with Pro-only Keyword Alerts and optional local notification matching). Previous versions: November 29, 2026; November 19, 2026. Developer: Dongjun Choo / CDJ Studio. Applies to MolReel for iOS and Android.</p>
+<h3>Android accessibility service (Android 1.1.0 and later)</h3>
+<p>MolReel for Android uses the Android AccessibilityService API for one purpose: to know which app is on screen, so the screen can be dimmed the moment an app you chose opens and restored when you leave. MolReel receives only window-change events (the package and screen name of the app in front). It does not read screen content, what you type, or your messages, and it does not perform actions for you. This information is used on the device at that moment and discarded; it is never stored, sent, or shared. MolReel shows this disclosure in the app and asks for your consent before you turn the service on, and does nothing without it. You can turn it off anytime in Settings › Accessibility.</p>
+<h3>Optional Notification Access for Pro Keyword Alerts (Android 1.3.0 and iOS 1.4.0)</h3>
+<p>Keyword Alert mode is an optional Pro feature that dims a chosen app only when you receive a notification containing a name or keyword you entered.</p>
+<ul><li><strong>On Android:</strong> If you enable Keyword Alerts for an app, MolReel shows an explicit in-app disclosure before asking you to allow Android Notification Access (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>). When a notification arrives for a keyword-mode app, MolReel inspects the notification title and text strictly in memory on your device only to check whether one of your saved keywords matches. Raw notification text, sender names, and messages are never saved to disk, never logged to files, never transmitted off your device, and never shared with anyone. Everything except Keyword Alerts works without Notification Access, and you can revoke it anytime in Settings › Notification access.</li><li><strong>On iPhone:</strong> Apple Shortcuts handles the notification trigger on-device and passes notification title, subtitle, and body locally to MolReel’s <code>DecideDimIntent</code> only to check saved keyword matches in memory. Nothing is saved, logged, or uploaded.</li></ul>
+<h3>Location and Do Not Disturb for Away mode (Pro, optional)</h3>
+<p><strong>Android (1.2.0 and later):</strong> MolReel collects location data to enable Away mode, even when the app is closed or not in use. When you tap “Set my home”, it reads your precise location once and saves only that point (latitude and longitude) on your phone. Google Play services checks on the device whether you enter or leave the ~150 m area around that point (requiring “Allow all the time”). MolReel stores only home’s coordinates, whether you are home or away, and the last arrival/departure timestamp locally on the device—never sent, shared, or used for ads. Do Not Disturb access, if granted, is used only to change sound mode when leaving/arriving home. Everything except Away mode works without location or DND access.</p>
+<p><strong>iPhone (1.3.0 and later):</strong> Apple’s Shortcuts app detects arriving at and leaving home with its own automations. MolReel has no location permission on iPhone, never receives coordinates, and only receives “arrived” or “left”.</p>
+<h3>MolReel Pro purchases, trial, and network access</h3>
+<p>MolReel Pro is a one-time purchase through the App Store (iOS) or Google Play (Android), with a 7-day free trial. Apple or Google processes purchases under its own privacy policy; MolReel never receives your payment details, name, or email address. On iPhone, the trial uses a free App Store product whose purchase date records the trial start on your Apple Account. On Android, the trial start timestamp is kept locally and in Google Block Store (part of Google Play services, synced only if device backup is on) solely to prevent restarting a trial after reinstall. On Android, the Google Play Billing library merges <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> permissions strictly to buy and restore Pro. MolReel operates no servers of its own.</p>
+<h3>Processing stays on your device</h3>
+<p>MolReel has no advertising SDK, no analytics SDK, and no MolReel accounts. It does not upload app lists, keywords, notifications, brightness levels, location, or device identifiers. Chosen apps, per-app modes, user-entered keywords, and local diagnostics remain strictly on-device. An iOS Keychain installation identifier may persist across app deletion under standard iOS Keychain behavior and is never transmitted.</p>
+<h3>Your choices and deletion</h3>
+<p>You can edit or clear keywords, switch modes, pause dimming, revoke Accessibility / Notification / Location / DND permissions in System Settings, delete data inside the app, uninstall MolReel, or remove iPhone Shortcuts automations at any time. No MolReel server database exists to delete.</p>
+<h3>Support and hosting</h3>
+<p>If you email support or share diagnostics via the system share sheet, we receive only what you choose to send to answer your request. This static support website has no analytics, cookies, or tracking; its host (Cloudflare Pages) processes standard request metadata such as IP addresses to deliver the site.</p>
+<h3>Contact and changes</h3>
+<p>Questions or privacy requests: <a href="mailto:studio@cdjstudio.xyz?subject=MolReel%20privacy">studio@cdjstudio.xyz</a>. Policy updates are published here with an updated effective date.</p>
+</section>
+<section id="ko" lang="ko">
+<h2>내 화면은 나만 보게</h2>
+<p>아래 안내와 개인정보 처리방침은 MolReel iOS 1.4.0 및 Android 1.3.0 기준이에요. 어둡게 할 앱을 고르면 열 때마다 화면이 어두워지고, 나오면 원래대로 돌아와요.</p>
+<p><strong>무료와 Pro:</strong> 앱 1개는 ‘열 때마다 어둡게’ 기능을 무료로 쓸 수 있어요. <strong>MolReel Pro</strong>는 한 번만 결제(구독 아님, 7일 무료 체험 후 자동 결제 없음)하면 최대 20개 앱과 앱별 동작 방식—<strong>특정 친구/키워드 알림만 어둡게(Pro 전용)</strong>, <strong>외출 모드(집 밖에서만 어둡게 + 외출 시 자동 무음/방해금지)</strong>, 위젯 자유 배치를 모두 사용할 수 있어요.</p>
+<h3>iPhone 설정 (1.4.0)</h3>
+<ol><li>iOS 27 이상과 Apple 단축어 앱이 필요해요. 앱 목록에서 고른 뒤 ‘이 앱을 열 때’(1개 무료), ‘특정 친구 알림이 올 때’(Pro), ‘집을 나섰을 때’(Pro) 중 방식을 고릅니다.</li><li>만들기를 눌러 단축어를 추가하고, 홈 화면에 아이콘을 놓은 뒤 첫 실행 권한 창에서 허용해 주세요.</li><li>키워드 알림이나 외출 모드를 쓰려면 단축어 앱에서 해당 자동화 스위치가 켜져 있어야 해요.</li></ol>
+<p>위젯이나 앱 스위치로 전체 또는 앱 하나만 잠시 끌 수 있고, 어두운 정도는 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 화이트 포인트 줄이기에서 정해요.</p>
+<h3>Android 설정 (1.3.0)</h3>
+<ol><li>Android 10 이상에서 어둡게 할 앱과 목표 밝기(1–100%, 기본 15%), 앱별 방식(열 때/키워드 알림 Pro/외출 Pro)을 고릅니다.</li><li>‘켜기’ → 접근성 안내 동의 → 설정 › 접근성에서 MolReel을 켜 주세요.</li><li>Pro 키워드 알림을 켠 경우 앱 내 고지 동의 후 알림 접근 권한을 허용하면, 저장해 둔 키워드가 포함된 알림이 왔을 때만 기기 안에서 로컬로 판단해 어둡게 해요.</li></ol>
+<p>시스템 밝기 설정과 자동 밝기는 바꾸지 않으며, 앱 안에서 밝기 막대를 직접 움직이면 나갈 때까지 사용자 조작을 우선해요. 서비스를 끄거나 앱을 삭제하면 즉시 원래대로 돌아옵니다.</p>
+<p>문의: <a href="mailto:studio@cdjstudio.xyz?subject=MolReel%20문의">studio@cdjstudio.xyz</a></p>
+<h2>개인정보 처리방침</h2>
+<p>시행일: 2026년 12월 7일 (iOS 1.4.0 / Android 1.3.0 Pro 전용 키워드 알림 및 선택적 로컬 알림 매칭 안내 추가). 이전 시행일: 2026년 11월 29일, 2026년 11월 19일. 개발자: Dongjun Choo / CDJ Studio.</p>
+<p><strong>Android 접근성 서비스 (1.1.0 이상):</strong> MolReel은 Android <code>AccessibilityService</code> API를 지금 화면에 어떤 앱이 열려 있는지 알아내 고른 앱을 여는 순간 화면을 어둡게 하고 나갈 때 되돌리는 단일 목적에만 사용합니다. 화면 내용, 입력 문자, 메시지 본문은 읽지 않으며 사용자 대신 조작하지 않습니다. 기기 내 메모리에서 즉시 판단 후 폐기하며 저장·전송·공유하지 않습니다. 명시적 동의 없이 동작하지 않으며 설정 › 접근성에서 언제든 끌 수 있습니다.</p>
+<p><strong>Pro 키워드 알림을 위한 선택적 알림 접근 (Android 1.3.0 / iOS 1.4.0):</strong> 키워드 알림 모드는 사용자가 직접 적은 이름이나 키워드가 들어 있는 알림을 받았을 때만 해당 앱을 어둡게 하는 선택적 Pro 기능입니다.</p>
+<ul><li><strong>Android:</strong> 키워드 알림 기능을 켜고 권한을 연결할 때 앱 안에서 먼저 목적을 설명하고 동의를 받은 뒤 시스템 알림 접근(<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>)을 요청합니다. 키워드 모드로 설정된 앱의 알림이 오면 알림 제목·본문은 오직 기기 메모리 안에서 사용자가 저장한 키워드 포함 여부를 판별하는 데만 즉시 사용되고, 알림 원문·발신자·대화는 디스크에 저장하거나 파일로 기록하거나 외부 서버로 전송·공유하지 않습니다. 알림 접근을 허용하지 않아도 키워드 알림 외 모든 기능을 사용할 수 있으며, 설정 › 알림 접근에서 언제든 철회할 수 있습니다.</li><li><strong>iPhone:</strong> Apple 단축어가 알림 트리거를 받아 제목·부제·본문을 기기 내부의 <code>DecideDimIntent</code>로만 로컬 전달해 메모리에서 키워드 일치 여부만 확인하며, 저장·전송·업로드하지 않습니다.</li></ul>
+<p><strong>Pro 외출 모드의 위치 및 방해금지 접근 (선택):</strong> Android(1.2.0 이상)에서는 ‘집 설정하기’ 시 정확한 좌표를 한 번 저장한 뒤 Google Play 서비스가 기기 내에서 집 반경 약 150m 출입 여부만 판단합니다(‘항상 허용’ 필요). 집 좌표와 집/외출 상태만 기기에 남기며 외부 전송·광고 공유는 없습니다. 방해금지 접근은 외출/귀가 시 소리·방해금지 전환에만 사용합니다. iPhone(1.3.0 이상)에서는 Apple 단축어가 위치를 확인하며 MolReel은 위치 권한이나 좌표를 받지 않고 ‘도착’/‘출발’ 신호만 받습니다.</p>
+<p><strong>Pro 결제, 7일 무료 체험 및 네트워크 권한:</strong> 결제는 App Store와 Google Play에서 처리되며 MolReel은 결제 수단·이름·이메일을 수집하지 않습니다. Android에서는 Google Play 결제 라이브러리 연동과 Pro 구매/복원을 위해 <code>INTERNET</code> 및 <code>ACCESS_NETWORK_STATE</code> 권한을 사용하며, 재설치 시 체험 중복 방지를 위해 체험 시작 시각만 Google Block Store에 저장합니다. MolReel 자체 서버, 광고 SDK, 분석 SDK, 계정은 없습니다.</p>
+<p><strong>삭제 및 문의:</strong> 앱 내 설정, 시스템 설정(접근성·알림 접근·위치·방해금지), 단축어 삭제 또는 앱 삭제를 통해 언제든 중단·삭제할 수 있습니다. 정적 지원 페이지는 쿠키/분석을 쓰지 않으며 Cloudflare Pages 호스팅 과정에서 표준 접속 로그가 처리될 수 있습니다. 개인정보 문의: <a href="mailto:studio@cdjstudio.xyz?subject=MolReel%20개인정보">studio@cdjstudio.xyz</a>.</p>
+</section>
+</main><footer>© 2026 Dongjun Choo · MolReel</footer>
+</body></html>
