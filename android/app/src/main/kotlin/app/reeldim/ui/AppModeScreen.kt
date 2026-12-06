@@ -44,6 +44,9 @@ data class EditingApp(
     val label: String,
     val isNew: Boolean,
     val preferredMode: AppMode? = null,
+    val draftMode: AppMode? = null,
+    val draftKeywords: List<String>? = null,
+    val draftInput: String = "",
 )
 
 @Composable
@@ -68,18 +71,23 @@ fun AppModeScreen(ui: Ui, editing: EditingApp, actions: Actions) {
     var selectedMode by remember(editing.id) {
         mutableStateOf(
             editing.preferredMode
+                ?: editing.draftMode
                 ?: if (editing.isNew) AppMode.OPEN else ui.appModes[editing.id] ?: AppMode.OPEN,
         )
     }
+    var draftKeywords by remember(editing.id) {
+        mutableStateOf(editing.draftKeywords ?: if (editing.isNew) emptyList() else ui.keywordsByApp[editing.id].orEmpty())
+    }
+    var draft by remember(editing.id) { mutableStateOf(editing.draftInput) }
     LaunchedEffect(editing.preferredMode, unlocked) {
         if (unlocked && editing.preferredMode != null) {
             selectedMode = editing.preferredMode
+            actions.updateEditingDraft(editing.preferredMode, draftKeywords, draft)
         }
     }
-    var draftKeywords by remember(editing.id) {
-        mutableStateOf(if (editing.isNew) emptyList() else ui.keywordsByApp[editing.id].orEmpty())
+    LaunchedEffect(selectedMode, draftKeywords, draft) {
+        actions.updateEditingDraft(selectedMode, draftKeywords, draft)
     }
-    var draft by remember(editing.id) { mutableStateOf("") }
 
     val finalKeywords = remember(draftKeywords, draft) {
         if (draft.isBlank()) draftKeywords else KeywordMatcher.clean(draftKeywords + draft)

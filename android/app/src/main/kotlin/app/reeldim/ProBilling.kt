@@ -2,6 +2,8 @@ package app.reeldim
 
 import android.app.Activity
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import com.android.billingclient.api.AcknowledgePurchaseParams
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingClient.BillingResponseCode
@@ -41,6 +43,7 @@ class ProBilling(
     private var ui = BillingUi()
     /** The user pressed "Restore purchase": say so if Play knows of no purchase. */
     private var restoreAsked = false
+    private val main = Handler(Looper.getMainLooper())
 
     private val client = BillingClient.newBuilder(context.applicationContext)
         .setListener(this)
@@ -55,11 +58,20 @@ class ProBilling(
         connecting = true
         client.startConnection(object : BillingClientStateListener {
             override fun onBillingSetupFinished(result: BillingResult) {
-                connecting = false
-                if (result.responseCode == BillingResponseCode.OK) load() else publish(ui.copy(unavailable = true))
+                main.post {
+                    connecting = false
+                    if (result.responseCode == BillingResponseCode.OK) {
+                        load()
+                    } else {
+                        restoreAsked = false
+                        publish(ui.copy(unavailable = true))
+                    }
+                }
             }
 
-            override fun onBillingServiceDisconnected() = Unit // enableAutoServiceReconnection reconnects on the next call
+            override fun onBillingServiceDisconnected() {
+                main.post { connecting = false }
+            }
         })
     }
 
@@ -70,14 +82,22 @@ class ProBilling(
 
     private fun load() {
         client.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.INAPP).build()) { result, list ->
-            // Only a successful answer may take Pro away (a refund); no network must never lock anyone out.
-            if (result.responseCode == BillingResponseCode.OK) handle(list, authoritative = true)
+            main.post {
+                // Only a successful answer may take Pro away (a refund); no network must never lock anyone out.
+                if (result.responseCode == BillingResponseCode.OK) {
+                    handle(list, authoritative = true)
+                } else {
+                    restoreAsked = false
+                }
+            }
         }
         val product = QueryProductDetailsParams.Product.newBuilder().setProductId(PRODUCT).setProductType(BillingClient.ProductType.INAPP).build()
         client.queryProductDetailsAsync(QueryProductDetailsParams.newBuilder().setProductList(listOf(product)).build()) { result, found ->
-            details = found.productDetailsList.firstOrNull()
-            val offer = details?.let { it.oneTimePurchaseOfferDetailsList?.firstOrNull() ?: it.oneTimePurchaseOfferDetails }
-            publish(ui.copy(unavailable = result.responseCode != BillingResponseCode.OK || offer == null, price = offer?.formattedPrice))
+            main.post {
+                details = found.productDetailsList.firstOrNull()
+                val offer = details?.let { it.oneTimePurchaseOfferDetailsList?.firstOrNull() ?: it.oneTimePurchaseOfferDetails }
+                publish(ui.copy(unavailable = result.responseCode != BillingResponseCode.OK || offer == null, price = offer?.formattedPrice))
+            }
         }
     }
 
@@ -91,11 +111,13 @@ class ProBilling(
     }
 
     override fun onPurchasesUpdated(result: BillingResult, purchases: List<Purchase>?) {
-        when (result.responseCode) {
-            BillingResponseCode.OK -> handle(purchases.orEmpty(), authoritative = false)
-            BillingResponseCode.USER_CANCELED -> onMessage(R.string.paywall_cancelled)
-            BillingResponseCode.ITEM_ALREADY_OWNED -> load()
-            else -> onMessage(R.string.paywall_error)
+        main.post {
+            when (result.responseCode) {
+                BillingResponseCode.OK -> handle(purchases.orEmpty(), authoritative = false)
+                BillingResponseCode.USER_CANCELED -> onMessage(R.string.paywall_cancelled)
+                BillingResponseCode.ITEM_ALREADY_OWNED -> load()
+                else -> onMessage(R.string.paywall_error)
+            }
         }
     }
 

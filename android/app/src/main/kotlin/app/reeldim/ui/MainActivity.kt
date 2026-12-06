@@ -121,6 +121,11 @@ class MainActivity : ComponentActivity() {
         paywall = savedInstanceState?.getBoolean(PAYWALL) ?: false
         paywallApp = savedInstanceState?.getString(PAYWALL_APP)
         locStep = savedInstanceState?.getInt(LOC_STEP) ?: 0
+        placePicker = savedInstanceState?.getBoolean(PLACE_PICKER) ?: false
+        offHint = savedInstanceState?.getBoolean(OFF_HINT) ?: false
+        widgetLayout = savedInstanceState?.getBoolean(WIDGET_LAYOUT) ?: false
+        openPicker = savedInstanceState?.getBoolean(OPEN_PICKER) ?: false
+        notice = savedInstanceState?.getInt(NOTICE)?.takeIf { it != 0 }
         showNotifyDisclosure = savedInstanceState?.getBoolean(NOTIFY_DISCLOSURE) ?: false
         val editId = savedInstanceState?.getString(EDITING_APP_ID)
         val editLabel = savedInstanceState?.getString(EDITING_APP_LABEL)
@@ -130,6 +135,9 @@ class MainActivity : ComponentActivity() {
                 label = editLabel,
                 isNew = savedInstanceState.getBoolean(EDITING_APP_NEW, false),
                 preferredMode = savedInstanceState.getString(EDITING_APP_MODE)?.let(AppMode::fromRaw),
+                draftMode = savedInstanceState.getString(EDITING_APP_DRAFT_MODE)?.let(AppMode::fromRaw),
+                draftKeywords = savedInstanceState.getStringArrayList(EDITING_APP_DRAFT_KEYWORDS)?.toList(),
+                draftInput = savedInstanceState.getString(EDITING_APP_DRAFT_INPUT).orEmpty(),
             )
         }
         pendingProMode = savedInstanceState?.getString(PENDING_PRO_MODE)?.let(AppMode::fromRaw)
@@ -189,12 +197,20 @@ class MainActivity : ComponentActivity() {
         outState.putBoolean(PAYWALL, paywall)
         outState.putString(PAYWALL_APP, paywallApp)
         outState.putInt(LOC_STEP, locStep)
+        outState.putBoolean(PLACE_PICKER, placePicker)
+        outState.putBoolean(OFF_HINT, offHint)
+        outState.putBoolean(WIDGET_LAYOUT, widgetLayout)
+        outState.putBoolean(OPEN_PICKER, openPicker)
+        notice?.let { outState.putInt(NOTICE, it) }
         outState.putBoolean(NOTIFY_DISCLOSURE, showNotifyDisclosure)
         editingApp?.let {
             outState.putString(EDITING_APP_ID, it.id)
             outState.putString(EDITING_APP_LABEL, it.label)
             outState.putBoolean(EDITING_APP_NEW, it.isNew)
             it.preferredMode?.let { mode -> outState.putString(EDITING_APP_MODE, mode.raw) }
+            it.draftMode?.let { mode -> outState.putString(EDITING_APP_DRAFT_MODE, mode.raw) }
+            it.draftKeywords?.let { kws -> outState.putStringArrayList(EDITING_APP_DRAFT_KEYWORDS, ArrayList(kws)) }
+            outState.putString(EDITING_APP_DRAFT_INPUT, it.draftInput)
         }
         pendingProMode?.let { outState.putString(PENDING_PRO_MODE, it.raw) }
     }
@@ -388,6 +404,21 @@ class MainActivity : ComponentActivity() {
             refresh()
         }
 
+        override fun updateEditingDraft(mode: AppMode, keywords: List<String>, input: String) {
+            val current = editingApp ?: return
+            val clearedPreferred = if (current.preferredMode != null && current.preferredMode != mode) null else current.preferredMode
+            if (current.preferredMode == clearedPreferred && current.draftMode == mode && current.draftKeywords == keywords && current.draftInput == input) {
+                return
+            }
+            editingApp = current.copy(
+                preferredMode = clearedPreferred,
+                draftMode = mode,
+                draftKeywords = keywords,
+                draftInput = input,
+            )
+            refresh()
+        }
+
         override fun saveAppMode(id: String, label: String, mode: AppMode, keywords: List<String>, isNew: Boolean) {
             if (mode.requiresPro && !prefs.pro.hasPro(System.currentTimeMillis())) {
                 pendingProMode = mode
@@ -556,6 +587,7 @@ interface Actions {
     fun startAddApp(app: InstalledApp)
     fun editApp(id: String)
     fun closeAppMode()
+    fun updateEditingDraft(mode: AppMode, keywords: List<String>, input: String)
     fun saveAppMode(id: String, label: String, mode: AppMode, keywords: List<String>, isNew: Boolean)
     fun setAppOn(id: String, on: Boolean)
     fun pickerShown()
@@ -599,4 +631,12 @@ private const val EDITING_APP_ID = "editingAppId"
 private const val EDITING_APP_LABEL = "editingAppLabel"
 private const val EDITING_APP_NEW = "editingAppNew"
 private const val EDITING_APP_MODE = "editingAppMode"
+private const val EDITING_APP_DRAFT_MODE = "editingAppDraftMode"
+private const val EDITING_APP_DRAFT_KEYWORDS = "editingAppDraftKeywords"
+private const val EDITING_APP_DRAFT_INPUT = "editingAppDraftInput"
+private const val PLACE_PICKER = "placePicker"
+private const val OFF_HINT = "offHint"
+private const val WIDGET_LAYOUT = "widgetLayout"
+private const val OPEN_PICKER = "openPicker"
+private const val NOTICE = "notice"
 private const val PENDING_PRO_MODE = "pendingProMode"

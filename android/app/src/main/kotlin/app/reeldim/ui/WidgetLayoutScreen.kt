@@ -26,7 +26,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -51,7 +53,7 @@ fun WidgetLayoutScreen(widgetId: Int?, columns: Int, onDone: () -> Unit) {
     val pro = remember { prefs.pro.hasPro(System.currentTimeMillis()) }
     var base by remember { mutableStateOf(prefs.widgetLayout) }
     var own by remember { mutableStateOf(widgetId?.let { prefs.widgetOverride(it) } ?: List(WidgetLayout.COUNT) { "follow" }) }
-    var picking by remember { mutableStateOf<Int?>(null) }
+    var picking by rememberSaveable { mutableStateOf<Int?>(null) }
 
     val tiles = if (widgetId == null) WidgetLayout.COUNT else columns * 2
     val raw = if (widgetId == null) base else own
@@ -102,12 +104,12 @@ fun WidgetLayoutScreen(widgetId: Int?, columns: Int, onDone: () -> Unit) {
                         Surface(
                             shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.surfaceContainer,
                             border = if (small) BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary) else null,
-                            modifier = Modifier.weight(1f).height(84.dp).clickable { picking = index },
+                            modifier = Modifier.weight(1f).heightIn(min = 84.dp).clickable { picking = index },
                         ) {
                             Column(Modifier.padding(6.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text(tileText(code), style = MaterialTheme.typography.titleSmall, maxLines = 2, textAlign = TextAlign.Center)
+                                Text(tileText(code), style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                                 if (chosen != "auto") {
-                                    Text(nameOf(chosen), style = MaterialTheme.typography.labelSmall, maxLines = 1,
+                                    Text(nameOf(chosen), style = MaterialTheme.typography.labelSmall, maxLines = 2, overflow = TextOverflow.Ellipsis,
                                         color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center)
                                 }
                             }

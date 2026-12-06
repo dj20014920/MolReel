@@ -92,8 +92,11 @@ class DimService : AccessibilityService() {
 
     private val onPrefs = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == null || key in RELEVANT_KEYS) {
-            refreshTargets()
-            apply()
+            val work = Runnable {
+                refreshTargets()
+                apply()
+            }
+            if (Looper.myLooper() == Looper.getMainLooper()) work.run() else main.post(work)
         }
     }
 
