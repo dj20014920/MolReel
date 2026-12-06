@@ -322,4 +322,21 @@ private func proOwned(place: Place = .unknown) -> ProState {
         #expect(freeRules.mode(for: "a") == .open)
         #expect(freeRules.mode(for: "b") == .open)
     }
+
+    @Test func settingSameKeywordModePreservesPendingCandidateOnAddition() {
+        let s = makeSettings(["a"])
+        let p = proOwned(place: .away)
+        var rules = AppRulesState()
+        rules.setMode(targetId: "a", mode: .keyword)
+        rules.setKeywords(targetId: "a", keywords: ["Alice"])
+
+        #expect(DimDecider.decide(event: .notify, targetId: "a", texts: ["Alice"], settings: s, pro: p, rules: &rules, nowMs: t0) == .none)
+        #expect(rules.candidates.contains("a"))
+
+        // Saving pure keyword addition re-applies .keyword mode before updating keywords; candidate must remain.
+        rules.setMode(targetId: "a", mode: .keyword)
+        rules.setKeywords(targetId: "a", keywords: ["Alice", "Bob"])
+        #expect(rules.candidates.contains("a"))
+        #expect(DimDecider.decide(event: .open, targetId: "a", settings: s, pro: p, rules: &rules, nowMs: t0 + 1_000) == .dim)
+    }
 }

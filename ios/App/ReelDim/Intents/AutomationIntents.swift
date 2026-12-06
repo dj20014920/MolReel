@@ -58,6 +58,7 @@ struct RecordReelCandidateIntent: AppIntent {
     static let title: LocalizedStringResource = "릴스 알림 기록"
     static let description = IntentDescription("자동화 A에서 실행합니다. 밝기는 바꾸지 않고, 방금 릴스 알림이 왔다는 사실과 시각만 기록합니다.")
     static let openAppWhenRun = false
+    static let isDiscoverable = false
 
     func perform() async throws -> some IntentResult {
         let engine = try Engine.requireShared()
@@ -72,6 +73,7 @@ struct BeginInstagramEntryIntent: AppIntent {
     static let title: LocalizedStringResource = "Instagram을 열었을 때"
     static let description = IntentDescription("자동화 B에서 실행해요. 45초 안에 기록된 릴스 알림이 있으면 작업 번호를, 없으면 빈 값을 돌려줘요.")
     static let openAppWhenRun = false
+    static let isDiscoverable = false
 
     @Parameter(title: "현재 화면 밝기")
     var currentBrightness: Double
@@ -101,6 +103,7 @@ struct BeginInstagramExitIntent: AppIntent {
     static let title: LocalizedStringResource = "Instagram을 나갔을 때"
     static let description = IntentDescription("자동화 C에서 실행해요. 이 앱이 낮춘 밝기가 그대로 남아 있을 때만 되돌릴 작업 번호를 돌려줘요. 기능이 꺼져 있어도 정리는 해요.")
     static let openAppWhenRun = false
+    static let isDiscoverable = false
 
     @Parameter(title: "현재 화면 밝기")
     var currentBrightness: Double
@@ -128,6 +131,7 @@ struct ValidateOperationIntent: AppIntent {
     static let title: LocalizedStringResource = "밝기 바꾸기 전에 확인"
     static let description = IntentDescription("밝기를 바꾸기 직전에 실행해요. 아직 쓸 수 있는 작업이면 바꿀 밝기(0~1)를, 취소된 작업이면 -1을 돌려줘요.")
     static let openAppWhenRun = false
+    static let isDiscoverable = false
 
     @Parameter(title: "작업 번호")
     var token: String?
@@ -145,6 +149,7 @@ struct AcknowledgeOperationIntent: AppIntent {
     static let title: LocalizedStringResource = "밝기 바꾼 결과 알려주기"
     static let description = IntentDescription("밝기를 설정한 뒤 다시 읽은 화면 밝기를 보고합니다. 설정이 실제로 적용됐는지는 이 값으로만 판단합니다.")
     static let openAppWhenRun = false
+    static let isDiscoverable = false
 
     @Parameter(title: "작업 번호")
     var token: String?
@@ -198,6 +203,7 @@ struct GetAutomationStatusIntent: AppIntent {
     static let title: LocalizedStringResource = "MolReel 상태 가져오기"
     static let description = IntentDescription("이 앱이 마지막으로 기록한 상태를 돌려줍니다. 단축어 앱의 자동화 설정 자체를 확인한 결과는 아닙니다.")
     static let openAppWhenRun = false
+    static let isDiscoverable = false
 
     func perform() async throws -> some IntentResult & ReturnsValue<String> {
         let engine = try Engine.requireShared()
@@ -260,6 +266,7 @@ enum TargetAutomationConnection {
 struct CompleteAutomationConnectionIntent: AppIntent {
     static let title: LocalizedStringResource = "앱 연결 확인 마치기"
     static let openAppWhenRun = false
+    static let isDiscoverable = false
     @Parameter(title: "연결 번호") var token: String?
     func perform() async throws -> some IntentResult {
         guard let token, let connection = TargetAutomationConnection.decode(token) else { return .result() }
@@ -274,6 +281,7 @@ struct CompleteAutomationConnectionIntent: AppIntent {
 struct CheckNotificationTargetIntent: AppIntent {
     static let title: LocalizedStringResource = "알림 대상 확인"
     static let openAppWhenRun = false
+    static let isDiscoverable = false
     @Parameter(title: "자동화의 앱") var triggerApp: String?
 
     static func accepts(_ name: String?, state: RuntimeState) -> Bool {
@@ -292,6 +300,7 @@ struct CheckNotificationTargetIntent: AppIntent {
 struct HandleConfiguredAppIntent: AppIntent {
     static let title: LocalizedStringResource = "선택한 앱 처리"
     static let openAppWhenRun = false
+    static let isDiscoverable = false
     @Parameter(title: "앱 ID") var appId: String
     @Parameter(title: "실행할 때") var event: ConfiguredAppEvent
     @Parameter(title: "현재 화면 밝기") var currentBrightness: Double?
@@ -373,9 +382,17 @@ struct HandleConfiguredAppIntent: AppIntent {
                   event == .entry ? target.entry || target.verifiedWording : target.notification else {
                 return skip("TRIGGER_OFF")
             }
-            // Shortcuts from older builds dim through this path. They follow the same paid rule as the new ones.
-            if event == .entry, !ProFile.load().dims(state.settings, targetId: id, at: ProFile.now) {
-                return skip("PRO_RULE")
+            // Shortcuts from older builds dim through this path. They follow the same paid & mode rules as the new ones.
+            if event == .entry {
+                let nowMs = ProFile.now
+                let rules = AppRulesFile.load()
+                let pro = ProFile.load()
+                let mode = rules.mode(for: id)
+                if mode == .keyword
+                    || !pro.allowsTarget(state.settings, targetId: id, proOnlyIds: rules.proOnlyTargetIds, at: nowMs)
+                    || ((mode == .away || pro.awayOnly) && pro.place == .home) {
+                    return skip("PRO_RULE")
+                }
             }
             if globalTrigger {
                 if runs[globalKey] == nil {
@@ -441,6 +458,7 @@ struct HandleConfiguredAppIntent: AppIntent {
 struct HandleBannerEndIntent: AppIntent {
     static let title: LocalizedStringResource = "알림이 끝날 때 처리"
     static let openAppWhenRun = false
+    static let isDiscoverable = false
     @Parameter(title: "현재 화면 밝기") var currentBrightness: Double?
 
     func perform() async throws -> some IntentResult & ReturnsValue<String?> {
@@ -491,6 +509,7 @@ struct BeginBrightnessIntent: AppIntent {
     static let title: LocalizedStringResource = "밝기 처리"
     static let description = IntentDescription("앱을 열거나 나갈 때, 또는 알림이 올 때 실행해요. 지금 바꿀 밝기(0~1)를 돌려주고, 바꾸지 않아도 되면 -1을 돌려줘요.")
     static let openAppWhenRun = false
+    static let isDiscoverable = false
 
     @Parameter(title: "앱 ID") var appId: String
     @Parameter(title: "실행할 때") var event: ConfiguredAppEvent
@@ -513,6 +532,7 @@ struct WaitForBannerRestoreIntent: AppIntent {
     static let title: LocalizedStringResource = "배너 복구 시각 기다리기"
     static let description = IntentDescription("공통 알림 복구 자동화에서만 실행해요. 최신 알림의 마감까지 기다린 뒤 현재 밝기를 새로 읽어요.")
     static let openAppWhenRun = false
+    static let isDiscoverable = false
 
     func perform() async throws -> some IntentResult & ReturnsValue<Double> {
         let engine = try Engine.requireShared()
@@ -525,6 +545,7 @@ struct EndBannerBrightnessIntent: AppIntent {
     static let title: LocalizedStringResource = "알림이 끝났을 때 밝기 처리"
     static let description = IntentDescription("MolReel의 종료 알림을 받았을 때 실행해요. 되돌릴 밝기(0~1)를 돌려주고, 할 일이 없으면 -1을 돌려줘요.")
     static let openAppWhenRun = false
+    static let isDiscoverable = false
 
     @Parameter(title: "현재 화면 밝기") var currentBrightness: Double?
 
@@ -538,6 +559,7 @@ struct SettleBrightnessIntent: AppIntent {
     static let title: LocalizedStringResource = "밝기 설정 마치기"
     static let description = IntentDescription("밝기를 설정한 직후 실행해요. 쓴 밝기를 기록하고 바로 끝나요. 이어서 되돌릴 밝기가 있으면 0~1, 없으면 -1을 돌려줘요.")
     static let openAppWhenRun = false
+    static let isDiscoverable = false
 
     @Parameter(title: "쓴 밝기") var level: Double
 

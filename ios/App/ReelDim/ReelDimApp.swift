@@ -55,6 +55,7 @@ struct ReelDimApp: App {
             .task(id: phase) {
                 guard phase == .active else { return }
                 model.becameActive()
+                await store.refresh()
                 // A Shortcut can finish after we return. Refresh once after
                 // activation, then only while a brightness write is pending.
                 repeat {

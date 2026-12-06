@@ -22,10 +22,11 @@ final class AppModel {
     /// Paid state and Pro settings. The shortcuts read the same file, so this is only the screen's copy.
     private(set) var pro = ProFile.load()
     private(set) var rules = AppRulesFile.load()
+    private var proClockMs: Int = ProFile.now
     /// Non-nil shows the paywall. Set wherever a free user reaches for something Pro.
     var paywall: PaywallContext?
-    var hasPro: Bool { pro.hasPro(at: ProFile.now) }
-    var trialDaysLeft: Int? { pro.trialDaysLeft(at: ProFile.now) }
+    var hasPro: Bool { pro.hasPro(at: proClockMs) }
+    var trialDaysLeft: Int? { pro.trialDaysLeft(at: proClockMs) }
     var canUseEngine: Bool { engine != nil && persistenceError == nil }
 
     private var engine: Engine?
@@ -66,8 +67,13 @@ final class AppModel {
 
     /// The shortcuts and the store write the file behind the screen's back; pick their changes up.
     func reloadPro() {
+        let now = ProFile.now
         let saved = ProFile.load()
-        if pro != saved { pro = saved }
+        let stateChanged = pro != saved
+        if stateChanged { pro = saved }
+        if stateChanged || saved.hasPro(at: now) != pro.hasPro(at: proClockMs) || saved.trialDaysLeft(at: now) != pro.trialDaysLeft(at: proClockMs) {
+            proClockMs = now
+        }
         reloadRules()
     }
 
@@ -482,10 +488,18 @@ final class AppModel {
             || Setup.isSatisfied("T:\(target.id):APP", runs: runs)
     }
 
+    /// True once the app's own shortcut has reached MolReel, but only via a legacy pre-unified shortcut
+    /// that does not contain the notification trigger needed for keyword mode.
+    func hasLegacyOnlyLauncher(_ target: Target) -> Bool {
+        launcherConnected(target)
+            && runs[UnifiedLauncherConnection.key(target.id)] == nil
+            && !notifyConnected(target)
+    }
+
     /// Drops the proof for one app so its row asks for a first tap again.
     func forgetLauncherConnection(targetId: String) {
         guard let engine else { return }
-        try? engine.store.forgetAutomationRuns([LauncherConnection.key(targetId)])
+        try? engine.store.forgetAutomationRuns([LauncherConnection.key(targetId), UnifiedLauncherConnection.key(targetId)])
         refresh()
     }
 
@@ -506,7 +520,9 @@ final class AppModel {
             updatePro { if $0.freeTargetId == targetId { $0.freeTargetId = nil } }
         }
         AppRulesFile.update { rules in
-            rules.setMode(targetId: targetId, mode: mode)
+            if rules.mode(for: targetId) != mode {
+                rules.setMode(targetId: targetId, mode: mode)
+            }
             if mode == .keyword {
                 rules.setKeywords(targetId: targetId, keywords: keywords)
             }

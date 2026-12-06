@@ -143,12 +143,15 @@ public struct AppRulesState: Equatable, Sendable, Codable {
     }
 
     public mutating func setMode(targetId: String, mode: AppMode) {
+        let changed = self.mode(for: targetId) != mode
         if mode == .open {
             modes.removeValue(forKey: targetId)
         } else {
             modes[targetId] = mode
         }
-        clearPending(targetId: targetId)
+        if changed {
+            clearPending(targetId: targetId)
+        }
     }
 
     public mutating func setKeywords(targetId: String, keywords: [String]) {

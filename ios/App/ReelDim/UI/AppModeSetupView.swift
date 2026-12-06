@@ -153,10 +153,8 @@ struct AppModeSetupView: View {
                             }
                         }
                         .onDelete { offsets in
-                            for idx in offsets {
-                                let word = draftKeywords[idx]
-                                draftKeywords.removeAll { $0.lowercased() == word.lowercased() }
-                            }
+                            let targets = Set(offsets.map { draftKeywords[$0].lowercased() })
+                            draftKeywords.removeAll { targets.contains($0.lowercased()) }
                         }
                     } header: {
                         Text(String(localized: "알림에서 찾을 이름·아이디"))
@@ -167,17 +165,24 @@ struct AppModeSetupView: View {
                     if isEditing,
                        let target = model.state.target(targetId),
                        model.launcherConnected(target),
-                       !model.notifyConnected(target),
-                       let editorURL {
-                        Section {
-                            VStack(alignment: .leading, spacing: 8) {
-                                Text(String(localized: "이미 단축어가 있다면 ‘단축어 열기’에서 아래쪽 알림 자동화도 켜 주세요."))
+                       !model.notifyConnected(target) {
+                        if model.hasLegacyOnlyLauncher(target) {
+                            Section {
+                                Text(String(localized: "이전 버전에서 추가한 단축어에는 알림 자동화가 없어요. 목록의 ··· 메뉴에서 ‘다시 추가’를 눌러 주세요."))
                                     .font(.footnote)
                                     .foregroundStyle(Color.readableSecondary)
-                                Button {
-                                    openURL(editorURL)
-                                } label: {
-                                    Label(String(localized: "단축어 열기"), systemImage: "arrow.up.forward.app")
+                            }
+                        } else if let editorURL {
+                            Section {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    Text(String(localized: "이미 단축어가 있다면 ‘단축어 열기’에서 아래쪽 알림 자동화도 켜 주세요."))
+                                        .font(.footnote)
+                                        .foregroundStyle(Color.readableSecondary)
+                                    Button {
+                                        openURL(editorURL)
+                                    } label: {
+                                        Label(String(localized: "단축어 열기"), systemImage: "arrow.up.forward.app")
+                                    }
                                 }
                             }
                         }

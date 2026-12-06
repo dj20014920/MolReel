@@ -54063,6 +54063,220 @@
           }
         }
       }
+    },
+    "이전 버전에서 추가한 단축어에는 알림 자동화가 없어요. 목록의 ··· 메뉴에서 ‘다시 추가’를 눌러 주세요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاختصار المضاف من إصدار أقدم لا يتضمن أتمتة الإشعارات. اضغط «إضافة مجددًا» من قائمة ···."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der aus einer älteren Version hinzugefügte Kurzbefehl enthält keine Mitteilungs-Automation. Tippe im ···-Menü auf „Erneut hinzufügen“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The shortcut added in an earlier version doesn’t include a notification automation. Choose “Add again” from the ··· menu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El atajo añadido en una versión anterior no incluye la automatización de notificaciones. Pulsa «Añadir de nuevo» en el menú ···."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le raccourci ajouté dans une version précédente n’inclut pas d’automatisation de notification. Touchez « Ajouter à nouveau » dans le menu ···."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पिछले संस्करण से जोड़े गए शॉर्टकट में नोटिफ़िकेशन ऑटोमेशन नहीं है। ··· मेनू से ‘फिर से जोड़ें’ चुनें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pintasan dari versi lama belum menyertakan otomatisasi notifikasi. Pilih “Tambah lagi” di menu ···."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il comando aggiunto da una versione precedente non include l’automazione delle notifiche. Scegli “Aggiungi di nuovo” nel menu ···."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以前のバージョンで追加したショートカットには通知オートメーションがありません。···メニューから「もう一度追加」を選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이전 버전에서 추가한 단축어에는 알림 자동화가 없어요. 목록의 ··· 메뉴에서 ‘다시 추가’를 눌러 주세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O atalho adicionado em uma versão anterior não inclui a automação de notificação. Escolha “Adicionar novamente” no menu ···."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Быстрая команда из старой версии не содержит автоматизации уведомлений. Нажмите «Добавить снова» в меню ···."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คำสั่งลัดจากเวอร์ชันก่อนหน้าไม่มีการทำงานอัตโนมัติของการแจ้งเตือน โปรดเลือก “เพิ่มอีกครั้ง” จากเมนู ···"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki sürümden eklenen kestirmede bildirim otomasyonu yok. ··· menüsünden “Yeniden ekle”yi seçin."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phím tắt từ phiên bản cũ chưa có tự động hóa thông báo. Hãy chọn “Thêm lại” trong menu ···."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "旧版本添加的快捷指令不包含通知自动化。请在 ··· 菜单中点按“重新添加”。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "舊版本加入的捷徑未包含通知自動化。請從 ··· 選單中點一下「重新加入」。"
+          }
+        }
+      }
+    },
+    "··· 메뉴에서 ‘다시 추가’를 눌러 알림 포함 단축어를 넣어 주세요": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط «إضافة مجددًا» من قائمة ··· لإضافة الاختصار الداعم للإشعارات"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe im ···-Menü auf „Erneut hinzufügen“, um den Kurzbefehl mit Mitteilungen zu laden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap “Add again” in the ··· menu to install the shortcut with notifications"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa «Añadir de nuevo» en el menú ··· para instalar el atajo con notificaciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez « Ajouter à nouveau » dans le menu ··· pour installer le raccourci avec notifications"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नोटिफ़िकेशन वाला शॉर्टकट जोड़ने के लिए ··· मेनू से ‘फिर से जोड़ें’ दबाएँ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ketuk “Tambah lagi” di menu ··· untuk memasang pintasan dengan notifikasi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca “Aggiungi di nuovo” nel menu ··· per aggiungere il comando con le notifiche"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "···メニューから「もう一度追加」を押し、通知対応のショートカットを入れてください"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "··· 메뉴에서 ‘다시 추가’를 눌러 알림 포함 단축어를 넣어 주세요"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque em “Adicionar novamente” no menu ··· para instalar o atalho com notificações"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите «Добавить снова» в меню ···, чтобы установить команду с уведомлениями"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แตะ “เพิ่มอีกครั้ง” ในเมนู ··· เพื่อติดตั้งคำสั่งลัดที่มีการแจ้งเตือน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimli kestirmeyi eklemek için ··· menüsünden “Yeniden ekle”ye dokunun"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạm “Thêm lại” trong menu ··· để thêm phím tắt có hỗ trợ thông báo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 ··· 菜单中点按“重新添加”以安装包含通知的快捷指令"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 ··· 選單中點一下「重新加入」以安裝支援通知的捷徑"
+          }
+        }
+      }
     }
   },
   "version": "1.1"

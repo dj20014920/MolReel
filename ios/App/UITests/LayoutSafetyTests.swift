@@ -61,6 +61,9 @@ final class LayoutSafetyTests: XCTestCase {
         let threads = app.buttons["catalog.com.burbn.barcelona"]
         XCTAssertTrue(threads.waitForExistence(timeout: 5))
         threads.tap()
+        let next = app.buttons["mode.next"]
+        XCTAssertTrue(next.waitForExistence(timeout: 5))
+        next.tap()
         XCTAssertTrue(app.descendants(matching: .any)["launcher.guideHint"].waitForExistence(timeout: 5))
         capture("layout-icon-guide-top")
         let create = app.buttons["launcher.create"]

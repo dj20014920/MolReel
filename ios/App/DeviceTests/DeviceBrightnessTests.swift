@@ -19,11 +19,18 @@ final class DeviceBrightnessTests: XCTestCase {
     }
 
     override func setUp() async throws {
+        #if targetEnvironment(simulator)
+        throw XCTSkip("Simulator UIScreen.brightness is fixed at 0.5; hardware tests run on physical iPhone.")
+        #else
         original = screen.brightness
         storeURL = FileManager.default.temporaryDirectory.appendingPathComponent("device-test-\(UUID().uuidString).sqlite")
+        #endif
     }
 
     override func tearDown() async throws {
+        #if targetEnvironment(simulator)
+        return
+        #else
         screen.brightness = original
         let deadline = ContinuousClock.now + .seconds(3)
         while abs(screen.brightness - original) > 0.01, ContinuousClock.now < deadline {
@@ -34,6 +41,7 @@ final class DeviceBrightnessTests: XCTestCase {
         for suffix in ["", "-wal", "-shm"] {
             try? FileManager.default.removeItem(atPath: storeURL.path + suffix)
         }
+        #endif
     }
 
     /// The app's own actuator, including its wait for the asynchronous brightness change to land.

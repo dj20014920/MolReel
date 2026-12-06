@@ -132,6 +132,7 @@ struct TargetsSections: View {
         let appKeywords = model.keywords(for: target.id)
         let launcherOK = model.launcherConnected(target)
         let notifyOK = model.notifyConnected(target)
+        let legacyOnly = model.hasLegacyOnlyLauncher(target)
         let connected = mode == .keyword ? (launcherOK && notifyOK) : launcherOK
         let locked = model.isLocked(target)
 
@@ -171,7 +172,7 @@ struct TargetsSections: View {
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("targets.locked.\(target.id)")
                 } else if target.entry && !connected {
-                    Text(setupHintText(mode: mode, launcherOK: launcherOK, notifyOK: notifyOK))
+                    Text(setupHintText(mode: mode, launcherOK: launcherOK, notifyOK: notifyOK, legacyOnly: legacyOnly))
                         .font(.caption)
                         .foregroundStyle(Color.readableSecondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -214,13 +215,16 @@ struct TargetsSections: View {
         return String(localized: "키워드 알림만")
     }
 
-    private func setupHintText(mode: AppMode, launcherOK: Bool, notifyOK: Bool) -> String {
+    private func setupHintText(mode: AppMode, launcherOK: Bool, notifyOK: Bool, legacyOnly: Bool) -> String {
         switch mode {
         case .open:
             return String(localized: "홈 화면의 새 아이콘으로 한 번 열어 주세요")
         case .away:
             return String(localized: "단축어를 추가하고 자동화를 켜 주세요")
         case .keyword:
+            if legacyOnly {
+                return String(localized: "··· 메뉴에서 ‘다시 추가’를 눌러 알림 포함 단축어를 넣어 주세요")
+            }
             if !launcherOK {
                 return String(localized: "단축어를 추가하고 자동화 두 개를 켜 주세요")
             }

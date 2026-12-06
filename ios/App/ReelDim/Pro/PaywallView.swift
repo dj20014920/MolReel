@@ -65,8 +65,8 @@ struct PaywallView: View {
                     }
                     .disabled(store.busy)
                     // App Review 3.1.1: say the length, what stops afterwards and what it then costs, before the trial starts.
-                    if !model.pro.trialUsed, store.trial != nil {
-                        Text(String(localized: "무료 체험은 7일이에요. 끝나면 앱 1개만 계속 어두워지고 키워드 알림과 외출 모드는 멈춰요. 자동으로 결제되지 않아요. 계속 쓰려면 \(price ?? "₩2,900")을 한 번 결제하면 돼요."))
+                    if !model.pro.trialUsed, store.trial != nil, let price {
+                        Text(String(localized: "무료 체험은 7일이에요. 끝나면 앱 1개만 계속 어두워지고 키워드 알림과 외출 모드는 멈춰요. 자동으로 결제되지 않아요. 계속 쓰려면 \(price)을 한 번 결제하면 돼요."))
                             .font(.footnote).foregroundStyle(Color.readableSecondary)
                             .accessibilityIdentifier("paywall.terms")
                     }
@@ -82,6 +82,13 @@ struct PaywallView: View {
                         .frame(minHeight: 44)
                         .disabled(store.busy)
                         .accessibilityIdentifier("paywall.restore")
+                    if let privacyURL = URL(string: "https://molreel.pages.dev/#privacy") {
+                        Link(String(localized: "개인정보 처리방침"), destination: privacyURL)
+                            .font(.footnote)
+                            .foregroundStyle(Color.readableSecondary)
+                            .frame(minHeight: 44)
+                            .accessibilityIdentifier("paywall.privacy")
+                    }
                 }
                 .padding(20)
             }

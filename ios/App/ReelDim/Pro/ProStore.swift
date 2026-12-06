@@ -23,6 +23,7 @@ final class ProStore {
     var onChange: () -> Void = {}
 
     private var updates: Task<Void, Never>?
+    private var revision = 0
 
     func start() {
         guard updates == nil else { return }
@@ -44,6 +45,7 @@ final class ProStore {
 
     /// The App Store is the only authority: what it lists replaces what the file says.
     func refresh() async {
+        let startRevision = revision
         var owned = false
         var trialStartedAt: Int?
         for await entitlement in Transaction.currentEntitlements {
@@ -57,13 +59,15 @@ final class ProStore {
         #if DEBUG
         if ProDebug.override != nil { return }
         #endif
-        let now = ProFile.now
-        ProFile.update { pro in
-            pro.owned = owned
-            pro.trialStartedAt = trialStartedAt
-            _ = pro.see(now)
+        if revision == startRevision {
+            let now = ProFile.now
+            ProFile.update { pro in
+                pro.owned = owned
+                pro.trialStartedAt = trialStartedAt
+                _ = pro.see(now)
+            }
+            WidgetCenter.shared.reloadAllTimelines()
         }
-        WidgetCenter.shared.reloadAllTimelines()
         onChange()
     }
 
@@ -71,7 +75,10 @@ final class ProStore {
     func finish(_ result: Result<Product.PurchaseResult, Error>) async {
         switch result {
         case .success(.success(let verification)):
-            guard case .verified(let transaction) = verification else { break }
+            guard case .verified(let transaction) = verification else {
+                message = String(localized: "결제를 마치지 못했어요. 잠시 뒤 다시 해 주세요.")
+                break
+            }
             // Record this purchase itself: the entitlement list can lag a moment behind a fresh purchase, and
             // re-reading it right now could switch Pro back off. The next refresh confirms it.
             record(transaction)
@@ -89,6 +96,7 @@ final class ProStore {
 
     private func record(_ transaction: Transaction) {
         guard transaction.revocationDate == nil else { return }
+        revision += 1
         let now = ProFile.now
         ProFile.update { pro in
             if transaction.productID == Self.lifetimeId { pro.owned = true }

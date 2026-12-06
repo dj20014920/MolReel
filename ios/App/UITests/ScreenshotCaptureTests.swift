@@ -68,6 +68,9 @@ final class ScreenshotCaptureTests: XCTestCase {
         let instagram = app.buttons["catalog.com.burbn.instagram"]
         XCTAssertTrue(instagram.waitForExistence(timeout: 5))
         instagram.tap()
+        let next = app.buttons["mode.next"]
+        XCTAssertTrue(next.waitForExistence(timeout: 5))
+        next.tap()
         XCTAssertTrue(app.descendants(matching: .any)["launcher.guideHint"].waitForExistence(timeout: 5))
         capture("flow-\(tag)-guide")
     }

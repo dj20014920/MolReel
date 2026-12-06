@@ -3,6 +3,10 @@ import Foundation
 import ReelDimCore
 import ReelDimEngine
 
+enum UnifiedLauncherConnection {
+    static func key(_ targetId: String) -> String { "U:\(targetId)" }
+}
+
 /// Unified entry point for all per-app unified shortcuts: returns 0 (no-op), 1 (dim), or 2 (undim).
 /// Notification text is inspected strictly on-device and is never saved, logged, or uploaded.
 struct DecideDimIntent: AppIntent {
@@ -48,6 +52,11 @@ struct DecideDimIntent: AppIntent {
 
         // Only real automation triggers prove automation connection; manual icon runs do not (S11).
         if state.target(targetId) != nil {
+            let unifiedKey = UnifiedLauncherConnection.key(targetId)
+            if dimEvent == .open || dimEvent == .close || dimEvent == .notify,
+               ((try? engine.store.automationRuns()) ?? [:])[unifiedKey] == nil {
+                try? engine.store.recordAutomationRun(unifiedKey, ok: true, wallMs: SystemClock.wallMs())
+            }
             switch dimEvent {
             case .open, .close:
                 let key = LauncherConnection.key(targetId)

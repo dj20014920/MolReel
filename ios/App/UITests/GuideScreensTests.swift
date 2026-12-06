@@ -50,6 +50,9 @@ final class GuideScreensTests: XCTestCase {
             let instagram = app.buttons["catalog.com.burbn.instagram"]
             XCTAssertTrue(instagram.waitForExistence(timeout: 5), language)
             instagram.tap()
+            let next = app.buttons["mode.next"]
+            XCTAssertTrue(next.waitForExistence(timeout: 5), language)
+            next.tap()
             XCTAssertTrue(app.descendants(matching: .any)["launcher.guideHint"].waitForExistence(timeout: 5), language)
             // The guide and its pictures sit above the create button: capture them before leaving this screen.
             scrollAndCapture("guide-\(language)", frames: 9)

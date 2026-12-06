@@ -97,14 +97,14 @@ enum AppRulesFile {
 
     /// One-time migration from legacy global `awayOnly` to per-app `.away` mode.
     static func migrateLegacyAwayOnly(settings: Settings, nowMs: Int) {
-        var pro = ProFile.load()
-        guard pro.awayOnly else { return }
+        var proCopy = ProFile.load()
+        guard proCopy.awayOnly else { return }
         var changed = false
         let outcome = updateStrict { rules in
-            changed = rules.migrateAwayOnly(pro: &pro, settings: settings, nowMs: nowMs)
+            changed = rules.migrateAwayOnly(pro: &proCopy, settings: settings, nowMs: nowMs)
         }
         if case .success = outcome, changed {
-            _ = ProFile.save(pro)
+            _ = ProFile.updateStrict { $0.awayOnly = false }
         }
     }
 }
