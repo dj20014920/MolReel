@@ -12,6 +12,167 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
+				<string>219C874E-DE1F-56D1-9228-01B6092C0F9E</string>
+				<key>WFCondition</key>
+				<integer>100</integer>
+				<key>WFControlFlowMode</key>
+				<integer>0</integer>
+				<key>WFInput</key>
+				<dict>
+					<key>Type</key>
+					<string>Variable</string>
+					<key>Variable</key>
+					<dict>
+						<key>Value</key>
+						<dict>
+							<key>Aggrandizements</key>
+							<array>
+								<dict>
+									<key>PropertyName</key>
+									<string>App</string>
+									<key>Type</key>
+									<string>WFPropertyVariableAggrandizement</string>
+								</dict>
+							</array>
+							<key>TriggerIdentifier</key>
+							<string>WFNotificationTrigger</string>
+							<key>Type</key>
+							<string>TriggerOutput</string>
+						</dict>
+						<key>WFSerializationType</key>
+						<string>WFTextTokenAttachment</string>
+					</dict>
+				</dict>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>app.reeldim.ios.DecideDimIntent</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>AppIntentDescriptor</key>
+				<dict>
+					<key>AppIntentIdentifier</key>
+					<string>DecideDimIntent</string>
+					<key>BundleIdentifier</key>
+					<string>app.reeldim.ios</string>
+					<key>Name</key>
+					<string>ReelDim</string>
+					<key>TeamIdentifier</key>
+					<string>D4P5YAD8CF</string>
+				</dict>
+				<key>UUID</key>
+				<string>4DCEBF24-1513-532D-9E69-99893A0D2E5D</string>
+				<key>appId</key>
+				<string>com.cardify.tinder</string>
+				<key>event</key>
+				<string>notify</string>
+				<key>notifBody</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Aggrandizements</key>
+								<array>
+									<dict>
+										<key>PropertyName</key>
+										<string>Body</string>
+										<key>Type</key>
+										<string>WFPropertyVariableAggrandizement</string>
+									</dict>
+								</array>
+								<key>TriggerIdentifier</key>
+								<string>WFNotificationTrigger</string>
+								<key>Type</key>
+								<string>TriggerOutput</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>notifSubtitle</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Aggrandizements</key>
+								<array>
+									<dict>
+										<key>PropertyName</key>
+										<string>Subtitle</string>
+										<key>Type</key>
+										<string>WFPropertyVariableAggrandizement</string>
+									</dict>
+								</array>
+								<key>TriggerIdentifier</key>
+								<string>WFNotificationTrigger</string>
+								<key>Type</key>
+								<string>TriggerOutput</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>notifTitle</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Aggrandizements</key>
+								<array>
+									<dict>
+										<key>PropertyName</key>
+										<string>Title</string>
+										<key>Type</key>
+										<string>WFPropertyVariableAggrandizement</string>
+									</dict>
+								</array>
+								<key>TriggerIdentifier</key>
+								<string>WFNotificationTrigger</string>
+								<key>Type</key>
+								<string>TriggerOutput</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.conditional</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
+				<string>219C874E-DE1F-56D1-9228-01B6092C0F9E</string>
+				<key>WFControlFlowMode</key>
+				<integer>1</integer>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.conditional</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
 				<string>64BA6EDE-220A-5441-B96B-C212AD39B3B6</string>
 				<key>WFCondition</key>
 				<integer>100</integer>
@@ -101,13 +262,13 @@
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
-			<string>app.reeldim.ios.DimSwitchIntent</string>
+			<string>app.reeldim.ios.DecideDimIntent</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>AppIntentDescriptor</key>
 				<dict>
 					<key>AppIntentIdentifier</key>
-					<string>DimSwitchIntent</string>
+					<string>DecideDimIntent</string>
 					<key>BundleIdentifier</key>
 					<string>app.reeldim.ios</string>
 					<key>Name</key>
@@ -116,9 +277,11 @@
 					<string>D4P5YAD8CF</string>
 				</dict>
 				<key>UUID</key>
-				<string>5F698D8E-EB06-5633-A907-2FD0B82A75C7</string>
+				<string>EB1F20DB-4052-5921-BE42-2EB8AFA2B7D0</string>
 				<key>appId</key>
 				<string>com.cardify.tinder</string>
+				<key>event</key>
+				<string>open</string>
 			</dict>
 		</dict>
 		<dict>
@@ -127,7 +290,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>3A42BF15-F229-5A7B-B588-26265BE46173</string>
+				<string>F4A44D76-78A7-52E9-B8FE-1CAF70D7616E</string>
 				<key>WFCondition</key>
 				<integer>3</integer>
 				<key>WFControlFlowMode</key>
@@ -141,9 +304,65 @@
 						<key>Value</key>
 						<dict>
 							<key>OutputName</key>
-							<string>화면 어둡게</string>
+							<string>화면 어둡게 판단</string>
 							<key>OutputUUID</key>
-							<string>5F698D8E-EB06-5633-A907-2FD0B82A75C7</string>
+							<string>EB1F20DB-4052-5921-BE42-2EB8AFA2B7D0</string>
+							<key>Type</key>
+							<string>ActionOutput</string>
+						</dict>
+						<key>WFSerializationType</key>
+						<string>WFTextTokenAttachment</string>
+					</dict>
+				</dict>
+				<key>WFNumberValue</key>
+				<string>2</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>com.apple.AccessibilityUtilities.AXSettingsShortcuts.AXToggleWhitePointIntent</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>UUID</key>
+				<string>AC144BD5-2556-5DE5-9A9F-DAF6E4D77149</string>
+				<key>state</key>
+				<integer>0</integer>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.conditional</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
+				<string>F4A44D76-78A7-52E9-B8FE-1CAF70D7616E</string>
+				<key>WFControlFlowMode</key>
+				<integer>1</integer>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.conditional</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
+				<string>3DEF39F2-97FC-5D6A-BC6D-F70419B9D8F1</string>
+				<key>WFCondition</key>
+				<integer>3</integer>
+				<key>WFControlFlowMode</key>
+				<integer>0</integer>
+				<key>WFInput</key>
+				<dict>
+					<key>Type</key>
+					<string>Variable</string>
+					<key>Variable</key>
+					<dict>
+						<key>Value</key>
+						<dict>
+							<key>OutputName</key>
+							<string>화면 어둡게 판단</string>
+							<key>OutputUUID</key>
+							<string>EB1F20DB-4052-5921-BE42-2EB8AFA2B7D0</string>
 							<key>Type</key>
 							<string>ActionOutput</string>
 						</dict>
@@ -170,7 +389,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>BA359090-571B-57D8-9979-A7AEE7D5E3F0</string>
+				<string>818B89FE-8E2B-5D4E-A552-0349102B1A01</string>
 				<key>WFDelayTime</key>
 				<integer>1</integer>
 			</dict>
@@ -181,7 +400,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>6664EE46-5527-5980-9CA2-46687C95C5CB</string>
+				<string>10C1ECB3-79F3-5BF2-BD62-BA47FFC1BE4B</string>
 			</dict>
 		</dict>
 		<dict>
@@ -190,7 +409,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>8523A9ED-F7A1-5B00-89A8-6ACA4FFEC6D2</string>
+				<string>653A77A1-FD49-58CC-8B88-4C5BCBF8F3BD</string>
 				<key>WFConditions</key>
 				<dict>
 					<key>Value</key>
@@ -220,7 +439,7 @@
 											<key>OutputName</key>
 											<string>현재 앱</string>
 											<key>OutputUUID</key>
-											<string>6664EE46-5527-5980-9CA2-46687C95C5CB</string>
+											<string>10C1ECB3-79F3-5BF2-BD62-BA47FFC1BE4B</string>
 											<key>Type</key>
 											<string>ActionOutput</string>
 										</dict>
@@ -255,7 +474,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>8523A9ED-F7A1-5B00-89A8-6ACA4FFEC6D2</string>
+				<string>653A77A1-FD49-58CC-8B88-4C5BCBF8F3BD</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 			</dict>
@@ -266,7 +485,18 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>3A42BF15-F229-5A7B-B588-26265BE46173</string>
+				<string>3DEF39F2-97FC-5D6A-BC6D-F70419B9D8F1</string>
+				<key>WFControlFlowMode</key>
+				<integer>2</integer>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.conditional</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
+				<string>F4A44D76-78A7-52E9-B8FE-1CAF70D7616E</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 			</dict>
@@ -284,13 +514,82 @@
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
+			<string>app.reeldim.ios.DecideDimIntent</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>AppIntentDescriptor</key>
+				<dict>
+					<key>AppIntentIdentifier</key>
+					<string>DecideDimIntent</string>
+					<key>BundleIdentifier</key>
+					<string>app.reeldim.ios</string>
+					<key>Name</key>
+					<string>ReelDim</string>
+					<key>TeamIdentifier</key>
+					<string>D4P5YAD8CF</string>
+				</dict>
+				<key>UUID</key>
+				<string>AF326EF2-568C-5CAF-B0CC-77C5161180E9</string>
+				<key>appId</key>
+				<string>com.cardify.tinder</string>
+				<key>event</key>
+				<string>close</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.conditional</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
+				<string>E3179DAA-6930-5A1F-ACEB-BE6D640BE481</string>
+				<key>WFCondition</key>
+				<integer>3</integer>
+				<key>WFControlFlowMode</key>
+				<integer>0</integer>
+				<key>WFInput</key>
+				<dict>
+					<key>Type</key>
+					<string>Variable</string>
+					<key>Variable</key>
+					<dict>
+						<key>Value</key>
+						<dict>
+							<key>OutputName</key>
+							<string>화면 어둡게 판단</string>
+							<key>OutputUUID</key>
+							<string>AF326EF2-568C-5CAF-B0CC-77C5161180E9</string>
+							<key>Type</key>
+							<string>ActionOutput</string>
+						</dict>
+						<key>WFSerializationType</key>
+						<string>WFTextTokenAttachment</string>
+					</dict>
+				</dict>
+				<key>WFNumberValue</key>
+				<string>2</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
 			<string>com.apple.AccessibilityUtilities.AXSettingsShortcuts.AXToggleWhitePointIntent</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>2E56C365-F38E-5753-8D79-4C9FA77FDD69</string>
+				<string>0D2FD48A-B3D2-5730-95F1-31E9F3F7357D</string>
 				<key>state</key>
 				<integer>0</integer>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.conditional</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
+				<string>E3179DAA-6930-5A1F-ACEB-BE6D640BE481</string>
+				<key>WFControlFlowMode</key>
+				<integer>2</integer>
 			</dict>
 		</dict>
 		<dict>
@@ -317,13 +616,13 @@
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
-			<string>app.reeldim.ios.DimSwitchIntent</string>
+			<string>app.reeldim.ios.DecideDimIntent</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>AppIntentDescriptor</key>
 				<dict>
 					<key>AppIntentIdentifier</key>
-					<string>DimSwitchIntent</string>
+					<string>DecideDimIntent</string>
 					<key>BundleIdentifier</key>
 					<string>app.reeldim.ios</string>
 					<key>Name</key>
@@ -335,6 +634,8 @@
 				<string>1E85C516-D03A-5A3D-A0D2-FA64CA7C4654</string>
 				<key>appId</key>
 				<string>com.cardify.tinder</string>
+				<key>event</key>
+				<string>icon</string>
 			</dict>
 		</dict>
 		<dict>
@@ -343,7 +644,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>409DF750-82D3-509D-AB44-4467E20D5CDE</string>
+				<string>82DAC7C2-2249-53F5-8BA9-7F72B03AFC06</string>
 				<key>WFCondition</key>
 				<integer>3</integer>
 				<key>WFControlFlowMode</key>
@@ -357,7 +658,7 @@
 						<key>Value</key>
 						<dict>
 							<key>OutputName</key>
-							<string>화면 어둡게</string>
+							<string>화면 어둡게 판단</string>
 							<key>OutputUUID</key>
 							<string>1E85C516-D03A-5A3D-A0D2-FA64CA7C4654</string>
 							<key>Type</key>
@@ -386,7 +687,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>409DF750-82D3-509D-AB44-4467E20D5CDE</string>
+				<string>82DAC7C2-2249-53F5-8BA9-7F72B03AFC06</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 			</dict>
@@ -416,6 +717,17 @@
 			<dict>
 				<key>GroupingIdentifier</key>
 				<string>64BA6EDE-220A-5441-B96B-C212AD39B3B6</string>
+				<key>WFControlFlowMode</key>
+				<integer>2</integer>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.conditional</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
+				<string>219C874E-DE1F-56D1-9228-01B6092C0F9E</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 			</dict>
@@ -471,7 +783,25 @@
 				</array>
 			</dict>
 			<key>WFTriggerUUID</key>
-			<string>EB34CA82-E086-52AD-BFAD-9ADC1BF5D919</string>
+			<string>1CC01F7F-959C-50C7-83D7-10F1577B996F</string>
+		</dict>
+		<dict>
+			<key>WFTriggerIdentifier</key>
+			<string>WFNotificationTrigger</string>
+			<key>WFTriggerSerializedParameters</key>
+			<dict>
+				<key>SelectedApps</key>
+				<array>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.cardify.tinder</string>
+						<key>Name</key>
+						<string>Tinder</string>
+					</dict>
+				</array>
+			</dict>
+			<key>WFTriggerUUID</key>
+			<string>9AEF5937-6EC8-5A74-8970-9ACD03B159F5</string>
 		</dict>
 	</array>
 	<key>WFWorkflowTypes</key>

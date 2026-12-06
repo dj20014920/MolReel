@@ -3,102 +3,104 @@ import plistlib
 import unittest
 
 from generate_launcher_shortcuts import BUNDLED, MANIFEST, ROOT, UNSIGNED, WHITE_POINT, build, digest, visible_name
-from generate_shortcuts import identifier
+from shortcut_blocks import DECIDE_INTENT, NOTIFY_SEED
 
 
 class LauncherShortcutTests(unittest.TestCase):
     def setUp(self):
         seed = plistlib.loads((ROOT / "shortcuts/seeds/instagram-entry.wflow").read_bytes())
+        notif_seed = plistlib.loads(NOTIFY_SEED.read_bytes())
         self.apps = json.loads((ROOT / "catalog/apps.json").read_text())["apps"]
-        self.workflows = build(seed, self.apps)
+        self.workflows = build(seed, self.apps, notif_seed)
 
-    def test_one_shortcut_per_catalog_app(self):
+    def test_one_unified_shortcut_per_catalog_app(self):
         self.assertEqual(len(self.apps), 199)
         self.assertEqual(len(self.workflows), len(self.apps))
         self.assertEqual(len({visible_name(app) for app in self.apps}), len(self.apps))
 
-    def test_each_graph_asks_molreel_before_every_turn_on_and_never_before_turn_off(self):
-        ask = "app.reeldim.ios.DimSwitchIntent"
+    def test_each_graph_has_two_triggers_and_safe_branching_order(self):
+        decide_id = f"app.reeldim.ios.{DECIDE_INTENT}"
         for app in self.apps:
             name = f"Launcher-{app['bundleId']}"
             graph = self.workflows[name]
+
+            # Two triggers: App trigger first, Notification trigger second (no fixed Conditions).
+            triggers = graph["WFWorkflowTriggers"]
+            self.assertEqual([t["WFTriggerIdentifier"] for t in triggers],
+                             ["WFAppInFocusTrigger", "WFNotificationTrigger"], name)
+            self.assertEqual(triggers[0]["WFTriggerSerializedParameters"]["WFAppState"], "both", name)
+            self.assertEqual(triggers[0]["WFTriggerSerializedParameters"]["WFSelectedApps"],
+                             [{"BundleIdentifier": app["bundleId"], "Name": app["name"]}], name)
+            self.assertEqual(triggers[1]["WFTriggerSerializedParameters"]["SelectedApps"],
+                             [{"BundleIdentifier": app["bundleId"], "Name": app["name"]}], name)
+            self.assertNotIn("Conditions", triggers[1]["WFTriggerSerializedParameters"], name)
+
             actions = graph["WFWorkflowActions"]
-            self.assertEqual(len(actions), 22, name)
             ids = [a["WFWorkflowActionIdentifier"] for a in actions]
-            self.assertNotIn("app.reeldim.ios.WhitePointIntent", ids)
-            self.assertEqual([i for i in ids if i.startswith("app.reeldim.")], [ask, ask], name)
+            self.assertEqual([i for i in ids if i.startswith("app.reeldim.")], [decide_id] * 4, name)
             self.assertFalse(any("brightness" in i.lower() or "getdevicedetails" in i.lower() for i in ids))
-            self.assertEqual(ids.count("is.workflow.actions.getcurrentapp"), 2)
-            self.assertEqual(ids.count("is.workflow.actions.delay"), 1)
-            self.assertEqual(ids.count(WHITE_POINT), 4)
-            branches = [a["WFWorkflowActionParameters"] for a in actions
-                        if a["WFWorkflowActionIdentifier"] == WHITE_POINT]
-            self.assertEqual([b.get("operation") for b in branches], ["turn", "turn", None, "turn"])
-            self.assertEqual([b.get("state") for b in branches], [None, None, 0, None])
+            self.assertEqual(ids.count("is.workflow.actions.getcurrentapp"), 2, name)
+            self.assertEqual(ids.count("is.workflow.actions.delay"), 1, name)
+            self.assertEqual(ids.count(WHITE_POINT), 5, name)
 
-            trigger = graph["WFWorkflowTriggers"][0]["WFTriggerSerializedParameters"]
-            self.assertEqual(trigger["WFAppState"], "both")
-            self.assertEqual(trigger["WFSelectedApps"],
-                             [{"BundleIdentifier": app["bundleId"], "Name": app["name"]}])
+            decides = [a["WFWorkflowActionParameters"] for a in actions if a["WFWorkflowActionIdentifier"] == decide_id]
+            self.assertEqual([d["event"] for d in decides], ["notify", "open", "close", "icon"], name)
+            self.assertEqual([d["appId"] for d in decides], [app["bundleId"]] * 4, name)
+            self.assertEqual(len({d["UUID"] for d in decides}), 4, name)
 
-            # Both questions name this app and have their own output.
-            asks = [a["WFWorkflowActionParameters"] for a in actions if a["WFWorkflowActionIdentifier"] == ask]
-            self.assertEqual([q["appId"] for q in asks], [app["bundleId"]] * 2, name)
-            self.assertEqual(len({q["UUID"] for q in asks}), 2, name)
-            for q in asks:
-                self.assertEqual(q["AppIntentDescriptor"]["AppIntentIdentifier"], "DimSwitchIntent")
-
-            # Each question is followed by an "answer >= 1" check on its own output, then the first turn-on.
+            # Outer If checks TriggerOutput(WFNotificationTrigger).App before ExtensionInput.
             conditions = [a["WFWorkflowActionParameters"] for a in actions
                           if a["WFWorkflowActionIdentifier"] == "is.workflow.actions.conditional"
                           and a["WFWorkflowActionParameters"]["WFControlFlowMode"] == 0]
-            self.assertEqual(len(conditions), 5, name)
-            has_input, same, dim_auto, still, dim_icon = conditions
-            self.assertEqual(has_input["WFCondition"], 100)
-            self.assertEqual(has_input["WFInput"]["Variable"]["Value"], {"Type": "ExtensionInput"})
-            for dim, q in ((dim_auto, asks[0]), (dim_icon, asks[1])):
-                self.assertEqual((dim["WFCondition"], dim["WFNumberValue"]), (3, "1"), name)
-                self.assertEqual(dim["WFInput"]["Variable"]["Value"]["OutputUUID"], q["UUID"], name)
-            kinds = [a["WFWorkflowActionIdentifier"] + str(a["WFWorkflowActionParameters"].get("WFControlFlowMode", ""))
-                     for a in actions]
-            ask_at = [i for i, a in enumerate(actions) if a["WFWorkflowActionIdentifier"] == ask]
-            for i in ask_at:
-                self.assertEqual(kinds[i + 1], "is.workflow.actions.conditional0", name)
-                self.assertEqual(ids[i + 2], WHITE_POINT, name)
-            # The turn-off branch sits between its Otherwise and End with no question inside it.
-            off = ids.index(WHITE_POINT, ask_at[0] + 3)
-            while actions[off]["WFWorkflowActionParameters"].get("state") != 0:
-                off = ids.index(WHITE_POINT, off + 1)
-            self.assertFalse(any(ask_at[0] < i < off for i in ask_at[1:]), name)
-            self.assertLess(ask_at[0], off)
-            self.assertLess(off, ask_at[1])
+            self.assertEqual(len(conditions), 8, name)
+            is_notify, has_input, same, open_undim, open_dim, open_still, close_undim, icon_dim = conditions
 
-            outputs = []
-            for condition in (same, still):  # first check, then the re-check after the wait
-                table = condition["WFConditions"]
-                self.assertEqual(table["WFSerializationType"], "WFContentPredicateTableTemplate")
-                rows = table["Value"]["WFActionParameterFilterTemplates"]
-                self.assertEqual(len(rows), 1, name)
-                self.assertEqual(rows[0]["WFCondition"], 4, name)
-                self.assertEqual(rows[0]["WFApp"],
-                                 {"BundleIdentifier": app["bundleId"], "Name": app["name"]}, name)
-                self.assertNotIn("WFConditionalActionString", rows[0], name)
-                self.assertNotIn("WFSelectedApp", rows[0], name)
-                self.assertEqual(rows[0]["WFInput"]["Type"], "Variable")
-                outputs.append(rows[0]["WFInput"]["Variable"]["Value"]["OutputUUID"])
-            # Each check reads its own "current app", in order; the re-check never turns the filter off.
-            fronts = [a["WFWorkflowActionParameters"]["UUID"] for a in actions
-                      if a["WFWorkflowActionIdentifier"] == "is.workflow.actions.getcurrentapp"]
-            self.assertEqual(outputs, fronts, name)
-            self.assertLess(ids.index("is.workflow.actions.delay"), ids.index("is.workflow.actions.getcurrentapp", 2))
+            self.assertEqual(is_notify["WFCondition"], 100, name)
+            self.assertEqual(is_notify["WFInput"]["Variable"]["Value"]["Type"], "TriggerOutput", name)
+            self.assertEqual(is_notify["WFInput"]["Variable"]["Value"]["Aggrandizements"][0]["PropertyName"], "App", name)
 
-            opens = [a["WFWorkflowActionParameters"] for a in actions
-                     if a["WFWorkflowActionIdentifier"] == "is.workflow.actions.openapp"]
-            self.assertEqual([o["WFAppIdentifier"] for o in opens], [app["bundleId"]])
-            self.assertEqual(opens[0]["WFSelectedApp"],
-                             {"BundleIdentifier": app["bundleId"], "Name": app["name"]})
-            # The icon branch always opens the app, whatever MolReel answered.
-            self.assertGreater(ids.index("is.workflow.actions.openapp"), ask_at[1] + 3)
+            # notify intent passes Title, Subtitle, Body only (no rawTrigger) and precedes has_input.
+            notify_params = decides[0]
+            self.assertIn("notifTitle", notify_params)
+            self.assertIn("notifSubtitle", notify_params)
+            self.assertIn("notifBody", notify_params)
+            self.assertNotIn("rawTrigger", notify_params)
+            self.assertLess(ids.index(decide_id), actions.index(
+                next(a for a in actions if a["WFWorkflowActionParameters"].get("GroupingIdentifier") == has_input["GroupingIdentifier"])
+            ), name)
+
+            self.assertEqual(has_input["WFCondition"], 100, name)
+            self.assertEqual(has_input["WFInput"]["Variable"]["Value"], {"Type": "ExtensionInput"}, name)
+
+            # Number thresholds: open checks >= 2 before >= 1, close checks >= 2, icon checks >= 1.
+            self.assertEqual((open_undim["WFCondition"], open_undim["WFNumberValue"]), (3, "2"), name)
+            self.assertEqual((open_dim["WFCondition"], open_dim["WFNumberValue"]), (3, "1"), name)
+            self.assertEqual((close_undim["WFCondition"], close_undim["WFNumberValue"]), (3, "2"), name)
+            self.assertEqual((icon_dim["WFCondition"], icon_dim["WFNumberValue"]), (3, "1"), name)
+            self.assertEqual(open_undim["WFInput"]["Variable"]["Value"]["OutputUUID"], decides[1]["UUID"], name)
+            self.assertEqual(open_dim["WFInput"]["Variable"]["Value"]["OutputUUID"], decides[1]["UUID"], name)
+            self.assertEqual(close_undim["WFInput"]["Variable"]["Value"]["OutputUUID"], decides[2]["UUID"], name)
+            self.assertEqual(icon_dim["WFInput"]["Variable"]["Value"]["OutputUUID"], decides[3]["UUID"], name)
+
+            wp_ops = [a["WFWorkflowActionParameters"] for a in actions if a["WFWorkflowActionIdentifier"] == WHITE_POINT]
+            self.assertEqual([b.get("operation") for b in wp_ops], [None, "turn", "turn", None, "turn"], name)
+            self.assertEqual([b.get("state") for b in wp_ops], [0, None, None, 0, None], name)
+
+            # Icon branch always opens app after icon_dim.
+            opens = [a["WFWorkflowActionParameters"] for a in actions if a["WFWorkflowActionIdentifier"] == "is.workflow.actions.openapp"]
+            self.assertEqual([o["WFAppIdentifier"] for o in opens], [app["bundleId"]], name)
+
+            # Balanced control flow groups (each has 0 opening and 2 closing).
+            cf_counts = {}
+            for a in actions:
+                p = a["WFWorkflowActionParameters"]
+                g = p.get("GroupingIdentifier")
+                if g:
+                    cf_counts.setdefault(g, []).append(p["WFControlFlowMode"])
+            self.assertEqual(len(cf_counts), 8, name)
+            for modes in cf_counts.values():
+                self.assertEqual(modes[0], 0, name)
+                self.assertEqual(modes[-1], 2, name)
 
     def test_bundle_sources_and_manifest_match_the_catalog_one_to_one(self):
         names = set(self.workflows)
@@ -117,6 +119,7 @@ class LauncherShortcutTests(unittest.TestCase):
                for graph in self.workflows.values() for node in graph["WFWorkflowActions"]]
         ids = [i for i in ids if i]
         self.assertEqual(len(ids), len(set(ids)))
+
 
 if __name__ == "__main__":
     unittest.main()
