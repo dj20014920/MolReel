@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-10-26",
+  "generatedAt": "2026-12-07T14:36:31Z",
   "sources": [
     "lifestyle:kr",
     "lifestyle:us",
@@ -326,6 +326,401 @@
       "nameKo": "텀블러",
       "searchAliases": [],
       "displayPriority": 24
+    },
+    {
+      "bundleId": "com.google.ios.youtube",
+      "name": "YouTube",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "유튜브",
+      "searchAliases": [
+        "유튭",
+        "쇼츠",
+        "Shorts",
+        "yt"
+      ],
+      "displayPriority": 25
+    },
+    {
+      "bundleId": "com.teamblind.blind",
+      "name": "Blind",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "블라인드",
+      "searchAliases": [
+        "블라",
+        "직장인"
+      ],
+      "displayPriority": 26
+    },
+    {
+      "bundleId": "com.dcinside.mobileapp",
+      "name": "DC Inside",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "디시인사이드",
+      "searchAliases": [
+        "디시",
+        "디씨",
+        "갤러리",
+        "dc"
+      ],
+      "displayPriority": 27
+    },
+    {
+      "bundleId": "com.fmkorea.m.fmk",
+      "name": "FMKorea",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "에펨코리아",
+      "searchAliases": [
+        "펨코",
+        "에펨",
+        "fmk"
+      ],
+      "displayPriority": 28
+    },
+    {
+      "bundleId": "com.nhncorp.NaverWebtoon",
+      "name": "NAVER WEBTOON",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "네이버 웹툰",
+      "searchAliases": [
+        "네웹",
+        "웹툰",
+        "webtoon"
+      ],
+      "displayPriority": 29
+    },
+    {
+      "bundleId": "net.daum.webtoon",
+      "name": "KAKAO WEBTOON",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "카카오웹툰",
+      "searchAliases": [
+        "카웹",
+        "다음웹툰",
+        "웹툰"
+      ],
+      "displayPriority": 30
+    },
+    {
+      "bundleId": "com.kakao.page",
+      "name": "KakaoPage",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "카카오페이지",
+      "searchAliases": [
+        "카카페",
+        "웹소설",
+        "웹툰"
+      ],
+      "displayPriority": 31
+    },
+    {
+      "bundleId": "com.initialcoms.BOM",
+      "name": "RIDI",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "리디",
+      "searchAliases": [
+        "리디북스",
+        "웹소설",
+        "전자책",
+        "ridibooks"
+      ],
+      "displayPriority": 32
+    },
+    {
+      "bundleId": "com.navercorp.navergame",
+      "name": "CHZZK",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "치지직",
+      "searchAliases": [
+        "치직",
+        "네이버 게임",
+        "스트리밍"
+      ],
+      "displayPriority": 33
+    },
+    {
+      "bundleId": "kr.co.nowcom.mobile.afreeca",
+      "name": "SOOP",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "숲 (아프리카TV)",
+      "searchAliases": [
+        "아프리카",
+        "아프리카티비",
+        "afreeca",
+        "soop"
+      ],
+      "displayPriority": 34
+    },
+    {
+      "bundleId": "tv.twitch",
+      "name": "Twitch",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "트위치",
+      "searchAliases": [
+        "방송",
+        "스트리밍"
+      ],
+      "displayPriority": 35
+    },
+    {
+      "bundleId": "com.bilibili.inter",
+      "name": "bilibili",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "빌리빌리",
+      "searchAliases": [
+        "비리비리",
+        "b站"
+      ],
+      "displayPriority": 36
+    },
+    {
+      "bundleId": "com.openai.chat",
+      "name": "ChatGPT",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "챗지피티",
+      "searchAliases": [
+        "지피티",
+        "gpt",
+        "openai",
+        "AI"
+      ],
+      "displayPriority": 37
+    },
+    {
+      "bundleId": "com.anthropic.claude",
+      "name": "Claude",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "클로드",
+      "searchAliases": [
+        "앤트로픽",
+        "anthropic",
+        "AI"
+      ],
+      "displayPriority": 38
+    },
+    {
+      "bundleId": "ai.character.app",
+      "name": "Character AI",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "캐릭터 AI",
+      "searchAliases": [
+        "캐릭터챗",
+        "c.ai",
+        "character.ai"
+      ],
+      "displayPriority": 39
+    },
+    {
+      "bundleId": "com.wrtn.app",
+      "name": "Wrtn",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "뤼튼",
+      "searchAliases": [
+        "AI",
+        "캐릭터챗",
+        "wrtn"
+      ],
+      "displayPriority": 40
+    },
+    {
+      "bundleId": "com.zelopus.lity",
+      "name": "Lifyn",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "리핀",
+      "searchAliases": [
+        "AI 채팅",
+        "리핀",
+        "lity"
+      ],
+      "displayPriority": 41
+    },
+    {
+      "bundleId": "com.vivarepublica.cash",
+      "name": "Toss",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "토스",
+      "searchAliases": [
+        "송금",
+        "뱅크",
+        "금융"
+      ],
+      "displayPriority": 42
+    },
+    {
+      "bundleId": "com.kakaobank.channel",
+      "name": "KakaoBank",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "카카오뱅크",
+      "searchAliases": [
+        "카뱅",
+        "은행",
+        "금융"
+      ],
+      "displayPriority": 43
+    },
+    {
+      "bundleId": "com.linkedin.LinkedIn",
+      "name": "LinkedIn",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "링크드인",
+      "searchAliases": [
+        "이직",
+        "커리어",
+        "채용"
+      ],
+      "displayPriority": 44
+    },
+    {
+      "bundleId": "com.bd.nproject",
+      "name": "Lemon8",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "레몬8",
+      "searchAliases": [
+        "레몬에이트"
+      ],
+      "displayPriority": 45
+    },
+    {
+      "bundleId": "com.substack.Substack",
+      "name": "Substack",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "서브스택",
+      "searchAliases": [
+        "뉴스레터"
+      ],
+      "displayPriority": 46
+    },
+    {
+      "bundleId": "com.patreon.iphone",
+      "name": "Patreon",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "패트리온",
+      "searchAliases": [
+        "후원",
+        "크리에이터"
+      ],
+      "displayPriority": 47
+    },
+    {
+      "bundleId": "com.helloTalk.helloTalk",
+      "name": "HelloTalk",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "헬로톡",
+      "searchAliases": [
+        "언어교환",
+        "외국인 친구"
+      ],
+      "displayPriority": 48
+    },
+    {
+      "bundleId": "com.tripodsocial.apps.tandem",
+      "name": "Tandem",
+      "category": "social",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "탄뎀",
+      "searchAliases": [
+        "언어교환",
+        "외국인 친구"
+      ],
+      "displayPriority": 49
     },
     {
       "bundleId": "com.app.ALShoplyve",
@@ -1776,6 +2171,100 @@
       "displayPriority": 10
     },
     {
+      "bundleId": "com.tinyspeck.chatlyio",
+      "name": "Slack",
+      "category": "messaging",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "슬랙",
+      "searchAliases": [
+        "업무",
+        "메신저"
+      ],
+      "displayPriority": 11
+    },
+    {
+      "bundleId": "com.microsoft.skype.teams",
+      "name": "Microsoft Teams",
+      "category": "messaging",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "팀즈",
+      "searchAliases": [
+        "마이크로소프트 팀즈",
+        "ms teams",
+        "업무"
+      ],
+      "displayPriority": 12
+    },
+    {
+      "bundleId": "com.google.Dynamite",
+      "name": "Google Chat",
+      "category": "messaging",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "구글 챗",
+      "searchAliases": [
+        "구글챗",
+        "gchat",
+        "업무"
+      ],
+      "displayPriority": 13
+    },
+    {
+      "bundleId": "com.google.Gmail",
+      "name": "Gmail",
+      "category": "messaging",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "지메일",
+      "searchAliases": [
+        "구글 메일",
+        "메일",
+        "이메일"
+      ],
+      "displayPriority": 14
+    },
+    {
+      "bundleId": "com.microsoft.Office.Outlook",
+      "name": "Outlook",
+      "category": "messaging",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "아웃룩",
+      "searchAliases": [
+        "메일",
+        "이메일",
+        "ms"
+      ],
+      "displayPriority": 15
+    },
+    {
+      "bundleId": "com.kik.chat",
+      "name": "Kik",
+      "category": "messaging",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "킥",
+      "searchAliases": [
+        "킥 메신저",
+        "채팅"
+      ],
+      "displayPriority": 16
+    },
+    {
       "bundleId": "com.garmin.inreach",
       "name": "Garmin Messenger™",
       "category": "messaging",
@@ -1897,6 +2386,20 @@
       "searchAliases": []
     },
     {
+      "bundleId": "com.badoo.Badoo",
+      "name": "Badoo",
+      "category": "dating",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "바두",
+      "searchAliases": [
+        "데이팅",
+        "채팅"
+      ]
+    },
+    {
       "bundleId": "com.affinityapps.blk",
       "name": "BLK: Black Singles Dating App",
       "category": "dating",
@@ -1951,6 +2454,22 @@
       ],
       "nameKo": "치스파",
       "searchAliases": []
+    },
+    {
+      "bundleId": "io.cmbus.app",
+      "name": "Coffee Meets Bagel",
+      "category": "dating",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "커피밋츠베이글",
+      "searchAliases": [
+        "커피 미츠 베이글",
+        "cmb",
+        "베이글",
+        "소개팅"
+      ]
     },
     {
       "bundleId": "com.cuffedapp.dating",
@@ -2087,6 +2606,20 @@
       "searchAliases": []
     },
     {
+      "bundleId": "com.okcupid.app",
+      "name": "OkCupid",
+      "category": "dating",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "오케이큐피드",
+      "searchAliases": [
+        "오케이 큐피드",
+        "데이팅"
+      ]
+    },
+    {
       "bundleId": "com.pof.mobileapp.iphone",
       "name": "Plenty of Fish : Dating App",
       "category": "dating",
@@ -2178,6 +2711,21 @@
       "searchAliases": []
     },
     {
+      "bundleId": "com.dating.diamatch",
+      "name": "다이아매치",
+      "category": "dating",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "다이아매치",
+      "searchAliases": [
+        "다매",
+        "소개팅",
+        "diamatch"
+      ]
+    },
+    {
       "bundleId": "app.dotmate.dot",
       "name": "도트",
       "category": "dating",
@@ -2224,6 +2772,21 @@
       "searchAliases": []
     },
     {
+      "bundleId": "kr.co.hsociety.skypeople",
+      "name": "스카이피플",
+      "category": "dating",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "스카이피플",
+      "searchAliases": [
+        "스피",
+        "소개팅",
+        "skypeople"
+      ]
+    },
+    {
       "bundleId": "com.colondee.simkoong",
       "name": "심쿵",
       "category": "dating",
@@ -2234,6 +2797,21 @@
       ],
       "nameKo": "심쿵",
       "searchAliases": []
+    },
+    {
+      "bundleId": "com.dorsia.AMANDA",
+      "name": "아만다",
+      "category": "dating",
+      "verified": true,
+      "sources": [
+        "seed"
+      ],
+      "nameKo": "아만다",
+      "searchAliases": [
+        "아무나 만나지 않는다",
+        "소개팅",
+        "amanda"
+      ]
     },
     {
       "bundleId": "com.yeonpickIAP.app",

@@ -492,6 +492,156 @@
 					</dict>
 					<dict>
 						<key>BundleIdentifier</key>
+						<string>com.google.ios.youtube</string>
+						<key>Name</key>
+						<string>YouTube</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.teamblind.blind</string>
+						<key>Name</key>
+						<string>Blind</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.dcinside.mobileapp</string>
+						<key>Name</key>
+						<string>DC Inside</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.fmkorea.m.fmk</string>
+						<key>Name</key>
+						<string>FMKorea</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.nhncorp.NaverWebtoon</string>
+						<key>Name</key>
+						<string>NAVER WEBTOON</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>net.daum.webtoon</string>
+						<key>Name</key>
+						<string>KAKAO WEBTOON</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.kakao.page</string>
+						<key>Name</key>
+						<string>KakaoPage</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.initialcoms.BOM</string>
+						<key>Name</key>
+						<string>RIDI</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.navercorp.navergame</string>
+						<key>Name</key>
+						<string>CHZZK</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>kr.co.nowcom.mobile.afreeca</string>
+						<key>Name</key>
+						<string>SOOP</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>tv.twitch</string>
+						<key>Name</key>
+						<string>Twitch</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.bilibili.inter</string>
+						<key>Name</key>
+						<string>bilibili</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.openai.chat</string>
+						<key>Name</key>
+						<string>ChatGPT</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.anthropic.claude</string>
+						<key>Name</key>
+						<string>Claude</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>ai.character.app</string>
+						<key>Name</key>
+						<string>Character AI</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.wrtn.app</string>
+						<key>Name</key>
+						<string>Wrtn</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.zelopus.lity</string>
+						<key>Name</key>
+						<string>Lifyn</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.vivarepublica.cash</string>
+						<key>Name</key>
+						<string>Toss</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.kakaobank.channel</string>
+						<key>Name</key>
+						<string>KakaoBank</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.linkedin.LinkedIn</string>
+						<key>Name</key>
+						<string>LinkedIn</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.bd.nproject</string>
+						<key>Name</key>
+						<string>Lemon8</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.substack.Substack</string>
+						<key>Name</key>
+						<string>Substack</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.patreon.iphone</string>
+						<key>Name</key>
+						<string>Patreon</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.helloTalk.helloTalk</string>
+						<key>Name</key>
+						<string>HelloTalk</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.tripodsocial.apps.tandem</string>
+						<key>Name</key>
+						<string>Tandem</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
 						<string>com.app.ALShoplyve</string>
 						<key>Name</key>
 						<string>AlHawa Najd</string>
@@ -1260,6 +1410,42 @@
 					</dict>
 					<dict>
 						<key>BundleIdentifier</key>
+						<string>com.tinyspeck.chatlyio</string>
+						<key>Name</key>
+						<string>Slack</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.microsoft.skype.teams</string>
+						<key>Name</key>
+						<string>Microsoft Teams</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.google.Dynamite</string>
+						<key>Name</key>
+						<string>Google Chat</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.google.Gmail</string>
+						<key>Name</key>
+						<string>Gmail</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.microsoft.Office.Outlook</string>
+						<key>Name</key>
+						<string>Outlook</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.kik.chat</string>
+						<key>Name</key>
+						<string>Kik</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
 						<string>com.garmin.inreach</string>
 						<key>Name</key>
 						<string>Garmin Messenger™</string>
@@ -1326,6 +1512,12 @@
 					</dict>
 					<dict>
 						<key>BundleIdentifier</key>
+						<string>com.badoo.Badoo</string>
+						<key>Name</key>
+						<string>Badoo</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
 						<string>com.affinityapps.blk</string>
 						<key>Name</key>
 						<string>BLK: Black Singles Dating App</string>
@@ -1353,6 +1545,12 @@
 						<string>com.affinityapps.chispa</string>
 						<key>Name</key>
 						<string>Chispa: Dating App for Latinos</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>io.cmbus.app</string>
+						<key>Name</key>
+						<string>Coffee Meets Bagel</string>
 					</dict>
 					<dict>
 						<key>BundleIdentifier</key>
@@ -1428,6 +1626,12 @@
 					</dict>
 					<dict>
 						<key>BundleIdentifier</key>
+						<string>com.okcupid.app</string>
+						<key>Name</key>
+						<string>OkCupid</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
 						<string>com.pof.mobileapp.iphone</string>
 						<key>Name</key>
 						<string>Plenty of Fish : Dating App</string>
@@ -1476,6 +1680,12 @@
 					</dict>
 					<dict>
 						<key>BundleIdentifier</key>
+						<string>com.dating.diamatch</string>
+						<key>Name</key>
+						<string>다이아매치</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
 						<string>app.dotmate.dot</string>
 						<key>Name</key>
 						<string>도트</string>
@@ -1500,9 +1710,21 @@
 					</dict>
 					<dict>
 						<key>BundleIdentifier</key>
+						<string>kr.co.hsociety.skypeople</string>
+						<key>Name</key>
+						<string>스카이피플</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
 						<string>com.colondee.simkoong</string>
 						<key>Name</key>
 						<string>심쿵</string>
+					</dict>
+					<dict>
+						<key>BundleIdentifier</key>
+						<string>com.dorsia.AMANDA</string>
+						<key>Name</key>
+						<string>아만다</string>
 					</dict>
 					<dict>
 						<key>BundleIdentifier</key>

@@ -14,6 +14,15 @@
     "Station.Six7": {
       "name": "밸리드"
     },
+    "ai.character.app": {
+      "name": "캐릭터 AI",
+      "aliases": [
+        "캐릭터챗",
+        "c.ai",
+        "character.ai"
+      ],
+      "displayPriority": 39
+    },
     "app.arkdating": {
       "name": "아크"
     },
@@ -88,6 +97,15 @@
     "com.ajdll5.talk": {
       "name": "수다 - 채팅 친구 만들기"
     },
+    "com.anthropic.claude": {
+      "name": "클로드",
+      "aliases": [
+        "앤트로픽",
+        "anthropic",
+        "AI"
+      ],
+      "displayPriority": 38
+    },
     "com.app.ALShoplyve": {
       "name": "알하와 나지드"
     },
@@ -100,6 +118,28 @@
     },
     "com.avidlifemedia.ashleymadison": {
       "name": "애슐리 매디슨"
+    },
+    "com.badoo.Badoo": {
+      "name": "바두",
+      "aliases": [
+        "데이팅",
+        "채팅"
+      ]
+    },
+    "com.bd.nproject": {
+      "name": "레몬8",
+      "aliases": [
+        "레몬에이트"
+      ],
+      "displayPriority": 45
+    },
+    "com.bilibili.inter": {
+      "name": "빌리빌리",
+      "aliases": [
+        "비리비리",
+        "b站"
+      ],
+      "displayPriority": 36
     },
     "com.bsrykt.profileview": {
       "name": "리포트 플러스 언팔로워"
@@ -157,8 +197,26 @@
     "com.dateglobe.pictok": {
       "name": "하트버스 – 일상을 나누는 대화, 쌓이는 핀"
     },
+    "com.dating.diamatch": {
+      "name": "다이아매치",
+      "aliases": [
+        "다매",
+        "소개팅",
+        "diamatch"
+      ]
+    },
     "com.davidroselle.doorlistapp": {
       "name": "도어리스트"
+    },
+    "com.dcinside.mobileapp": {
+      "name": "디시인사이드",
+      "aliases": [
+        "디시",
+        "디씨",
+        "갤러리",
+        "dc"
+      ],
+      "displayPriority": 27
     },
     "com.dearu.bubble.actors": {
       "name": "버블 포 액터스"
@@ -172,6 +230,14 @@
     "com.dearu.bubble.starship": {
       "name": "버블",
       "displayPriority": 18
+    },
+    "com.dorsia.AMANDA": {
+      "name": "아만다",
+      "aliases": [
+        "아무나 만나지 않는다",
+        "소개팅",
+        "amanda"
+      ]
     },
     "com.enfpy.app": {
       "name": "케밋"
@@ -203,6 +269,15 @@
     "com.fanding.app": {
       "name": "팬딩 - 크리에이터와 팬이 가장 가까운 곳"
     },
+    "com.fmkorea.m.fmk": {
+      "name": "에펨코리아",
+      "aliases": [
+        "펨코",
+        "에펨",
+        "fmk"
+      ],
+      "displayPriority": 28
+    },
     "com.friendscube.Somoim": {
       "name": "소모임 - 취미모임 동호회 앱 | 우리동네 취미 모임"
     },
@@ -218,8 +293,36 @@
     "com.glidersoft.landy": {
       "name": "라블"
     },
+    "com.google.Dynamite": {
+      "name": "구글 챗",
+      "aliases": [
+        "구글챗",
+        "gchat",
+        "업무"
+      ],
+      "displayPriority": 13
+    },
+    "com.google.Gmail": {
+      "name": "지메일",
+      "aliases": [
+        "구글 메일",
+        "메일",
+        "이메일"
+      ],
+      "displayPriority": 14
+    },
     "com.google.Tachyon": {
       "name": "구글 미트"
+    },
+    "com.google.ios.youtube": {
+      "name": "유튜브",
+      "aliases": [
+        "유튭",
+        "쇼츠",
+        "Shorts",
+        "yt"
+      ],
+      "displayPriority": 25
     },
     "com.grindrguy.grindrx": {
       "name": "그라인더"
@@ -233,6 +336,14 @@
     "com.hammerandchisel.discord": {
       "name": "디스코드",
       "displayPriority": 4
+    },
+    "com.helloTalk.helloTalk": {
+      "name": "헬로톡",
+      "aliases": [
+        "언어교환",
+        "외국인 친구"
+      ],
+      "displayPriority": 48
     },
     "com.hily.ios": {
       "name": "힐리"
@@ -254,6 +365,16 @@
     },
     "com.inforex.iosRadio": {
       "name": "달라: Live, 라이브, 방송"
+    },
+    "com.initialcoms.BOM": {
+      "name": "리디",
+      "aliases": [
+        "리디북스",
+        "웹소설",
+        "전자책",
+        "ridibooks"
+      ],
+      "displayPriority": 32
     },
     "com.instory.reports": {
       "name": "리포트 플러스 팔로워 트래커"
@@ -284,11 +405,37 @@
       "name": "카카오스토리: 추억과 일상",
       "displayPriority": 7
     },
+    "com.kakao.page": {
+      "name": "카카오페이지",
+      "aliases": [
+        "카카페",
+        "웹소설",
+        "웹툰"
+      ],
+      "displayPriority": 31
+    },
     "com.kakao.plusfriend": {
       "name": "카카오비즈니스 파트너센터"
     },
+    "com.kakaobank.channel": {
+      "name": "카카오뱅크",
+      "aliases": [
+        "카뱅",
+        "은행",
+        "금융"
+      ],
+      "displayPriority": 43
+    },
     "com.kakaoent.berriz": {
       "name": "베리즈"
+    },
+    "com.kik.chat": {
+      "name": "킥",
+      "aliases": [
+        "킥 메신저",
+        "채팅"
+      ],
+      "displayPriority": 16
     },
     "com.kilo.repov": {
       "name": "레포브 - 일상/영화/책/음악 세상 모든 기록 & 공유"
@@ -304,6 +451,15 @@
     },
     "com.linefriendssquare.squareapp": {
       "name": "스퀘어"
+    },
+    "com.linkedin.LinkedIn": {
+      "name": "링크드인",
+      "aliases": [
+        "이직",
+        "커리어",
+        "채용"
+      ],
+      "displayPriority": 44
     },
     "com.locket.Locket": {
       "name": "로켓 위젯"
@@ -323,6 +479,24 @@
     "com.meetup.iphone": {
       "name": "밋업"
     },
+    "com.microsoft.Office.Outlook": {
+      "name": "아웃룩",
+      "aliases": [
+        "메일",
+        "이메일",
+        "ms"
+      ],
+      "displayPriority": 15
+    },
+    "com.microsoft.skype.teams": {
+      "name": "팀즈",
+      "aliases": [
+        "마이크로소프트 팀즈",
+        "ms teams",
+        "업무"
+      ],
+      "displayPriority": 12
+    },
     "com.mobions.ios.asked": {
       "name": "에스크"
     },
@@ -338,6 +512,15 @@
     "com.navercorp.article.ios": {
       "name": "띵스북"
     },
+    "com.navercorp.navergame": {
+      "name": "치지직",
+      "aliases": [
+        "치직",
+        "네이버 게임",
+        "스트리밍"
+      ],
+      "displayPriority": 33
+    },
     "com.newchat.hai": {
       "name": "셋로그",
       "displayPriority": 21
@@ -351,6 +534,15 @@
     "com.nhncorp.NaverBlog": {
       "name": "네이버 블로그",
       "displayPriority": 6
+    },
+    "com.nhncorp.NaverWebtoon": {
+      "name": "네이버 웹툰",
+      "aliases": [
+        "네웹",
+        "웹툰",
+        "webtoon"
+      ],
+      "displayPriority": 29
     },
     "com.nhncorp.m2app": {
       "name": "밴드",
@@ -369,8 +561,33 @@
     "com.noyesrun.meeff.kr": {
       "name": "미프"
     },
+    "com.okcupid.app": {
+      "name": "오케이큐피드",
+      "aliases": [
+        "오케이 큐피드",
+        "데이팅"
+      ]
+    },
+    "com.openai.chat": {
+      "name": "챗지피티",
+      "aliases": [
+        "지피티",
+        "gpt",
+        "openai",
+        "AI"
+      ],
+      "displayPriority": 37
+    },
     "com.oringcorp.oring": {
       "name": "니쿠내쿠 - 덕질 지도 · 굿즈 구매 · 덕질 커뮤니티"
+    },
+    "com.patreon.iphone": {
+      "name": "패트리온",
+      "aliases": [
+        "후원",
+        "크리에이터"
+      ],
+      "displayPriority": 47
     },
     "com.pinger.textfreeWithVoice": {
       "name": "텍스트프리"
@@ -419,11 +636,26 @@
     "com.studiohaeon.buddy": {
       "name": "아챗 - 채팅 친구가 필요할 때"
     },
+    "com.substack.Substack": {
+      "name": "서브스택",
+      "aliases": [
+        "뉴스레터"
+      ],
+      "displayPriority": 46
+    },
     "com.super-smash.bumpy": {
       "name": "범피"
     },
     "com.taimi.ios": {
       "name": "타이미"
+    },
+    "com.teamblind.blind": {
+      "name": "블라인드",
+      "aliases": [
+        "블라",
+        "직장인"
+      ],
+      "displayPriority": 26
     },
     "com.teamn.wooplus": {
       "name": "우플러스"
@@ -450,6 +682,14 @@
     "com.tinginteractive.usms": {
       "name": "텍스트나우"
     },
+    "com.tinyspeck.chatlyio": {
+      "name": "슬랙",
+      "aliases": [
+        "업무",
+        "메신저"
+      ],
+      "displayPriority": 11
+    },
     "com.towneers.www": {
       "name": "당근",
       "displayPriority": 8
@@ -460,6 +700,14 @@
     },
     "com.tripbtoz.tripbtoz": {
       "name": "트립비토즈 - Play Share Stay"
+    },
+    "com.tripodsocial.apps.tandem": {
+      "name": "탄뎀",
+      "aliases": [
+        "언어교환",
+        "외국인 친구"
+      ],
+      "displayPriority": 49
     },
     "com.tumblr.tumblr": {
       "name": "텀블러",
@@ -474,6 +722,15 @@
     "com.vinetree.GameTalkTalk2": {
       "name": "겜톡톡 - 게임친구와 리워드가 필요할 때"
     },
+    "com.vivarepublica.cash": {
+      "name": "토스",
+      "aliases": [
+        "송금",
+        "뱅크",
+        "금융"
+      ],
+      "displayPriority": 42
+    },
     "com.vlbapps.wizz": {
       "name": "위즈"
     },
@@ -485,6 +742,15 @@
     },
     "com.woosinp0313.liveon": {
       "name": "라이브온"
+    },
+    "com.wrtn.app": {
+      "name": "뤼튼",
+      "aliases": [
+        "AI",
+        "캐릭터챗",
+        "wrtn"
+      ],
+      "displayPriority": 40
     },
     "com.www.moji": {
       "name": "모지: 글로벌 언어교환 영어회화 채팅"
@@ -507,6 +773,15 @@
     },
     "com.zeemee.ZeeMee": {
       "name": "지미"
+    },
+    "com.zelopus.lity": {
+      "name": "리핀",
+      "aliases": [
+        "AI 채팅",
+        "리핀",
+        "lity"
+      ],
+      "displayPriority": 41
     },
     "com.zeloverse.vivid": {
       "name": "비비드"
@@ -539,6 +814,15 @@
     "io.Linehop": {
       "name": "라인리프"
     },
+    "io.cmbus.app": {
+      "name": "커피밋츠베이글",
+      "aliases": [
+        "커피 미츠 베이글",
+        "cmb",
+        "베이글",
+        "소개팅"
+      ]
+    },
     "io.ubble": {
       "name": "래디에이트"
     },
@@ -546,11 +830,29 @@
       "name": "라인",
       "displayPriority": 3
     },
+    "kr.co.hsociety.skypeople": {
+      "name": "스카이피플",
+      "aliases": [
+        "스피",
+        "소개팅",
+        "skypeople"
+      ]
+    },
     "kr.co.kidsnote.kidsnote": {
       "name": "키즈노트"
     },
     "kr.co.mountainbook.ios.alpineclub": {
       "name": "블랙야크 알파인 클럽 BAC"
+    },
+    "kr.co.nowcom.mobile.afreeca": {
+      "name": "숲 (아프리카TV)",
+      "aliases": [
+        "아프리카",
+        "아프리카티비",
+        "afreeca",
+        "soop"
+      ],
+      "displayPriority": 34
     },
     "kr.co.people.angtalk": {
       "name": "앙톡 - 앙큼하고 톡톡 튀는 친구와 채팅하자"
@@ -589,6 +891,15 @@
     },
     "net.daum.cafe": {
       "name": "다음 카페 - Daum Cafe"
+    },
+    "net.daum.webtoon": {
+      "name": "카카오웹툰",
+      "aliases": [
+        "카웹",
+        "다음웹툰",
+        "웹툰"
+      ],
+      "displayPriority": 30
     },
     "net.gntalk.oitalk": {
       "name": "오이톡"
@@ -633,6 +944,14 @@
     },
     "social.hunch.app": {
       "name": "헌치"
+    },
+    "tv.twitch": {
+      "name": "트위치",
+      "aliases": [
+        "방송",
+        "스트리밍"
+      ],
+      "displayPriority": 35
     },
     "us.bloomi": {
       "name": "블루미 - 나만의 AI 친구와 채팅·통화·셀카·비디오"

@@ -14,7 +14,7 @@ class LauncherShortcutTests(unittest.TestCase):
         self.workflows = build(seed, self.apps, notif_seed)
 
     def test_one_unified_shortcut_per_catalog_app(self):
-        self.assertEqual(len(self.apps), 199)
+        self.assertEqual(len(self.apps), 236)
         self.assertEqual(len(self.workflows), len(self.apps))
         self.assertEqual(len({visible_name(app) for app in self.apps}), len(self.apps))
 
