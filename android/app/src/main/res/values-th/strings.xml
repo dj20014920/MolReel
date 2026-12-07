@@ -173,7 +173,7 @@
     <string name="mode_badge_away">เฉพาะนอกบ้าน</string>
     <string name="mode_badge_away_setup">นอกบ้าน · ตั้งค่าบ้าน</string>
     <string name="mode_badge_away_pro">นอกบ้าน · ต้องมี Pro</string>
-    <string name="home_per_app_note">เลือก “เฉพาะเมื่ออยู่นอกบ้าน” แยกตามแอปได้จากรายการด้านบน</string>
+    <string name="home_per_app_note">เลือก “เฉพาะเมื่ออยู่นอกบ้าน” แยกตามแอปได้จากรายการบนหน้าหลัก</string>
     <string name="settings_title">การตั้งค่า</string>
     <string name="widget_small_title">วิดเจ็ตขนาดเล็ก</string>
     <string name="widget_medium_title">วิดเจ็ตขนาดกลาง</string>

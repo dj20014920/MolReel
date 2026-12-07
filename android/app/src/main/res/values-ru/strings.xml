@@ -173,7 +173,7 @@
     <string name="mode_badge_away">Только вне дома</string>
     <string name="mode_badge_away_setup">Вне дома · задайте Дом</string>
     <string name="mode_badge_away_pro">Вне дома · нужен Pro</string>
-    <string name="home_per_app_note">Режим «Только вне дома» настраивается отдельно для каждого приложения выше.</string>
+    <string name="home_per_app_note">Режим «Только вне дома» настраивается отдельно для каждого приложения на главном экране.</string>
     <string name="settings_title">Настройки</string>
     <string name="widget_small_title">Маленький виджет</string>
     <string name="widget_medium_title">Средний виджет</string>

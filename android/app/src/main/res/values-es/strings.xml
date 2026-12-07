@@ -173,7 +173,7 @@
     <string name="mode_badge_away">Solo fuera de casa</string>
     <string name="mode_badge_away_setup">Fuera de casa · falta Casa</string>
     <string name="mode_badge_away_pro">Fuera de casa · requiere Pro</string>
-    <string name="home_per_app_note">Puedes elegir “Solo fuera de casa” para cada app en la lista de arriba.</string>
+    <string name="home_per_app_note">Puedes elegir “Solo fuera de casa” para cada app en la lista de la pantalla principal.</string>
     <string name="settings_title">Ajustes</string>
     <string name="widget_small_title">Widget pequeño</string>
     <string name="widget_medium_title">Widget mediano</string>

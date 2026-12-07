@@ -2,6 +2,7 @@ package app.reeldim.ui
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.content.pm.ApplicationInfo
 import android.content.Intent
 import android.graphics.Color as AndroidColor
 import android.os.Bundle
@@ -108,6 +109,9 @@ class MainActivity : ComponentActivity() {
     private var showNotifyDisclosure = false
     private var editingApp: EditingApp? = null
     private var pendingProMode: AppMode? = null
+    private var debugForceFree = false
+
+    private fun isDebuggable(): Boolean = (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
 
     private val askLocation = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         if (HomeMode.fineGranted(this)) fixHome() else { notice = R.string.home_denied; refresh() }
@@ -153,6 +157,9 @@ class MainActivity : ComponentActivity() {
         }
         pendingProMode = savedInstanceState?.getString(PENDING_PRO_MODE)?.let(AppMode::fromRaw)
         if (savedInstanceState == null) {
+            if (isDebuggable()) {
+                debugForceFree = intent.getBooleanExtra(EXTRA_DEBUG_FORCE_FREE, false)
+            }
             openPicker = intent.getBooleanExtra(DimWidget.EXTRA_ADD_APPS, false)
             intent.getStringExtra(DimWidget.EXTRA_PAYWALL_APP)?.let { paywall = true; paywallApp = it }
             if (intent.getBooleanExtra(DimWidget.EXTRA_PAYWALL, false)) paywall = true
@@ -200,6 +207,10 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        if (isDebuggable() && intent.hasExtra(EXTRA_DEBUG_FORCE_FREE)) {
+            debugForceFree = intent.getBooleanExtra(EXTRA_DEBUG_FORCE_FREE, false)
+            refresh()
+        }
         if (intent.getBooleanExtra(DimWidget.EXTRA_ADD_APPS, false)) {
             openPicker = true
             refresh()
@@ -271,8 +282,19 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun refresh() {
+        val forceFree = debugForceFree && isDebuggable()
         // A purchase went through (here, or on another phone): the paywall's job is done.
-        if (paywall && prefs.pro.owned) return unlock()
+        if (paywall && !forceFree && prefs.pro.owned) return unlock()
+        val now = System.currentTimeMillis()
+        val shownPro = if (forceFree) prefs.pro.copy(owned = false, trialStartedAt = null) else prefs.pro
+        val shownGated = if (forceFree) {
+            val off = prefs.offIds
+            val on = prefs.apps.map { it.id }.filter { it !in off }
+            val proOnly = prefs.proOnlyIds()
+            on.filter { shownPro.gated(on, it, now, proOnly) }.toSet()
+        } else {
+            prefs.gatedIds()
+        }
         ui = Ui(
             serviceOn = DimService.isOn(this),
             consented = prefs.consented,
@@ -284,9 +306,9 @@ class MainActivity : ComponentActivity() {
             installed = installed,
             showDisclosure = showDisclosure,
             leftDim = leftDim(),
-            pro = prefs.pro,
-            now = System.currentTimeMillis(),
-            gated = prefs.gatedIds(),
+            pro = shownPro,
+            now = now,
+            gated = shownGated,
             billing = billingUi,
             paywall = paywall,
             paywallApp = paywallApp,
@@ -675,3 +697,4 @@ private const val SETTINGS_SCREEN = "settingsScreen"
 private const val OPEN_PICKER = "openPicker"
 private const val NOTICE = "notice"
 private const val PENDING_PRO_MODE = "pendingProMode"
+private const val EXTRA_DEBUG_FORCE_FREE = "app.reeldim.DEBUG_FORCE_FREE"

@@ -173,7 +173,7 @@
     <string name="mode_badge_away">僅在外出時調暗</string>
     <string name="mode_badge_away_setup">外出時 · 需設定住家</string>
     <string name="mode_badge_away_pro">外出時 · 需要 Pro</string>
-    <string name="home_per_app_note">可在上方「要調暗的應用程式」中為每個應用程式單獨選擇「僅在外出時」。</string>
+    <string name="home_per_app_note">可在主畫面的「要調暗的應用程式」中為每個應用程式單獨選擇「僅在外出時」。</string>
     <string name="settings_title">設定</string>
     <string name="widget_small_title">小尺寸小工具</string>
     <string name="widget_medium_title">中尺寸小工具</string>

@@ -173,7 +173,7 @@
     <string name="mode_badge_away">Chỉ khi ra ngoài</string>
     <string name="mode_badge_away_setup">Ngoài nhà · chưa đặt Nhà</string>
     <string name="mode_badge_away_pro">Ngoài nhà · cần Pro</string>
-    <string name="home_per_app_note">Bạn có thể chọn “Chỉ khi ra khỏi nhà” riêng cho từng ứng dụng ở trên.</string>
+    <string name="home_per_app_note">Bạn có thể chọn “Chỉ khi ra khỏi nhà” riêng cho từng ứng dụng trên màn hình chính.</string>
     <string name="settings_title">Cài đặt</string>
     <string name="widget_small_title">Widget nhỏ</string>
     <string name="widget_medium_title">Widget vừa</string>

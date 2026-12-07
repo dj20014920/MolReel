@@ -173,7 +173,7 @@
     <string name="mode_badge_away">Nur unterwegs</string>
     <string name="mode_badge_away_setup">Unterwegs · Zuhause fehlt</string>
     <string name="mode_badge_away_pro">Unterwegs · Pro nötig</string>
-    <string name="home_per_app_note">„Nur unterwegs“ wählst du oben für jede App einzeln aus.</string>
+    <string name="home_per_app_note">„Nur unterwegs“ wählst du für jede App einzeln auf dem Startbildschirm aus.</string>
     <string name="settings_title">Einstellungen</string>
     <string name="widget_small_title">Kleines Widget</string>
     <string name="widget_medium_title">Mittleres Widget</string>

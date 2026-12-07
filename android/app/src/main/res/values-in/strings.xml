@@ -173,7 +173,7 @@
     <string name="mode_badge_away">Hanya di luar rumah</string>
     <string name="mode_badge_away_setup">Luar rumah · atur Rumah</string>
     <string name="mode_badge_away_pro">Luar rumah · perlu Pro</string>
-    <string name="home_per_app_note">Pilih “Hanya saat di luar rumah” per aplikasi di daftar atas.</string>
+    <string name="home_per_app_note">Pilih “Hanya saat di luar rumah” per aplikasi di daftar layar utama.</string>
     <string name="settings_title">Pengaturan</string>
     <string name="widget_small_title">Widget kecil</string>
     <string name="widget_medium_title">Widget sedang</string>

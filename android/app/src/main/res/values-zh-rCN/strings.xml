@@ -173,7 +173,7 @@
     <string name="mode_badge_away">仅在外出时调暗</string>
     <string name="mode_badge_away_setup">外出时 · 需设置家的位置</string>
     <string name="mode_badge_away_pro">外出时 · 需要 Pro</string>
-    <string name="home_per_app_note">可在上方“需要调暗的应用”中为每个应用单独选择“仅在外出时”。</string>
+    <string name="home_per_app_note">可在主屏幕的“需要调暗的应用”中为每个应用单独选择“仅在外出时”。</string>
     <string name="settings_title">设置</string>
     <string name="widget_small_title">小号小组件</string>
     <string name="widget_medium_title">中号小组件</string>
