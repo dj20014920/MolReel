@@ -512,7 +512,7 @@ private struct LauncherSteps: View {
         }
         .padding(.leading, 18)
         if mode == .keyword {
-            step(String(localized: "④ 두 가지 ‘자동화’를 모두 켜 주세요: 위쪽 ‘앱이 열리거나 닫힐 때’와 아래쪽 ‘앱에서 알림을 수신할 때’의 화살표(›)를 각각 눌러 켜 주세요."), image: "guideSwitch")
+            step(String(localized: "④ 두 가지 ‘자동화’를 모두 켜 주세요: 위쪽 ‘앱이 열리거나 닫힐 때’와 아래쪽 ‘앱에서 알림을 수신할 때’의 화살표(›)를 각각 눌러 켜 주세요."), image: "guideSwitchKeyword")
         } else {
             step(String(localized: "④ 위쪽 화살표(›)를 눌러 ‘자동화’를 켜 주세요."), image: "guideSwitch")
         }
