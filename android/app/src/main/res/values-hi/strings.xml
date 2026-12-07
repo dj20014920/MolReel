@@ -174,4 +174,7 @@
     <string name="mode_badge_away_setup">बाहर · घर सेट करें</string>
     <string name="mode_badge_away_pro">बाहर · Pro ज़रूरी</string>
     <string name="home_per_app_note">ऊपर दिए ऐप्स में हर ऐप के लिए ‘सिर्फ़ घर से बाहर’ अलग से चुन सकते हैं।</string>
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="widget_small_title">छोटा विजेट</string>
+    <string name="widget_medium_title">मध्यम विजेट</string>
 </resources>

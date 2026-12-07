@@ -174,4 +174,7 @@
     <string name="mode_badge_away_setup">Hors maison · définir Maison</string>
     <string name="mode_badge_away_pro">Hors maison · Pro requis</string>
     <string name="home_per_app_note">Vous pouvez choisir « Uniquement hors de la maison » par app dans la liste ci-dessus.</string>
+    <string name="settings_title">Réglages</string>
+    <string name="widget_small_title">Petit widget</string>
+    <string name="widget_medium_title">Widget moyen</string>
 </resources>

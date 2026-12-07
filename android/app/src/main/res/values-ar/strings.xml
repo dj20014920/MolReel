@@ -174,4 +174,7 @@
     <string name="mode_badge_away_setup">خارج المنزل · حدّد المنزل</string>
     <string name="mode_badge_away_pro">خارج المنزل · يتطلب Pro</string>
     <string name="home_per_app_note">يمكنك اختيار «خارج المنزل فقط» لكل تطبيق من القائمة أعلاه.</string>
+    <string name="settings_title">الإعدادات</string>
+    <string name="widget_small_title">الأداة الصغيرة</string>
+    <string name="widget_medium_title">الأداة المتوسطة</string>
 </resources>

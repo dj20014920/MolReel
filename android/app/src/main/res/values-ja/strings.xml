@@ -174,4 +174,7 @@
     <string name="mode_badge_away_setup">外出時のみ · 自宅未設定</string>
     <string name="mode_badge_away_pro">外出時のみ · Pro が必要</string>
     <string name="home_per_app_note">「外出時のみ暗くする」は上のアプリ一覧でアプリごとに選べます。</string>
+    <string name="settings_title">設定</string>
+    <string name="widget_small_title">小サイズのウィジェット</string>
+    <string name="widget_medium_title">中サイズのウィジェット</string>
 </resources>

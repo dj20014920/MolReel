@@ -3,10 +3,12 @@ package app.reeldim.ui
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import android.provider.Settings
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -76,6 +78,8 @@ data class Ui(
     val offHint: Boolean,
     /** The "customize widget" screen is open. */
     val widgetLayout: Boolean,
+    val homeModeScreen: Boolean,
+    val settingsScreen: Boolean,
     val appModes: Map<String, AppMode>,
     val keywordsByApp: Map<String, List<String>>,
     val notifyServiceOn: Boolean,
@@ -99,6 +103,8 @@ class MainActivity : ComponentActivity() {
     private var placePicker = false
     private var offHint = false
     private var widgetLayout = false
+    private var homeModeScreen = false
+    private var settingsScreen = false
     private var showNotifyDisclosure = false
     private var editingApp: EditingApp? = null
     private var pendingProMode: AppMode? = null
@@ -114,7 +120,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.auto(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.auto(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
+        )
         prefs = Prefs(this)
         billing = ProBilling(this, prefs, { billingUi = it; refresh() }, { notice = it; refresh() })
         showDisclosure = savedInstanceState?.getBoolean(DISCLOSURE) ?: false
@@ -124,6 +133,8 @@ class MainActivity : ComponentActivity() {
         placePicker = savedInstanceState?.getBoolean(PLACE_PICKER) ?: false
         offHint = savedInstanceState?.getBoolean(OFF_HINT) ?: false
         widgetLayout = savedInstanceState?.getBoolean(WIDGET_LAYOUT) ?: false
+        homeModeScreen = savedInstanceState?.getBoolean(HOME_MODE_SCREEN) ?: false
+        settingsScreen = savedInstanceState?.getBoolean(SETTINGS_SCREEN) ?: false
         openPicker = savedInstanceState?.getBoolean(OPEN_PICKER) ?: false
         notice = savedInstanceState?.getInt(NOTICE)?.takeIf { it != 0 }
         showNotifyDisclosure = savedInstanceState?.getBoolean(NOTIFY_DISCLOSURE) ?: false
@@ -173,6 +184,12 @@ class MainActivity : ComponentActivity() {
                 } else if (current.widgetLayout) {
                     BackHandler { actions.closeWidgetLayout() }
                     WidgetLayoutScreen(null, 4, onDone = actions::closeWidgetLayout)
+                } else if (current.homeModeScreen) {
+                    BackHandler { actions.closeHomeMode() }
+                    HomeModeScreen(current, actions)
+                } else if (current.settingsScreen) {
+                    BackHandler { actions.closeSettings() }
+                    SettingsScreen(current, actions)
                 } else {
                     HomeScreen(current, actions)
                 }
@@ -200,6 +217,8 @@ class MainActivity : ComponentActivity() {
         outState.putBoolean(PLACE_PICKER, placePicker)
         outState.putBoolean(OFF_HINT, offHint)
         outState.putBoolean(WIDGET_LAYOUT, widgetLayout)
+        outState.putBoolean(HOME_MODE_SCREEN, homeModeScreen)
+        outState.putBoolean(SETTINGS_SCREEN, settingsScreen)
         outState.putBoolean(OPEN_PICKER, openPicker)
         notice?.let { outState.putInt(NOTICE, it) }
         outState.putBoolean(NOTIFY_DISCLOSURE, showNotifyDisclosure)
@@ -279,6 +298,8 @@ class MainActivity : ComponentActivity() {
             access = HomeMode.accessGranted(this),
             offHint = offHint,
             widgetLayout = widgetLayout,
+            homeModeScreen = homeModeScreen,
+            settingsScreen = settingsScreen,
             appModes = prefs.appModes,
             keywordsByApp = prefs.keywordsByApp,
             notifyServiceOn = KeywordNotificationListener.isOn(this),
@@ -529,6 +550,14 @@ class MainActivity : ComponentActivity() {
 
         override fun closeWidgetLayout() { widgetLayout = false; refresh() }
 
+        override fun openHomeMode() { homeModeScreen = true; refresh() }
+
+        override fun closeHomeMode() { homeModeScreen = false; refresh() }
+
+        override fun openSettings() { settingsScreen = true; refresh() }
+
+        override fun closeSettings() { settingsScreen = false; refresh() }
+
         override fun setRestoreOnArrive(on: Boolean) { prefs.pro = prefs.pro.copy(restoreOnArrive = on); refresh() }
 
         override fun pickPlace(open: Boolean) { placePicker = open; refresh() }
@@ -610,6 +639,10 @@ interface Actions {
     fun dismissOffHint()
     fun openWidgetLayout()
     fun closeWidgetLayout()
+    fun openHomeMode()
+    fun closeHomeMode()
+    fun openSettings()
+    fun closeSettings()
     fun setRestoreOnArrive(on: Boolean)
     fun pickPlace(open: Boolean)
     fun setPlace(place: Place)
@@ -637,6 +670,8 @@ private const val EDITING_APP_DRAFT_INPUT = "editingAppDraftInput"
 private const val PLACE_PICKER = "placePicker"
 private const val OFF_HINT = "offHint"
 private const val WIDGET_LAYOUT = "widgetLayout"
+private const val HOME_MODE_SCREEN = "homeModeScreen"
+private const val SETTINGS_SCREEN = "settingsScreen"
 private const val OPEN_PICKER = "openPicker"
 private const val NOTICE = "notice"
 private const val PENDING_PRO_MODE = "pendingProMode"

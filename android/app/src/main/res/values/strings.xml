@@ -174,4 +174,7 @@
     <string name="mode_badge_away_setup">Away only · set Home</string>
     <string name="mode_badge_away_pro">Away only · needs Pro</string>
     <string name="home_per_app_note">You can choose “Only when away from home” per app under Apps above.</string>
+    <string name="settings_title">Settings</string>
+    <string name="widget_small_title">Small Widget</string>
+    <string name="widget_medium_title">Medium Widget</string>
 </resources>

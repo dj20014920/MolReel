@@ -174,4 +174,7 @@
     <string name="mode_badge_away_setup">Ev dışı · Evi ayarla</string>
     <string name="mode_badge_away_pro">Ev dışı · Pro gerekli</string>
     <string name="home_per_app_note">“Yalnızca ev dışındayken” seçeneğini yukarıdaki listeden her uygulama için ayrı seçebilirsiniz.</string>
+    <string name="settings_title">Ayarlar</string>
+    <string name="widget_small_title">Küçük widget</string>
+    <string name="widget_medium_title">Orta widget</string>
 </resources>
